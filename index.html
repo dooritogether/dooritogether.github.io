@@ -1614,6 +1614,16 @@ h1.jlogo{margin:0}
 .ta-dl{margin:14px 0;border-top:1px solid var(--line)}.ta-dl div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.ta-dl dt{color:#4A5352;font-size:15px}.ta-dl dd{margin:0;font-weight:700;font-size:15px}
 .ta-tier{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#EEF6F5}.ta-tier b{display:block;color:var(--brand-dark)}.ta-tier p{margin:4px 0;font-size:15px}.ta-tier a{font-size:15px;font-weight:700}
 @media (max-width:760px){.td-ov{grid-template-columns:minmax(0,1fr)}}
+/* v56 상세 고정 탭(대표님 캡처 참고): 구분선 + 현재 탭 연한 바탕, 상단 메뉴 아래에 붙음 */
+.td-tabs{top:calc(77px + env(safe-area-inset-top,0px));z-index:30;border-bottom:1px solid var(--line);padding:10px 0;margin-top:24px;overflow:visible}
+.td-tabs>div{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}.td-tabs>div::-webkit-scrollbar{display:none}
+.td-tabs a{flex:none;position:relative;padding:8px 16px;margin:0 6px;border:0;border-radius:10px;font-size:17px;font-weight:700;color:#3A4241;text-decoration:none}
+.td-tabs a+a::before{content:"";position:absolute;left:-7px;top:50%;width:1px;height:16px;transform:translateY(-50%);background:#C9CFCE}
+.td-tabs a:hover,.td-tabs a:focus-visible{color:var(--accent,#C2410C);background:#FFF4ED;border:0}
+.td-tabs a[aria-current="true"]{background:#EEF6F5;color:var(--brand-dark)}
+.td-s{scroll-margin-top:150px}
+.td-body .aside{top:160px;max-height:calc(100vh - 176px);overflow:auto}
+@media (max-width:1259px){.td-tabs{top:calc(64px + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -2857,6 +2867,10 @@ function bind(h){
    if(af)af.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';af.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));st.aud=on?b.dataset.aud:null;apply();};
    if(dd)dd.onchange=apply; if(pp)pp.onchange=apply; apply();}
   document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+  /* v56 상세 탭: 화면에 보이는 구역에 맞춰 현재 탭 표시(스크롤 스파이) */
+  {const tt=document.querySelector('.td-tabs');if(tt){const hd=document.querySelector('header.top');if(hd)tt.style.top=Math.ceil(hd.getBoundingClientRect().height)+'px';}if(tt&&'IntersectionObserver' in window){const links=[...tt.querySelectorAll('a[data-jump]')];const setCur=id=>links.forEach(l=>{if(l.dataset.jump===id){l.setAttribute('aria-current','true');l.scrollIntoView({block:'nearest',inline:'nearest'});}else l.removeAttribute('aria-current');});
+    const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top)[0];if(v)setCur(v.target.id);},{rootMargin:'-150px 0px -60% 0px'});
+    links.forEach(l=>{const s=document.getElementById(l.dataset.jump);if(s)io.observe(s);});}}
   const jf=$('#jf'); if(jf){const ap=k=>{jf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k))); let n=0; [...$('#jgrid').children].forEach(c=>{const show=k==='all'?!c.dataset.cover:(c.dataset.care||'').split(' ').includes(k); c.hidden=!show; if(show)n++;}); $('#jempty').hidden=n>0;}; ap((jf.querySelector('[aria-pressed="true"]')||{}).dataset?.k||'all'); jf.onclick=e=>{const b=e.target.closest('button'); if(b) ap(b.dataset.k);};}
   const as=$('#acc-search'); if(as) as.onsubmit=e=>{e.preventDefault(); const q=$('#acc-q').value.trim(); const l=D.PLACES.filter(p=>!q||p.name.includes(q)||p.reg.includes(q)); $('#acc-grid').innerHTML=l.map(placeCard).join('')||'<p class="empty">찾으시는 관광지 정보가 아직 없습니다. 답사를 요청해 주세요.</p>';};
   // quote
@@ -3705,12 +3719,12 @@ function tripDetail(t,stops,aside){
   const clean=x=>String(x).replace(/^place:(\S+)\s/,(m,id)=>(PLACE[id]?PLACE[id].name+' ':''));
   const info=[...(t.kind==='quote'?[['대상',tripAud(t).join(', ')],['권장 인원',(tripPax(t)||{}).txt||'상담 후 결정'],['동행 지원',tripHelp(t)]]:[]),['출발',clean(first)||'상담 후 확정'],['도착',clean(last)||'상담 후 확정'],['기간',t.days],['동행 인력',(inc.find(x=>/헬퍼|인솔/.test(x[0]))||['인솔자'])[0]],['숙박',(inc.find(x=>/객실|숙소|료칸/.test(x[0]))||['일정에 따라'])[0]],['이동',(inc.find(x=>/차량|버스/.test(x[0]))||['상담 후 확정'])[0]]];
   const cancel=(t.cancel&&t.cancel.length)?t.cancel:(typeof CANCEL_STD!=='undefined'?CANCEL_STD[t.region==='abroad'?'abroad':'domestic']:[]);
-  const tabs=[['d-ov','개요'],['d-acc','접근성 정보'],['d-info','여행 정보'],['d-inc','포함 사항'],['d-itin','일정'],['d-note','안내'],['d-cancel','취소 규정'],['d-faq','자주 묻는 질문']];
+  const tabs=[['d-ov','개요'],['d-acc','접근성 정보'],['d-info','여행 정보'],['d-inc','포함 사항'],['d-itin','여행 일정'],['d-note','준비·유의사항'],['d-cancel','취소 규정'],['d-faq','자주 묻는 질문']];
   return `<div class="wrap wide td">
    <div class="td-hd"><div><h1>${esc(t.title)}</h1><p class="td-loc">${psvg('pin')}${esc(tripLoc(t))}</p></div><button type="button" class="btn btn-o td-share" data-share="${esc(t.id)}">${psvg('book')}링크 복사</button></div>
    <div class="td-mo n${Math.min(n,5)}">${show.map((m,i)=>`<figure${i===4&&n>5?' class="more"':''}><img src="${IMG(m)}" alt="${esc(ALT[m]||'')}"${i?' loading="lazy"':''}>${i===4&&n>5?`<span>+${n-5}장</span>`:''}</figure>`).join('')}${n>1?`<button type="button" class="td-all" data-allph="${esc(t.id)}">사진 ${n}장 모두 보기</button>`:''}</div>
    ${(t.dates||[]).length?`<div class="td-deps"><b>출발일</b>${t.dates.map(d=>`<span>${psvg('cal')}${esc(d[1])}</span>`).join('')}</div>`:''}
-   <nav class="td-tabs" aria-label="상품 정보 목차">${tabs.map(x=>`<a href="#trip-${t.id}" data-jump="${x[0]}">${x[1]}</a>`).join('')}</nav>
+   <nav class="td-tabs" aria-label="프로그램 정보 목차"><div>${tabs.map((x,i)=>`<a href="#trip-${t.id}" data-jump="${x[0]}"${i?'':' aria-current="true"'}>${x[1]}</a>`).join('')}</div></nav>
    <div class="dt td-body"><div style="min-width:0">
     <section class="td-s" id="d-ov"><h2>개요</h2>${badges(t.std)}<p class="td-lead">${esc(t.sum)}</p>${t.kind==='quote'?tripOverview(t):''}${t.kind==='package'&&typeof pkgBar==='function'?pkgBar(t):''}${t.blog&&t.blog.length&&typeof blogHtml==='function'?`<div class="blog">${blogHtml(t.blog)}</div>`:''}
      <div class="easy" hidden><p class="callout"><b>쉬운 말:</b> ${esc(t.days)} 동안 ${esc(REG[t.region]||'')}에 가요. 휠체어를 타고 탈 수 있는 차를 타요. 쉬는 시간이 있어요.</p></div></section>
@@ -3718,8 +3732,8 @@ function tripDetail(t,stops,aside){
      ${it.length?`<details class="td-tbl"><summary>장소별 접근성 표 보기</summary><div class="tbl"><table class="t"><thead><tr><th>장소</th><th>휠체어</th><th>시각·청각</th><th>발달</th><th>보행약자</th></tr></thead><tbody>${[...new Set(it.flatMap(d=>d[2]).map(x=>(x.match(/^place:(\S+)/)||[])[1]).filter(Boolean))].map(id=>{const p=PLACE[id];if(!p)return '';const g=p.grade;return `<tr><td><a href="#place-${id}">${esc(p.name)}</a></td>${['wheel','vis','dev','elder'].map(k=>`<td>${g[k]?lvSym[g[k][0]]+' '+esc(g[k][1]||''):'-'}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div></details>`:''}</section>
     <section class="td-s" id="d-info"><h2>여행 정보</h2><dl class="td-info">${info.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></section>
     <section class="td-s" id="d-inc"><h2>포함 사항</h2><div class="td-inc"><div><h3>포함</h3><ul>${inc.map(x=>`<li>${psvg('shield')}<span><b>${esc(x[0])}</b> ${esc(x[1]||'')}</span></li>`).join('')}</ul></div><div><h3>불포함</h3><ul class="no">${exc.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul>${t.exc&&t.exc.length?'':'<p class="sub">불포함 항목은 상품별로 확정해 안내합니다.</p>'}</div></div></section>
-    <section class="td-s" id="d-itin"><h2>일정</h2><div class="td-days">${it.map((d,i)=>`<details${i?'':' open'}><summary><em>${esc(d[0])}</em><b>${esc(d[1])}</b></summary><div class="itin">${stops.split('<div class="d">')[i+1]?'<div class="d">'+stops.split('<div class="d">')[i+1]:''}</div></details>`).join('')}</div></section>
-    <section class="td-s" id="d-note"><h2>안내</h2><ul class="ticks"><li>참가자 건강정보는 받지 않습니다. 장애유형과 필요한 지원 수준만 알려 주세요.</li><li>현장 상황(공사·날씨)에 따라 같은 접근성 수준의 대체 장소로 바뀔 수 있습니다.</li><li>전동휠체어는 종류와 배터리 규격을 미리 알려 주세요.</li>${t.kind==='quote'?'<li>기관 여행은 견적서·계약서·안전계획서·결과보고서를 제공합니다.</li>':''}</ul></section>
+    <section class="td-s" id="d-itin"><h2>여행 일정</h2><div class="td-days">${it.map((d,i)=>`<details${i?'':' open'}><summary><em>${esc(d[0])}</em><b>${esc(d[1])}</b></summary><div class="itin">${stops.split('<div class="d">')[i+1]?'<div class="d">'+stops.split('<div class="d">')[i+1]:''}</div></details>`).join('')}</div></section>
+    <section class="td-s" id="d-note"><h2>준비·유의사항</h2><ul class="ticks"><li>참가자 건강정보는 받지 않습니다. 장애유형과 필요한 지원 수준만 알려 주세요.</li><li>현장 상황(공사·날씨)에 따라 같은 접근성 수준의 대체 장소로 바뀔 수 있습니다.</li><li>전동휠체어는 종류와 배터리 규격을 미리 알려 주세요.</li>${t.kind==='quote'?'<li>기관 여행은 견적서·계약서·안전계획서·결과보고서를 제공합니다.</li>':''}</ul></section>
     <section class="td-s" id="d-cancel"><h2>취소 규정</h2><div class="tbl"><table class="t"><thead><tr><th scope="col">취소 통보 시점</th><th scope="col">환불·배상 기준</th></tr></thead><tbody>${cancel.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:8px">${esc(t.cancelNote||'공정거래위원회 '+(t.region==='abroad'?'국외':'국내')+'여행 표준약관 기준입니다. 특별약관이 있는 상품은 신청 때 따로 안내하고 동의를 받습니다.')}</p></section>
     <section class="td-s" id="d-faq"><h2>자주 묻는 질문</h2>${faqGrid(FAQ_TRIP)}</section>
    </div>${aside}</div></div>`;}
