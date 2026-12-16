@@ -1559,10 +1559,6 @@ h1.jlogo{margin:0}
 .t26-four th[scope=row],.t26-fg th[scope=row]{white-space:nowrap;color:var(--brand-dark)}
 .t26-four table.t,.t26-fg table.t{font-size:15px}
 .t26-fg .hl{background:#EEF6F5;font-weight:600}
-.t26-cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
-.t26-cg .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.t26-cg .vs>div{border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;background:#fff}
-.t26-cg .vs p{margin:0 0 4px;color:var(--muted);font-size:15px}.t26-cg .vs b{font-size:1.75rem}.t26-cg .vs .w{border-color:var(--accent,#C2410C)}.t26-cg .vs .w b{color:var(--accent,#C2410C)}
-.t26-cg .cap{grid-column:1/-1;margin:0;text-align:center;font-weight:700}
 .t26-trend ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:t}
 .t26-trend li{counter-increment:t;padding:14px 0 14px 44px;border-top:1px solid var(--line);position:relative}
 .t26-trend li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:var(--accent,#C2410C)}
@@ -1574,7 +1570,7 @@ h1.jlogo{margin:0}
 .hp3-g>div{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}.hp3-g .k{margin:0;color:var(--brand-dark);font-size:15px;font-weight:700}.hp3-g h3{margin:4px 0 8px;font-size:1.1875rem}.hp3-g p:last-child{margin:0}
 .hp3-gap{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .hp3-gap>div{padding:20px 24px}.hp3-gap>div:last-child{background:#EEF6F5}.hp3-gap h3{margin:0 0 8px;font-size:1.1875rem}.hp3-gap ul{margin:0;padding-left:20px}
-@media (max-width:760px){.t26-cmp,.t26-data,.t26-cg,.t26-trend ol,.hp3-g,.hp3-gap{grid-template-columns:minmax(0,1fr)}.t26-data{padding:22px}.t26-bar li{grid-template-columns:96px 1fr 44px}}
+@media (max-width:760px){.t26-cmp,.t26-data,.t26-trend ol,.hp3-g,.hp3-gap{grid-template-columns:minmax(0,1fr)}.t26-data{padding:22px}.t26-bar li{grid-template-columns:96px 1fr 44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -2489,8 +2485,7 @@ V.about = ()=> head('무장애여행 소개','갈 수 있는 여행에서, 가�
  <section class="sec"><div class="wrap"><div class="sh"><h2>일하는 방식</h2></div><ol class="steps">${D.STEPS.map((s,i)=>`<li><em>STEP ${i+1}</em><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></section>`+ctaBand();
 /* v52 대표님 발표자료 「제주다운 무장애여행 트렌드의 변화 2026」(50장)에서 기관 고객이 판단에 쓸 내용만 추림.
    원칙: 이전 소속 수치 = 팀의 현장 경력 / 외부 통계 출처 표기 / 사람 사진 미사용 / 설계안(한복·촉각모형·성산일출봉)·정책 제언·타 지역 사례는 제외 */
-/* 접근성 추가비용 항목: 대표님 FAQ 비용 문답 삭제(2026-12-16)와 같은 취지로 보류 중 → 결정 나면 true/삭제 */
-const TR26_COST=false;
+/* 접근성 추가비용(1.5배) 항목은 대표님 결정으로 삭제(2026-12-16) */
 const TR26_Q=[['비행기를 탈 수 있는가','여행 시간과 서비스의 질은 좋은가'],['특장차량으로 이동할 수 있는가','원하는 장소와 체험을 고를 수 있는가'],['접근 가능한 숙소가 있는가','좋은 숙소에서 편안히 쉴 수 있는가'],['갈 수 있는 관광지는 어디인가','제주에서 무엇을 먹고, 타고, 느낄 것인가'],['정해진 단체 일정에 참여하는가','우리 팀의 속도와 취향에 맞게 여행하는가']];
 const TR26_GEN=[['1세대','갈 수 있는가','Barrier-Free','차량·숙소·식당·관광지까지 물리적으로 들어갈 수 있게 만드는 단계'],['2세대','이어지는가','Accessible Tourism','이동·숙박·식사·관광·체험이 끊기지 않고 하나의 여행으로 이어지는 단계'],['3세대','각자의 방식으로 경험하는가','Inclusive Tourism','장애인과 비장애인이 요트·카누·문화·자연을 같은 경험으로 누리는 단계'],['4세대','내가 원하는 여행인가','Personalized Accessible Travel','장애유형이 아니라 각자의 기능·체력·보조기기·동행자·취향으로 여행을 고르는 단계']];
 const TR26_MIX=[['발달장애',40],['지체장애',30],['시각장애',10],['농인·청각장애',10],['기타',10]];
@@ -2517,13 +2512,6 @@ V.trend = ()=> head('무장애여행 소개','무장애여행 트렌드 2026','�
    <div class="tbl"><table class="t"><thead><tr><th scope="col">구분</th><th scope="col">개인·가족 (FIT)</th><th scope="col" class="hl">기관·단체 (GROUP)</th></tr></thead><tbody>${TR26_FG.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td class="hl">${r[2]}</td></tr>`).join('')}</tbody></table></div>
    <p class="t26-src">개인·가족 여행은 정해진 상품 없이 <a href="#book">별도 문의</a>로만 상담합니다.</p></div>
 
-  ${TR26_COST?`  <div class="t26-cost"><h2>접근성 추가비용, 미리 알고 예산을 잡으세요</h2>
-   <div class="t26-cg"><div class="vs"><div><p>일반 여행</p><b>40만 원+</b></div><div class="w"><p>휠체어 이용 여행</p><b>60만 원+</b></div><p class="cap">2박 3일, 1인 기준 · 평균 약 1.5배</p></div>
-   <div><p>차이는 여행자의 선택이 아니라 환경 때문에 생깁니다. 견적서에는 <b>여행자가 고른 소비</b>(숙소 등급, 식당, 유료 체험)와 <b>접근성 때문에 드는 비용</b>을 나눠 적어, 기관이 지원금·보조금 항목을 정리하기 쉽게 해 드립니다.</p>
-    <ul class="ticks"><li>리프트 특장차량 대여와 운행</li><li>장애인 객실 확보에 따른 숙박비 차이</li><li>트래블헬퍼 등 전문 인력 동행 인건비</li><li>이동 보조기기 대여</li></ul></div></div>
-   <p class="t26-src">출처: 팀의 현장 운영 기록(2012~2026.7, 이전 소속 포함). 실제 운영값이며 전국 평균 통계가 아닙니다. 기관 견적은 인원·지원 수준에 따라 달라집니다.</p></div>
-
-`:''}
   <div class="t26-trend"><h2>2026년, 여섯 가지 변화</h2><ol>${TR26_TREND.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ol>
    <p class="t26-quote">경쟁력은 접근 가능한 관광지의 수보다, 선택할 수 있는 경험의 수에서 나옵니다.</p></div>
 
