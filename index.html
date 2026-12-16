@@ -8,7 +8,7 @@
 <body>
 <script>
 window.__bfSend=function(b){
- var L={"kind": "문의 종류", "createdAt": "접수 시각", "type": "고객 유형", "name": "기관·단체명", "manager": "담당자", "phone": "연락처", "email": "이메일", "region": "지역", "title": "제목", "start": "희망 시작", "end": "희망 종료", "destination": "희망 지역", "purpose": "목적·기관 유형", "pax": "총 인원", "paying": "유료 인원", "budget": "예산", "budgetType": "예산 기준", "wheelchairs": "휠체어 수", "rooms": "객실", "housing": "숙소", "transport": "이동", "meals": "식사", "communication": "의사소통 지원", "safety": "안전", "tier": "희망 서비스 단계", "support": "필요한 지원", "docs": "필요 서류", "notes": "요청사항", "ref": "참고"}, f={_subject:'[홈페이지 견적] '+(b.kind||'')+' · '+((b.customer&&b.customer.name)||''),_template:'table',_captcha:'false'};
+ var L={"kind": "문의 종류", "createdAt": "접수 시각", "type": "고객 유형", "name": "기관·단체명", "manager": "담당자", "phone": "연락처", "email": "이메일", "region": "지역", "title": "제목", "start": "희망 시작", "end": "희망 종료", "destination": "희망 지역", "purpose": "목적·기관 유형", "pax": "총 인원", "paying": "유료 인원", "budget": "예산", "budgetType": "예산 기준", "wheelchairs": "휠체어 수", "rooms": "객실", "housing": "숙소", "transport": "이동", "meals": "식사", "communication": "의사소통 지원", "safety": "안전", "tier": "희망 서비스 단계", "custom": "직접 고른 구성", "support": "필요한 지원", "docs": "필요 서류", "notes": "요청사항", "ref": "참고"}, f={_subject:'[홈페이지 견적] '+(b.kind||'')+' · '+((b.customer&&b.customer.name)||''),_template:'table',_captcha:'false'};
  function add(o){for(var k in o){var v=o[k];if(v===''||v===0||v==null||typeof v==='object')continue;f[L[k]||k]=String(v);}}
  add({kind:b.kind,createdAt:new Date(b.createdAt).toLocaleString('ko-KR')});add(b.customer||{});add(b.inquiry||{});
  if(b.customer&&b.customer.email)f._replyto=b.customer.email;
@@ -1624,6 +1624,27 @@ h1.jlogo{margin:0}
 .td-s{scroll-margin-top:150px}
 .td-body .aside{top:160px;max-height:calc(100vh - 176px);overflow:auto}
 @media (max-width:1259px){.td-tabs{top:calc(64px + env(safe-area-inset-top,0px))}}
+/* v57 직접 고르기 */
+.pick{margin-top:40px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.pick-hd h3{font-size:1.375rem;margin:4px 0 6px}.pick-hd p{margin:0;max-width:760px}
+.pick-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,4fr);gap:18px;margin-top:20px;align-items:start}
+.pick fieldset{margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 16px 12px;min-width:0}
+.pick legend{font-weight:800;font-size:17px;padding:0 6px;color:var(--brand-dark)}
+.pick label{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-radius:10px;cursor:pointer;font-size:15px;position:relative}
+.pick label:hover{background:#F6FAF9}.pick input[type=checkbox]{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand)}
+.pick-o label span{display:flex;flex-direction:column;gap:1px;min-width:0}.pick-o label b{font-size:15px}.pick-o label small{font-size:15px;color:#5A6362}
+.pick-o label.base{background:#EEF6F5;cursor:default;margin-bottom:4px}
+.pick-o label.isrec{background:#FFF4ED}
+.pick .rec{margin-left:auto;flex:none;font-style:normal;font-size:15px;font-weight:800;color:var(--accent,#C2410C)}
+.pick-sub{margin:10px 8px 6px;font-size:15px;font-weight:700;color:#4A5352;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.pick-presets{display:flex;flex-wrap:wrap;gap:4px;font-weight:500}.pick-presets button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font:inherit;font-size:15px;cursor:pointer}.pick-presets button:hover{border-color:var(--accent,#C2410C);color:var(--accent,#C2410C)}
+.pick-s{position:sticky;top:100px;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:18px}
+.pick-s .k{margin:0;font-weight:700;color:var(--brand-dark)}.pick-n{margin:4px 0 0;font-size:1.375rem;font-weight:800}.pick-t{margin:2px 0 10px;font-weight:700;color:var(--accent,#C2410C)}.pick-t small{display:block;font-size:15px;font-weight:500;color:#4A5352;margin-top:2px}
+.pick-s ul{margin:0 0 12px;padding-left:18px;font-size:15px}.pick-s li{margin:3px 0}.pick-s li.b{color:#5A6362}
+.pick-pr{font-size:15px;color:#4A5352;margin:0 0 12px;padding-top:10px;border-top:1px solid var(--line)}
+#w-custom-v{background:#FFF4ED;padding:10px 12px;border-radius:10px}
+@media (max-width:1100px){.pick-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pick-s{grid-column:1/-1;position:static}}
+@media (max-width:700px){.pick{padding:18px}.pick-g{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -1944,6 +1965,20 @@ const SVC_ROWS=[
  ['트래블헬퍼 동행','—','—','포함'],
  ['현장 변수 대응 (대체 동선·일정 조정)','—','—','포함'],
  ['결과보고서·현장 사진 자료','—','—','포함']];
+/* v57 '필요한 지원만 고르는' 맞춤형(대표님 2026-12-16 "시안을 보게"): 기본 포함 2개(뺄 수 없음) + 선택 11개, 참가자 조건 → 권장 항목 자동 체크, 가장 가까운 단계 표시. 가격 비노출. */
+const PICK_BASE=[['book','항공·숙소·차량 예약'],['check','사전 접근성 확인 (장애인 객실·리프트 차량·화장실)']];
+const PICK_OPT=[['lift','리프트 특장차량 배차','휠체어 이용자 수에 맞춰 카니발·버스 배정','standard'],['seat','항공 좌석·객실 배정 조율','통로·앞좌석, 같은 층 장애인 객실','standard'],['route','이동 동선·화장실·휴식 지점 설계','경사·노면을 보고 대체 동선까지','standard'],['equip','편의용품·보조기기 대여','해변 휠체어, 샤워 의자 등','standard'],['brief','출발 전 안내','준비물·집합·항공 수속 안내','standard'],
+ ['helper','트래블헬퍼 동행','승하차·화장실·식사 동행','care'],['field','현장 인솔·변수 대응','대체 동선, 일정 조정, 안전 관리','care'],['report','결과보고서·현장 사진','기관 제출용 자료 정리','care'],
+ ['sign','수어·문자통역','해설과 안내를 수어·문자로','extra'],['vis','점자·음성 자료, 묘사해설','시각장애 참가자용 정보 지원','extra'],['easy','사진 일정표·쉬운 글 자료','발달장애 참가자용 한 장 일정','extra']];
+const PICK_COND=[['wc','휠체어 이용자가 있어요',['lift','seat','route','equip']],['pwc','전동휠체어 이용자가 여러 명이에요',['lift','seat','route','helper','field']],['multi','중증·중복장애 참가자가 있어요',['helper','field','route']],['vis','시각장애 참가자가 있어요',['vis','helper']],['deaf','농인·청각장애 참가자가 있어요',['sign']],['dev','발달장애 참가자가 있어요',['easy','brief']],['elder','고령·보행약자가 있어요',['route','equip']],['air','항공 이동이 있어요',['seat','brief']],['docs','기관 제출용 결과보고가 필요해요',['report']]];
+const pickSection=()=>`<div class="pick" id="pick"><div class="pick-hd"><p class="eyebrow" data-k="pick.eb">직접 고르기</p><h3 data-k="pick.h">필요한 지원만 골라 견적을 받을 수도 있습니다</h3><p data-k="pick.lead">참가자 조건을 고르면 필요한 지원이 먼저 체크됩니다. 빼거나 더한 뒤 그 구성 그대로 견적을 요청하세요.</p></div>
+  <div class="pick-g"><fieldset class="pick-c"><legend>1. 참가자 조건</legend>${PICK_COND.map(c=>`<label><input type="checkbox" name="pk-cond" value="${c[0]}"><span>${c[1]}</span></label>`).join('')}</fieldset>
+   <fieldset class="pick-o"><legend>2. 필요한 지원</legend><p class="pick-sub">기본 포함 · 뺄 수 없음</p>${PICK_BASE.map(b=>`<label class="base"><input type="checkbox" checked disabled><span><b>${b[1]}</b></span></label>`).join('')}
+    <p class="pick-sub">선택 <span class="pick-presets">단계로 채우기 ${SVC_TIER.map(t=>`<button type="button" data-preset="${t.id}">${t.name}</button>`).join('')}<button type="button" data-preset="none">모두 해제</button></span></p>
+    ${PICK_OPT.map(o=>`<label data-id="${o[0]}"><input type="checkbox" name="pk-opt" value="${o[0]}"><span><b>${o[1]}</b><small>${o[2]}</small></span><em class="rec" hidden>권장</em></label>`).join('')}</fieldset>
+   <aside class="pick-s" aria-live="polite"><p class="k">선택한 구성</p><p class="pick-n" id="pick-n"></p><p class="pick-t" id="pick-t"></p><ul id="pick-l"></ul>
+    <p class="pick-pr">비용은 <b>상담 후 안내</b>합니다. 같은 구성이라도 인원에 따라 리프트 차량 대수와 트래블헬퍼 인원이 달라져 견적이 바뀝니다.</p>
+    <button type="button" class="btn btn-p" id="pick-go" style="width:100%">이 구성으로 견적 요청</button></aside></div></div>`;
 const svcTierSection=()=>`<section class="sec svct" id="svc-tier"><div class="wrap">
   <div class="sh"><div><p class="eyebrow" data-k="svc.eb">서비스 단계</p><h2 data-k="svc.h">우리 기관에 필요한 만큼, 세 단계로 고릅니다</h2><p data-k="svc.lead">어느 단계든 장애인 객실과 리프트 차량, 화장실 정보를 먼저 확인한 뒤 예약합니다. 단계가 올라갈수록 무장애여행이 맡는 일이 늘어납니다.</p></div></div>
   <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">포함 항목</th>${SVC_TIER.map((t,i)=>`<th scope="col" class="${t.id}"><b data-k="svc.t${i}.n">${t.name}</b><span data-k="svc.t${i}.s">${t.sub}</span></th>`).join('')}</tr></thead>
@@ -1951,6 +1986,7 @@ const svcTierSection=()=>`<section class="sec svct" id="svc-tier"><div class="wr
    <tr class="fit"><th scope="row">이런 팀에 맞습니다</th>${SVC_TIER.map((t,i)=>`<td data-k="svc.t${i}.f">${t.fit}</td>`).join('')}</tr>
    <tr class="pr"><th scope="row">비용</th>${SVC_TIER.map((t,i)=>`<td data-k="svc.t${i}.p">상담 후 안내</td>`).join('')}</tr></tbody></table></div>
   <p class="svct-rec" data-k="svc.rec"><b>권장 단계</b> 휠체어 이용자가 있으면 표준 지원형 이상을, 중증·중복장애 참가자가 있거나 전동휠체어 이용자가 여러 명이면 전담 케어형을 권합니다. 최종 단계는 사전 상담에서 참가자 조건을 보고 함께 정합니다.</p>
+  ${pickSection()}
   <div class="svct-cta"><a class="btn btn-p" href="#for" data-jump="wiz">이 단계로 견적 요청</a><a class="btn btn-o" href="#helper">트래블헬퍼가 하는 일</a></div>
  </div></section>`;
 V.for = ()=>{
@@ -1961,7 +1997,7 @@ V.for = ()=>{
   const steps=[['기관 유형','어떤 기관·단체인가요?',`${rad('w-org',orgs.map(a=>a.name).concat(purp.map(a=>a.name),['기타']))}`],
    ['인원과 지원','몇 명이, 어떤 지원이 필요한가요?',`<div class="wgrid"><div class="fld"><label for="w-pax">총 인원</label><input id="w-pax" type="number" min="1" inputmode="numeric" placeholder="예: 25"></div><div class="fld"><label for="w-wc">휠체어 이용 인원</label><input id="w-wc" type="number" min="0" inputmode="numeric" placeholder="수동·전동 합계"></div></div>
      <p class="wl">장애유형별 인원 <small>(대략적인 숫자면 충분합니다)</small></p><div class="wgrid">${Object.entries(D.STD).map(([k,v])=>`<div class="fld"><label for="w-std-${k}">${v.sym} ${v.name}</label><input id="w-std-${k}" type="number" min="0" inputmode="numeric" placeholder="0"></div>`).join('')}</div>
-     <p class="wl">희망 서비스 단계 <small>(<a href="#for" data-jump="svc-tier">단계별 포함 항목 보기</a>)</small></p>${rad('w-tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name)))}<p class="wl">필요한 지원</p>${chk('w-sup',WSUP)}<p class="wnote">참가자 건강정보는 받지 않습니다. 인원과 필요한 지원 수준만 알려 주세요.</p>`],
+     <p class="wl">희망 서비스 단계 <small>(<a href="#for" data-jump="svc-tier">단계별 포함 항목 보기</a>)</small></p>${rad('w-tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name),['직접 고르기']))}<input type="hidden" id="w-custom"><p class="wnote" id="w-custom-v" hidden></p><p class="wl">필요한 지원</p>${chk('w-sup',WSUP)}<p class="wnote">참가자 건강정보는 받지 않습니다. 인원과 필요한 지원 수준만 알려 주세요.</p>`],
    ['지역·일정·예산','언제, 어디로, 어느 정도 예산인가요?',`<p class="wl">지역</p>${rad('w-reg',['제주','전국·내륙','해외','아직 미정'])}<div class="wgrid" style="margin-top:12px"><div class="fld"><label for="w-month">출발 희망 시기</label><input id="w-month" type="month"></div><div class="fld"><label for="w-days">기간</label><select id="w-days"><option>당일</option><option>1박2일</option><option selected>2박3일</option><option>3박4일 이상</option></select></div><div class="fld"><label for="w-budget">예산(원)</label><input id="w-budget" type="number" inputmode="numeric" placeholder="1인당 또는 총액"></div><div class="fld"><label for="w-btype">예산 기준</label><select id="w-btype"><option>1인당</option><option>총액</option><option>미정</option></select></div></div>`],
    ['증빙 서류','기관 제출용 서류가 필요한가요?',`${chk('w-doc',DOCS)}<div class="wgrid" style="margin-top:14px"><div class="fld"><label for="w-name">기관명 (필수)</label><input id="w-name" required placeholder="예: ○○장애인복지관"></div><div class="fld"><label for="w-mgr">담당자 (필수)</label><input id="w-mgr" required></div><div class="fld"><label for="w-phone">연락처 (필수)</label><input id="w-phone" type="tel" inputmode="tel" required placeholder="010-0000-0000"></div><div class="fld"><label for="w-email">이메일</label><input id="w-email" type="email"></div></div>`]];
   return head('맞춤설계','기관·단체 맞춤설계','일반 여행사는 "어디로 떠날까?"를 묻습니다. 무장애여행은 "이 여행에는 어떤 지원이 필요할까?"부터 묻습니다. 네 단계만 알려 주시면 일정표 초안과 견적서, 기관 제출용 서류까지 준비합니다.','group-wheelchairs')+
@@ -2050,7 +2086,7 @@ V.trip = t=>{
      <p class="sub" style="margin-top:10px">트래블헬퍼를 더하면 헬퍼도 차량 1석을 쓰므로 가족은 최대 3인입니다.</p></div>`
    :q?`<div class="aside ta"><p class="ta-k">기관·단체 맞춤 · 견적형</p><p class="ta-px"><span>권장</span> ${esc((tripPax(t)||{}).txt||'상담 후 결정')}</p><p class="sub">견적은 인원·기간·서비스 단계에 따라 상담 후 안내합니다.</p>
      <dl class="ta-dl">${[['기간',t.days],['지역',REG[t.region]],['대상',tripAud(t).join(', ')],['장애유형',t.std.map(k=>STD_SHORT[k]||k).join(', ')],['동행 지원',tripHelp(t)]].map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
-     <div class="ta-tier"><b>서비스 단계</b><p>${SVC_TIER.map(x=>esc(x.name)).join(' · ')} 중 기관 조건에 맞춰 고릅니다.</p><a href="#for">단계별 포함 항목 보기 →</a></div>
+     <div class="ta-tier"><b>서비스 단계</b><p>${SVC_TIER.map(x=>esc(x.name)).join(' · ')} 중 기관 조건에 맞춰 고릅니다.</p><a href="#for">단계 비교 · 필요한 지원만 직접 고르기 →</a></div>
      <a class="btn btn-p btn-lg" style="width:100%" href="#quote?${t.aud[0]}|${t.id}">이 프로그램으로 견적 받기</a>
      <a class="btn btn-o" style="width:100%;margin-top:8px" href="#planner">우리 팀 조건으로 일정 바꿔 보기</a>
      <p class="sub" style="margin-top:10px">일정은 조정할 수 있습니다. 같은 접근성 수준의 대체 관광지도 함께 드립니다.</p></div>`
@@ -2651,7 +2687,7 @@ V.quote = (arg)=>{
    <div class="fld"><label>이동${erp('inquiry.transport')}</label>${seg('transport',['리프트 차량','전세버스','항공 포함'])}</div>
    <div class="fld"><label>식사${erp('inquiry.meals')}</label>${seg('meals',['일반','다짐식 등 형태 조정 필요','알레르기 확인 필요'])}</div>
    <div class="fld"><label>소통 지원${erp('inquiry.communication')}</label>${seg('communication',['수어통역','문자통역','점자·음성 자료','사진 일정표','필요 없음'])}</div>
-   <div class="fld full"><label>희망 서비스 단계${erp('inquiry.tier')}</label>${seg('tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name)))}<small style="display:block;margin-top:6px;color:var(--muted)">단계별 포함 항목은 <a href="#for">맞춤설계</a> 화면에서 볼 수 있습니다.</small></div>
+   <div class="fld full"><label>희망 서비스 단계${erp('inquiry.tier')}</label>${seg('tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name),['직접 고르기']))}<small style="display:block;margin-top:6px;color:var(--muted)">단계별 포함 항목은 <a href="#for">맞춤설계</a> 화면에서 볼 수 있습니다.</small></div>
    <div class="fld"><label>안전·인력${erp('inquiry.safety')}</label>${seg('safety',['트래블헬퍼 희망','간호 인력 희망','기관 인력으로 충분'])}</div>
    <div class="fld full"><label for="q-notes">그 밖에 알려 주실 것${erp('inquiry.notes')}</label><textarea id="q-notes" name="notes">${v('notes')}</textarea></div>
    <label class="full" style="display:flex;gap:8px;"><input type="checkbox" id="q-agree" required> 개인정보 수집·이용에 동의합니다 (필수) — 기관명·담당자·연락처, 상담 목적, 보유기간 <span class="todo">확인 필요</span></label></div>`;
@@ -2666,7 +2702,7 @@ V.quote = (arg)=>{
 };
 V['quote-done'] = ()=>{
   const no='DR-2026-'+String(Math.floor(1000+Math.random()*9000));
-  const payload={customer:{type:Q.type,name:Q.name,manager:Q.manager,phone:Q.phone?'***':'',email:Q.email||'',region:Q.region||''},inquiry:{title:Q.title,channel:'홈페이지',start:Q.start||'',end:Q.end||'',destination:Q.destination||'',purpose:Q.purpose||Q.orgType||'',pax:+Q.pax||0,paying:Q.paying||'',budget:+Q.budget||0,budgetType:Q.budgetType||'',wheelchairs:+Q.wheelchairs||0,rooms:Q.rooms||'',housing:Q.housing||'',transport:Q.transport||'',meals:Q.meals||'',communication:Q.communication||'',safety:Q.safety||'',tier:Q.tier||'',notes:Q.notes||'',ref:Q.ref||'',stage:'접수'}};
+  const payload={customer:{type:Q.type,name:Q.name,manager:Q.manager,phone:Q.phone?'***':'',email:Q.email||'',region:Q.region||''},inquiry:{title:Q.title,channel:'홈페이지',start:Q.start||'',end:Q.end||'',destination:Q.destination||'',purpose:Q.purpose||Q.orgType||'',pax:+Q.pax||0,paying:Q.paying||'',budget:+Q.budget||0,budgetType:Q.budgetType||'',wheelchairs:+Q.wheelchairs||0,rooms:Q.rooms||'',housing:Q.housing||'',transport:Q.transport||'',meals:Q.meals||'',communication:Q.communication||'',safety:Q.safety||'',tier:Q.tier||'',custom:Q.custom||'',notes:Q.notes||'',ref:Q.ref||'',stage:'접수'}};
   const stages=['접수','상담중','견적중','행사확정','행사진행','행사완료','정산중','정산보고 완료'];
   return head('견적·상담','견적 요청이 접수되었습니다','담당자가 확인 후 연락드립니다.')+
   `<section class="sec"><div class="wrap" style="max-width:860px"><div class="result"><p>접수번호 <b style="font-size:1.3rem">${no}</b></p>
@@ -2839,6 +2875,25 @@ function bind(h){
   const play=$('#hero-play'); if(play) play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='▶';play.setAttribute('aria-label','자동 넘김 시작');}else{timer=setInterval(()=>go(1),5000);play.textContent='❚❚';play.setAttribute('aria-label','자동 넘김 정지');}};
   const fd=$('#finder'); if(fd) fd.onsubmit=e=>{e.preventDefault(); const who=$('#f-who').value; Q.destination=({jeju:'제주',abroad:'해외',custom:'그 밖의 국내(맞춤설계)'})[$('#f-where').value]; PL.org=who; PL.region=$('#f-where').value; const d=$('#f-days').value; PL.days=d.startsWith('3박')?'3박4일':d; location.hash=who==='family'?'book':'for-'+who;};
   const tabs=$('#hp-tabs'); if(tabs) tabs.onclick=e=>{const b=e.target.closest('button'); if(!b)return; tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b))); const l=D.TRIPS.filter(t=>t.kind==='quote'&&t.region===b.dataset.r).slice(0,4); $('#hp-grid').innerHTML=l.map(t=>tripCard(t)).join('')||'<p class="empty">준비 중입니다.</p>';};
+  const pk=$('#pick');
+  if(pk){const opts=[...pk.querySelectorAll('[name=pk-opt]')],conds=[...pk.querySelectorAll('[name=pk-cond]')];const OPT=Object.fromEntries(PICK_OPT.map(o=>[o[0],o]));
+   const STD=PICK_OPT.filter(o=>o[3]==='standard').map(o=>o[0]),CARE=STD.concat(PICK_OPT.filter(o=>o[3]==='care').map(o=>o[0]));
+   const sel=()=>opts.filter(o=>o.checked).map(o=>o.value);
+   const near=s=>{const miss=l=>l.filter(x=>!s.includes(x)),nm=id=>SVC_TIER.find(x=>x.id===id).name,ex=base=>s.filter(x=>!base.includes(x)).length,mt=l=>l.map(x=>OPT[x][1]).join(', ');
+     const mc=miss(CARE),ms=miss(STD);
+     if(!mc.length)return {t:nm('care'),extra:ex(CARE)};
+     if(!ms.length&&mc.length<=2)return {t:nm('care')+'에 가까운 구성',extra:ex(CARE),gap:mt(mc)};
+     if(!ms.length)return {t:nm('standard'),extra:ex(STD)};
+     if(ms.length<=2)return {t:nm('standard')+'에 가까운 구성',extra:ex(STD),gap:mt(ms)};
+     return {t:nm('basic'),extra:s.length};};
+   const upd=()=>{const s=sel(),n=near(s);$('#pick-n').innerHTML=`기본 2개 + 선택 <b>${s.length}</b>개`;$('#pick-t').innerHTML=`${n.gap?'':'해당 단계: '}${esc(n.t)}${n.extra?` + 추가 ${n.extra}개`:''}${n.gap?`<small>빠진 항목: ${esc(n.gap)}</small>`:''}`;$('#pick-l').innerHTML=PICK_BASE.map(b=>`<li class="b">${b[1].replace(/ \(.*\)/,'')}</li>`).join('')+s.map(x=>`<li>${OPT[x][1]}</li>`).join('');};
+   const rec=()=>{const r=new Set(conds.filter(c=>c.checked).flatMap(c=>PICK_COND.find(x=>x[0]===c.value)[2]));pk.querySelectorAll('label[data-id]').forEach(l=>{const on=r.has(l.dataset.id);l.querySelector('.rec').hidden=!on;l.classList.toggle('isrec',on);if(on)l.querySelector('input').checked=true;});upd();};
+   conds.forEach(c=>c.onchange=rec);opts.forEach(o=>o.onchange=upd);
+   pk.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset,l=p==='care'?CARE:p==='standard'?STD:[];opts.forEach(o=>o.checked=l.includes(o.value));upd();});
+   $('#pick-go').onclick=()=>{const s=sel(),txt=PICK_BASE.map(b=>b[1].replace(/ \(.*\)/,'')).concat(s.map(x=>OPT[x][1])).join(', ');const h=$('#w-custom');if(h){h.value=txt;const r=document.querySelector('[name=w-tier][value="직접 고르기"]');if(r)r.checked=true;const v=$('#w-custom-v');v.hidden=false;v.innerHTML='<b>직접 고른 구성</b> '+esc(txt);}
+     const w=$('#wiz');if(w){w.scrollIntoView({behavior:'smooth',block:'start'});const nx=$('#w-next');const f1=w.querySelector('fieldset[data-i="1"]');if(f1&&f1.hidden&&nx){const f0=w.querySelector('fieldset[data-i="0"]');if(f0&&!f0.hidden)nx.click();}}
+     toast('선택한 구성을 견적 요청서에 담았습니다');};
+   upd();}
   const wz=$('#wiz');
   if(wz){let i=0;const fs=[...wz.querySelectorAll('fieldset')],li=[...wz.querySelectorAll('.wsteps li')],pv=$('#w-prev'),nx=$('#w-next'),sd=$('#w-send'),er=$('#w-err');
    const show=n=>{i=n;fs.forEach((f,k)=>f.hidden=k!==i);li.forEach((l,k)=>{l.toggleAttribute('data-done',k<i);if(k===i)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current');});pv.hidden=i===0;nx.hidden=i===3;sd.hidden=i!==3;er.hidden=true;const lg=fs[i].querySelector('legend');if(lg){lg.tabIndex=-1;lg.focus({preventScroll:true});}};
@@ -2846,7 +2901,7 @@ function bind(h){
    nx.onclick=()=>{if(val())show(i+1);}; pv.onclick=()=>show(i-1);
    wz.onsubmit=e=>{e.preventDefault();const miss=['w-name','w-mgr','w-phone'].find(id=>!$('#'+id).value.trim());if(miss){er.textContent='기관명, 담당자, 연락처를 입력해 주세요.';er.hidden=false;$('#'+miss).focus();return;}
      const g=n=>[...wz.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
-     Object.assign(Q,{type:'기관',orgType:g('w-org')[0],name:$('#w-name').value,manager:$('#w-mgr').value,phone:$('#w-phone').value,email:$('#w-email').value,pax:$('#w-pax').value,wheelchairs:$('#w-wc').value,destination:g('w-reg')[0],start:$('#w-month').value,budget:$('#w-budget').value,budgetType:$('#w-btype').value,support:g('w-sup').join(', '),tier:g('w-tier')[0]||'',docs:g('w-doc').join(', ')});
+     Object.assign(Q,{type:'기관',orgType:g('w-org')[0],name:$('#w-name').value,manager:$('#w-mgr').value,phone:$('#w-phone').value,email:$('#w-email').value,pax:$('#w-pax').value,wheelchairs:$('#w-wc').value,destination:g('w-reg')[0],start:$('#w-month').value,budget:$('#w-budget').value,budgetType:$('#w-btype').value,support:g('w-sup').join(', '),tier:g('w-tier')[0]||'',custom:g('w-tier')[0]==='직접 고르기'?($('#w-custom').value||''):'',docs:g('w-doc').join(', ')});
      Q.title=(Q.name||'')+' '+(Q.destination||'')+' 여행';cmsSendInquiry('맞춤설계 4단계');location.hash='quote-done';};}
   const rt=$('#roll-toggle'); if(rt) rt.onclick=()=>{const on=rt.getAttribute('aria-pressed')!=='true';rt.setAttribute('aria-pressed',String(on));rt.textContent=on?'▶ 자동 넘김':'❚❚ 멈춤';document.querySelectorAll('.roll').forEach(r=>r.classList.toggle('paused',on));};
   const tg=$('#trip-grid');
@@ -3323,7 +3378,7 @@ function imgDialog(im){
 function cmsSendInquiry(kind,extra){
   const body={kind,createdAt:new Date().toISOString(),stage:'접수',erpExported:false,memo:'',
     customer:{type:Q.type||'',name:Q.name||'',manager:Q.manager||'',phone:Q.phone||'',email:Q.email||'',region:Q.region||''},
-    inquiry:{title:Q.title||'',channel:'홈페이지',start:Q.start||'',end:Q.end||'',destination:Q.destination||'',purpose:Q.purpose||Q.orgType||'',pax:+Q.pax||0,paying:Q.paying||'',budget:+Q.budget||0,budgetType:Q.budgetType||'',wheelchairs:+Q.wheelchairs||0,rooms:Q.rooms||'',housing:Q.housing||'',transport:Q.transport||'',meals:Q.meals||'',communication:Q.communication||'',safety:Q.safety||'',tier:Q.tier||'',support:Q.support||'',docs:Q.docs||'',notes:Q.notes||'',ref:Q.ref||''},...(extra||{})};
+    inquiry:{title:Q.title||'',channel:'홈페이지',start:Q.start||'',end:Q.end||'',destination:Q.destination||'',purpose:Q.purpose||Q.orgType||'',pax:+Q.pax||0,paying:Q.paying||'',budget:+Q.budget||0,budgetType:Q.budgetType||'',wheelchairs:+Q.wheelchairs||0,rooms:Q.rooms||'',housing:Q.housing||'',transport:Q.transport||'',meals:Q.meals||'',communication:Q.communication||'',safety:Q.safety||'',tier:Q.tier||'',custom:Q.custom||'',support:Q.support||'',docs:Q.docs||'',notes:Q.notes||'',ref:Q.ref||''},...(extra||{})};
   if(!CMS.db){if(window.__bfSend)window.__bfSend(body);return;}
   CMS.db.collection('inquiries').add(body).then(()=>{}).catch(e=>{if(e&&e.code==='invalid_argument')toast('시안에서는 편집 권한이 있는 분의 접수만 관리자 문의함에 저장됩니다');});
 }
