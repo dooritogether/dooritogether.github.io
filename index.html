@@ -1583,6 +1583,37 @@ h1.jlogo{margin:0}
 .svct-rec{margin:16px 0 0;padding:14px 18px;border-left:4px solid var(--accent,#C2410C);background:#FFF4ED}.svct-rec b{margin-right:8px;color:var(--accent,#C2410C)}
 .svct-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:760px){.svct-t td{width:auto}.svct-t tbody th{min-width:150px}}
+/* v55 대표님 "이런 식으로 넓게": 프로그램 카드 = 넓은 2열 가로형(참고: 휠더월드 그룹 여행 목록 구조만), 가격 자리에 권장 인원·동행 지원 */
+.wrap.wide{max-width:1360px}
+.trows{gap:22px}
+.trow{grid-template-columns:34% minmax(0,1fr);min-height:280px;border:1px solid #DADDDC;border-radius:20px}
+.tr-ph{min-height:280px}
+.tr-bd-wrap{padding:20px 22px 18px;gap:8px}
+.tr-date{font-size:15px;color:#4A5352}
+.tr-dur{font-size:15px;padding:4px 10px;border-radius:8px}
+.trow h3{font-size:1.25rem;line-height:1.35;margin:4px 0 0}
+.tr-loc{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tr-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-size:15px;font-weight:700;line-height:1.3}
+.tr-chip svg{width:17px;height:17px;flex:none}
+.tr-chip.aud{background:#EEF6F5;color:var(--brand-dark);border:1px solid #CFE3E2}
+.tr-chip.std{background:#F1F7E9;color:#2F5D1E;border:1px solid #D3E8B5}
+.tr-pr{padding-top:14px}
+.tr-pr .tr-from{font-size:15px;color:#4A5352}
+.tr-pr b.tr-px{font-size:1.75rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tr-pr small{font-size:15px;color:#4A5352;line-height:1.5}
+@media (max-width:1100px){.trows{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.trow{grid-template-columns:minmax(0,1fr)}.tr-ph{min-height:0;aspect-ratio:16/10}.trow h3{font-size:1.1875rem}}
+/* v55 상세(2뎁스): 넓은 폭, 개요 보강, 오른쪽 견적 상자 = 권장 인원·대상·서비스 단계 */
+.td-ov{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin:18px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.td-ov h3,.td-imp h3{font-size:1.0625rem;margin:0 0 10px}
+.td-hl{list-style:none;margin:0;padding:0}.td-hl li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.td-hl em{font-style:normal;font-weight:800;color:var(--accent,#C2410C)}
+.td-imp{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}.td-imp ul{margin:0;padding-left:20px}.td-imp li{margin:4px 0}
+.aside.ta .ta-k{margin:0;font-size:15px;font-weight:700;color:var(--brand-dark)}
+.aside.ta .ta-px{margin:6px 0 2px;font-size:1.75rem;font-weight:800;line-height:1.2}.aside.ta .ta-px span{font-size:15px;font-weight:700;color:#4A5352;margin-right:4px}
+.ta-dl{margin:14px 0;border-top:1px solid var(--line)}.ta-dl div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.ta-dl dt{color:#4A5352;font-size:15px}.ta-dl dd{margin:0;font-weight:700;font-size:15px}
+.ta-tier{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#EEF6F5}.ta-tier b{display:block;color:var(--brand-dark)}.ta-tier p{margin:4px 0;font-size:15px}.ta-tier a{font-size:15px;font-weight:700}
+@media (max-width:760px){.td-ov{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -1793,7 +1824,7 @@ const V = {};
 function homeTrips(){
   const pick=k=>D.TRIPS.filter(t=>t.kind===k);
   const q=pick('quote'), L=[...q.filter(t=>t.region==='jeju').slice(0,3),q.find(t=>t.region==='abroad')].filter(Boolean).slice(0,4);
-  return `<section class="sec ht-sec" aria-labelledby="ht-h"><div class="wrap">
+  return `<section class="sec ht-sec" aria-labelledby="ht-h"><div class="wrap wide">
     <div class="ht-hd"><h2 id="ht-h">기관·단체를 위한 무장애 여행 프로그램</h2><p>총 ${D.TRIPS.length}개 프로그램 중 대표 ${L.length}개 · <a href="#trips">전체 보기 →</a></p></div>
     <div class="trows">${L.map(t=>tripRow(t)).join('')}</div>
   </div></section>`;
@@ -1983,7 +2014,7 @@ V.trips = (filter,jt)=>{
   const krNote=f==='korea'?`<p class="callout" style="margin-bottom:18px"><b>전국 출발 상품을 순차적으로 등록하고 있습니다.</b> 아래는 예시 상품이며, 원하는 지역이 있으면 맞춤설계로 바로 상담해 드립니다.</p>`:'';
   const ttl={all:'기관·단체 여행 프로그램',jeju:'제주 테마여행',korea:'전국 · 내륙',abroad:'해외 연수·여행'}[f];
   return head('여행 프로그램',ttl,f==='jeju'?'무장애여행 팀이 14년 동안 현장에서 걷고 재어 온 대표 여행지, 제주. 기관·단체의 인원과 지원 수준에 맞춰 일정을 짭니다.':'복지관, 장애인 단체, 주간활동센터, 거주시설과 함께 만드는 여행 프로그램입니다. 인원·장애유형·지원 수준을 알려 주시면 일정표 초안과 견적서를 드립니다.')+
-  `<section class="sec"><div class="wrap">
+  `<section class="sec"><div class="wrap wide">
    <div class="tabs" role="tablist">${[['trips','전체'],['trips-jeju','제주 테마'],['trips-korea','전국·내륙'],['trips-abroad','해외 연수']].map(([h,n])=>`<a role="tab" class="chip" href="#${h}" aria-pressed="${('trips'+(f==='all'?'':'-'+f))===h}">${n}</a>`).join('')}</div>
    ${tripSearch()}
    ${(f==='jeju'||f==='all')?`<div class="jfilter" id="jt-filter" role="group" aria-label="제주형 테마 필터"><span class="lb">제주형 테마</span><button type="button" data-jt="all" aria-pressed="${!jt}">전체</button>${JT.map(t=>`<button type="button" data-jt="${t[0]}" aria-pressed="${jt===t[0]}"><i aria-hidden="true">${psvg(t[1])}</i>${t[2]}</button>`).join('')}</div>`:''}
@@ -2007,11 +2038,12 @@ V.trip = t=>{
      <div style="margin:14px 0">${[['탑승 인원','휠체어 1인 포함 최대 4인'],['기간',t.days],['지역',REG[t.region]]].map(r=>`<div class="row"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
      <a class="btn btn-p btn-lg" style="width:100%" href="#book?${t.id}">상담 신청</a><a class="btn btn-o" style="width:100%;margin-top:8px" href="#onlyyou">ONLY YOU 안내</a>
      <p class="sub" style="margin-top:10px">트래블헬퍼를 더하면 헬퍼도 차량 1석을 쓰므로 가족은 최대 3인입니다.</p></div>`
-   :q?`<div class="aside"><h3>기관 맞춤 · 견적형</h3><p class="price" style="font-size:1.25rem">인원·기간·지원 수준에 따라 견적</p><p class="sub" style="margin-top:4px">${esc(t.ref)}</p>
-     <div style="margin:14px 0">${[['기간',t.days],['지역',REG[t.region]],['대상',t.aud.map(a=>AUD[a]?.name).join(', ')]].map(r=>`<div class="row"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
+   :q?`<div class="aside ta"><p class="ta-k">기관·단체 맞춤 · 견적형</p><p class="ta-px"><span>권장</span> ${esc((tripPax(t)||{}).txt||'상담 후 결정')}</p><p class="sub">견적은 인원·기간·서비스 단계에 따라 상담 후 안내합니다.</p>
+     <dl class="ta-dl">${[['기간',t.days],['지역',REG[t.region]],['대상',tripAud(t).join(', ')],['장애유형',t.std.map(k=>STD_SHORT[k]||k).join(', ')],['동행 지원',tripHelp(t)]].map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+     <div class="ta-tier"><b>서비스 단계</b><p>${SVC_TIER.map(x=>esc(x.name)).join(' · ')} 중 기관 조건에 맞춰 고릅니다.</p><a href="#for">단계별 포함 항목 보기 →</a></div>
      <a class="btn btn-p btn-lg" style="width:100%" href="#quote?${t.aud[0]}|${t.id}">이 프로그램으로 견적 받기</a>
      <a class="btn btn-o" style="width:100%;margin-top:8px" href="#planner">우리 팀 조건으로 일정 바꿔 보기</a>
-     <p class="sub" style="margin-top:10px">일정은 조정 가능합니다. 같은 접근성 등급의 대체 관광지를 함께 드립니다.</p></div>`
+     <p class="sub" style="margin-top:10px">일정은 조정할 수 있습니다. 같은 접근성 수준의 대체 관광지도 함께 드립니다.</p></div>`
    :`<div class="aside"><h3>출발일 선택</h3><div class="dates" role="radiogroup" aria-label="출발일">${t.dates.map((d,i)=>`<label><span><input type="radio" name="dep" value="${d[0]}"${i?'':' checked'}> ${d[1]}</span><span>${won(d[2])}<br><small style="color:var(--muted)">잔여 ${d[3]} · 휠체어석 ${d[4]}</small></span></label>`).join('')}</div>
      <p class="sub">1인 요금(예시) · 동반 보호자 요금 <span class="todo">확인 필요</span></p>
      <a class="btn btn-p btn-lg" style="width:100%;margin-top:12px" href="#book?${t.id}">예약 상담 신청</a>
@@ -3635,7 +3667,9 @@ function tripAud(t){return (t.aud||[]).map(a=>AUD_SHORT[a]||((D.AUD||[]).find(x=
 function tripPax(t){if(t.pax)return t.pax;let lo=1e9,hi=0;(t.aud||[]).forEach(a=>{const A=(D.AUD||[]).find(x=>x.id===a);const m=A&&A.team&&String(A.team[0]).match(/(\d+)~(\d+)명/);if(m){lo=Math.min(lo,+m[1]);hi=Math.max(hi,+m[2]);}});return hi?{lo,hi,txt:`${lo}~${hi}명`}:null;}
 function tripHelp(t){if(t.ratio)return t.ratio;const r=HELP_RATIO.find(x=>t.std.includes(x[0]));return r?r[1]:'상담 후 배치';}
 function tripMeta(t){const aud=tripAud(t),px=tripPax(t);
-  return `<dl class="tr-meta"><div><dt>대상</dt><dd>${esc(aud.slice(0,2).join(' · ')||'기관·단체')}${aud.length>2?` <span class="tr-more">외 ${aud.length-2}곳</span>`:''}</dd></div><div><dt>장애유형</dt><dd>${esc(t.std.map(k=>STD_SHORT[k]||k).join(' · '))}</dd></div><div><dt>권장 인원</dt><dd>${esc(px?px.txt:'상담 후 결정')}</dd></div><div><dt>동행 지원</dt><dd>${esc(tripHelp(t))}</dd></div></dl>`;}
+  return `<div class="tr-chips"><span class="tr-chip aud">${psvg('org')}<span>${esc(aud.slice(0,2).join(' · ')||'기관·단체')}${aud.length>2?` 외 ${aud.length-2}곳`:''}</span></span><span class="tr-chip std">${psvg('wheel')}<span>${esc(t.std.map(k=>STD_SHORT[k]||k).join(' · '))}</span></span></div>`;}
+function tripAnchor(t){const px=tripPax(t);
+  return `<span class="tr-from">권장</span> <b class="tr-px">${esc(px?px.txt:'상담 후 결정')}</b><small>동행 지원 · ${esc(tripHelp(t))}</small><small>견적은 상담 후 안내</small>`;}
 function tripRow(t){
   const d0=(t.dates||[])[0];
   return `<article class="trow" data-id="${esc(t.id)}" data-std="${t.std.join(' ')}" data-days="${esc(t.days)}" data-kind="${t.kind}" data-aud="${esc((t.aud||[]).join(' '))}">
@@ -3643,7 +3677,7 @@ function tripRow(t){
     ${t.img.length>1?`<button type="button" class="tr-nav prev" aria-label="이전 사진">‹</button><button type="button" class="tr-nav next" aria-label="다음 사진">›</button>`:''}<span class="tr-kind">${KIND_LB[t.kind]||''}</span></div>
    <div class="tr-bd-wrap"><div class="tr-top"><span class="tr-date">${d0?esc(d0[1]):t.kind==='quote'?'원하는 날짜로 설계':'일정 상담'}</span><span class="tr-dur">${psvg('cal')}${esc(t.days)}</span></div>
     <h3><a href="#trip-${t.id}">${esc(t.title)}</a></h3><p class="tr-loc">${esc(tripLoc(t))}</p>${t.kind==='quote'?tripMeta(t):`<p class="tr-for">${t.std.map(k=>D.STD[k]?esc(D.STD[k].name):'').filter(Boolean).join(' · ')}</p>${tripBadge(t)}`}
-    <div class="tr-pr">${tripPriceHtml(t)}</div></div></article>`;}
+    <div class="tr-pr">${t.kind==='quote'?tripAnchor(t):tripPriceHtml(t)}</div></div></article>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tr-nav');if(!b)return;e.preventDefault();const ph=b.closest('.tr-ph'),ims=[...ph.querySelectorAll('img')];let i=(+ph.dataset.i+(b.classList.contains('next')?1:-1)+ims.length)%ims.length;ph.dataset.i=i;ims.forEach((im,k)=>im.hidden=k!==i);});
 
 /* 상세 */
@@ -3659,22 +3693,26 @@ function accDefault(t){
     mobility:t.kind==='private'?'가족 동행 기준입니다. 이동·이승 지원이 더 필요하면 트래블헬퍼를 더할 수 있습니다(헬퍼도 차량 1석 사용).':'인솔자와 트래블헬퍼가 이동·식사·화장실을 함께 지원합니다. 1:1 전담 지원이 필요하면 신청 때 알려 주세요.',
     stay:find(/객실|숙소|료칸|호텔/)||(t.days.includes('당일')?'당일 일정으로 숙박이 없습니다.':'장애인 객실 조건(롤인 샤워, 침대 높이, 문 폭)을 사전에 확인합니다.')};}
 const FAQ_TRIP=[['보호자나 활동지원사도 함께 갈 수 있나요?','네. 동반자 수와 요금은 상담 때 안내합니다. 활동지원사 동행 여부에 따라 트래블헬퍼 배치를 조정합니다.'],['전동휠체어도 이용할 수 있나요?','리프트 차량은 전동휠체어 탑승을 기준으로 배차합니다. 항공이 포함된 여행은 배터리 종류와 용량을 미리 알려 주셔야 합니다.'],['건강 정보를 미리 보내야 하나요?','홈페이지에서는 건강 정보를 받지 않습니다. 장애유형과 필요한 지원 수준만 알려 주시면, 확정 뒤 담당자가 필요한 내용만 따로 여쭙니다.'],['날씨 때문에 일정이 바뀌면 어떻게 되나요?','같은 접근성 수준의 대체 장소를 미리 준비해 두고, 현장에서 바로 바꿔 안내합니다.']];
+function tripOverview(t){const it=t.itin||[];
+  return `<div class="td-ov"><div><h3>여정 한눈에 보기</h3><ol class="td-hl">${it.map(d=>`<li><em>${esc(d[0])}</em><span>${esc(d[1])}</span></li>`).join('')}</ol></div>
+   <div><h3>이런 팀에 맞습니다</h3><ul class="ticks"><li>${esc(tripAud(t).join(', ')||'기관·단체')}</li><li>${esc(t.std.map(k=>STD_SHORT[k]||k).join(', '))} 참가자가 함께하는 팀</li><li>권장 인원 ${esc((tripPax(t)||{}).txt||'상담 후 결정')}</li></ul></div></div>
+   <div class="td-imp"><h3>미리 알아 두세요</h3><ul><li>일정과 방문지는 기관의 인원·장애유형·서비스 단계에 맞춰 조정합니다.</li><li>날씨나 현장 공사로 바뀔 때는 같은 접근성 수준의 대체 장소로 안내합니다.</li><li>항공이 포함되면 전동휠체어의 배터리 종류와 규격을 예약 전에 알려 주세요.</li></ul></div>`;}
 function tripDetail(t,stops,aside){
   const ims=t.img||[];const n=ims.length;const show=ims.slice(0,5);
   const A={...accDefault(t),...(t.acc||{})};
   const inc=t.inc||[];const exc=t.exc&&t.exc.length?t.exc:(t.region==='abroad'?['국제선 항공권·유류할증료 (상품별로 다름)','여행자 보험','일정에 없는 식사와 개인 경비','비자 수수료 (해당 시)']:['일정에 없는 식사와 개인 경비','여행자 보험 (기관 단체는 포함 여부 협의)','보조기기 대여료 (필요 시)']);
   const it=t.itin||[];const air=d=>(d&&d[2]||[]).find(x=>/공항|출국|귀국/.test(x))||'';const defp=t.region==='jeju'?'제주공항':t.region==='abroad'?'인천공항':'출발지 협의';const first=t.start||air(it[0])||defp,last=t.end||air(it[it.length-1])||defp;
   const clean=x=>String(x).replace(/^place:(\S+)\s/,(m,id)=>(PLACE[id]?PLACE[id].name+' ':''));
-  const info=[['출발',clean(first)||'상담 후 확정'],['도착',clean(last)||'상담 후 확정'],['기간',t.days],['동행 인력',(inc.find(x=>/헬퍼|인솔/.test(x[0]))||['인솔자'])[0]],['숙박',(inc.find(x=>/객실|숙소|료칸/.test(x[0]))||['일정에 따라'])[0]],['이동',(inc.find(x=>/차량|버스/.test(x[0]))||['상담 후 확정'])[0]]];
+  const info=[...(t.kind==='quote'?[['대상',tripAud(t).join(', ')],['권장 인원',(tripPax(t)||{}).txt||'상담 후 결정'],['동행 지원',tripHelp(t)]]:[]),['출발',clean(first)||'상담 후 확정'],['도착',clean(last)||'상담 후 확정'],['기간',t.days],['동행 인력',(inc.find(x=>/헬퍼|인솔/.test(x[0]))||['인솔자'])[0]],['숙박',(inc.find(x=>/객실|숙소|료칸/.test(x[0]))||['일정에 따라'])[0]],['이동',(inc.find(x=>/차량|버스/.test(x[0]))||['상담 후 확정'])[0]]];
   const cancel=(t.cancel&&t.cancel.length)?t.cancel:(typeof CANCEL_STD!=='undefined'?CANCEL_STD[t.region==='abroad'?'abroad':'domestic']:[]);
   const tabs=[['d-ov','개요'],['d-acc','접근성 정보'],['d-info','여행 정보'],['d-inc','포함 사항'],['d-itin','일정'],['d-note','안내'],['d-cancel','취소 규정'],['d-faq','자주 묻는 질문']];
-  return `<div class="wrap td">
+  return `<div class="wrap wide td">
    <div class="td-hd"><div><h1>${esc(t.title)}</h1><p class="td-loc">${psvg('pin')}${esc(tripLoc(t))}</p></div><button type="button" class="btn btn-o td-share" data-share="${esc(t.id)}">${psvg('book')}링크 복사</button></div>
    <div class="td-mo n${Math.min(n,5)}">${show.map((m,i)=>`<figure${i===4&&n>5?' class="more"':''}><img src="${IMG(m)}" alt="${esc(ALT[m]||'')}"${i?' loading="lazy"':''}>${i===4&&n>5?`<span>+${n-5}장</span>`:''}</figure>`).join('')}${n>1?`<button type="button" class="td-all" data-allph="${esc(t.id)}">사진 ${n}장 모두 보기</button>`:''}</div>
    ${(t.dates||[]).length?`<div class="td-deps"><b>출발일</b>${t.dates.map(d=>`<span>${psvg('cal')}${esc(d[1])}</span>`).join('')}</div>`:''}
    <nav class="td-tabs" aria-label="상품 정보 목차">${tabs.map(x=>`<a href="#trip-${t.id}" data-jump="${x[0]}">${x[1]}</a>`).join('')}</nav>
    <div class="dt td-body"><div style="min-width:0">
-    <section class="td-s" id="d-ov"><h2>개요</h2>${badges(t.std)}<p class="td-lead">${esc(t.sum)}</p>${t.kind==='package'&&typeof pkgBar==='function'?pkgBar(t):''}${t.blog&&t.blog.length&&typeof blogHtml==='function'?`<div class="blog">${blogHtml(t.blog)}</div>`:''}
+    <section class="td-s" id="d-ov"><h2>개요</h2>${badges(t.std)}<p class="td-lead">${esc(t.sum)}</p>${t.kind==='quote'?tripOverview(t):''}${t.kind==='package'&&typeof pkgBar==='function'?pkgBar(t):''}${t.blog&&t.blog.length&&typeof blogHtml==='function'?`<div class="blog">${blogHtml(t.blog)}</div>`:''}
      <div class="easy" hidden><p class="callout"><b>쉬운 말:</b> ${esc(t.days)} 동안 ${esc(REG[t.region]||'')}에 가요. 휠체어를 타고 탈 수 있는 차를 타요. 쉬는 시간이 있어요.</p></div></section>
     <section class="td-s" id="d-acc"><h2>접근성 정보</h2><div class="td-acc">${ACC_KEYS.map(([k,ic,nm])=>`<div><span class="td-ic">${psvg(ic)}</span><div><h3>${nm}</h3><p>${esc(A[k])}</p></div></div>`).join('')}</div>
      ${it.length?`<details class="td-tbl"><summary>장소별 접근성 표 보기</summary><div class="tbl"><table class="t"><thead><tr><th>장소</th><th>휠체어</th><th>시각·청각</th><th>발달</th><th>보행약자</th></tr></thead><tbody>${[...new Set(it.flatMap(d=>d[2]).map(x=>(x.match(/^place:(\S+)/)||[])[1]).filter(Boolean))].map(id=>{const p=PLACE[id];if(!p)return '';const g=p.grade;return `<tr><td><a href="#place-${id}">${esc(p.name)}</a></td>${['wheel','vis','dev','elder'].map(k=>`<td>${g[k]?lvSym[g[k][0]]+' '+esc(g[k][1]||''):'-'}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div></details>`:''}</section>
