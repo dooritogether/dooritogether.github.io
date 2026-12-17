@@ -1716,6 +1716,21 @@ h1.jlogo{margin:0}
  .t td a,.d a{display:inline-block;padding:10px 0}
 }
 @media (max-width:380px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* v61 대표님 "배너 높이가 너무 커, 휠더월드처럼 가로로": 낮고 넓은 띠(PC 약 250px, 폭 최대 1460px), 제목 한 줄, 버튼 옆에 팀 경력 한 줄 */
+.wrap.wide>.wh-hero{min-height:0;height:auto;margin-top:14px;width:min(calc(100vw - 40px),1460px);margin-left:calc(50% - min(50vw - 20px,730px))}
+.wh-hero>img{object-position:center 62%}
+.wh-hero .tx{padding:28px 56px;max-width:none;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center}
+.wh-hero .tx>*{grid-column:1/-1}
+.wh-hero .hx-k{font-size:15px;margin:0}
+.wh-hero h1{font-size:clamp(1.75rem,3.2vw,2.75rem);margin:6px 0 8px;line-height:1.15}
+.wh-hero h1 br{display:none}
+.wh-hero .tx>p:not(.hx-k):not(.hx-trust){font-size:17px;line-height:1.5;max-width:720px;margin:0}
+.wh-hero .act{grid-column:1;margin-top:16px}
+.wh-hero .hx-trust{grid-column:2;margin:16px 0 0;padding:0;border:0;font-size:15px;line-height:1.45;max-width:440px;opacity:.92}
+.wh-hero::after{background:linear-gradient(90deg,rgba(21,43,17,.84) 0%,rgba(21,43,17,.55) 42%,rgba(21,43,17,0) 72%)!important}
+@media (max-width:1100px){.wh-hero h1 br{display:inline}}
+@media (max-width:760px){.wrap.wide>.wh-hero{width:auto;margin-left:0}.wh-hero .tx{padding:22px 20px;grid-template-columns:minmax(0,1fr)}.wh-hero .act,.wh-hero .hx-trust{grid-column:1}.wh-hero .hx-trust{margin-top:12px}.wh-hero h1{font-size:1.625rem}.wh-hero p br{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== 트레일 색 조합 비교 시안 ===== */
@@ -1724,7 +1739,7 @@ h1.jlogo{margin:0}
 .eyebrow,.sh .eyebrow{color:#A8500E}
 a.btn-p[href="#quote"],.mbar .btn-p,.tr-go,.wh-hero .act .btn-p,.svct-cta .btn-p,#pick-go{background:#F0832C!important;border-color:#F0832C!important;color:#152B11!important;font-weight:800}
 a.btn-p[href="#quote"]:hover,.mbar .btn-p:hover,.trow:hover .tr-go,.wh-hero .act .btn-p:hover,#pick-go:hover{background:#E06F17!important;border-color:#E06F17!important}
-.wh-hero{min-height:560px}
+
 .wh-hero::after{background:linear-gradient(90deg,rgba(21,43,17,.80) 0%,rgba(21,43,17,.42) 40%,rgba(21,43,17,0) 66%)}
 .wh-hero .hx-k{color:#F3DAB2}
 .tr-chip.aud{background:#EAF3FA;border-color:#BCD7EA;color:#152B11}
@@ -1986,7 +2001,7 @@ V.home = (arg)=>{
   return `
   <div class="wrap wide">
     <section class="wh-hero">${img('group-wheelchairs','',false)}
-      <div class="tx"><p class="hx-k">NEXT STANDARD <span>무장애여행의 다음 기준</span></p><h1>갈 수 있는 여행에서,<br>가고 싶은 여행으로</h1><p>휠체어 사용자도, 발달장애인도 같은 버스를 타고 같은 일정으로 제주를 여행합니다.<br>리프트 차량과 장애인 객실, 동행 인력부터 먼저 챙깁니다.</p>
+      <div class="tx"><p class="hx-k">NEXT STANDARD <span>무장애여행의 다음 기준</span></p><h1>갈 수 있는 여행에서, <br>가고 싶은 여행으로</h1><p>휠체어 사용자도, 발달장애인도 같은 버스를 타고 같은 일정으로 제주를 여행합니다. <br>리프트 차량과 장애인 객실, 동행 인력부터 먼저 챙깁니다.</p>
       <div class="act"><a class="btn btn-p" href="#stories">여행사례 보기</a></div>
       <p class="hx-trust"><b>두리함께에서 14년</b>, 35,000여 명의 무장애여행을 만들어 온 팀이 종합여행업으로 새로 세운 회사입니다.</p></div>
     </section>
