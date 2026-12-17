@@ -1731,6 +1731,16 @@ h1.jlogo{margin:0}
 .wh-hero::after{background:linear-gradient(90deg,rgba(21,43,17,.84) 0%,rgba(21,43,17,.55) 42%,rgba(21,43,17,0) 72%)!important}
 @media (max-width:1100px){.wh-hero h1 br{display:inline}}
 @media (max-width:760px){.wrap.wide>.wh-hero{width:auto;margin-left:0}.wh-hero .tx{padding:22px 20px;grid-template-columns:minmax(0,1fr)}.wh-hero .act,.wh-hero .hx-trust{grid-column:1}.wh-hero .hx-trust{margin-top:12px}.wh-hero h1{font-size:1.625rem}.wh-hero p br{display:none}}
+
+/* v62 대표님 "화살표가 너무 크고 보기 싫어": 카드 사진 화살표 = 작은 반투명 원(28px)+가는 꺾쇠, 누르는 영역은 44px 유지, PC는 카드에 마우스 올리거나 키보드 포커스 때만 보임 */
+.tr-nav{width:44px!important;height:44px!important;padding:0;border:0;background:transparent!important;box-shadow:none!important;font-size:0!important;color:transparent;display:grid;place-items:center}
+.tr-nav::before{content:"";width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 4px rgba(0,0,0,.18);grid-area:1/1}
+.tr-nav::after{content:"";width:7px;height:7px;border:solid #152B11;border-width:0 2px 2px 0;grid-area:1/1;transform:translateX(-1px) rotate(-45deg)}
+.tr-nav.prev::after{transform:translateX(1px) rotate(135deg)}
+.tr-nav.prev{left:4px}.tr-nav.next{right:4px}
+.tr-nav:hover::before{background:#fff}
+.tr-nav:focus-visible{outline:none}.tr-nav:focus-visible::before{outline:3px solid #A8500E;outline-offset:1px}
+@media (hover:hover){.tr-nav{opacity:0;transition:opacity .15s}.trow:hover .tr-nav,.tr-ph:focus-within .tr-nav{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== 트레일 색 조합 비교 시안 ===== */
