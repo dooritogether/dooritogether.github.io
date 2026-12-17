@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>무장애여행 | 기관·단체 무장애 여행상품·여행 프로그램</title>
+<meta name="description" content="제주를 중심으로 국내·해외 기관·단체 무장애 여행상품을 맞춤 여행 프로그램으로 운영합니다. 휠체어 이용, 발달장애, 시각·청각장애 등 장애유형과 인원에 맞춰 리프트 차량, 장애인 객실, 동행 인력을 준비합니다.">
+<meta property="og:title" content="무장애여행 | 기관·단체 무장애 여행상품·여행 프로그램">
+<meta property="og:description" content="장애유형과 인원에 맞춘 기관·단체 무장애 여행상품. 제주에서 국내·해외까지.">
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -2284,7 +2288,7 @@ V.trips = (filter,jt)=>{
   const list=D.TRIPS.filter(t=>f==='all'||t.region===f);
   const krNote=f==='korea'?`<p class="callout" style="margin-bottom:18px"><b>전국 출발 상품을 순차적으로 등록하고 있습니다.</b> 아래는 예시 상품이며, 원하는 지역이 있으면 맞춤설계로 바로 상담해 드립니다.</p>`:'';
   const ttl={all:'기관·단체 여행 프로그램',jeju:'제주 테마여행',korea:'전국 · 내륙',abroad:'해외 연수·여행'}[f];
-  return head('여행 프로그램',ttl,f==='jeju'?'무장애여행 팀이 14년 동안 현장에서 걷고 재어 온 대표 여행지, 제주. 기관·단체의 인원과 지원 수준에 맞춰 일정을 짭니다.':'복지관, 장애인 단체, 주간활동센터, 거주시설과 함께 만드는 여행 프로그램입니다. 인원·장애유형·지원 수준을 알려 주시면 일정표 초안과 견적서를 드립니다.')+
+  return head('여행 프로그램',ttl,f==='jeju'?'무장애여행 팀이 14년 동안 현장에서 걷고 재어 온 대표 여행지, 제주. 기관·단체의 인원과 지원 수준에 맞춰 제주 무장애 여행상품을 프로그램으로 짭니다.':'기관·단체를 위한 무장애 여행상품을 맞춤 프로그램으로 운영합니다. 복지관, 장애인 단체, 주간활동센터, 거주시설의 인원과 장애유형, 필요한 지원을 알려 주시면 일정표 초안과 견적서를 드립니다.')+
   `<section class="sec"><div class="wrap wide">
    <div class="tabs" role="tablist">${[['trips','전체'],['trips-jeju','제주 테마'],['trips-korea','전국·내륙'],['trips-abroad','해외 연수']].map(([h,n])=>`<a role="tab" class="chip" href="#${h}" aria-pressed="${('trips'+(f==='all'?'':'-'+f))===h}">${n}</a>`).join('')}</div>
    ${tripSearch()}
@@ -3060,7 +3064,7 @@ function render(keep){
   const crumb=$('#crumb');
   if(h==='home'){crumb.hidden=true;}else{crumb.hidden=false;crumb.innerHTML=`<div class="wrap"><a href="#home">홈</a>${cr.filter(c=>c[0]!=='home').map(c=>`<span class="sep">›</span><a href="#${c[0]}">${esc(c[1])}</a>`).join('')}<span class="depth">${info.depth}뎁스 화면</span></div>`;}
   document.querySelectorAll('#gnb>li>a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.top===info.top)));
-  document.title=(h==='home'?'무장애여행 | BARRIERFREE TOUR':(info.title||'')+' | 무장애여행');
+  document.title=(h==='home'?'무장애여행 | 기관·단체 무장애 여행상품·여행 프로그램':(info.title||'')+(/^trip/.test(h)?' · 무장애 여행상품':'')+' | 무장애여행');
   if(!keep) window.scrollTo(0,0);
   bind(h);
   applyEasy();
