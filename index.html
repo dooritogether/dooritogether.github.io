@@ -1789,6 +1789,37 @@ h1.jlogo{margin:0}
 .tr-pr{background:#fff!important}
 .tr-go{border-radius:4px!important;min-height:40px;font-size:15px}
 .btn{border-radius:4px}
+
+/* v65 프로그램 카드 = 사진 위·글자 아래 4칸 그리드(하나투어 목록 구조 참고, 로고·문구 미사용). 테두리·배경·그림자·버튼 없음 */
+.trows{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:36px 24px!important}
+.trow{display:block!important;border:0!important;border-radius:0!important;background:none!important;min-height:0!important;overflow:visible}
+.trow:hover,.trow:focus-within{border:0!important}
+.tr-ph{min-height:0!important;aspect-ratio:4/3;border-radius:0;overflow:hidden}
+.tr-ph img{transition:transform .3s}.trow:hover .tr-ph img{transform:scale(1.03)}
+.tr-nav,.tr-kind{display:none!important}
+.tr-bd-wrap{display:block!important;padding:14px 0 0!important}
+.tr-k{margin:0 0 4px;font-size:14px;color:#6B7369}
+.trow h3{font-size:1.0625rem!important;font-weight:600;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.trow h3 a{color:#111}
+.tr-s{margin:0;font-size:15px;color:#4A5348;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-px{margin:10px 0 0;color:#111}.tr-px small{font-size:15px;color:#4A5348}.tr-px b{font-size:1.25rem;font-weight:700}
+div.tr-px b{font-size:1.25rem}div.tr-px small{display:block}
+.tr-tag{margin:10px 0 0}.tr-tag span{display:inline-block;border:1px solid #C9CCC6;padding:2px 8px;font-size:14px;color:#3A4238;line-height:1.5}
+@media (max-width:1100px){.trows{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:860px){.trows{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 14px!important}}
+@media (max-width:600px){.trow h3{font-size:1rem!important}.tr-s{white-space:normal}.tr-tag span{border:0;padding:0;font-size:14px;color:#5A6358}.tr-tag{margin-top:4px}.tr-px{margin-top:8px}}
+
+/* v65 상세 페이지 정돈: 둥근 회색 상자 → 선과 표, 모서리 4px, 그림자 없음 */
+:root{--r:4px;--r-lg:4px}
+.td-mo figure{border-radius:0}
+.td-info{gap:0;border-top:2px solid #152B11}.td-info>div{background:none!important;border-radius:0!important;border-bottom:1px solid #E4E4E0;padding:12px 4px}
+.td-imp{background:none!important;border:0!important;border-top:1px solid #E4E4E0!important;border-radius:0!important;padding:16px 0 0!important}
+.td-days{gap:0;border-top:2px solid #152B11}.td-days details{border:0!important;border-bottom:1px solid #E4E4E0!important;border-radius:0!important}
+.aside,.aside.ta{border-radius:4px!important;box-shadow:none!important;border-color:#DDDDD8!important}
+.td-acc>div{border-radius:0}
+.td-s h2{border-bottom:0}
+.ta-tier{background:none!important;border:0!important;border-top:1px solid #E4E4E0!important;border-radius:0!important;padding:12px 0 0!important}
+.badges .b,.td-s .badge{border-radius:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== 트레일 색 조합 비교 시안 ===== */
@@ -3941,13 +3972,14 @@ function tripMeta(t){const aud=tripAud(t),px=tripPax(t);
 function tripAnchor(t){const px=tripPax(t);
   return `<span class="tr-from">권장 인원</span><b class="tr-px">${esc(px?px.txt:'상담 후 결정')}</b><span class="tr-hl">동행 지원</span><span class="tr-hv">${esc(tripHelp(t))}</span><small class="tr-qn">견적은 상담 후 안내</small>`;}
 function tripRow(t){
-  const d0=(t.dates||[])[0];
+  /* v65 대표님 "하나투어처럼 깔끔하게": 사진 위·글자 아래 4칸 그리드, 테두리·배경·버튼 없음 */
+  const d0=(t.dates||[])[0];const aud=tripAud(t),px=tripPax(t);
+  const sub=t.kind==='quote'?`<p class="tr-s">${esc(aud.slice(0,2).join(', ')||'기관·단체')}${aud.length>2?` 외 ${aud.length-2}곳`:''}</p><p class="tr-s">${esc(t.std.map(k=>STD_SHORT[k]||k).join(', '))}</p>`:`<p class="tr-s">${t.std.map(k=>D.STD[k]?esc(D.STD[k].name):'').filter(Boolean).join(', ')}</p>`;
+  const price=t.kind==='quote'?`<p class="tr-px"><small>권장</small> <b>${esc(px?px.txt.split(' · ')[0]:'상담 후 결정')}</b></p><p class="tr-tag"><span>동행 지원 ${esc(tripHelp(t))}</span></p>`:`<div class="tr-px">${tripPriceHtml(t)}</div>`;
   return `<article class="trow" data-id="${esc(t.id)}" data-std="${t.std.join(' ')}" data-days="${esc(t.days)}" data-kind="${t.kind}" data-aud="${esc((t.aud||[]).join(' '))}">
-   <div class="tr-ph" data-i="0">${t.img.map((n,i)=>`<img src="${IMG(n)}" alt="${esc(ALT[n]||'')}" loading="lazy"${i?' hidden':''}>`).join('')}
-    ${t.img.length>1?`<button type="button" class="tr-nav prev" aria-label="이전 사진">‹</button><button type="button" class="tr-nav next" aria-label="다음 사진">›</button>`:''}<span class="tr-kind">${KIND_LB[t.kind]||''}</span></div>
-   <div class="tr-bd-wrap"><div class="tr-main"><p class="tr-top">${esc(t.days)}<span aria-hidden="true"> | </span>${d0?esc(d0[1]):t.kind==='quote'?'날짜는 협의':'일정 상담'}</p>
-    <h3><a href="#trip-${t.id}">${esc(t.title)}</a></h3><p class="tr-loc">${esc(tripLoc(t))}</p>${t.kind==='quote'?tripMeta(t):`<p class="tr-for">${t.std.map(k=>D.STD[k]?esc(D.STD[k].name):'').filter(Boolean).join(' · ')}</p>${tripBadge(t)}`}</div>
-    <div class="tr-pr">${t.kind==='quote'?tripAnchor(t):tripPriceHtml(t)}<span class="tr-go" aria-hidden="true">자세히 보기 ›</span></div></div></article>`;}
+   <div class="tr-ph" data-i="0">${t.img.map((n,i)=>`<img src="${IMG(n)}" alt="${esc(ALT[n]||'')}" loading="lazy"${i?' hidden':''}>`).join('')}</div>
+   <div class="tr-bd-wrap"><p class="tr-k">${esc(REG[t.region]||'')} · ${esc(t.days)}${d0?' · '+esc(d0[1]):''}</p>
+    <h3><a href="#trip-${t.id}">${esc(t.title)}</a></h3>${sub}${price}</div></article>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tr-nav');if(!b)return;e.preventDefault();const ph=b.closest('.tr-ph'),ims=[...ph.querySelectorAll('img')];let i=(+ph.dataset.i+(b.classList.contains('next')?1:-1)+ims.length)%ims.length;ph.dataset.i=i;ims.forEach((im,k)=>im.hidden=k!==i);});
 
 /* 상세 */
