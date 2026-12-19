@@ -2151,6 +2151,10 @@ nav.gnb .allbtn:focus-visible{outline:2px solid #9A3412!important;outline-offset
 .tr-price.none b{font-size:17px;color:#37352F}
 .aside .tr-price b{font-size:30px}
 .ta-note{font-size:13.5px!important;color:#6B6862}
+.tr-price .pdemo{font-style:normal;font-size:12px;font-weight:700;color:#9A3412;background:#FFF4ED;border:1px solid #F3D5C0;border-radius:4px;padding:1px 6px;align-self:center}
+.lst-hd{padding-top:28px}.lst-hd h1{margin:0;font-size:26px;font-weight:700;color:#1F1D1A;letter-spacing:0}
+.lst-hd+.sec{padding-top:16px!important}
+@media (max-width:760px){.lst-hd{padding-top:18px}.lst-hd h1{font-size:22px}}
 </style>
 
 <a class="skip" href="#main">본문 바로가기</a>
@@ -2339,6 +2343,8 @@ function placeCard(p){
   <div class="pgrid">${p.items.filter(it=>itemPicto[it[0]]).slice(0,4).map(it=>`<span class="${it[2]}">${pic(itemPicto[it[0]],it[0]+': '+it[1])}${esc(it[0])}</span>`).join('')}</div>
   <div class="place-meta">${Object.entries(p.grade).map(([k,v])=>`<span class="lvd ${v[0]}"><i aria-hidden="true"></i>${({wheel:'휠체어',sense:'시각·청각',dev:'발달',elder:'보행약자'})[k]}</span>`).join('')}</div></div></a>`;
 }
+/* v101 대표님 '삭제'(목록 위 회색 머리 영역): 상품 목록은 작은 제목 한 줄만 */
+function listHead(t){return `<div class="wrap wide lst-hd"><h1>${esc(t)}</h1></div>`;}
 function head(eyebrow,title,lead,image){
   if(image) return `<section class="ph-head">${img(image,'',false)}<div class="wrap"><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1>${lead?`<p>${esc(lead)}</p>`:''}</div></section>`;
   return `<section class="ph-plain"><div class="wrap"><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1>${lead?`<p>${esc(lead)}</p>`:''}</div></section>`;
@@ -2633,11 +2639,11 @@ V.trips = (filter,jt)=>{
   const list=D.TRIPS.filter(t=>f==='all'||t.region===f||(f==='jeju'&&t.region==='korea'));
   const krNote=f==='korea'?`<p class="callout" style="margin-bottom:18px"><b>제주 밖 국내 여행은 정해진 상품 없이 맞춤설계로 진행합니다.</b> 원하는 지역과 인원, 필요한 지원을 알려 주시면 일정표 초안을 드립니다.</p>`:'';
   const ttl={all:'기관·단체 여행 프로그램',jeju:'제주·국내여행',korea:'제주 밖 국내 여행',abroad:'해외 연수·여행'}[f];
-  return head('여행 프로그램',ttl,f==='jeju'?'무장애여행 팀이 14년 동안 현장에서 걷고 재어 온 대표 여행지, 제주. 기관·단체의 인원과 지원 수준에 맞춰 제주 무장애 여행상품을 프로그램으로 짭니다.':'기관·단체를 위한 무장애 여행상품을 맞춤 프로그램으로 운영합니다. 복지관, 장애인 단체, 주간활동센터, 거주시설의 인원과 장애유형, 필요한 지원을 알려 주시면 일정표 초안과 견적서를 드립니다.',f==='korea'?'nami-metasequoia-push':'')+
+  return listHead(ttl)+
   `<section class="sec"><div class="wrap wide">
    ${f==='korea'?'':`<div class="dbar">${audBar('filter')}</div>`}
    ${krNote}<div class="trows" id="trip-grid">${list.map(t=>tripRow(t)).join('')||'<p class="empty">조건에 맞는 프로그램이 없습니다. 맞춤설계로 상담해 드립니다.</p>'}</div>
-   <p class="tr-note">권장 인원과 동행 지원은 일반적인 기준입니다. 실제 인원 구성과 배치는 참가자 조건표를 받은 뒤 정합니다.</p>
+   <p class="tr-note">카드의 1인 요금은 최소 인원·기준 단계의 시작 요금입니다. 인원·일정·지원 구성에 따라 견적에서 달라지며, 권장 인원과 동행 지원은 각 상품 상세에서 확인하실 수 있습니다.</p>
    <p class="indiv">개인·가족 여행은 정해진 상품 없이 <a href="#book">별도 문의</a>로만 상담합니다.</p>
    ${f==='korea'?'':`<div class="callout" style="margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span><b>제주 밖 국내 여행은 맞춤설계로 진행합니다.</b> 팀이 그동안 운영한 국내 여행은 기관 여행 사례에 기록해 두었습니다.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-o" href="#stories">기관 여행 사례</a><a class="btn btn-p" href="#quote">맞춤설계 문의</a></span></div>`}
   </div></section>`;
@@ -2646,12 +2652,12 @@ V.trips = (filter,jt)=>{
 /* v67 상품 메뉴 공통 탭 + 테마별·대상 기관별 목록 */
 function tripTabs(cur){return ''; /* v96 자체 점검: 큰 메뉴·필터와 중복이라 숨김 */ return `<nav class="ptabs" aria-label="여행 프로그램 보기">${[['trips','전체'],['trips-jeju','제주·국내여행'],['trips-workshop','단체 워크숍'],['trips-abroad','해외 연수·여행'],['trips-theme','테마별'],['trips-aud','대상 기관별']].map(([h,n])=>`<a href="#${h}"${cur===h?' aria-current="page"':''}>${n}</a>`).join('')}</nav>`;}
 V['trips-workshop']=()=>{const a=AUD['workshop'];const L=D.TRIPS.filter(t=>(t.aud||[]).includes('workshop'));
-  return head('여행 프로그램','단체 워크숍','회의도, 휴식도 무장애로. 기관·단체의 워크숍과 연수를 이동, 회의 공간, 소통 지원까지 함께 준비합니다.')+
+  return listHead('단체 워크숍')+
   `<section class="sec"><div class="wrap wide">${tripTabs('trips-workshop')}<div class="dbar">${audBar('filter')}</div><div class="trows" id="trip-grid">${L.map(tripRow).join('')}</div>
    <p class="indiv">인원과 회의 일정에 맞춘 워크숍은 <a href="#for">맞춤 견적 요청</a>으로 새로 짭니다.${a?` <a href="#for-workshop">워크숍 기관 안내 보기</a>`:''}</p></div></section>`;};
 V['trips-theme']=(k)=>{
   const th=JT.filter(t=>D.TRIPS.some(x=>(TRIP_JT[x.id]||[]).includes(t[0])));const sel=th.find(t=>t[0]===k);
-  return head('여행 프로그램','테마별 프로그램','바다, 숲, 감각, 제주 이야기. 기관이 원하는 경험으로 제주 프로그램을 고릅니다.')+
+  return listHead('테마별 프로그램')+
   `<section class="sec"><div class="wrap wide">${tripTabs('trips-theme')}
    <div class="stabs" role="group" aria-label="테마">${[['','전체 테마']].concat(th.map(t=>[t[0],t[2]])).map(([id,n])=>`<a href="#trips-theme${id?'?'+id:''}" aria-pressed="${(sel?sel[0]:'')===id}">${n}</a>`).join('')}</div>
    ${(sel?[sel]:th).map(t=>{const L=D.TRIPS.filter(x=>(TRIP_JT[x.id]||[]).includes(t[0]));return `<div class="pgrp"><div class="pgrp-h"><h2>${esc(t[2])}</h2><p>${esc(t[3])}</p><span>${L.length}개 프로그램</span></div><div class="trows">${L.map(tripRow).join('')}</div></div>`;}).join('')}
@@ -2660,7 +2666,7 @@ V['trips-theme']=(k)=>{
 };
 V['trips-aud']=(k)=>{
   const sel=AUD_MENU.find(a=>a.id===k);try{sessionStorage.setItem('bf-aud',sel?sel.id:'');}catch(e){}
-  return head('여행 프로그램',sel?sel.name+' 프로그램':'대상 기관별 프로그램',sel?(sel.sub||'이 기관에 맞춰 운영하는 프로그램입니다. 인원과 지원 수준에 맞춰 일정을 다시 짭니다.'):'복지관, 장애인 단체, 주간활동센터, 거주시설. 기관마다 맞는 프로그램을 모았습니다.')+
+  return listHead(sel?sel.name+' 프로그램':'대상 기관별 프로그램')+
   `<section class="sec"><div class="wrap wide">${tripTabs('trips-aud')}<div class="dbar">${audBar('link',sel?sel.id:'')}</div>
    ${(sel?[sel]:AUD_MENU).map(a=>{const L=D.TRIPS.filter(x=>(x.aud||[]).includes(a.id));return `<div class="pgrp">${sel?`<p class="pgrp-only"><a href="#for-${a.id}">기관 안내 보기 →</a></p>`:`<div class="pgrp-h"><h2>${esc(a.name)}</h2>${a.sub?`<p>${esc(a.sub)}</p>`:''}<a href="#for-${a.id}">기관 안내 보기</a></div>`}<div class="trows">${L.map(tripRow).join('')}</div></div>`;}).join('')}
    <p class="indiv">개인·가족 여행은 정해진 상품 없이 <a href="#book">별도 문의</a>로만 상담합니다.</p>
@@ -4373,12 +4379,17 @@ function tripPriceHtml(t){
   return `<b class="tr-q">상담 후 안내</b><small>${t.kind==='quote'?'인원·지원 수준에 따라 견적':'일정·인원에 맞춰 안내'}</small>`;}
 /* v100 1인 요금: 관리자 입력값(CMS.prices) > data.py PRICES. 미입력이면 '상담 후 안내'. 표시 = '1인 40만원~ · 최소 20명 기준' */
 const manwon=n=>{n=+n;if(!n)return '';return n%10000===0?(n/10000).toLocaleString('ko-KR')+'만원':n.toLocaleString('ko-KR')+'원';};
-function tripPrice(t){const c=(typeof CMS!=='undefined'&&CMS.prices&&CMS.prices[t.id])||(D.PRICES||{})[t.id]||null;return c&&+c.from>0?c:null;}
+/* v101 대표님 "임의로 요금 나타내 줘 봐": 화면 확인용 예시 금액(실제 요금 아님). 시안에서만 '예시' 표시와 함께 보이고, bftour.kr 주소에서는 절대 나오지 않음.
+   실제 요금이 정해지면 관리자 > 상품 요금에 입력하면 이 예시는 자동으로 가려짐 */
+const PRICE_DEMO={'jeju-forest-sea':[420000,20],'jeju-culture':[260000,20],'jeju-sea-challenge':[480000,15],'jeju-touch-sound':[430000,20],'jeju-day-sense':[95000,20],'jeju-free-design':[390000,15],'jeju-first-flight':[450000,15],'jeju-family-rest':[410000,20],'jeju-workshop':[280000,20],'jeju-univ-field':[360000,20],'abroad-study':[1490000,15],'abroad-access-tour':[1790000,10]};
+const DEMO_ON=false;
+function tripPrice(t){const c=(typeof CMS!=='undefined'&&CMS.prices&&CMS.prices[t.id])||(D.PRICES||{})[t.id]||null;if(c&&+c.from>0)return c;
+  const d=DEMO_ON&&PRICE_DEMO[t.id];return d?{from:d[0],min:d[1],tier:'standard',note:t.region==='abroad'?'항공 포함':'항공 불포함',demo:1}:null;}
 const TIER_NM={basic:'기본 수배형',standard:'표준 지원형',care:'전담 케어형'};
 function priceLine(t,big){const p=tripPrice(t);
   if(!p) return `<p class="tr-price none"><span class="pv">1인 요금</span> <b>상담 후 안내</b></p>`;
   const sub=[p.min?`최소 ${+p.min}명 기준`:'',TIER_NM[p.tier]||'',p.note||''].filter(Boolean).join(' · ');
-  return `<p class="tr-price"><span class="pv">1인</span> <b>${manwon(p.from)}~</b>${sub?`<small>${esc(sub)}</small>`:''}</p>`;}
+  return `<p class="tr-price${p.demo?' demo':''}"><span class="pv">1인</span> <b>${manwon(p.from)}~</b>${p.demo?'<em class="pdemo">예시 금액</em>':''}${sub?`<small>${esc(sub)}</small>`:''}</p>`;}
 function aPrice(){const L=D.TRIPS.filter(t=>t.kind==='quote');const P=(CMS.prices||{});
   return `<h1 class="adm-h">상품 요금</h1><p class="adm-sub">카드와 상세에 '1인 ○○만원~ · 최소 ○명 기준'으로 보입니다. 비워 두면 '상담 후 안내'로 나갑니다. 표시 요금은 최소 인원·서비스 단계 기준의 시작 요금이어야 하고, 포함·불포함은 메모 칸에 짧게 적습니다.</p>
   <form class="abox" id="a-price"><div class="tbl"><table class="t"><thead><tr><th>상품</th><th>1인 요금(원)</th><th>최소 인원</th><th>기준 단계</th><th>메모(예: 항공 불포함)</th></tr></thead><tbody>${L.map(t=>{const p=P[t.id]||(D.PRICES||{})[t.id]||{};return `<tr data-id="${esc(t.id)}"><td>${esc(t.title)}</td><td><input type="number" min="0" step="10000" inputmode="numeric" name="from" value="${esc(p.from||'')}" aria-label="${esc(t.title)} 1인 요금" placeholder="예: 400000"></td><td><input type="number" min="1" inputmode="numeric" name="min" value="${esc(p.min||'')}" aria-label="${esc(t.title)} 최소 인원" placeholder="20"></td><td><select name="tier" aria-label="${esc(t.title)} 기준 단계"><option value="">선택 안 함</option>${Object.entries(TIER_NM).map(([k,n])=>`<option value="${k}"${p.tier===k?' selected':''}>${n}</option>`).join('')}</select></td><td><input name="note" maxlength="30" value="${esc(p.note||'')}" aria-label="${esc(t.title)} 메모"></td></tr>`;}).join('')}</tbody></table></div>
