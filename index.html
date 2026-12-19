@@ -2299,6 +2299,28 @@ nav.gnb .allbtn:focus-visible{outline:2px solid #9A3412!important;outline-offset
 .sp-x svg,.tr-x svg{flex:0 0 18px;width:18px;height:18px}
 .tr-x{margin:4px 0 6px}
 @media(max-width:860px){.sh-feat{grid-template-columns:1fr}.sh-ports{grid-template-columns:1fr}}
+
+/* v107 기관 줄 = 아이콘 탭(B). 상품 카드의 장애유형 픽토그램(작은 청록 칩)과 구분: 큰 둥근 사각 타일 + 올리브 선 아이콘 */
+.aud2.v-b .ad-ic{width:60px;height:60px;border-radius:18px;background:#fff;border:1.5px solid #D9D6CF;color:#405B44;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.aud2.v-b .ad-ic svg{width:30px;height:30px;stroke-width:1.7}
+.aud2.v-b .ad-i{padding:16px 6px 14px}
+.aud2.v-b .ad-t{font-size:15px;font-weight:700;color:#37352F;line-height:1.35;word-break:keep-all}
+.aud2.v-b .ad-n{font-size:13px;color:#6B6B66}.aud2.v-b .ad-n b{color:#6B6B66;font-weight:700}
+.aud2.v-b .ad-i:hover .ad-ic,.aud2.v-b .ad-i:focus-visible .ad-ic{border-color:#E06A12;background:#FFF4ED;color:#C2410C}
+.aud2.v-b .ad-i[aria-pressed="true"] .ad-ic{background:#405B44;border-color:#405B44;color:#fff}
+.aud2.v-b .ad-i[aria-pressed="true"] .ad-n,.aud2.v-b .ad-i[aria-pressed="true"] .ad-n b{color:#2F4A2B}
+@media (max-width:760px){.aud2.v-b .ad-ic{width:52px;height:52px;border-radius:16px}.aud2.v-b .ad-ic svg{width:26px;height:26px}.aud2.v-b .ad-t{font-size:14px}}
+
+/* v107b 대표님 "픽토그램 색을 강조색 오렌지로": 평소 = 연주황 원 + 주황 선 아이콘(#C2410C, 4.9:1) / 선택 = 주황 바탕 + 흰 아이콘 + ✓ + 아래 막대 / 마우스오버 = 테두리만 진하게(선택과 구분) */
+.aud2.v-b .ad-ic{border-radius:50%;background:#FFF4ED;border:1.5px solid #F6D2B8;color:#C2410C;box-shadow:none;position:relative}
+.aud2.v-b .ad-i:hover .ad-ic,.aud2.v-b .ad-i:focus-visible .ad-ic{background:#FFF4ED;border-color:#C2410C;color:#C2410C}
+.aud2.v-b .ad-i:hover .ad-t{color:#9A3412}
+.aud2.v-b .ad-i[aria-pressed="true"]{border-bottom-color:#C2410C}
+.aud2.v-b .ad-i[aria-pressed="true"] .ad-ic{background:#C2410C;border-color:#C2410C;color:#fff}
+.aud2.v-b .ad-i[aria-pressed="true"] .ad-ic::after{content:"✓";position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:#fff;color:#C2410C;border:1.5px solid #C2410C;font-size:13px;font-weight:800;line-height:19px;text-align:center}
+.aud2.v-b .ad-i[aria-pressed="true"] .ad-t{color:#9A3412}
+.aud2.v-b .ad-i[aria-pressed="true"] .ad-n,.aud2.v-b .ad-i[aria-pressed="true"] .ad-n b{color:#9A3412}
+@media (max-width:760px){.aud2.v-b .ad-ic{border-radius:50%}}
 </style>
 
 <a class="skip" href="#main">본문 바로가기</a>
@@ -2625,7 +2647,7 @@ const AUD_IC={
  'workshop':'<rect x="3.5" y="3.5" width="17" height="11" rx="1.6"/><path d="M7.5 8h5M7.5 10.8h8"/><path d="M12 14.5V17M8 21l4-4 4 4"/>',
  'association':'<circle cx="12" cy="7" r="2.3"/><circle cx="5.4" cy="9.2" r="1.9"/><circle cx="18.6" cy="9.2" r="1.9"/><path d="M8 19.5v-2.6a4 4 0 0 1 8 0v2.6"/><path d="M2.4 18.5v-1.3a3 3 0 0 1 4.6-2.5M21.6 18.5v-1.3a3 3 0 0 0-4.6-2.5"/>'};
 function audSync(){const v=audV();document.querySelectorAll('.aud2').forEach(n=>{n.classList.toggle('v-a',v==='a');n.classList.toggle('v-b',v==='b');});document.querySelectorAll('.audv-sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));}
-function audV(){return 'a';} /* 2026-12-19 대표님 A 현장 사진 카드 확정(B 아이콘 탭 CSS는 남겨 둠) */
+function audV(){return 'b';} /* 2026-12-19 대표님 실사이트 A안 보고 "너무 복잡하다, 픽토그램으로" → B 아이콘 탭(사진 카드 CSS는 남겨 둠) */
 function audCount(k){return D.TRIPS.filter(t=>t.kind==='quote'&&(!k||(t.aud||[]).includes(k))).length;}
 const PKG_LIST=()=>D.TRIPS.filter(t=>t.kind==='package'||t.kind==='private').sort((a,b)=>(a.kind==='package'?0:1)-(b.kind==='package'?0:1)); /* 출발일 확정 패키지 먼저 */
 function audBar(mode,cur){if(cur===undefined)cur=audCur();if(!AUD_BTN.some(b=>b[0]===cur))cur='';
