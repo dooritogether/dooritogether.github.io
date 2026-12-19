@@ -2321,6 +2321,76 @@ nav.gnb .allbtn:focus-visible{outline:2px solid #9A3412!important;outline-offset
 .aud2.v-b .ad-i[aria-pressed="true"] .ad-t{color:#9A3412}
 .aud2.v-b .ad-i[aria-pressed="true"] .ad-n,.aud2.v-b .ad-i[aria-pressed="true"] .ad-n b{color:#9A3412}
 @media (max-width:760px){.aud2.v-b .ad-ic{border-radius:50%}}
+
+/* v108 헤더 돋보기 검색 */
+.hd-sch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;border:1.5px solid #D9D6CF;border-radius:999px;background:#fff;color:#37352F;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.hd-sch:hover,.hd-sch:focus-visible,.hd-sch[aria-expanded="true"]{border-color:#0F7B6C;color:#0F7B6C}
+.hd-sch svg{flex:0 0 22px}
+.hd-cta{align-items:center}
+.schp{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #E3E1DC;border-bottom:1px solid #E3E1DC;box-shadow:0 18px 40px rgba(0,0,0,.12);z-index:60;max-height:calc(100vh - 90px);overflow:auto}
+.schp .wrap{padding-top:20px;padding-bottom:22px}
+.sch-f{display:flex;align-items:center;gap:10px;border:2px solid #0F7B6C;border-radius:14px;padding:6px 6px 6px 14px;background:#fff}
+.sch-f .sch-ic{color:#0F7B6C;flex:0 0 22px}
+.sch-f input::-webkit-search-cancel-button{display:none}
+.sch-f input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:10px 4px;background:transparent;color:#1f2a27}
+.sch-f .btn-p{min-height:44px;padding:0 22px}
+.sch-x{width:44px;height:44px;border:0;background:#F5F5F4;border-radius:10px;display:grid;place-items:center;color:#37352F;cursor:pointer}
+.sch-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.sch-chips span{font-size:14px;color:#6B6B66;margin-right:4px}
+.sch-chips button{min-height:36px;padding:0 14px;border:1px solid #D5E8E3;background:#F2F8F6;color:#0B5E52;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.sch-chips button:hover,.sch-chips button:focus-visible{border-color:#0F7B6C}
+.sch-r{margin-top:8px}.sch-n{margin:10px 0 4px;font-size:15px;color:#37352F}.sch-n b{color:#0F7B6C}
+.sch-r section{margin-top:14px}.sch-r h3{font-size:15px;color:#6B6B66;margin:0 0 6px;font-weight:700}.sch-r h3 small{color:#0F7B6C;font-size:14px;margin-left:2px}
+.sch-r ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sch-r a{display:block;padding:10px 14px;border:1px solid #EEECE7;border-radius:10px;text-decoration:none;color:#1f2a27;min-height:44px}
+.sch-r a:hover,.sch-r a:focus-visible{border-color:#0F7B6C;background:#F7FBFA}
+.sch-r a b{display:block;font-size:15.5px}.sch-r a span{display:block;font-size:13.5px;color:#6B6B66;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sch-none{margin:12px 0;font-size:15px;color:#37352F}.sch-none a{color:#0F7B6C;font-weight:700}
+.sch-more{font-size:13.5px;color:#6B6B66;margin:6px 0 0}
+@media (max-width:1259px){.hd-cta{margin-left:auto}.hd .burger{margin-left:0}}
+@media (max-width:760px){.hd-sch{padding:0;width:44px;justify-content:center}.hd-sch span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sch-f input{font-size:16px}.sch-f .btn-p{display:none}.sch-r ul{grid-template-columns:1fr}.schp .wrap{padding-top:14px}}
+
+/* v109 일러스트 배너 시험안 (시안 전용 비교) */
+.wh-hero.hx-il{display:block;min-height:0;background:linear-gradient(180deg,#fff 0%,#fff 55%,#F3F8F6 100%);border:1px solid #E8EEEB;text-align:center;padding:44px 20px 0}
+.hx-il .hil-k{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.14em;color:#0F7B6C}
+.hx-il h1{margin:0;font-size:clamp(26px,3.1vw,42px);line-height:1.3;color:#1f2a27;font-weight:800;word-break:keep-all;text-shadow:none}
+.hx-il .hil-sub{margin:14px auto 0;max-width:640px;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:#4b5563;word-break:keep-all}
+.hx-il .hil-act{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px}
+.hx-il .hil-act .btn{min-height:48px;padding:0 26px;font-size:16px}
+.hx-il .hx-notice{margin:0}
+.hil-ph{margin:18px auto 0;max-width:1180px}.hil-ph img{display:block;width:100%;height:auto;position:static!important;object-fit:contain!important}
+.hil-trust{margin:0 -20px;padding:12px 20px;background:#F3F8F6;border-top:1px solid #E3ECE8;font-size:14.5px;color:#37352F;text-shadow:none}
+.hil-trust b{color:#0F4F4C}
+.hx-sw{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.95);border:1px solid #D9D6CF;border-radius:999px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.08);text-shadow:none}
+.hx-sw span{font-size:12.5px;font-weight:700;color:#6B6B66;padding:0 6px 0 8px}
+.hx-sw button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:13.5px;font-weight:700;color:#37352F;cursor:pointer}
+.hx-sw button[aria-pressed="true"]{background:#0F4F4C;color:#fff}
+@media (max-width:760px){.wh-hero.hx-il{padding:56px 14px 0}.hil-trust{margin:0 -14px;font-size:13.5px;text-align:left}.hx-sw{left:50%;right:auto;transform:translateX(-50%)}.hil-ph{margin:14px -14px 0}}
+
+.wh-hero.hx-il::after,.wh-hero.hx-il::before{display:none!important;content:none!important}
+.hx-il .hil-tx{position:relative;z-index:2}
+.hx-sw{white-space:nowrap}
+.hil-trust{text-align:center}
+@media (max-width:760px){.wh-hero.hx-il{padding-top:64px}.hil-ph{overflow:hidden}.hil-ph img{width:175%!important;max-width:none;margin-left:-37.5%}.hx-il .hil-act{flex-direction:column;gap:10px}}
+
+.wh-hero.hx-il{background:#fff}
+.wh-hero.hx-il .hil-trust{display:block;max-width:none;width:auto;position:static;left:auto;right:auto;bottom:auto;margin:0 -20px;text-align:center;color:#37352F;background:#F3F8F6}
+@media (max-width:760px){.hil-ph img{width:150%!important;margin-left:-25%}.wh-hero.hx-il .hil-trust{margin:0 -14px}}
+
+.wh-hero.hx-il .hx-trust.hil-trust{padding:12px 20px;margin-top:6px;border-top:1px solid #E3ECE8;font-size:14.5px!important;opacity:1}
+
+/* v109b 소개 블록 일러스트판 */
+.hb-sec.hb-il{background:#fff;border-top:1px solid #EEF1EE;border-bottom:1px solid #EEF1EE}
+.hbi-hd{text-align:center;max-width:760px;margin:0 auto}
+.hbi-en{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:.14em;color:#0F7B6C}
+.hbi-hd .hb-k{margin-bottom:6px}.hbi-hd h2{word-break:keep-all}.hbi-hd .hb-lead{margin-left:auto;margin-right:auto;word-break:keep-all}
+.hbi-ph{margin:18px auto 8px;max-width:1180px}.hbi-ph img{display:block;width:100%;height:auto}
+.hb-il .hb-3{max-width:1080px;margin:8px auto 0}
+.hbi-ft{text-align:center;max-width:760px;margin:22px auto 0}.hbi-ft .hb-q{text-align:left;display:inline-block}
+@media (max-width:760px){.hbi-ph{overflow:hidden;margin-left:-16px;margin-right:-16px}.hbi-ph img{width:150%;max-width:none;margin-left:-25%}}
+
+.hb-il .hb-3 li{border:1px solid #E6ECE9;background:#FAFCFB;box-shadow:none}
+.hbi-hd h2{margin-bottom:10px}
 </style>
 
 <a class="skip" href="#main">본문 바로가기</a>
@@ -2346,6 +2416,7 @@ nav.gnb .allbtn:focus-visible{outline:2px solid #9A3412!important;outline-offset
     <a class="logo" href="#home" aria-label="무장애여행 Barrierfree Tour 홈"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-1 -3 211.2 49.0" aria-hidden="true" focusable="false"><path d="M0 42H2C10 42 14 36 19 29.5C24 23 28 18.5 28 12A12 12 0 1 0 4 12C4 18.5 8 23 13 29.5C18 36 22 42 32 42C40 42 44 36 49 29.5C54 23 58 18.5 58 12A12 12 0 1 0 34 12C34 18.5 38 23 43 29.5C48 36 52 42 62 42H64" fill="none" stroke="#0F7B6C" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/><path fill="#1A202C" d="M102.74 20.03H91.81V29.43H87.75V20.03H77.0V16.67H102.74ZM99.69 13.61H80.02V1.89H99.69ZM84.01 10.32H95.63V5.18H84.01Z M119.74 5.74H114.22Q114.29 8.37 115.89 10.53Q117.48 12.68 120.64 13.65L118.77 16.91Q114.26 15.52 112.24 11.57Q110.2 16.25 105.38 17.88L103.36 14.58Q106.66 13.47 108.34 11.05Q110.02 8.62 110.06 5.74H104.4V2.44H119.74ZM126.08 7.16H129.8V10.56H126.08V17.67H121.99V0.5H126.08ZM126.36 23.81Q126.36 26.45 123.81 27.96Q121.26 29.47 116.86 29.47Q112.38 29.47 109.78 27.96Q107.18 26.45 107.18 23.81Q107.18 21.21 109.78 19.72Q112.38 18.23 116.86 18.23Q121.26 18.23 123.81 19.72Q126.36 21.21 126.36 23.81ZM111.27 23.81Q111.27 26.24 116.86 26.24Q122.34 26.24 122.34 23.81Q122.34 21.42 116.86 21.42Q114.12 21.42 112.69 22.02Q111.27 22.63 111.27 23.81Z M143.01 13.02Q143.01 16.25 142.25 18.64Q141.49 21.04 140.1 22.3Q138.71 23.57 136.84 23.57Q134.97 23.57 133.58 22.3Q132.19 21.04 131.44 18.64Q130.7 16.25 130.7 13.02Q130.7 9.8 131.44 7.46Q132.19 5.11 133.58 3.85Q134.97 2.58 136.84 2.58Q138.71 2.58 140.1 3.85Q141.49 5.11 142.25 7.47Q143.01 9.83 143.01 13.02ZM134.44 13.02Q134.44 19.58 136.84 19.58Q139.27 19.58 139.27 13.02Q139.27 9.76 138.64 8.13Q138.02 6.5 136.84 6.5Q135.69 6.5 135.07 8.13Q134.44 9.76 134.44 13.02ZM154.84 29.47H150.96V14.9H148.49V28.11H144.68V0.95H148.49V11.53H150.96V0.5H154.84Z M170.87 6.43H176.87V0.5H180.93V29.5H176.87V18.71H171.18Q170.24 20.86 168.61 22.04Q166.98 23.22 164.9 23.22Q162.79 23.22 161.14 21.96Q159.49 20.69 158.55 18.35Q157.62 16.01 157.62 12.88Q157.62 9.76 158.55 7.42Q159.49 5.08 161.14 3.8Q162.79 2.51 164.9 2.51Q166.81 2.51 168.35 3.54Q169.9 4.56 170.87 6.43ZM161.5 12.88Q161.5 16.01 162.42 17.71Q163.34 19.41 164.9 19.41Q166.5 19.41 167.45 17.71Q168.41 16.01 168.41 12.88Q168.41 9.73 167.45 8.01Q166.5 6.29 164.9 6.29Q163.34 6.29 162.42 8.01Q161.5 9.73 161.5 12.88ZM176.87 15.38V9.76H171.98Q172.26 11.25 172.26 12.88Q172.26 14.1 172.08 15.38Z M208.02 18.61H204.17V11.01H202.05V17.71H198.24V1.09H202.05V7.65H204.17V0.5H208.02ZM197.47 6.64H183.74V3.48H188.59V0.78H192.65V3.48H197.47ZM196.78 12.71Q196.78 14.93 195.06 16.3Q193.35 17.67 190.64 17.67Q187.97 17.67 186.25 16.3Q184.54 14.93 184.54 12.71Q184.54 10.46 186.25 9.05Q187.97 7.65 190.64 7.65Q193.35 7.65 195.06 9.05Q196.78 10.46 196.78 12.71ZM188.18 12.71Q188.18 13.68 188.84 14.22Q189.5 14.76 190.64 14.76Q191.79 14.76 192.44 14.22Q193.1 13.68 193.1 12.71Q193.1 11.7 192.44 11.17Q191.79 10.63 190.64 10.63Q189.5 10.63 188.84 11.17Q188.18 11.7 188.18 12.71ZM208.19 24.19Q208.19 26.69 205.59 28.08Q202.99 29.47 198.38 29.47Q193.83 29.47 191.25 28.08Q188.66 26.69 188.66 24.19Q188.66 21.69 191.25 20.31Q193.83 18.92 198.38 18.92Q202.99 18.92 205.59 20.31Q208.19 21.69 208.19 24.19ZM192.76 24.19Q192.76 26.31 198.38 26.31Q201.26 26.31 202.68 25.79Q204.1 25.27 204.1 24.19Q204.1 22.01 198.38 22.01Q192.76 22.01 192.76 24.19Z"/><path fill="#1A202C" d="M77.0 39.1V35.11H78.87Q79.59 35.11 79.96 35.39Q80.34 35.67 80.34 36.15Q80.34 36.47 80.19 36.69Q80.04 36.92 79.79 37.04Q79.55 37.16 79.25 37.16L79.36 36.96Q79.69 36.96 79.96 37.08Q80.23 37.2 80.38 37.44Q80.54 37.67 80.54 38.02Q80.54 38.53 80.15 38.81Q79.75 39.1 78.98 39.1ZM77.74 38.52H78.94Q79.35 38.52 79.57 38.38Q79.79 38.24 79.79 37.95Q79.79 37.65 79.57 37.51Q79.35 37.37 78.94 37.37H77.68V36.79H78.78Q79.17 36.79 79.38 36.66Q79.59 36.52 79.59 36.24Q79.59 35.97 79.38 35.83Q79.17 35.69 78.78 35.69H77.74Z M88.82 39.1V38.48L88.78 38.35V37.28Q88.78 36.96 88.59 36.79Q88.4 36.62 88.02 36.62Q87.76 36.62 87.52 36.7Q87.27 36.78 87.1 36.92L86.82 36.4Q87.07 36.21 87.4 36.12Q87.74 36.02 88.11 36.02Q88.77 36.02 89.13 36.34Q89.49 36.65 89.49 37.32V39.1ZM87.86 39.14Q87.52 39.14 87.26 39.02Q87.01 38.9 86.87 38.7Q86.73 38.49 86.73 38.23Q86.73 37.97 86.85 37.77Q86.98 37.56 87.26 37.44Q87.53 37.32 87.99 37.32H88.88V37.79H88.05Q87.68 37.79 87.55 37.91Q87.43 38.03 87.43 38.2Q87.43 38.39 87.58 38.51Q87.74 38.62 88.01 38.62Q88.27 38.62 88.48 38.5Q88.69 38.38 88.78 38.15L88.9 38.58Q88.8 38.84 88.53 38.99Q88.27 39.14 87.86 39.14Z M96.08 39.1V36.06H96.76V36.89L96.68 36.65Q96.82 36.34 97.11 36.18Q97.41 36.02 97.84 36.02V36.7Q97.8 36.69 97.76 36.69Q97.72 36.69 97.68 36.69Q97.28 36.69 97.04 36.92Q96.8 37.16 96.8 37.63V39.1Z M104.16 39.1V36.06H104.84V36.89L104.76 36.65Q104.89 36.34 105.19 36.18Q105.48 36.02 105.92 36.02V36.7Q105.87 36.69 105.83 36.69Q105.79 36.69 105.75 36.69Q105.35 36.69 105.11 36.92Q104.87 37.16 104.87 37.63V39.1Z M112.23 39.1V36.06H112.94V39.1ZM112.59 35.55Q112.39 35.55 112.26 35.43Q112.13 35.31 112.13 35.13Q112.13 34.95 112.26 34.82Q112.39 34.7 112.59 34.7Q112.79 34.7 112.92 34.82Q113.04 34.93 113.04 35.11Q113.04 35.3 112.92 35.43Q112.79 35.55 112.59 35.55Z M120.99 39.14Q120.48 39.14 120.1 38.94Q119.72 38.74 119.51 38.38Q119.3 38.03 119.3 37.58Q119.3 37.13 119.51 36.77Q119.71 36.42 120.07 36.22Q120.42 36.02 120.88 36.02Q121.32 36.02 121.67 36.22Q122.02 36.41 122.22 36.76Q122.42 37.12 122.42 37.6Q122.42 37.64 122.41 37.7Q122.41 37.76 122.41 37.81H119.87V37.33H122.03L121.75 37.48Q121.75 37.22 121.64 37.02Q121.53 36.82 121.33 36.71Q121.14 36.6 120.88 36.6Q120.62 36.6 120.42 36.71Q120.22 36.82 120.11 37.02Q120 37.23 120 37.5V37.61Q120 37.89 120.13 38.1Q120.25 38.31 120.48 38.42Q120.71 38.54 121.01 38.54Q121.26 38.54 121.47 38.46Q121.67 38.37 121.83 38.21L122.21 38.65Q122.01 38.89 121.69 39.01Q121.38 39.14 120.99 39.14Z M128.78 39.1V36.06H129.46V36.89L129.38 36.65Q129.51 36.34 129.81 36.18Q130.11 36.02 130.54 36.02V36.7Q130.49 36.69 130.46 36.69Q130.42 36.69 130.38 36.69Q129.97 36.69 129.73 36.92Q129.49 37.16 129.49 37.63V39.1Z M136.95 39.1V35.89Q136.95 35.41 137.23 35.12Q137.51 34.84 138.04 34.84Q138.23 34.84 138.39 34.87Q138.56 34.91 138.68 35L138.48 35.53Q138.4 35.47 138.3 35.44Q138.2 35.41 138.09 35.41Q137.87 35.41 137.76 35.53Q137.64 35.65 137.64 35.9V36.24L137.66 36.56V39.1ZM136.45 36.65V36.08H138.48V36.65Z M144.64 39.1V36.06H145.32V36.89L145.24 36.65Q145.37 36.34 145.66 36.18Q145.96 36.02 146.39 36.02V36.7Q146.35 36.69 146.31 36.69Q146.27 36.69 146.23 36.69Q145.83 36.69 145.59 36.92Q145.35 37.16 145.35 37.63V39.1Z M154.14 39.14Q153.63 39.14 153.25 38.94Q152.87 38.74 152.66 38.38Q152.46 38.03 152.46 37.58Q152.46 37.13 152.66 36.77Q152.86 36.42 153.22 36.22Q153.58 36.02 154.03 36.02Q154.48 36.02 154.82 36.22Q155.17 36.41 155.37 36.76Q155.57 37.12 155.57 37.6Q155.57 37.64 155.57 37.7Q155.56 37.76 155.56 37.81H153.03V37.33H155.18L154.9 37.48Q154.91 37.22 154.79 37.02Q154.68 36.82 154.48 36.71Q154.29 36.6 154.03 36.6Q153.77 36.6 153.57 36.71Q153.37 36.82 153.26 37.02Q153.15 37.23 153.15 37.5V37.61Q153.15 37.89 153.28 38.1Q153.4 38.31 153.63 38.42Q153.86 38.54 154.16 38.54Q154.41 38.54 154.62 38.46Q154.82 38.37 154.98 38.21L155.37 38.65Q155.16 38.89 154.85 39.01Q154.54 39.14 154.14 39.14Z M163.36 39.14Q162.86 39.14 162.48 38.94Q162.1 38.74 161.89 38.38Q161.68 38.03 161.68 37.58Q161.68 37.13 161.88 36.77Q162.09 36.42 162.44 36.22Q162.8 36.02 163.25 36.02Q163.7 36.02 164.05 36.22Q164.4 36.41 164.59 36.76Q164.79 37.12 164.79 37.6Q164.79 37.64 164.79 37.7Q164.79 37.76 164.78 37.81H162.25V37.33H164.41L164.13 37.48Q164.13 37.22 164.02 37.02Q163.9 36.82 163.71 36.71Q163.51 36.6 163.25 36.6Q163 36.6 162.8 36.71Q162.6 36.82 162.49 37.02Q162.38 37.23 162.38 37.5V37.61Q162.38 37.89 162.5 38.1Q162.63 38.31 162.85 38.42Q163.08 38.54 163.38 38.54Q163.64 38.54 163.84 38.46Q164.05 38.37 164.21 38.21L164.59 38.65Q164.38 38.89 164.07 39.01Q163.76 39.14 163.36 39.14Z  M179.29 39.1V35.74H177.97V35.11H181.35V35.74H180.03V39.1Z M188.89 39.14Q188.42 39.14 188.06 38.94Q187.69 38.74 187.48 38.38Q187.27 38.03 187.27 37.58Q187.27 37.12 187.48 36.77Q187.69 36.42 188.06 36.22Q188.42 36.02 188.89 36.02Q189.36 36.02 189.73 36.22Q190.1 36.42 190.3 36.77Q190.51 37.12 190.51 37.58Q190.51 38.03 190.31 38.38Q190.1 38.74 189.73 38.94Q189.36 39.14 188.89 39.14ZM188.89 38.53Q189.15 38.53 189.35 38.42Q189.56 38.3 189.68 38.08Q189.79 37.87 189.79 37.58Q189.79 37.28 189.68 37.07Q189.56 36.86 189.35 36.74Q189.15 36.63 188.89 36.63Q188.63 36.63 188.43 36.74Q188.23 36.86 188.11 37.07Q187.99 37.28 187.99 37.58Q187.99 37.87 188.11 38.08Q188.23 38.3 188.43 38.42Q188.63 38.53 188.89 38.53Z M198.17 39.14Q197.78 39.14 197.48 38.99Q197.18 38.85 197.02 38.55Q196.85 38.25 196.85 37.79V36.06H197.56V37.7Q197.56 38.11 197.75 38.31Q197.94 38.51 198.28 38.51Q198.53 38.51 198.71 38.41Q198.9 38.31 199.01 38.1Q199.11 37.9 199.11 37.6V36.06H199.82V39.1H199.14V38.28L199.26 38.53Q199.11 38.82 198.81 38.98Q198.52 39.14 198.17 39.14Z M206.44 39.1V36.06H207.12V36.89L207.04 36.65Q207.17 36.34 207.46 36.18Q207.76 36.02 208.19 36.02V36.7Q208.15 36.69 208.11 36.69Q208.07 36.69 208.03 36.69Q207.63 36.69 207.39 36.92Q207.15 37.16 207.15 37.63V39.1Z"/></svg></a>
     <nav class="gnb" aria-label="주 메뉴"><ul id="gnb"></ul></nav>
     <div class="hd-cta">
+      <button type="button" class="hd-sch" id="hd-sch" aria-expanded="false" aria-controls="schp" aria-label="사이트 검색 열기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>검색</span></button>
       <a class="btn btn-p" href="#for">상담 및 견적 요청</a>
     </div>
     <button class="burger" id="burger" aria-label="전체 메뉴 열기" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2609,12 +2680,12 @@ V.home = (arg)=>{
   const L=JSTORIES();
   return `
   <div class="wrap wide">
-    <section class="wh-hero">${img(HERO_IMG,'',false)}
+    ${heroV()==='illust'?heroIllust():`<section class="wh-hero">${heroSw()}${img(HERO_IMG,'',false)}
       <div class="tx"><p class="hx-k">MAKING TRAVEL ACCESSIBLE</p><h1><span class="hx-l">갈 수 있는 여행지를 찾는 곳이 아니라,</span> <span class="hx-l">갈 수 있는 여행을 만드는 곳</span></h1><p>직접 확인한 접근성 정보와 맞춤 설계로, <br>누구나 걱정 없이 떠나는 여행을 만듭니다.</p>
       <p class="hx-notice"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p>
       <div class="act"><a class="btn btn-p" href="#for">상담 및 견적 요청</a></div>
       <p class="hx-trust"><b>두리함께에서 14년</b>, 35,000여 명의 무장애여행을 만들어 온 팀이 종합여행업으로 새로 세운 회사입니다.</p></div>
-    </section>
+    </section>`}
     ${homeSpecial()}
     <div class="sand">
       ${audBar('link')}
@@ -2664,16 +2735,38 @@ function homeSpecial(){const now=new Date();const L=D.TRIPS.filter(t=>t.kind==='
     ${dd!==null?`<span class="sp-dd"><small>예약 마감 ${fmtDay(t.close)}</small><b>D-${dd}</b></span>`:''}
     <span class="btn btn-p sp-go">자세히 보고 예약</span></a>`;}).join('')}</section>`;}
 /* v103 대표님 "이 내용이 들어가야 해(우리 무장애여행사는)": 메인 브랜드 소개 블록. 상품 섹션 다음, 신뢰 근거 앞 */
+/* v109 대표님 "우리가 만든 이미지를 메인으로 넣어 볼 수 있는지, 한번 홈페이지에서 보는 거야": 일러스트 배너 시험안. 그림 속 글자('Touriam' 오타 등)는 지우고 글자는 HTML로. 시안에서만 사진/일러스트 비교, bftour.kr은 사진 고정 */
+function heroV(){return 'photo';} /* 2026-12-19 대표님 "배너 사진이 맞네" → 배너는 사진 고정, 일러스트는 소개 블록(homeBrand)으로 */
+function heroSw(){return '';const v=heroV();return `<div class="hx-sw" role="group" aria-label="배너 시안 비교"><span>배너 시안</span><button type="button" data-hv="photo" aria-pressed="${v==='photo'}">사진</button><button type="button" data-hv="illust" aria-pressed="${v==='illust'}">일러스트</button></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hv]');if(!b)return;try{localStorage.setItem('bf-hero',b.dataset.hv);}catch(_){}render();setTimeout(()=>{const n=document.querySelector(`[data-hv="${b.dataset.hv}"]`);n&&n.focus();},60);});
+function heroIllust(){return `<section class="wh-hero hx-il">${heroSw()}
+  <div class="hil-tx"><p class="hil-k">TOURISM FOR ALL</p>
+   <h1><span class="hx-l">갈 수 있는 여행지를 찾는 곳이 아니라,</span> <span class="hx-l">갈 수 있는 여행을 만드는 곳</span></h1>
+   <p class="hil-sub">직접 확인한 접근성 정보와 맞춤 설계로, 누구나 걱정 없이 떠나는 여행을 만듭니다.</p>
+   <div class="hil-act"><a class="btn btn-p" href="#for">상담 및 견적 요청</a><span class="hx-notice"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></span></div></div>
+  <figure class="hil-ph"><img src="${IMG('illust-tourism-for-all')}" alt="임산부, 휠체어를 탄 아이, 지팡이를 짚은 어르신 두 분, 안내견과 함께 걷는 시각장애인이 세계 여러 명소 사이를 함께 여행하는 그림"></figure>
+  <p class="hx-trust hil-trust"><b>두리함께에서 14년</b>, 35,000여 명의 무장애여행을 만들어 온 팀이 종합여행업으로 새로 세운 회사입니다.</p>
+ </section>`;}
 const HERO_IMG='ojo-port-bridge'; /* v103 대표님 "여행 이미지로": 오조포구 다리, 전동휠체어 여행자 두 분 뒷모습(얼굴 없음). 후보: 한림공원 유채길, 신창풍차해안 단체(흐림 얼굴 많아 제외). 자유 설계 카드 표지는 c-flow2로 바꿔 중복 피함 */
 const BRAND_IC=['<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><path d="m9.2 9.9 1.9 1.9 3.7-3.7"/>','<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/>','<path d="M12 3.5 5 6.2v5.4c0 4.3 3 7.9 7 8.9 4-1 7-4.6 7-8.9V6.2z"/><path d="M12 15.2s-2.8-1.6-2.8-3.4c0-.8.6-1.5 1.4-1.5.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.4.7 1.4 1.5 0 1.8-2.8 3.4-2.8 3.4z"/>'];
 const BRAND_3=[['직접 확인한 접근성 정보','현장에서 직접 확인한 정보로, 기관이 실제 조건을 보고 판단합니다.'],['여행자 맞춤 여행 설계','장애유형과 이동 방식, 필요한 지원부터 듣고 일정을 짭니다.'],['안심하고 떠나는 여행','출발 전 안내부터 귀가까지, 끊김 없이 곁에서 운영합니다.']];
-function homeBrand(){return `<section class="sec hb-sec" aria-labelledby="hb-h"><div class="wrap wide hb-g">
+/* v109b 대표님 일러스트(글자 지운 판)를 소개 블록에. 그림 권리(두리함께 시절 제작·구매 소스) 확인 전이라 bftour.kr(예시 표시 꺼짐)에서는 사진판 유지 → 확인되면 ILLUST_OK=true */
+const ILLUST_OK=false;
+function homeBrand(){const il=DEMO_ON||ILLUST_OK;
+ const tx=`<p class="hb-k">우리 무장애여행사는</p><h2 id="hb-h">여행자의 조건은 모두 다릅니다</h2>
+   <p class="hb-lead">그래서 정해진 상품에 여행자를 맞추지 않습니다. 필요를 먼저 이해하고, 그에 맞는 여행 환경을 설계합니다.</p>`;
+ const three=`<ol class="hb-3">${BRAND_3.map((x,i)=>`<li><span class="hb-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${BRAND_IC[i]}</svg></span><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`;
+ const q=`<blockquote class="hb-q">나에게 맞는 접근성 정보를 알고, 믿고, 걱정 없이 떠나는 여행.<br>모두의 여행이 가능해지는 순간, 우리 무장애여행사가 설계합니다.</blockquote>
+   <a class="hb-more" href="#about">우리 무장애여행사 이야기 →</a>`;
+ if(il)return `<section class="sec hb-sec hb-il" aria-labelledby="hb-h"><div class="wrap wide">
+  <div class="hbi-hd"><p class="hbi-en">TOURISM FOR ALL</p>${tx}</div>
+  <figure class="hbi-ph"><img src="${IMG('illust-tourism-for-all')}" alt="임산부, 휠체어를 탄 아이, 지팡이를 짚은 어르신 두 분, 안내견과 함께 걷는 시각장애인이 세계 여러 명소 사이를 함께 여행하는 그림" loading="lazy"></figure>
+  ${three}<div class="hbi-ft">${q}</div></div></section>`;
+ return `<section class="sec hb-sec" aria-labelledby="hb-h"><div class="wrap wide hb-g">
   <figure class="hb-ph">${img('field-powerchair')}<figcaption>여행자의 이야기를 먼저 듣는 것에서 설계가 시작됩니다</figcaption></figure>
-  <div class="hb-tx"><p class="hb-k">우리 무장애여행사는</p><h2 id="hb-h">여행자의 조건은 모두 다릅니다</h2>
-   <p class="hb-lead">그래서 정해진 상품에 여행자를 맞추지 않습니다. 필요를 먼저 이해하고, 그에 맞는 여행 환경을 설계합니다.</p>
-   <ol class="hb-3">${BRAND_3.map((x,i)=>`<li><span class="hb-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${BRAND_IC[i]}</svg></span><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>
-   <blockquote class="hb-q">나에게 맞는 접근성 정보를 알고, 믿고, 걱정 없이 떠나는 여행.<br>모두의 여행이 가능해지는 순간, 우리 무장애여행사가 설계합니다.</blockquote>
-   <a class="hb-more" href="#about">우리 무장애여행사 이야기 →</a></div>
+  <div class="hb-tx">${tx}
+   ${three}
+   ${q}</div>
  </div></section>`;}
 /* v96 신뢰 근거: 팀 경력(확정 수치만) + 실제 현장 사진 + 담당자 준비 자료 */
 function homeTrust(){
@@ -3844,6 +3937,45 @@ const ALLM_T=[['mount','제주·국내여행','trips-jeju'],['globe','해외 연
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){set(false);bt.focus();}});
   window.addEventListener('hashchange',()=>set(false));
 })();
+/* v108 대표님 "홈페이지 찾기가 안 보이네, 돋보기 검색 버튼": 헤더 돋보기 → 검색 패널(프로그램·무장애여행 이야기·접근성 정보) */
+(function(){
+  const hd=document.querySelector('header.top'),bt=$('#hd-sch');if(!hd||!bt)return;
+  const SYN={'휠체어':'wheel 휠체어 지체 전동','지체':'wheel','발달':'dev 발달 자폐 지적','지적':'dev','자폐':'dev','시각':'sense 시각 점자','청각':'sense 청각 수어','농인':'sense','노인':'elder 고령 어르신','어르신':'elder','고령':'elder','중증':'multi','중복':'multi','배':'크루즈','크루즈':'크루즈','일본':'후쿠오카','중국':'상해','태국':'abroad'};
+  const REGN={jeju:'제주',korea:'국내',abroad:'해외 연수 여행'};
+  const nrm=x=>String(x||'').toLowerCase().replace(/\s+/g,'');
+  const idx=()=>{const T=D.TRIPS.map(t=>({g:'trip',h:'trip-'+t.id,t:t.title,s:(t.kind==='package'?'개별 패키지 · ':'')+(t.std||[]).map(k=>STD_SHORT[k]||'').filter(Boolean).join(' · '),k:nrm([t.title,t.sum,t.theme,REGN[t.region],t.days,t.hl,t.spx,(t.std||[]).join(' '),(t.std||[]).map(k=>STD_SHORT[k]||'').join(' '),(t.aud||[]).map(a=>(AUD[a]||{}).name||'').join(' '),t.kind==='package'?'개별 패키지 가족 개인':'기관 단체 견적'].join(' '))}));
+    let B=[];try{B=boardRows().map(r=>({g:'post',h:r.h,t:r.t,s:r.s,k:nrm(r.t+' '+r.s)}));}catch(e){}
+    const P=(D.PLACES||[]).map(p=>({g:'place',h:'place-'+p.id,t:p.name,s:p.reg+(p.status==='pending'?' · 현장 확인 예정':''),k:nrm([p.name,p.reg,p.cat,({spot:'관광지 명소',stay:'숙소 호텔 객실',move:'차량 교통 이동',food:'식당 맛집'})[p.cat]||'',p.type,(p.items||[]).map(i=>i[0]).join(' ')].join(' '))}));
+    return T.concat(B,P);};
+  let IDX=null;
+  const GN={trip:'여행 프로그램',post:'무장애여행 이야기',place:'접근성 정보'};
+  const CHIPS=['휠체어','발달장애','시각장애','제주','워크숍','해외 연수','크루즈','리프트 차량'];
+  const pn=document.createElement('div');pn.className='schp';pn.id='schp';pn.hidden=true;
+  pn.innerHTML=`<div class="wrap"><form class="sch-f" role="search" aria-label="사이트 검색"><label for="sch-q" class="sr-only">검색어</label>
+   <svg class="sch-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+   <input id="sch-q" type="search" autocomplete="off" placeholder="프로그램, 지역, 장애유형, 기관 이름으로 찾기">
+   <button type="submit" class="btn btn-p">검색</button><button type="button" class="sch-x" aria-label="검색 닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+   <div class="sch-chips"><span>자주 찾는 검색어</span>${CHIPS.map(c=>`<button type="button" data-q="${c}">${c}</button>`).join('')}</div>
+   <div class="sch-r" id="sch-r" aria-live="polite"></div></div>`;
+  hd.appendChild(pn);
+  const q=$('#sch-q'),out=$('#sch-r');
+  const run=()=>{const v=q.value.trim();if(!v){out.innerHTML='';return;}IDX=IDX||idx();
+    const terms=v.split(/\s+/).map(w=>{const n=nrm(w);const syn=Object.keys(SYN).find(k=>n.includes(k));return [n].concat(syn?nrm(SYN[syn]).match(/[a-z]+|[가-힣]+/g)||[]:[]).concat(syn?[nrm(syn)]:[]);});
+    const hit=IDX.filter(r=>terms.every(alts=>alts.some(a=>a&&r.k.includes(a))));
+    if(!hit.length){out.innerHTML=`<p class="sch-none">‘${esc(v)}’에 맞는 결과가 없습니다. 원하는 여행을 알려 주시면 맞춤으로 설계해 드립니다. <a href="#for">상담 및 견적 요청 →</a></p>`;return;}
+    out.innerHTML=`<p class="sch-n"><b>${hit.length}</b>건을 찾았습니다</p>`+['trip','post','place'].map(g=>{const L=hit.filter(r=>r.g===g);if(!L.length)return '';
+      return `<section><h3>${GN[g]} <small>${L.length}</small></h3><ul>${L.slice(0,12).map(r=>`<li><a href="#${esc(r.h)}"><b>${esc(r.t)}</b><span>${esc(r.s||'')}</span></a></li>`).join('')}</ul>${L.length>12?`<p class="sch-more">외 ${L.length-12}건 · 검색어를 더 구체적으로 입력해 보세요</p>`:''}</section>`;}).join('');};
+  let tmr=null;q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,120);});
+  pn.querySelector('form').onsubmit=e=>{e.preventDefault();run();const a=out.querySelector('a');if(a&&out.querySelectorAll('li').length===1)location.hash=a.getAttribute('href');};
+  pn.querySelectorAll('.sch-chips button').forEach(b=>b.onclick=()=>{q.value=b.dataset.q;run();q.focus();});
+  const set=o=>{pn.hidden=!o;bt.setAttribute('aria-expanded',String(o));bt.setAttribute('aria-label',o?'사이트 검색 닫기':'사이트 검색 열기');hd.classList.toggle('sch-on',o);if(o){const a=$('#allm');if(a&&!a.hidden)$('#allbtn').click();setTimeout(()=>q.focus(),30);}};
+  bt.onclick=()=>set(pn.hidden);
+  pn.querySelector('.sch-x').onclick=()=>{set(false);bt.focus();};
+  pn.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){set(false);bt.focus();}});
+  document.addEventListener('click',e=>{if(!pn.hidden&&!e.target.closest('header.top'))set(false);});
+  window.addEventListener('hashchange',()=>set(false));
+})();
 $('#dnav').innerHTML=[TRIPS_ALL].concat(NAV.filter(n=>!/^trips-/.test(n.id)),UTIL_NAV).map(n=>`<details><summary>${n.name}</summary>${n.groups.flatMap(g=>g[1]).map(([id,nm])=>`<a href="#${id}">${esc(nm)}</a>`).join('')}</details>`).join('')+`<div style="display:grid;gap:8px;margin-top:16px"><a class="btn btn-p" href="#for">견적 요청</a><a class="btn btn-g" href="#sitemap">사이트맵</a></div>`;
 const dr=$('#drawer'); $('#burger').onclick=()=>{dr.hidden=false;$('#dclose').focus();}; $('#dclose').onclick=()=>dr.hidden=true; dr.onclick=e=>{if(e.target===dr||e.target.closest('a'))dr.hidden=true;}; addEventListener('hashchange',()=>{dr.hidden=true;}); addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden){dr.hidden=true;$('#burger').focus();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){dr.hidden=true; if(document.activeElement&&document.activeElement.closest('.mega'))document.activeElement.blur();}});
@@ -4335,10 +4467,10 @@ function aProd(){
    <div class="fld full"><label for="p-itin">일정 (한 줄에 하루: 1일차 | 제목 | 할 일1, 할 일2)</label><textarea id="p-itin" rows="4">${esc((ed.itin||[]).map(d=>[d[0],d[1],(d[2]||[]).join(', ')].join(' | ')).join('\n'))}</textarea></div>
    <div class="fld full"><label for="p-inc">포함 지원 (한 줄에 하나: 항목 | 설명)</label><textarea id="p-inc" rows="3">${esc((ed.inc||[]).map(x=>x.join(' | ')).join('\n'))}</textarea></div>
    ${ed.kind==='dep'||ed.dates?.length?`<div class="fld full"><label for="p-dates">출발일 (한 줄에 하나: 2026-12-12 | 12월 12일(토) | 요금 | 잔여 | 휠체어석)</label><textarea id="p-dates" rows="3">${esc((ed.dates||[]).map(x=>x.join(' | ')).join('\n'))}</textarea></div>`:'<div class="fld full"><label for="p-dates">출발일 (소규모 합류 상품만: 2026-12-12 | 12월 12일(토) | 요금 | 잔여 | 휠체어석)</label><textarea id="p-dates" rows="2"></textarea></div>'}
+   <p class="wl">상품 이야기 · 블로그처럼 사진과 글을 순서대로 (상세 화면 개요 아래에 나옵니다)</p><div id="p-blog" class="bl"></div>
+   <div class="bl-add">${Object.entries(BLOCKN).map(([k,v])=>`<button type="button" class="btn btn-o sm" data-badd="${k}">+ ${v}</button>`).join('')}</div>
    <fieldset class="pkg-f" id="p-pkg"${ed.kind==='package'?'':' hidden'}><legend>기획 패키지 전용</legend>
     <div class="wgrid"><div class="fld"><label for="p-max">모집 인원</label><input id="p-max" type="number" min="0" value="${+ed.paxMax||''}"></div><div class="fld"><label for="p-min">최소 출발 인원</label><input id="p-min" type="number" min="0" value="${+ed.paxMin||''}"></div><div class="fld"><label for="p-now">현재 신청 인원 · 모집될 때마다 고치세요</label><input id="p-now" type="number" min="0" value="${+ed.paxNow||0}"></div></div>
-    <p class="wl">상품 이야기 (블로그형 상세 화면)</p><div id="p-blog" class="bl"></div>
-    <div class="bl-add">${Object.entries(BLOCKN).map(([k,v])=>`<button type="button" class="btn btn-o sm" data-badd="${k}">+ ${v}</button>`).join('')}</div>
     <div class="fld full"><label for="p-cancel">취소·환불 규정 (한 줄에 하나: 통보 시점 | 환불·배상 기준) · 비우면 표준약관 기준으로 표시</label><textarea id="p-cancel" rows="5">${esc((ed.cancel||[]).map(r=>r.join(' | ')).join('\n'))}</textarea></div>
     <div class="bl-add"><button type="button" class="btn btn-o sm" data-cstd="abroad">국외여행 표준약관 기준 넣기</button><button type="button" class="btn btn-o sm" data-cstd="domestic">국내여행 표준약관 기준 넣기</button></div>
     <div class="fld full"><label for="p-cnote">추가 안내 (특별약관·최소 출발 미달 시 처리 등)</label><textarea id="p-cnote" rows="2">${esc(ed.cancelNote||'')}</textarea></div>
@@ -4417,7 +4549,7 @@ function bindAdmin(){
         std:[...pf.querySelectorAll('[name="p-std"]:checked')].map(x=>x.value),jt,img:ed.img,aud:ed.aud||[],theme:ed.theme||'',
         itin:lines('p-itin').map(r=>[r[0]||'',r[1]||'',(r[2]||'').split(',').map(x=>x.trim()).filter(Boolean)]),
         inc:lines('p-inc').map(r=>[r[0]||'',r[1]||'']),dates:lines('p-dates').map(r=>[r[0]||'',r[1]||r[0]||'',+r[2]||0,+r[3]||0,+r[4]||0]),updatedAt:new Date().toISOString()};
-      if(t.kind==='package'){const bi=t.blog.findIndex(b=>b.t==='img'&&!(b.alt||'').trim());if(bi>=0){err.textContent=`상품 이야기 ${bi+1}번 사진의 대체 텍스트를 적어 주세요.`;err.hidden=false;return;}if(t.paxMin>t.paxMax&&t.paxMax){err.textContent='최소 출발 인원이 모집 인원보다 많습니다.';err.hidden=false;return;}}
+      {const bi=t.blog.findIndex(b=>b.t==='img'&&!(b.alt||'').trim());if(bi>=0){err.textContent=`상품 이야기 ${bi+1}번 사진의 대체 텍스트를 적어 주세요.`;err.hidden=false;return;}}if(t.kind==='package'){if(t.paxMin>t.paxMax&&t.paxMax){err.textContent='최소 출발 인원이 모집 인원보다 많습니다.';err.hidden=false;return;}}
       if(t.kind==='dep'&&!t.price){err.textContent='소규모 합류 상품은 1인 요금을 넣어 주세요.';err.hidden=false;return;}
       TRIP_JT[id]=jt;await cmsWrite(CMS.db.doc('products/'+id),t).catch(()=>{});CMS.editProd=null;toast('상품을 저장했습니다');};}
   document.querySelectorAll('[data-pedit]').forEach(b=>b.onclick=()=>{const t=TRIP[b.dataset.pedit]||CMS.products.find(p=>p.id===b.dataset.pedit);CMS.editProd=JSON.parse(JSON.stringify({...t,status:t.status||'공개'}));rerender();window.scrollTo(0,0);});
@@ -4449,10 +4581,20 @@ function stripId(x){if(!x)return {};const {id,...r}=x;return r;}
 function contrast(v){const o=$('#d-contrast');if(!o)return;v=v||(CMS.settings&&CMS.settings.brand)||'#0F7B6C';const L=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};const r=(1.05)/(L(v)+0.05);o.textContent=`지금 색의 흰 글자 대비: ${r.toFixed(1)}:1 ${r>=4.5?'(통과)':'(기준 미달 · 더 진한 색을 권합니다)'}`;o.style.color=r>=4.5?'var(--brand)':'#B3261E';}
 
 /* ---- 시작: 기능 연결 ---- */
+/* v108 대표님 "관리자에서 사진 넣을 때 자동 리사이징 되는지": 올리기 전에 브라우저에서 긴 변 2000px·JPEG 82%로 줄이고, 휴대폰 사진의 위치(GPS) 등 메타데이터를 지움. 글꼴 파일·GIF는 그대로 */
+const SHRINK_MAX=2000,SHRINK_Q=.82;
+async function shrinkImage(f){
+  if(!f||!/^image\/(jpeg|png|webp)$/.test(f.type)||typeof createImageBitmap!=='function')return f;
+  try{const bm=await createImageBitmap(f,{imageOrientation:'from-image'});const r=Math.min(1,SHRINK_MAX/Math.max(bm.width,bm.height));
+    const w=Math.round(bm.width*r),h=Math.round(bm.height*r);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+    const png=f.type==='image/png';if(!png){x.fillStyle='#fff';x.fillRect(0,0,w,h);}x.drawImage(bm,0,0,w,h);bm.close&&bm.close();
+    const type=png?'image/webp':'image/jpeg';const b=await new Promise(res=>c.toBlob(res,type,SHRINK_Q));if(!b)return f;
+    const nm=f.name.replace(/\.[^.]+$/,'')+(png?'.webp':'.jpg');return new File([b],nm,{type});}catch(e){return f;}}
+function shrinkAssets(a){if(!a||!a.upload)return a;const up=a.upload.bind(a);const U=async(f,o)=>up(await shrinkImage(f),o);return new Proxy(a,{get:(t,k)=>k==='upload'?U:(typeof t[k]==='function'?t[k].bind(t):t[k])});}
 (async()=>{
   if(!window.claude||!claude.use){CMS.ready=true;return;}
   const [db,user,assets,dl]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets'),claude.use('downloads')]);
-  CMS.db=db;CMS.user=user;CMS.assets=assets;CMS.dl=dl;
+  CMS.db=db;CMS.user=user;CMS.assets=shrinkAssets(assets);CMS.dl=dl;
   CMS.canEdit=!!(user&&await user.canEdit());
   try{CMS.edit=CMS.canEdit&&sessionStorage.getItem('doori-edit')==='1';}catch(_){}
   fabSync();toolbar();
