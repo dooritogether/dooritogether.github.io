@@ -4657,6 +4657,53 @@ V.sitemap = ()=>{
 };
 
 /* ---------- 라우터 ---------- */
+/* v121 nomira home */
+(function(){
+const IC={cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',ppl:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2a4.5 4.5 0 0 1 5 4.5V20"/>',
+ org:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5"/>',when:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',wc:'<circle cx="10.5" cy="4.2" r="1.8"/><path d="M10 7.2v6.3h5l2.3 5.3 1.9-.7"/><path d="M10 10h4.2"/><path d="M7.5 10.5a5.5 5.5 0 1 0 7.8 6.4"/>'};
+const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const Q4=()=>D.TRIPS.filter(t=>t.kind==='quote');
+function popular(){const L=Q4();const gb=L.filter(t=>t.gb);const pick=[...gb.filter(t=>t.region==='jeju').slice(0,3),...gb.filter(t=>t.region==='abroad').slice(0,1)];const P=(pick.length===4?pick:L.slice(0,4));
+ return P.map((t,i)=>{const p=tripPrice(t);const px=typeof tripPax==='function'&&tripPax(t);
+  return `<article class="nm-card"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${i<2?'<span class="rb">추천</span>':''}</a>
+  <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):''}</p><h3><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h3><p class="ds">${esc(t.sum||'')}</p>
+  <p class="mt"><span>${sv('cal')}${esc(t.days||'일정 상담')}</span><span>${sv('ppl')}${esc(px&&px.txt?'권장 '+px.txt:'인원 상담')}</span></p>
+  <p class="pr">${p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:'<b style="font-size:18px">상담 후 안내</b>'}</p>
+  <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="#quote?|${esc(t.id)}">상담 및 견적 문의</a></div></article>`;}).join('');}
+function rail(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='package');
+ const grp=t=>(t.aud||[]).includes('workshop')?'ws':t.region==='abroad'?'ab':'jj';
+ return L.map(t=>`<a class="nm-tile" data-g="${grp(t)}" href="#trip-${esc(t.id)}"><img src="${IMG(t.img[0])}" alt="" loading="lazy"><div><span class="k">${esc(grp(t)==='ws'?'단체 워크숍':grp(t)==='ab'?'해외 연수·여행':'제주·국내')}</span><b>${esc(t.title)}</b><p>${esc(t.sum||'')}</p><div class="nm-tg">${(typeof piKeys==='function'?piKeys(t):[]).slice(0,3).map(k=>`<span>${esc((PICTO[k]||[k])[0])}</span>`).join('')}</div></div></a>`).join('');}
+V.home=function(){
+ const orgs=(D.AUD||[]).filter(a=>a.grp==='org').map(a=>a.name);
+ return `<section class="nm-hero" aria-label="무장애여행">${img('plaza-dusk-powerchair','',false)}
+  <h1><span>갈 수 있는 여행지를 찾는 곳이 아니라,</span><span>갈 수 있는 여행을 만드는 곳</span></h1>
+  <p class="nm-sub">직접 확인한 접근성 정보와 맞춤 설계로, 누구나 걱정 없이 떠나는 여행을 만듭니다.</p>
+  <form class="nm-bar" id="nm-bar" aria-label="맞춤 견적 빠르게 요청">
+   <label>${sv('org')}<span class="sr">기관 유형</span><select name="org"><option value="">기관 유형</option>${orgs.map(o=>`<option>${esc(o)}</option>`).join('')}<option>기타</option></select></label>
+   <label>${sv('when')}<span class="sr">희망 시기</span><select name="when"><option value="">희망 시기</option>${qMonths().map(m=>`<option>${m}</option>`).join('')}</select></label>
+   <label>${sv('ppl')}<span class="sr">총인원</span><input name="pax" type="number" min="1" inputmode="numeric" placeholder="총인원"></label>
+   <label>${sv('wc')}<span class="sr">휠체어 이용 인원</span><input name="wc" type="number" min="0" inputmode="numeric" placeholder="휠체어 몇 명"></label>
+   <button type="submit">맞춤 견적 받기</button></form>
+  <p class="nm-note"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p></section>
+ ${homeSpecial()}
+ <div class="wrap wide"><div class="sand">${audBar('link')}</div></div>
+ <section class="nm-sec" aria-labelledby="nm-pop"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-pop">많이 찾는 프로그램</h2><p>기관 담당자들이 가장 많이 견적을 요청한 무장애 여행 프로그램입니다.</p></div><div class="nm-grid">${popular()}</div></div></section>
+ <section class="nm-sec" aria-labelledby="nm-all"><div class="nm-hd"><h2 id="nm-all">어디로 떠날까요</h2><p>제주부터 해외 연수까지, 접근성을 먼저 확인한 프로그램만 모았습니다.</p></div>
+  <div class="nm-chips" role="group" aria-label="지역·유형 고르기"><button type="button" data-g="" aria-pressed="true">전체</button><button type="button" data-g="jj" aria-pressed="false">제주·국내</button><button type="button" data-g="ws" aria-pressed="false">단체 워크숍</button><button type="button" data-g="ab" aria-pressed="false">해외 연수·여행</button></div>
+  <div class="nm-rail">${rail()}</div></section>
+ <section class="nm-sec nm-dark" aria-labelledby="nm-faq"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-faq">자주 묻는 질문</h2><p>견적 전에 기관 담당자들이 가장 많이 물어보신 내용입니다.</p></div>
+  <div class="nm-faq">${HOME_FAQ.filter((_,i)=>[2,3,5,7,1].includes(i)).map((q,i)=>`<details${i===0?' open':''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
+  <p class="nm-more"><a class="nm-btn" href="#faq">질문 더 보기</a></p></div></section>
+${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'}
+ ${typeof homeCs==='function'?homeCs():''}
+ <section class="home-line hl-photo" aria-label="상담 및 견적 안내">${img('ojo-port-bridge','',true)}<div class="wrap wide"><div class="hl-tx"><p class="hl-k">갈 수 있는 여행에서, 가고 싶은 여행으로</p><p>인원과 장애유형, 필요한 지원만 알려 주시면 <b>일정표 초안과 견적서</b>를 드립니다. <a href="#docs">기관 담당자 준비 자료 →</a></p><p class="hl-tel">${telA('','전화 상담 ')} · 메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p></div><a class="btn btn-p" href="#quote?|">상담 및 견적 요청</a></div></section>`;};
+document.addEventListener('submit',e=>{if(e.target.id!=='nm-bar')return;e.preventDefault();const f=e.target;
+ Q.orgType=f.org.value||Q.orgType||'';Q.when=f.when.value||'';if(f.pax.value)Q.pax=f.pax.value;if(f.wc.value)Q.wheelchairs=f.wc.value;location.hash='#quote?|';});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-chips button');if(!b)return;
+ document.querySelectorAll('.nm-chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelectorAll('.nm-tile').forEach(t=>t.hidden=!!b.dataset.g&&t.dataset.g!==b.dataset.g);const r=document.querySelector('.nm-rail');r&&r.scrollTo({left:0});});
+})();
+
 function render(keep){
   let raw=decodeURIComponent(location.hash.slice(1))||'home';
   let [h,arg]=raw.split('?');
@@ -5742,7 +5789,7 @@ function tripRow(t){
   return `<article class="trow" data-id="${esc(t.id)}" data-std="${t.std.join(' ')}" data-days="${esc(t.days)}" data-kind="${t.kind}" data-aud="${esc((t.aud||[]).join(' '))}">
    <div class="tr-ph" data-i="0">${typeof favBtn==='function'?favBtn(t):''}${t.img.map((n,i)=>`<img src="${IMG(n)}" alt="${esc(ALT[n]||'')}" loading="lazy"${i?' hidden':''}>`).join('')}</div>
    <div class="tr-bd-wrap">${t.kind==='quote'?'':t.deps?`<p class="tr-dep"><b>${esc(depShort(t.deps[0].go))} 출발</b><span>${esc(t.days)} · ${esc(t.deps[0].from.replace(' 국제여객터미널',''))}</span><span class="dep-st ${depState(t,t.deps[0])[0]}">${depState(t,t.deps[0])[1]}</span></p>`:`<p class="tr-k">${esc(REG[t.region]||'')} · ${esc(t.days)}${d0?' · '+esc(d0[1]):''}</p>`}
-    <h3><a href="#trip-${t.id}">${esc(t.title)}</a></h3>${typeof ezCard==='function'?ezCard(t):''}${t.spx?`<p class="tr-x">${shIc('bus')}${esc(t.spx)}</p>`:''}${sub}${typeof accChips==='function'?accChips(t):''}${price}<div class="tr-btns"><a class="tr-more" href="#trip-${esc(t.id)}" aria-label="${esc(t.title)} 자세히 보기">자세히 보기</a>${t.kind==='quote'?`<a class="tr-q" href="#quote?${ctxAud(t)}|${t.id}" aria-label="${esc(t.title)} 견적 받기"><span class="tq-l">이 프로그램으로</span>견적 받기</a>`:`<a class="tr-q" href="#book?${t.id}" aria-label="${esc(t.title)} ${t.kind==='package'?'참가 신청':'상담 신청'}">${t.kind==='package'?(t.deps?'예약 신청':'참가 신청·상담'):'가족 여행 상담'}</a>`}</div></div></article>`;}
+    <h3><a href="#trip-${t.id}">${esc(t.title)}</a></h3>${typeof ezCard==='function'?ezCard(t):''}${t.spx?`<p class="tr-x">${shIc('bus')}${esc(t.spx)}</p>`:''}${sub}${typeof accChips==='function'?accChips(t):''}${price}<div class="tr-btns"><a class="tr-more" href="#trip-${esc(t.id)}" aria-label="${esc(t.title)} 상세 일정 보기">상세 일정 보기 <span aria-hidden="true">→</span></a>${t.kind==='quote'?`<a class="tr-q" href="#quote?${ctxAud(t)}|${t.id}" aria-label="${esc(t.title)} 상담 및 견적 문의">상담 및 견적 문의</a>`:`<a class="tr-q" href="#book?${t.id}" aria-label="${esc(t.title)} ${t.kind==='package'?'참가 신청':'상담 신청'}">${t.kind==='package'?(t.deps?'예약 신청':'참가 신청·상담'):'가족 여행 상담'}</a>`}</div></div></article>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tr-nav');if(!b)return;e.preventDefault();const ph=b.closest('.tr-ph'),ims=[...ph.querySelectorAll('img')];let i=(+ph.dataset.i+(b.classList.contains('next')?1:-1)+ims.length)%ims.length;ph.dataset.i=i;ims.forEach((im,k)=>im.hidden=k!==i);});
 
 /* v105 대표님 "패키지는 하나투어처럼, 정해진 날짜에 정해진 금액으로": 출발일 확정형 표기. 상태는 마감일로만 계산(예약 가능/예약 마감), 출발 확정·잔여석은 실제 값이 있을 때만 */
@@ -7007,6 +7054,14 @@ html body .td2-acc6>.tbd p{color:#4A5B6B!important}
 html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl)>*{grid-template-columns:44px 1fr;column-gap:16px}
 html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl)>*>:first-child,html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl)>*>:first-child>svg,html body .d2-know li>svg{width:44px!important;height:44px!important}
 html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl) b{font-size:17px!important;margin:2px 0 6px!important}}
+/* 카드 버튼(대표님 "상세 일정 보기 단추, 견적은 작은 글씨로 부담 없이 상담 및 견적 문의"): 주 = 상세 일정 보기(채운 남색 알약), 보조 = 상담 및 견적 문의(옅은 면·작은 글씨) */
+html body .tr-btns{flex-direction:row!important;gap:8px!important}
+html body .tr-btns a{min-height:44px!important;height:44px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;flex:1 1 0;white-space:nowrap;padding:0 12px!important}
+html body .tr-btns .tr-more{background:#12355B!important;border:1px solid #12355B!important;color:#fff!important;font-size:15px!important;font-weight:600!important}
+html body .tr-btns .tr-more:hover{background:#0B2540!important}
+html body .tr-btns .tr-q{background:#EEF2F7!important;border:1px solid #EEF2F7!important;color:#12355B!important;font-size:14px!important;font-weight:500!important}
+html body .tr-btns .tr-q:hover{background:#DCE4EE!important;border-color:#DCE4EE!important;color:#0B2540!important}
+@media (max-width:380px){html body .tr-btns{flex-direction:column!important}}
 </style>
 <style id="mint-A">
 html body .home-line.hl-photo{background:#9FD6D3!important;min-height:340px;align-items:center}
@@ -7021,6 +7076,140 @@ html body .sp-k{border-color:#9FD6D3!important}html body #main hr{border-top-col
 html body .home-line.hl-photo>img{position:relative!important;inset:auto;width:100%!important;height:180px!important;right:auto;top:auto;border-radius:16px}
 html body .home-line.hl-photo .wrap{width:100%!important;padding:20px 8px 12px!important}
 html body .home-line.hl-photo .hl-k{font-size:22px!important}}
+</style>
+<style id="nomira-look">
+/* 상단 메뉴: 반투명 유리 알약 */
+html body #gnb{background:rgba(13,42,63,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(13,42,63,.08);border-radius:999px;padding:4px!important;gap:2px!important}
+html body #gnb>li>a{border-radius:999px!important;padding:8px 18px!important;font-size:16px!important;border:0!important;box-shadow:none!important}
+html body #gnb>li>a::after{display:none!important}
+html body #gnb>li>a[aria-current="true"],html body #gnb>li>a:hover{background:#fff!important;color:#0D2A3F!important;box-shadow:0 1px 4px rgba(13,42,63,.12)!important}
+html body header .btn-p,html body .hd-cta{border-radius:999px!important}
+/* 배너 */
+.nm-hero{position:relative;margin:8px auto 0;width:min(1408px,calc(100% - 32px));height:640px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.nm-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.nm-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,42,63,.5) 0%,rgba(13,42,63,.38) 45%,rgba(255,255,255,0) 70%,#fff 100%)}
+.nm-hero>*:not(img){position:relative;z-index:2}
+.nm-hero h1{font-size:60px!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.025em;color:#fff!important;margin:0 0 16px!important;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+.nm-hero h1 span{display:block}
+.nm-hero .nm-sub{font-size:18px;color:#fff;margin:0 0 32px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.nm-bar{display:flex;align-items:center;gap:0;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 6px 6px 8px;max-width:860px;width:calc(100% - 32px)}
+.nm-bar label{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;padding:0 14px;height:48px;color:#fff;font-size:15px;border-right:1px solid rgba(255,255,255,.35)}
+.nm-bar label:last-of-type{border-right:0}
+.nm-bar svg{width:20px;height:20px;flex:none}
+.nm-bar select,.nm-bar input{all:unset;flex:1;min-width:0;color:#fff;font-size:15px;cursor:pointer;text-align:left}
+.nm-bar select option{color:#0D2A3F}
+.nm-bar input::placeholder{color:rgba(255,255,255,.85)}
+.nm-bar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nm-bar button{flex:none;height:48px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:#0D2A3F;font-weight:700;font-size:15px;cursor:pointer}
+.nm-bar button:hover{background:#EEF2F7}
+.nm-note{font-size:14px;color:#0D2A3F;margin:14px 0 0;text-shadow:none}
+/* 섹션 공통 */
+.nm-sec{padding:80px 0 0}
+.nm-hd{text-align:center;max-width:640px;margin:0 auto 40px}
+.nm-hd h2{font-size:40px!important;line-height:1.25!important;font-weight:700!important;color:#0D2A3F!important;margin:0 0 12px!important;letter-spacing:-.02em}
+.nm-hd p{font-size:16px;color:#4A5B6B;margin:0;line-height:1.5}
+/* 인기 프로그램 4열 */
+.nm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nm-card{display:flex;flex-direction:column;color:#0D2A3F;text-decoration:none}
+.nm-card .ph{aspect-ratio:4/4.4;border-radius:14px;overflow:hidden;background:#F3F5F8;margin-bottom:16px;position:relative}
+.nm-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.nm-card:hover .ph img{transform:scale(1.03)}
+.nm-card .ph .rb{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);font-size:12px;font-weight:600;color:#0D2A3F}
+.nm-card .rg{font-size:13px;color:#4A5B6B;margin:0 0 4px}
+.nm-card h3{font-size:19px!important;line-height:1.3!important;margin:0 0 8px!important;color:#0D2A3F!important;font-weight:700!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.nm-card .ds{font-size:14px;color:#4A5B6B;line-height:1.5;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nm-card .mt{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#243746;margin:0 0 14px}
+.nm-card .mt span{display:flex;align-items:center;gap:8px}
+.nm-card .mt svg{width:17px;height:17px;stroke-width:1.5}
+.nm-card .pr{font-size:14px;color:#4A5B6B;margin:auto 0 14px}
+.nm-card .pr b{font-size:22px;color:#0D2A3F;font-weight:700;margin-right:4px}
+.nm-btn{display:inline-flex;align-self:flex-start;align-items:center;height:44px;padding:0 22px;border-radius:999px;border:1px solid #0D2A3F;color:#0D2A3F;font-weight:600;font-size:15px;background:#fff}
+.nm-btn.fill{background:#0D2A3F;color:#fff}
+.nm-card h3 a{color:inherit;text-decoration:none}
+.nm-card .ph{display:block}
+.nm-bt{display:flex;gap:8px;margin-top:auto}
+.nm-bt .nm-btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding:0 12px}
+.nm-btn.fill:hover{background:#061A2E}
+.nm-btn.soft{border-color:transparent;background:#EEF2F7;color:#12355B;font-size:14px;font-weight:500}
+.nm-btn.soft:hover{background:#DCE4EE}
+.nm-card .pr{margin:0 0 14px}
+/* 칩 + 가로 넘김 */
+.nm-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-16px 0 32px}
+.nm-chips button{height:40px;padding:0 18px;border-radius:999px;border:1px solid #DCE2EA;background:#fff;color:#243746;font-size:15px;cursor:pointer}
+.nm-chips button[aria-pressed="true"]{background:#0D2A3F;border-color:#0D2A3F;color:#fff}
+.nm-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100% - 1296px)/2)) 8px;scrollbar-width:none}
+.nm-rail::-webkit-scrollbar{display:none}
+.nm-tile{flex:0 0 300px;height:400px;border-radius:16px;overflow:hidden;position:relative;scroll-snap-align:start;color:#fff;text-decoration:none}
+.nm-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nm-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,42,63,0) 25%,rgba(13,42,63,.55) 55%,rgba(13,42,63,.9) 100%)}
+.nm-tile>div{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.nm-tile .k{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);margin-bottom:10px}
+.nm-tile b{display:block;font-size:20px;line-height:1.3;margin-bottom:6px}
+.nm-tile p{font-size:14px;line-height:1.5;margin:0 0 12px;color:rgba(255,255,255,.9)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nm-tile .nm-tg{display:flex;gap:6px;flex-wrap:wrap}
+.nm-tile .nm-tg span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.5)}
+.nm-tile[hidden]{display:none}
+/* 자주 묻는 질문 */
+.nm-faq{max-width:760px;margin:0 auto}
+.nm-faq details{border:1px solid #E6EAF0;border-radius:14px;margin-bottom:10px;background:#fff}
+.nm-faq details[open]{background:#F7F9FB}
+.nm-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-size:17px;font-weight:600;color:#0D2A3F}
+.nm-faq summary::-webkit-details-marker{display:none}
+.nm-faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:#EEF2F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D2A3F' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/18px no-repeat}
+.nm-faq details[open] summary::after{background-color:#0D2A3F;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 14l5-5 5 5'/%3E%3C/svg%3E")}
+.nm-faq details p{margin:0;padding:0 22px 20px;font-size:15px;line-height:1.5;color:#243746}
+.nm-more{text-align:center;margin-top:24px}
+/* 메인에서 민트 배너는 사진 겹침 피해 다른 사진(아래 JS) */
+@media (max-width:1100px){.nm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+.nm-hero{height:560px;width:calc(100% - 16px);border-radius:14px;justify-content:flex-end;padding-bottom:28px}
+.nm-hero h1{font-size:28px!important;padding:0 12px}
+.nm-hero .nm-sub{font-size:15px;margin-bottom:20px;padding:0 16px}
+.nm-bar{flex-direction:column;border-radius:20px;padding:8px;gap:0;background:rgba(255,255,255,.22)}
+.nm-bar label{width:100%;border-right:0;border-bottom:1px solid rgba(255,255,255,.3);height:46px;flex:none}
+.nm-bar button{width:100%;margin-top:8px}
+.nm-note{color:#4A5B6B}
+.nm-sec{padding-top:56px}
+.nm-hd{margin-bottom:28px;padding:0 16px}.nm-hd h2{font-size:28px!important}
+.nm-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}.nm-grid .nm-card{flex:0 0 80%;scroll-snap-align:start}
+.nm-tile{flex-basis:260px;height:340px}
+.nm-chips{margin-top:-8px;padding:0 16px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+.nm-chips button{flex:none}
+}
+</style>
+<style id="numora-palette">
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap');
+/* numoratravel 색: 따뜻한 크림 바탕 + 진한 남색 띠 1~2곳(크림 글씨, 옅은 골드 보조 글씨) + 큰 제목만 세리프 */
+html body,html body #main,html body header.top{background-color:#F8F4EC!important}
+html body #gnb{background:rgba(37,49,74,.06)}
+html body .nm-hd h2,html body .nm-hero h1{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important;letter-spacing:-.01em}
+html body .nm-card .ph{background:#EFE8DA}
+html body .nm-btn{background:transparent}
+html body .nm-btn.fill{background:#25314A;border-color:#25314A;color:#F5EFE3}
+html body .nm-btn.soft{background:#EFE8DA;color:#25314A}
+html body .nm-chips button{background:transparent;border-color:#DDD3C2}
+html body .nm-chips button[aria-pressed="true"]{background:#25314A;border-color:#25314A;color:#F5EFE3}
+html body .nm-hero::before{background:linear-gradient(180deg,rgba(37,49,74,.52) 0%,rgba(37,49,74,.4) 45%,rgba(248,244,236,0) 70%,#F8F4EC 100%)}
+/* 남색 띠: 자주 묻는 질문 */
+html body .nm-sec.nm-dark{background:#25314A;margin-top:80px;padding:80px 0}
+html body .nm-dark .nm-hd h2{color:#F5EFE3!important}
+html body .nm-dark .nm-hd p{color:#D9B77A}
+html body .nm-dark .nm-faq details{background:transparent;border-color:rgba(245,239,227,.18)}
+html body .nm-dark .nm-faq details[open]{background:rgba(245,239,227,.06)}
+html body .nm-dark .nm-faq summary{color:#F5EFE3}
+html body .nm-dark .nm-faq details p{color:#E9E2D3!important}
+html body .nm-dark .nm-faq summary::after{background-color:rgba(245,239,227,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5EFE3' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E")}
+html body .nm-dark .nm-faq details[open] summary::after{background-color:#D9B77A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2325314A' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 14l5-5 5 5'/%3E%3C/svg%3E")}
+html body .nm-dark .nm-more .nm-btn{border-color:#D9B77A;color:#D9B77A}
+html body .nm-dark .nm-more .nm-btn:hover{background:#D9B77A;color:#25314A}
+/* 남색 띠 2: 하단 배너(민트 대신) */
+html body .home-line.hl-photo{background:#25314A!important}
+html body .home-line.hl-photo .hl-k{color:#F5EFE3!important;font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important}
+html body .home-line.hl-photo p,html body .home-line.hl-photo p a,html body .home-line.hl-photo .hl-tel a{color:#E9E2D3!important}
+html body .home-line.hl-photo p a[href="#docs"]{color:#D9B77A!important}
+html body .home-line.hl-photo .btn-p{background:#F5EFE3!important;border-color:#F5EFE3!important;color:#25314A!important}
+html body footer{background:#F1EBDF!important}
+@media (max-width:760px){html body .nm-sec.nm-dark{padding:56px 0;margin-top:56px}}
 </style>
 
 </body>
