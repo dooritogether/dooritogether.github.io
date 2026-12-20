@@ -3391,7 +3391,7 @@ V.home = (arg)=>{
       <div class="act"><a class="btn btn-p" href="#for">상담 및 견적 요청</a></div>
       <p class="hx-trust"><b>두리함께에서 14년</b>, 35,000여 명의 무장애여행을 만들어 온 팀이 종합여행업으로 새로 세운 회사입니다.</p></div>
     </section>`}
-    ${homeWhy()}
+    ${/* v115g 대표님 실사이트 캡처에 "삭제" → 메인 세 가지 약속 띠 뺌(함수 homeWhy는 남김) */''}
     ${homeSpecial()}
     <div class="sand">
       ${audBar('link')}
@@ -3401,7 +3401,7 @@ V.home = (arg)=>{
   ${homeTrips()}
   ${homeWorkshop()}
   ${homeAbroad()}
-  ${homeBrand()}
+  ${/* v115g 대표님 '다른 페이지로 옮기기로 했는데 왜 또 있어' → 소개 블록은 회사소개(#about)에만. 같은 문장·약속 3가지·인용문이 이미 회사소개에 있음 */''}
   ${homeTrust()}
   ${typeof homeCs==='function'?homeCs():''}
   <section class="home-line hl-photo" aria-label="상담 및 견적 안내">${img('plaza-dusk-powerchair','',true)}<div class="wrap wide"><div class="hl-tx"><p class="hl-k">갈 수 있는 여행에서, 가고 싶은 여행으로</p><p>인원과 장애유형, 필요한 지원만 알려 주시면 <b>일정표 초안과 견적서</b>를 드립니다. <a href="#docs">기관 담당자 준비 자료 →</a></p><p class="hl-tel">${telA('','전화 상담 ')} · 메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p></div><a class="btn btn-p" href="#for">상담 및 견적 요청</a></div></section>`;
@@ -4259,6 +4259,7 @@ V.about = ()=> head('MAKING TRAVEL ACCESSIBLE','갈 수 있는 여행을 만들�
  <p class="lead-ns">그래서 우리 무장애여행사는 정해진 상품에 여행자를 맞추지 않습니다. 여행자의 필요를 먼저 이해하고, 그에 맞는 여행 환경을 설계하는 데서 시작합니다.</p>
  <p>누구나 안심하고 떠날 수 있도록, 상담부터 귀가까지 여행의 전 과정을 접근 가능한 무장애여행으로 설계하고 운영합니다.</p></div>
  <ol class="abw-3">${ABOUT_WAY.map((x,i)=>`<li><small>${String(i+1).padStart(2,'0')}</small><b>${x[1]}</b><span>${x[2]}</span></li>`).join('')}</ol>
+ ${(DEMO_ON||ILLUST_OK)?`<figure class="abw-il"><img src="${IMG('illust-tourism-for-all')}" alt="임산부, 휠체어를 탄 아이, 지팡이를 짚은 어르신 두 분, 안내견과 함께 걷는 시각장애인이 세계 여러 명소 사이를 함께 여행하는 그림" loading="lazy"></figure>`:''}
  <blockquote class="abw-q">나에게 맞는 접근성 정보를 알고, 믿고, 걱정 없이 떠나는 여행.<br>모두의 여행이 가능해지는 순간, 우리 무장애여행사가 설계합니다.</blockquote></div></section>
  <section class="sec"><div class="wrap split"><div><p class="eyebrow">브랜드 스토리</p><h2>경험은 그대로, 방식은 처음부터</h2><p class="lead-ns">두리함께의 현장을 지켜 온 사람들이, 무장애여행의 다음 기준을 세웁니다.</p><p>무장애여행은 두리함께에서 14년간 무장애여행을 만들어 온 팀이 2026년에 새로 세운 무장애 전문 여행사입니다. 2012년부터 35,000여 명의 여행자와 현장에서 쌓은 경험은 그대로 가져오고, 여행을 만드는 방식은 처음부터 다시 설계했습니다.</p><div class="rel"><h3>두리함께와의 관계</h3><dl><div><dt>이어지는 것</dt><dd>여행을 설계하고 현장을 지키는 사람들, 그리고 14년간 다듬어 온 현장 기준</dd></div><div><dt>새로운 것</dt><dd>법인과 사업자, 관광사업 등록, 계약과 결제의 주체. 무장애여행은 두리함께와 별개의 회사입니다. 업종도 넓어졌습니다. 두리함께는 국내외여행업이었고, 무장애여행은 <b>종합여행업</b>으로 등록했습니다. 한국 사람의 국내·해외 여행에 더해, 한국을 찾는 해외 장애인 여행자의 여행까지 맡습니다.</dd></div></dl></div><h2 style="margin-top:28px">왜 무장애여행인가</h2><p>무장애관광은 친절의 문제가 아니라 권리의 문제입니다. 경사로와 장애인 화장실은 출발점일 뿐, 여행을 완성하는 것은 사람과 동선과 시간의 설계입니다. 무장애여행은 시설 중심 무장애관광에서 서비스 중심 무장애여행으로 기준을 옮기고 있습니다.</p>
  <ul class="ticks"><li>참가자가 돌봄 노동자가 되지 않는 여행</li><li>가장 많은 지원이 필요한 참여자가 설계의 기준</li><li>출발은 시설 접근성, 완성은 서비스 접근성</li></ul></div><div class="im">${img('care-touch')}</div></div></section>
@@ -6372,6 +6373,13 @@ footer .ft-logo{color:var(--brand)!important}
 .td2 .sld-b:has(.tc-meal) dl.sld-f>div:has(dd[data-k="식사"]){display:none}
 .td2 dl.sld-f{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
 @media (max-width:900px){.td2 .sldays::before{left:13px}.td2 details.sld,.td2 details.sld[open]{margin-left:36px!important;padding:16px!important}.td2 details.sld::before{left:-36px;width:28px;height:28px;background-size:15px}.td2 ul.td2-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* v115g 대표님 "전체메뉴 더 줄이고 로그인 옆으로": 데스크톱은 오른쪽 위 작은 메뉴 줄 맨 앞(글자 링크 크기), 로고 옆 버튼은 숨김. 휴대폰은 원래 ≡ 버튼 그대로 */
+.umenu .u-all{display:inline-flex;align-items:center;gap:5px;background:none;border:0;font:inherit;font-size:.875rem;font-weight:700;color:var(--brand);padding:6px 8px;min-height:32px;cursor:pointer;white-space:nowrap}
+.umenu .u-all svg{width:15px;height:15px}
+.umenu .u-all:hover,.umenu .u-all[aria-expanded="true"]{color:var(--brand-dark);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:901px){#gnb>li.allm-li{display:none!important}}
+.umenu a:hover,.umenu a:focus-visible,.umenu a[aria-current="true"]{color:var(--brand)!important}
+.abw-il{margin:40px auto 8px;max-width:880px}.abw-il img{width:100%;height:auto;display:block}
 /* 관리자 코스 사진 칸 */
 .sl-sx{border:0;padding:12px 0 0;margin:12px 0 0;border-top:1px solid #E3E7E5}
 .sl-sx legend{font-size:13px;color:#5A635F;padding:0}
@@ -6393,6 +6401,15 @@ footer .ft-logo{color:var(--brand)!important}
  b[0].onclick=function(){row.scrollBy({left:-row.clientWidth,behavior:'smooth'})};b[1].onclick=function(){row.scrollBy({left:row.clientWidth,behavior:'smooth'})};
  row.addEventListener('scroll',st,{passive:true});(hd.querySelector('p')||hd).appendChild(n);st();});}
  var m=document.getElementById('main');if(m)new MutationObserver(add).observe(m,{childList:true,subtree:true});add();})();
+/* v115g 전체메뉴를 오른쪽 위 작은 메뉴 줄로: 원래 버튼(#allbtn)을 대신 눌러 주는 작은 버튼. 펼침 상태 같이 표시, Esc로 닫으면 이 버튼으로 포커스 */
+(function(){function go(){var u=document.getElementById('umenu'),a=document.getElementById('allbtn');if(!u||!a||u.querySelector('.u-all'))return;
+ var b=document.createElement('button');b.type='button';b.className='u-all';b.setAttribute('aria-controls','allm');b.setAttribute('aria-expanded',a.getAttribute('aria-expanded')||'false');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체메뉴';
+ b.addEventListener('click',function(ev){ev.stopPropagation();a.click();var t=document.querySelector('header.top');if(t&&!document.getElementById('allm').hidden)t.scrollIntoView({block:'nearest'});});
+ new MutationObserver(function(){b.setAttribute('aria-expanded',a.getAttribute('aria-expanded'));}).observe(a,{attributes:true,attributeFilter:['aria-expanded']});
+ window.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&a.offsetWidth===0&&a.getAttribute('aria-expanded')==='true')setTimeout(function(){b.focus();},0);},true);
+ u.insertBefore(b,u.firstChild);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 /* v115c 메인 두 번째 섹션 기획 카드 3장. 첫 장은 메인 '특별 기획'(있을 때) 내용을 그대로 씀, 없으면 단체 워크숍 */
 (function(){function e(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var IC={star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',plane:'<path d="M10.5 13.5 3 11l1.5-1.5 8 1 4.2-4.2a1.9 1.9 0 0 1 2.7 2.7l-4.2 4.2 1 8L14.7 22l-2.5-7.5-3.7 3.7.3 2.3-1.3 1.3-1.6-3.4-3.4-1.6 1.3-1.3 2.3.3z"/>',group:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4.5 4.5 0 0 1 8 -2.8"/>'};
