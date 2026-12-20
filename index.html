@@ -6119,11 +6119,17 @@ header.top #gnb>li>a{color:var(--wt-ink)!important}
 /* v115b 대표님 "라인 맞추어줘": 같은 줄 카드의 제목·유형·요금·버튼 높이를 맞춤 */
 .trow{display:flex!important;flex-direction:column}
 .trow .tr-bd-wrap{flex:1 1 auto;display:flex!important;flex-direction:column}
-.trow h3{min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.trow .tr-pi{min-height:3.4em;align-content:flex-start}
-.trow .tr-price{margin-top:auto!important;min-height:3.3em;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;column-gap:6px}
+.trow h3{min-height:2.8em;line-height:1.4!important;margin:0 0 6px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* v115h 대표님 "줄간격이 너무 높아"(두 번째): 제목 칸만 2줄 자리 고정, 나머지는 6~10px 간격. 요금+버튼은 카드 바닥에 함께 붙임 */
+.trow .tr-pi{min-height:0!important;margin:0 0 8px!important;align-content:flex-start}
+.trow .tr-acc{display:none!important}
+.trow .tr-price{margin-top:0!important;min-height:0!important;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;column-gap:6px}
 .trow .tr-price small{flex-basis:100%;display:block;color:var(--wt-sub)}
-.trow .tr-btns{margin-top:12px!important}
+.trow .tr-btns{margin-top:auto!important;padding-top:10px}
+.trow .tr-btns a{min-height:40px!important;height:40px;padding-top:0!important;padding-bottom:0!important;position:relative}
+.trow .tr-btns a::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px}
+/* 메인 가로 넘김 줄: 화면 밖 카드(요금 두 줄)에 맞춰 늘어나 빈칸이 생기지 않게 카드마다 제 높이 */
+.ht-sec .trows{align-items:flex-start!important}
 
 /* 우리 이야기 한 문장 — 대표님(12-20): 일러스트는 메인이 아니라 다른 곳에서 보여 주기로 함 → 메인에서는 숨김 */
 .hb-il .hbi-ph{display:none!important}
