@@ -2274,6 +2274,46 @@ dialog.slc::backdrop{background:rgba(0,0,0,.6)}
 #a-fleet td input{width:100%;margin-bottom:6px}#a-fleet td input:not([type=checkbox]),#a-fleet select{padding:8px 10px;border:1px solid #C9D0CD;border-radius:8px;min-height:38px;font:inherit;font-size:14px;box-sizing:border-box;background:#fff}#a-fleet td{vertical-align:top}.fl-chk{display:flex!important;gap:6px;align-items:center;font-size:13px}.fl-chk input{width:16px!important;margin:0!important}
 .fl-ims{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;min-width:200px}.fl-im{display:flex;flex-direction:column;gap:4px;width:110px}.fl-im img{width:110px;height:72px;object-fit:cover;border-radius:6px}
 
+/* v118 상세 구성: 한눈에 보기·핵심 01~04·알아둘 점·출발일 칩 (색은 청록 하나, 고른 날짜 칩만 진회색) */
+.d2-sum{margin:12px 0 0;background:#F5F6F5;border-radius:12px;padding:12px 16px}
+.d2-sum-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px}
+.d2-sum-hd h2{font-size:15px!important;margin:0!important;font-weight:800}
+.d2-copy{display:inline-flex;gap:4px;align-items:center;font:inherit;font-size:13px;font-weight:700;color:#0A524E;background:#fff;border:1px solid #DCEAE6;border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}
+.d2-copy:hover{background:#EEF5F3}.d2-copy svg{width:16px;height:16px}
+.d2-sum dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:0!important}.d2-sum dl>div.w2{grid-column:span 2}
+.d2-sum dl>div{display:flex;gap:8px;align-items:baseline;min-width:0;padding:4px 0}
+.d2-sum dt{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#5A635F;font-weight:600;white-space:nowrap;flex:none;min-width:96px}
+.d2-sum dt svg{width:18px;height:18px;color:var(--brand,#0E6B65);flex:none;align-self:center}
+.d2-sum dd{margin:0;font-size:15px;font-weight:700;color:#1F2523;min-width:0}
+.d2-sum dd small{font-weight:500;color:#5A635F;font-size:13px}
+.d2-hl{margin:0 0 32px}
+.d2-hl-hd{display:flex;gap:8px;align-items:center;margin:0 0 12px}.d2-hl-hd h2{margin:0!important}
+.d2-hl ol{list-style:none;margin:0!important;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.d2-hl ol:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.d2-hl li{background:#fff;border:1px solid #ECEEED;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.d2-hl figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#F5F6F5}.d2-hl figure img{width:100%;height:100%;object-fit:cover;display:block}
+.d2-hl .tx{padding:12px 16px 16px}
+.d2-hl .no{display:block;font-size:13px;font-weight:800;color:var(--brand,#0E6B65)}
+.d2-hl h3{font-size:18px!important;margin:2px 0 4px!important}
+.d2-hl .tx p{font-size:15px;color:#3A4241;margin:0!important}
+.d2-hl .tx p.acc{display:flex;gap:6px;align-items:flex-start;font-size:14px;color:#0A524E;background:#EEF5F3;border-radius:8px;padding:6px 10px;margin:8px 0 0!important}
+.d2-hl .acc svg{width:16px;height:16px;flex:none;margin-top:2px}
+.d2-know{margin:0 0 16px}
+.d2-know ul{list-style:none;margin:0 0 8px!important;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.d2-know li{display:flex;gap:12px;background:#F5F6F5;border-radius:12px;padding:12px 16px}
+.d2-know li svg{width:24px;height:24px;color:var(--brand,#0E6B65);flex:none}
+.d2-know b{display:block;font-size:15px}.d2-know li p{margin:2px 0 0!important;font-size:14px;color:#3A4241}
+.dep-pick{flex-direction:row!important;flex-wrap:wrap}.dep-pick-h{flex-basis:100%}
+.dep-opt{position:relative;flex:0 1 auto;border:1px solid #D5DBD9!important;background:#fff!important;border-radius:10px!important;padding:6px 14px!important}
+.dep-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.dep-opt:has(input:checked){background:#2B2F2E!important;border-color:#2B2F2E!important;color:#fff}.dep-opt:has(input:checked) small,.dep-opt:has(input:checked) .dep-st{color:#E6E8E7!important;background:none!important}
+.dep-opt:has(input:focus-visible){outline:3px solid #0E6B65;outline-offset:2px}.dep-opt:has(input:disabled){opacity:.5}
+.dep-opt .dep-st{font-size:12px;font-style:normal}
+.td2-mv{display:inline-flex;gap:4px;align-items:center;font-size:13px;color:#5A635F;margin-left:6px;font-weight:500}.td2-mv svg{width:14px;height:14px}
+.tc .td2-mv{display:flex;margin:4px 0 0}
+.d2-f .d2-hlf{border-top:1px solid #ECEEED;padding-top:8px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.d2-f .d2-hlf>b,.d2-f .d2-hlf .full{grid-column:1/-1}
+@media (max-width:1100px){.d2-sum dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.d2-sum dl{grid-template-columns:1fr}.d2-sum dl>div.w2{grid-column:auto}.d2-hl ol{gap:8px}.d2-hl li{flex-direction:row}.d2-hl figure{flex:0 0 104px;aspect-ratio:auto;min-height:104px}.d2-hl .tx{padding:10px 12px}.d2-hl h3{font-size:16px!important}.d2-hl .tx p{font-size:14px}.d2-hl .tx p.acc{font-size:13px;padding:4px 8px;margin-top:6px!important}.d2-hl ol:has(>li:nth-child(3):last-child){grid-template-columns:1fr}.d2-hl ol,.d2-know ul{grid-template-columns:1fr}.d2-sum-hd{flex-wrap:wrap}}
+
 /* ===== 트레일 색 조합 비교 시안 ===== */
 :root:not([data-contrast="high"]){--surface:#FFFBF4;--surface-2:#F5F5F5;--sand:#F5F5F5;--sand-line:#DCE3DD;--line:#E8E1D3;--ink:#37352F;--muted:#4A5348}
 .sec.tint{background:#F5F5F5}
@@ -3163,6 +3203,7 @@ function dayEditorDraw(ed){const box=document.getElementById('sl-days');if(!box)
      <div class="sx-f"><div class="sx-row"><select data-sxt aria-label="코스 종류">${opt(k)}</select><input data-sxn value="${e(nm)}" placeholder="${k==='meal'?'예: 점심 보말미역국':'예: 섭지코지 해안 데크'}" aria-label="코스 이름"${/^place:/.test(s)?' readonly title="관광지 접근성 정보와 연결된 장소입니다"':''}>
       <span class="sx-mv"><button type="button" class="btn btn-o sm" data-sxup aria-label="위로">↑</button><button type="button" class="btn btn-o sm" data-sxdn aria-label="아래로">↓</button><button type="button" class="btn btn-o sm" data-sxdel aria-label="코스 빼기">×</button></span></div>
       <input data-sxnote value="${e(y.note||'')}" placeholder="짧은 설명 (선택) · 예: 입식 단체석, 경사 구간 우회" aria-label="짧은 설명">
+      <input data-sxmin type="number" min="0" max="600" inputmode="numeric" value="${y.min||''}" placeholder="앞 장소에서 이동(분)" aria-label="앞 장소에서 이동 시간(분)" style="max-width:150px">
       ${k==='move'||k==='bed'?'':`<div class="sx-ph"><label class="btn btn-o sm sx-up">사진 올리기<input type="file" data-sxfile accept="image/jpeg,image/png,image/webp"${K.assets()?'':' disabled'} hidden></label><select data-sxlib aria-label="보유 사진에서 고르기"><option value="">보유 사진에서 고르기</option>${libOpts()}</select>${y.src?`<button type="button" class="btn btn-o sm" data-sxrm>사진 빼기</button>`:''}</div>
       ${y.src?`<input data-sxalt value="${e(y.alt||'')}" placeholder="사진 대체 텍스트 (필수) · 예: 소불고기전골 한 상" aria-label="사진 대체 텍스트">`:''}`}
       ${acc?`<span class="sx-acc"><label><input type="checkbox" data-sxk="wc"${y.wc?' checked':''}> 휠체어 접근</label><label><input type="checkbox" data-sxk="wt"${y.wt?' checked':''}> 장애인 화장실</label></span>`:''}</div></li>`;};
@@ -3198,7 +3239,7 @@ function bindEditor(ed){
   box.addEventListener('input',ev=>{const t=ev.target;if(!t.closest('[data-di]'))return;const {d,x,j}=cur(t);
     if(t.matches('[data-dtitle]')){d[1]=t.value.replace(/\|/g,' ');itSync(ed);later();return;}
     if(t.matches('[data-sxn]')){d[2][j]=t.value.replace(/[,|]/g,' ·');itSync(ed);later();return;}
-    if(t.matches('[data-sxnote]')){x.sx[j].note=t.value;later();return;}
+    if(t.matches('[data-sxnote]')){x.sx[j].note=t.value;later();return;}if(t.matches('[data-sxmin]')){x.sx[j].min=Math.max(0,parseInt(t.value,10)||0);later();return;}
     if(t.matches('[data-sxalt]')){x.sx[j].alt=t.value;later();return;}
     if(t.dataset.dt)x[t.dataset.dt]=t.value;
     if(t.dataset.dk){const k=+t.closest('[data-dj]').dataset.dj;x.imgs[k][t.dataset.dk]=t.value;}later();});
@@ -3249,7 +3290,7 @@ function validate(ed,soft){
 function fields(ed){const n=itinFromForm(ed).length;
   /* v116 편집기에서 이름을 비운 코스는 일정 저장 때 빠지므로(#p-itin), 코스별 사진·표시도 같은 자리로 당겨 맞춤 */
   const keep=i=>{const d=(ed._itinLoaded&&ed.itin||[])[i];return d?(d[2]||[]).map((s,j)=>String(s).trim()?j:-1).filter(j=>j>=0):null;};
-  return {layout:lay(ed.layout),dayx:(ed.dayx||[]).slice(0,n).map((x,i)=>{const kp=keep(i);return kp?{...x,sx:kp.map(j=>(x.sx||[])[j]||{})}:x;}).map(x=>({imgs:dayImgs(x||{}).slice(0,3).map(m=>({src:m.src,alt:m.alt||'',cap:m.cap||'',ratio:m.ratio||'',fx:m.fx??50,fy:m.fy??50})),text:x.text||'',meal:x.meal||'',stay:x.stay||'',acc:x.acc||'',chips:(x.chips||[]).slice(),...(x.stayId?{stayId:x.stayId}:{}),sx:(x.sx||[]).map(y=>y?{k:y.k||'',note:y.note||'',src:y.src||'',alt:y.alt||'',ratio:y.ratio||'',fx:y.fx??50,fy:y.fy??50,wc:!!y.wc,wt:!!y.wt}:{})}))};}
+  return {layout:lay(ed.layout),dayx:(ed.dayx||[]).slice(0,n).map((x,i)=>{const kp=keep(i);return kp?{...x,sx:kp.map(j=>(x.sx||[])[j]||{})}:x;}).map(x=>({imgs:dayImgs(x||{}).slice(0,3).map(m=>({src:m.src,alt:m.alt||'',cap:m.cap||'',ratio:m.ratio||'',fx:m.fx??50,fy:m.fy??50})),text:x.text||'',meal:x.meal||'',stay:x.stay||'',acc:x.acc||'',chips:(x.chips||[]).slice(),...(x.stayId?{stayId:x.stayId}:{}),sx:(x.sx||[]).map(y=>y?{k:y.k||'',note:y.note||'',src:y.src||'',alt:y.alt||'',ratio:y.ratio||'',fx:y.fx??50,fy:y.fy??50,wc:!!y.wc,wt:!!y.wt,...(+y.min>0?{min:+y.min}:{})}:{})}))};}
 
 /* ---------- bftour.kr 반영: 관리자 내용 내보내기 → 배포 ----------
    bftour.kr은 GitHub Pages 정적 사이트라 관리자 저장(아티팩트 db·/_blob 사진)을 직접 읽지 못함.
@@ -5315,6 +5356,7 @@ function aProd(){
    <p class="wl">상품 이야기 · 사진과 글을 순서대로 쌓으면 '여행 이야기' 탭에 고른 배치로 나옵니다 (비워 두면 대표 사진만)</p><div id="p-blog" class="bl"></div>
    <div class="bl-add">${Object.entries(BLOCKN).map(([k,v])=>`<button type="button" class="btn btn-o sm" data-badd="${k}">+ ${v}</button>`).join('')}</div>
    ${typeof BFStory!=='undefined'?BFStory.picker(ed,'rest'):''}
+   ${typeof d2EditorHtml==='function'?d2EditorHtml(ed):''}
    ${typeof ezEditorHtml==='function'?ezEditorHtml(ed):''}
    <fieldset class="pkg-f" id="p-pkg"${ed.kind==='package'?'':' hidden'}><legend>기획 패키지 전용</legend>
     <div class="wgrid"><div class="fld"><label for="p-max">모집 인원</label><input id="p-max" type="number" min="0" value="${+ed.paxMax||''}"></div><div class="fld"><label for="p-min">최소 출발 인원</label><input id="p-min" type="number" min="0" value="${+ed.paxMin||''}"></div><div class="fld"><label for="p-now">현재 신청 인원 · 모집될 때마다 고치세요</label><input id="p-now" type="number" min="0" value="${+ed.paxNow||0}"></div></div>
@@ -5401,7 +5443,7 @@ function bindAdmin(){
         itin:lines('p-itin').map(r=>[r[0]||'',r[1]||'',(r[2]||'').split(',').map(x=>x.trim()).filter(Boolean)]),
         inc:lines('p-inc').map(r=>[r[0]||'',r[1]||'']),dates:lines('p-dates').map(r=>[r[0]||'',r[1]||r[0]||'',+r[2]||0,+r[3]||0,+r[4]||0]),updatedAt:new Date().toISOString()};
       ['exc','info','shore','deps','fares','start','end','noFaq','spx','all','pax','cancelNote'].forEach(k=>{if(ed[k]!==undefined&&t[k]===undefined)t[k]=ed[k];});
-      if(typeof accFields==='function')Object.assign(t,accFields(ed));{const c=document.getElementById('p-car');if(c){if(c.value)t.carId=c.value;else delete t.carId;}}if(typeof ezFields==='function'){const z=ezFields();if(z.easy)t.easy=z.easy;else delete t.easy;}t.imgAlt=(t.img||[]).map((s,i)=>((ed.imgAlt||[])[i]||'').trim());
+      if(typeof accFields==='function')Object.assign(t,accFields(ed));{const c=document.getElementById('p-car');if(c){if(c.value)t.carId=c.value;else delete t.carId;}}if(typeof ezFields==='function'){const z=ezFields();if(z.easy)t.easy=z.easy;else delete t.easy;}if(typeof d2Fields==='function'){const z=d2Fields();if(z)for(const k of ['hls','know','walk','roomAcc']){if(z[k])t[k]=z[k];else delete t[k];}}t.imgAlt=(t.img||[]).map((s,i)=>((ed.imgAlt||[])[i]||'').trim());
       {const k=(t.img||[]).findIndex((s,i)=>!ALT[s]&&!t.imgAlt[i]);if(k>=0){err.textContent=`대표 사진 ${k+1}번의 설명(대체 텍스트)을 적어 주세요. 화면낭독기가 읽어 주는 문장입니다.`;err.hidden=false;try{err.scrollIntoView({block:'center'});toast(err.textContent);}catch(_){}return;}}
       if(typeof BFStory!=='undefined'){Object.assign(t,BFStory.fields(ed));const m=BFStory.validate(ed);if(m){err.textContent=m;err.hidden=false;try{err.scrollIntoView({block:'center'});toast(err.textContent);}catch(_){}return;}}
       {const bi=t.blog.findIndex(b=>b.t==='img'&&!(b.alt||'').trim());if(bi>=0){err.textContent=`상품 이야기 ${bi+1}번 사진의 대체 텍스트를 적어 주세요.`;err.hidden=false;try{err.scrollIntoView({block:'center'});toast(err.textContent);}catch(_){}return;}}if(t.kind==='package'){if(t.paxMin>t.paxMax&&t.paxMax){err.textContent='최소 출발 인원이 모집 인원보다 많습니다.';err.hidden=false;try{err.scrollIntoView({block:'center'});toast(err.textContent);}catch(_){}return;}}
@@ -5827,13 +5869,13 @@ function tripDetail(t,stops,aside){
     (d[2]||[]).forEach((s,j)=>{const m=String(s).match(/^place:(\S+)\s*(.*)$/),p=m&&PLACE[m[1]];const yk=(sx[j]||{}).k;/* v116 관리자에서 고른 종류 우선 */
       const k=yk==='move'?(/공항|항공|출국|귀국/.test(s)?'plane':'lift'):yk?yk:p?'pin':stopIc(s);
       const name=p?`<a href="#place-${m[1]}">${esc(p.name)}</a>${m[2]?' '+esc(m[2]):''}`:esc(String(s).replace(/^place:\S+\s*/,''));
-      const nt=(sx[j]||{}).note?` <small class="td2-nt">${esc(sx[j].note)}</small>`:'';
-      if(!SK[k]){if(cards.length)flush();pills.push(`<li><span class="td2-dot">${tic(k)}</span><span class="td2-tx">${name}${nt}</span></li>`);return;}
+      const mv=+((sx[j]||{}).min)>0?`<span class="td2-mv">${psvg('lift')}이동 ${+sx[j].min}분</span>`:'';const nt=(sx[j]||{}).note?` <small class="td2-nt">${esc(sx[j].note)}</small>`:'';
+      if(!SK[k]){if(cards.length)flush();pills.push(`<li><span class="td2-dot">${tic(k)}</span><span class="td2-tx">${name}${nt}${mv}</span></li>`);return;}
       if(pills.length)flush();
       const x=sx[j]||{};const ph=x.src?`<img src="${esc(IMG(x.src))}" alt="${esc(x.alt||'')}" loading="lazy" style="object-position:${x.fx??50}% ${x.fy??50}%">`:`<span class="tc-empty" aria-hidden="true">${tic(k)}</span>`;
       const wcOk=x.wc||(p&&p.grade&&p.grade.wheel&&p.grade.wheel[0]==='g');
       const marks=WC&&k!=='meal'&&(wcOk||x.wt)?`<span class="tc-acc" aria-label="접근성">${wcOk?`<span>${psvg('wheel')}휠체어 접근</span>`:''}${x.wt?`<span>${psvg("toilet")}장애인 화장실</span>`:''}</span>`:'';
-      cards.push(`<li class="tc tc-${k}"><figure>${ph}</figure><span class="tc-k">${SK[k]}</span><span class="tc-n">${name}</span>${(sx[j]||{}).note?`<span class="tc-d">${esc(sx[j].note)}</span>`:''}${marks}</li>`);});
+      cards.push(`<li class="tc tc-${k}"><figure>${ph}</figure><span class="tc-k">${SK[k]}</span><span class="tc-n">${name}</span>${(sx[j]||{}).note?`<span class="tc-d">${esc(sx[j].note)}</span>`:''}${mv}${marks}</li>`);});
     flush();return out.join('');};
   const placeIds=[...new Set(it.flatMap(d=>d[2]).map(x=>(String(x).match(/^place:(\S+)/)||[])[1]).filter(Boolean))].filter(id=>PLACE[id]);
   const G4=[['wheel','휠체어'],['sense','시각·청각'],['dev','발달'],['elder','보행약자']];
@@ -5846,14 +5888,14 @@ function tripDetail(t,stops,aside){
    <div class="dt td-body td2-body"><div style="min-width:0">
     <div class="td2-hd"><p class="td2-tags"><span class="k">${esc(KIND_LB[t.kind]||'')}</span><span>${esc(REG[t.region]||'')}</span>${t.theme?`<span>${esc(t.theme)}</span>`:''}<button type="button" class="td2-share" data-share="${esc(t.id)}">${psvg('book')}링크 복사</button></p>
      <h1>${esc(t.title)}</h1><p class="td2-sum">${esc(t.sum)}</p>
-     <ul class="td2-facts">${facts.map(f=>`<li>${tic(f[0])}<span><small>${f[1]}</small><b>${esc(f[2])}</b>${f[3]?`<i>${esc(f[3])}${f[4]?' <em class="pdemo">예시</em>':''}</i>`:''}</span></li>`).join('')}</ul>
+     ${typeof d2Sum==='function'?d2Sum(t,{A,q,tic:k=>typeof d2Ic==='function'&&['walk','won','doc'].includes(k)?d2Ic(k):tic(k),pax:q?tripCap(t).main:(t.deps&&t.deps[0]?t.deps[0].seats:''),wc:q?tripCap(t).wc:'',help:facts[3][2],price:prTxt}):''}
      <section class="td2-fit" aria-label="대상">${/* v116 '대상 기관' 줄은 기관 탭·목록에서 이미 거르므로 상세에선 뺌 */''}<span class="lb">${tripFit(t)?'이 프로그램이 맞는 분':'장애유형'}</span>${fitHtml(t)}</section>
      ${t.kind==='package'&&typeof pkgBar==='function'?pkgBar(t):''}</div>
-    ${t.deps?depTable(t):(t.dates||[]).length?`<div class="td-deps"><b>출발일</b>${t.dates.map(d=>`<span>${psvg('cal')}${esc(d[1])}</span>`).join('')}</div>`:''}
+    ${t.deps?''/* v118 출발일·요금 표는 오른쪽 상자의 출발일 칩·요금 탭과 겹쳐 뺌 */:(t.dates||[]).length?`<div class="td-deps"><b>출발일</b>${t.dates.map(d=>`<span>${psvg('cal')}${esc(d[1])}</span>`).join('')}</div>`:''}
     ${/* v116 쉬운 말 버전: 상단 '쉬운 말'을 켜면 이 칸이 보이고 자세한 탭·본문은 숨김 */typeof ezDetail==='function'?ezDetail(t,tic,ims):''}
     <nav class="td-tabs" aria-label="프로그램 정보 목차"><div>${tabs.map((x,i)=>`<a href="#trip-${t.id}" data-jump="${x[0]}"${i?'':' aria-current="true"'}>${psvg({'d-ov':'book','d-shore':'pin','d-itin':'cal','d-inc':'wheel','d-fare':'shield','d-book':'chat'}[x[0]]||'pin')}${x[1]}</a>`).join('')}</div></nav>
-    <section class="td-s td2-s" id="d-ov"><h2>여행 이야기</h2>
-     ${scenes&&scenes.length?`<div class="td2-scenes n${Math.min(scenes.length,3)}">${scenes.map(m=>`<figure><img src="${IMG(m)}" alt="${esc(ALT[m]||'')}" loading="lazy"><figcaption>${esc(ALT[m]||'')}</figcaption></figure>`).join('')}</div>`:''}
+    <section class="td-s td2-s" id="d-ov">${typeof d2Hl==='function'?d2Hl(t):''}<h2>여행 이야기</h2>
+     ${scenes&&scenes.length&&!(typeof d2HlData==='function'&&d2HlData(t).list.length)?`<div class="td2-scenes n${Math.min(scenes.length,3)}">${scenes.map(m=>`<figure><img src="${IMG(m)}" alt="${esc(ALT[m]||'')}" loading="lazy"><figcaption>${esc(ALT[m]||'')}</figcaption></figure>`).join('')}</div>`:''}
      ${onlyBlog&&typeof BFStory!=='undefined'?BFStory.html(t.blog,t.layout):''}
      </section>
     ${t.shore?shoreHtml(t):''}
@@ -5868,7 +5910,7 @@ function tripDetail(t,stops,aside){
     ${t.fares?`<section class="td-s td2-s" id="d-fare"><h2>요금 안내 <small style="font-size:15px;font-weight:600;color:var(--muted)">1인 · 2인 1실 기준</small></h2><div class="tbl"><table class="t"><thead><tr><th scope="col">객실</th><th scope="col">정상 요금</th><th scope="col">조기예약 요금</th><th scope="col">1인 합계(조기예약)</th><th scope="col">1인 합계(정상)</th></tr></thead><tbody>${t.fares.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${won(f[1])}</td><td>${won(f[2])}</td><td><b>${won(f[3])}</b></td><td>${won(f[4])}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:8px">${esc(t.fareNote||'')}</p></section>`:''}
     <section class="td-s td2-s" id="d-book"><h2>예약 안내</h2>
      ${q?`<p class="td2-lede">기관 내부 결재에 필요한 서류를 함께 드립니다.</p><div class="td2-docs">${[['doc','견적서','인원·단계별'],['cal','일정표','사진 일정표 포함'],['shield','안전계획서','기관 제출용'],['doc','결과보고서 샘플','사업 정산용']].map(d=>`<a href="#docs">${tic(d[0])}<b>${d[1]}</b><span>${d[2]} · 요청 시 발송</span></a>`).join('')}</div>`:''}
-     <div class="td2-acd"><details open><summary>준비·유의사항</summary><ul class="ticks"><li>참가자 건강정보는 받지 않습니다. 장애유형과 필요한 지원 수준만 알려 주세요.</li><li>현장 상황(공사·날씨)에 따라 같은 접근성 수준의 대체 장소로 바뀔 수 있습니다.</li><li>전동휠체어는 종류와 배터리 규격을 미리 알려 주세요.</li>${q?'<li>일정과 방문지는 기관의 인원·장애유형·서비스 단계에 맞춰 조정합니다.</li><li>기관 여행은 견적서·계약서·안전계획서·결과보고서를 제공합니다.</li>':''}</ul></details>
+     ${typeof d2Know==='function'?d2Know(t,q):''}<div class="td2-acd">
       <details><summary>취소 규정</summary><div class="tbl"><table class="t"><thead><tr><th scope="col">취소 통보 시점</th><th scope="col">환불·배상 기준</th></tr></thead><tbody>${cancel.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:8px">${esc(t.cancelNote||'공정거래위원회 '+(t.region==='abroad'?'국외':'국내')+'여행 표준약관 기준입니다. 특별약관이 있는 상품은 신청 때 따로 안내하고 동의를 받습니다.')}</p></details>
       ${t.noFaq?'':`<details><summary>자주 묻는 질문</summary>${faqGrid(FAQ_TRIP)}</details>`}</div></section>
    </div>${aside}</div>
@@ -5979,6 +6021,69 @@ function ezFields(){const v=id=>{const x=document.getElementById(id);return x?x.
 /* 쉬운 말 버전 안의 '자세한 안내로 보기' = 상단 '쉬운 말' 끄기 */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ezoff]');if(!b)return;const t=document.getElementById('t-easy');if(t&&t.getAttribute('aria-pressed')==='true')t.click();});
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#t-easy')))return;setTimeout(()=>{const z=document.querySelector('.td2 .ez');if(z&&document.documentElement.getAttribute('data-easy')==='on')z.scrollIntoView({block:'start'});},0);});
+/* v118 상품 상세 구성 개편 (2026-12-20 대표님 "ㅇㅇ" — 비아신세계 기획전 구성 참고, 색·분위기는 가져오지 않음)
+   1) 한눈에 보기 요약표: 기간·권장 인원·객실 접근성·차량·이동 강도·동행 지원·1인 참고 가격 + '결재 서류용으로 복사'
+   2) 번호 하이라이트 01~04: 큰 사진 + 짧은 제목 + 두세 문장 + 접근성 한 줄 (관리자 t.hls)
+   3) 일차별 일정의 코스마다 이동 시간(sx[j].min) — trip_ui course 에서 사용
+   4) 알아둘 점: 준비물·복약과 건강·보조 인력·보험 (관리자 t.know, 비면 기본 문장)
+   5) 날짜 확정 상품: 오른쪽 상자의 출발일을 칩으로(고른 칩 진회색, template.html v118 CSS), 본문 출발일 표는 중복이라 뺌
+   색은 청록 하나. 검정·골드·VIP 배지·자동재생 영상·영문 대문자 라벨 쓰지 않음. */
+const D2_WALK={low:'낮음',mid:'보통',high:'높음'};
+function d2Sum(t,o){const A=o.A||{},inc=t.inc||[];
+  const first=s=>String(s||'').split(/(?<=[.。])\s/)[0].replace(/\.$/,'');
+  const car=(inc.find(x=>/차량|버스|리프트/.test(x[0]))||[])[0];
+  const w=t.walk||{};const wl=D2_WALK[w.lv]?D2_WALK[w.lv]+(w.note?` · ${w.note}`:''):'';
+  const rows=[['cal','기간',t.days],['org',o.q?'권장 인원':'모집',o.pax],['bed','객실 접근성',t.roomAcc||first(A.room)],['lift','차량',car],['walk','이동 강도',wl],['helper','동행 지원',o.help],['won',o.q?'1인 참고 가격':'1인 요금',o.price]].filter(r=>r[2]&&String(r[2]).trim());
+  return `<section class="d2-sum" aria-labelledby="d2-sum-h"><div class="d2-sum-hd"><h2 id="d2-sum-h">한눈에 보기</h2>${o.q?`<button type="button" class="d2-copy" data-d2copy="${esc(t.id)}">${d2Ic('doc')}결재 서류용으로 복사</button>`:''}</div>
+   <dl>${rows.map(r=>`<div${String(r[2]).length>18?' class="w2"':''}><dt>${o.tic(r[0])}${r[1]}</dt><dd>${esc(r[2])}${r[0]==='org'&&o.wc?` <small>${esc(o.wc)}</small>`:''}</dd></div>`).join('')}</dl></section>`;}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-d2copy]');if(!b)return;const t=TRIP[b.dataset.d2copy];const box=b.closest('.d2-sum');if(!t||!box)return;
+  const txt=[t.title,...[...box.querySelectorAll('dl>div')].map(d=>d.querySelector('dt').innerText.trim()+'\t'+d.querySelector('dd').innerText.trim()),location.href].join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('요약표를 복사했습니다. 결재 문서에 붙여 넣으세요.');}catch(_){toast('복사가 막혀 있습니다. 표를 직접 선택해 복사해 주세요.');}});
+
+/* 하이라이트: 저장된 t.hls 우선. 없으면 시안(DEMO_ON)에서만 일정으로 만든 '확인 전' 초안을 보여 줌(실사이트에는 안 나옴) */
+function d2HlData(t){const ok=(t.hls||[]).filter(h=>h&&(h.t||'').trim());if(ok.length)return {list:ok.slice(0,4),draft:false};
+  if(!DEMO_ON)return {list:[],draft:false};
+  const it=t.itin||[],ims=t.img||[];const dx=t.dayx||[];
+  const list=it.slice(0,4).map((d,i)=>{const chips=(dx[i]||{}).chips||[];const sx=((dx[i]||{}).sx||[]).find(x=>x&&x.src);
+    return {t:String(d[1]||'').trim(),d:String((dx[i]||{}).text||'').split(/(?<=다\.)\s/)[0]||'',acc:chips[0]||'',src:sx?sx.src:ims[i+1]||ims[0]||'',alt:sx?sx.alt:''};}).filter(h=>h.t);
+  return {list,draft:true};}
+function d2Hl(t){const {list,draft}=d2HlData(t);if(!list.length)return '';
+  return `<section class="d2-hl" aria-labelledby="d2-hl-h"><div class="d2-hl-hd"><h2 id="d2-hl-h">이 여행의 핵심</h2>${draft?'<span class="pdemo">자동 초안 · 확인 전</span>':''}</div>
+   <ol>${list.map((h,i)=>`<li>${h.src?`<figure><img src="${esc(IMG(h.src))}" alt="${esc(h.alt||ALT[h.src]||'')}" loading="lazy"></figure>`:''}<div class="tx"><span class="no" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><h3>${esc(h.t)}</h3>${h.d?`<p>${esc(h.d)}</p>`:''}${h.acc?`<p class="acc">${psvg('wheel')}<span>${esc(h.acc)}</span></p>`:''}</div></li>`).join('')}</ol></section>`;}
+
+/* 알아둘 점 */
+function d2KnowDefault(t,q){const ab=t.region==='abroad';return {
+  prep:'보조기기(휠체어·보행기)와 충전기를 챙겨 주세요. 전동휠체어는 종류와 배터리 규격을 미리 알려 주세요.'+(ab?' 해외는 항공사 배터리 규정을 출발 전에 함께 확인합니다.':''),
+  med:'참가자 건강정보는 받지 않습니다. 복용 중인 약은 일정보다 넉넉히 챙기고, 복약 시간 안내가 필요하면 지원 수준만 알려 주세요.',
+  staff:q?'기관 활동지원사·전담 인력과 무장애여행코디의 역할을 출발 전에 나눠 정합니다.':'무장애여행코디가 동행합니다. 개별 활동지원이 필요하면 신청할 때 알려 주세요.',
+  ins:ab?'해외여행자보험은 견적에서 포함 여부를 정합니다. 보조기기 파손 보장 범위도 함께 확인해 드립니다.':'여행자 보험은 기관 단체의 경우 견적에서 포함 여부를 협의합니다.'};}
+function d2Know(t,q){const k={...d2KnowDefault(t,q),...Object.fromEntries(Object.entries(t.know||{}).filter(([,v])=>String(v||'').trim()))};
+  const C=[['prep','bag','준비물'],['med','pill','복약과 건강'],['staff','helper','보조 인력'],['ins','shield','보험']];
+  return `<div class="d2-know"><h3 class="td2-h3">알아둘 점</h3><ul>${C.map(c=>`<li>${d2Ic(c[1])}<div><b>${c[2]}</b><p>${esc(k[c[0]])}</p></div></li>`).join('')}</ul>
+   <p class="sub">현장 상황(공사·날씨)에 따라 같은 접근성 수준의 대체 장소로 바뀔 수 있습니다.${q?' 일정과 방문지는 기관의 인원·장애유형·서비스 단계에 맞춰 조정합니다.':''}</p></div>`;}
+const D2_IC={doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',bag:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="m9.5 8.5 5 6"/>',walk:'<circle cx="13" cy="4.5" r="1.6"/><path d="m10 21 2-6 3 3v3M9 12l2-4 3 1 2 3M12 15l-1-5"/>',won:'<path d="M4 7l3 10 3-8 2 0 2 8 3-10M3 11h18M3 13.5h18"/>'};
+function d2Ic(k){return D2_IC[k]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D2_IC[k]}</svg>`:psvg(k);}
+
+/* 관리자: 상품 등록에 칸 추가 */
+function d2EditorHtml(ed){const hl=ed.hls||[];const k=ed.know||{};const w=ed.walk||{};const ims=ed.img||[];
+  const opt=(v)=>`<option value="">사진 없음</option>${ims.map((s,i)=>`<option value="${esc(s)}"${s===v?' selected':''}>상품 사진 ${i+1}</option>`).join('')}`;
+  return `<fieldset class="d2-f" id="p-d2"><legend>상세 위쪽 정리 (한눈에 보기 · 핵심 · 알아둘 점)</legend>
+   <p class="wnote">비워 두면 그 칸은 상세에 나오지 않거나 기본 문장이 나옵니다. 숫자·가격은 지금 칸(정원·요금)을 그대로 씁니다.</p>
+   <div class="fld"><label for="p-room">객실 접근성 (한 줄)</label><input id="p-room" value="${esc(ed.roomAcc||'')}" placeholder="예: 장애인 객실 6실 + 일반 객실 혼합"></div>
+   <div class="fld"><label for="p-walk">이동 강도</label><select id="p-walk"><option value="">정하지 않음</option>${Object.entries(D2_WALK).map(([v,l])=>`<option value="${v}"${w.lv===v?' selected':''}>${l}</option>`).join('')}</select></div>
+   <div class="fld full"><label for="p-walkn">이동 강도 설명 (짧게)</label><input id="p-walkn" value="${esc(w.note||'')}" placeholder="예: 하루 이동 거리 1km 이내, 경사로 2곳"></div>
+   ${[0,1,2,3].map(i=>{const h=hl[i]||{};return `<div class="d2-hlf"><b>핵심 ${String(i+1).padStart(2,'0')}</b>
+     <div class="fld full"><label for="p-hlt${i}">제목 (15자 안팎)</label><input id="p-hlt${i}" value="${esc(h.t||'')}"></div>
+     <div class="fld full"><label for="p-hld${i}">설명 (두세 문장)</label><textarea id="p-hld${i}" rows="2">${esc(h.d||'')}</textarea></div>
+     <div class="fld"><label for="p-hla${i}">접근성 한 줄</label><input id="p-hla${i}" value="${esc(h.acc||'')}" placeholder="예: 데크길 전 구간 경사 5% 이내"></div>
+     <div class="fld"><label for="p-hls${i}">사진</label><select id="p-hls${i}">${opt(h.src)}</select></div></div>`;}).join('')}
+   ${[['prep','준비물'],['med','복약과 건강'],['staff','보조 인력'],['ins','보험']].map(([key,l])=>`<div class="fld full"><label for="p-kn-${key}">알아둘 점 · ${l}</label><textarea id="p-kn-${key}" rows="2" placeholder="비우면 기본 문장">${esc(k[key]||'')}</textarea></div>`).join('')}
+  </fieldset>`;}
+function d2Fields(){if(!document.getElementById('p-d2'))return null;const v=id=>((document.getElementById(id)||{}).value||'').trim();
+  const hl=[0,1,2,3].map(i=>({t:v('p-hlt'+i),d:v('p-hld'+i),acc:v('p-hla'+i),src:v('p-hls'+i)})).filter(h=>h.t);
+  const know={};for(const k of ['prep','med','staff','ins'])if(v('p-kn-'+k))know[k]=v('p-kn-'+k);
+  const walk=v('p-walk')?{lv:v('p-walk'),note:v('p-walkn')}:null;
+  return {hls:hl.length?hl:null,know:Object.keys(know).length?know:null,walk,roomAcc:v('p-room')||null};}
 /* ===== v116 숙소·차량 목록 — 2026-12-20 대표님 "여행 일정만 넣고 숙소와 차량은 선택하는 걸로" =====
    관리자 > 숙소·차량에 한 번 등록 → 상품 일정 편집기에서 일차별 숙소, 상품 전체 차량을 고르기만. 사진을 바꾸면 모든 상품에 반영.
    공개: 숙소 = 유형·지역·장애인 객실 수·객실 접근성(롤인 샤워·문 폭·침대 높이)·사진 2~3장, 이름은 확정일 때만(아니면 '또는 동급')
