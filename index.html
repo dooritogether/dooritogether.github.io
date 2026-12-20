@@ -6747,6 +6747,115 @@ function run(){var r=document.querySelector('.td2');if(!r||r.dataset.wt)return;r
  r.querySelectorAll('.td2-acc6>div').forEach(function(c){var t=c.querySelector('span:last-child');if(t&&t.lastElementChild)t.lastElementChild.classList.add('wt-c3');c.addEventListener('click',function(){c.classList.toggle('wt-open');});});}
 var m=document.getElementById('main');if(m)new MutationObserver(run).observe(m,{childList:true,subtree:true});run();})();
 </script>
+<style id="tight-look">
+/* ── 줄간격 3단계 ── */
+html body{line-height:1.5}
+html body :is(#main,footer,.adm-main) :is(p,li,dd,dt,td,th,summary,label,blockquote,figcaption,div,span,a,b,strong,em,small,ul,ol,i){line-height:1.5!important}
+html body :is(#main,footer) :is(h1,h2,h3,h4){line-height:1.3!important}
+html body :is(#main,footer) :is(h1,h2,h3,h4) *{line-height:inherit!important}
+html body :is(#main,footer,.adm-main) :is(small,.lb,.eyebrow,.kicker,.td2-tags>span,.td2-fitl li,.td2-fitl li *,.chip,.tag,.pill,.badge,.tc-k,.tc-acc,.tr-pi,.tr-pi *,.tq-l,.pv,.btn,.tr-more,.tr-q,.meta){line-height:1.25!important}
+html body #main :is(p,ul,ol,dl){margin-block-end:8px}
+html body #main :is(h2){margin-block:0 8px}
+html body #main :is(h3){margin-block:0 4px}
+
+/* ── 섹션 위아래 여백: 데스크톱 32 / 휴대폰 24 ── */
+html body .sec{padding-block:24px!important}
+html body .sec>.wrap,html body .sec>.wrap.wide{padding-block:0!important}
+html body #main>section,html body #main>div>section{scroll-margin-top:120px}
+
+html body footer .wrap{padding-block:24px!important;gap:16px!important}
+@media (max-width:760px){html body .sec{padding-block:20px!important}}
+
+/* ── 상세 머리: 태그·제목·요약 ── */
+html body .td2-tags{margin:0 0 8px!important;gap:4px!important}
+html body .td2-tags>span{padding:4px 8px!important;font-size:13px!important}
+html body .td2-hd h1{margin:0 0 8px!important}
+html body .td2-sum{margin:0 0 12px!important;font-size:16px!important;line-height:1.5!important}
+
+/* 요약 상자: 한 줄(아이콘·이름·값 가로로) */
+html body .td2-facts{display:flex!important;flex-wrap:wrap;gap:4px 24px;padding:12px 16px!important;border-radius:12px!important}
+html body .td2-facts>li{display:flex!important;align-items:center!important;gap:8px!important;padding:0!important;flex:0 1 auto;min-width:0}
+html body .td2-facts>li>span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+html body .td2-facts svg{width:20px!important;height:20px!important}
+html body .td2-facts small{display:inline!important;font-size:13px!important;line-height:1.25}
+html body .td2-facts b{display:inline!important;margin:0!important;font-size:15px!important;line-height:1.3!important}
+html body .td2-facts i{display:inline!important;margin:0!important;font-size:13px!important}
+
+/* 맞는 분: 이름 옆에 배지, 한 줄 */
+html body .td2 section.td2-fit{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0!important;padding:12px 16px!important;border-radius:12px!important}
+html body .td2 section.td2-fit .lb{display:inline!important;margin:0!important;font-size:13px!important;white-space:nowrap}
+html body .td2 section.td2-fit .td2-fitl{gap:4px!important;flex:1 1 auto;min-width:0;width:auto!important}
+html body .td2-fitl li{padding:3px 3px 3px 6px!important;gap:4px!important;font-size:13px!important;min-height:28px}
+html body .td2 .td2-fitl li span{font-size:14px!important}
+html body .td2-fitl li svg{width:16px!important;height:16px!important}
+html body .td2 .td2-fitl li b{font-size:13px!important;padding:2px 5px!important;margin:0!important}
+html body .td2-ask{flex-basis:100%;margin:0!important;font-size:13px!important}
+
+/* 탭: 높이 44 */
+html body .td-tabs{margin-top:16px!important;padding:0!important}
+html body .td-tabs a{padding:10px 12px!important;min-height:44px;font-size:15px!important}
+html body .td-tabs a svg{width:18px!important;height:18px!important}
+
+/* 상세 본문 */
+html body .td-body,html body .td2-body{margin-top:16px!important}
+html body .td2 .td-s,html body .td2 .td2-s,html body .td2 section[id^="d-"]{padding:32px 0 0!important}
+html body .td2 .blog p{margin:0 0 8px!important;font-size:16px!important}
+html body .td2 .tip{padding:12px 16px!important}
+
+/* 일차별 일정 */
+html body .sldays{gap:12px!important}
+html body details.sld{padding:12px 16px!important;margin-bottom:12px!important}
+html body details.sld>summary{padding:0!important;min-height:32px}
+html body .sld-b{padding-top:8px!important}
+html body .sld-b>*+*{margin-top:8px!important}
+html body .td2-cards{gap:8px!important;margin:8px 0!important}
+html body .td2-cards figure{aspect-ratio:16/10!important;margin:0 0 4px!important}
+html body .td2-cards .tc-n{font-size:14px;line-height:1.35}
+html body .td2-cards .tc-k{margin:0!important}
+html body dl.sld-f{gap:8px 16px!important;margin:8px 0 0!important}
+html body dl.sld-f>div{padding:0!important}
+
+/* 접근성·포함·예약 상자 */
+html body .td2 :is(.acc6,.acc-g,.inc-g,.td2-inc,.docs4)>*{padding:12px 16px!important}
+html body .td2 :is(.acc6,.acc-g,.inc-g,.td2-inc,.docs4){gap:8px!important}
+html body .td2 details:not(.sld)>summary{padding-block:12px!important}
+
+/* 오른쪽 견적 상자 */
+html body .td-side,html body .td2-side,html body aside.bk{padding:16px!important}
+html body :is(.td-side,.td2-side,aside.bk)>*+*{margin-top:8px!important}
+
+html body .aside.ta{padding:20px!important}
+html body .aside.ta .btn{min-height:44px!important;padding-block:8px!important}
+html body .aside.ta :is(.ta-tier,.ta-inc){margin-block:8px!important}
+html body .aside.ta p{margin-block:0 8px!important}
+
+/* ── 목록·카드 ── */
+html body .home-line{margin-top:32px!important}
+html body .trows{gap:24px 16px!important}
+html body .trow h3{margin:0 0 4px!important}
+html body .callout{padding:12px 16px!important;margin-top:16px!important}
+html body .ht-hd{margin-bottom:16px!important}
+html body #aud-bar{margin-top:16px!important}
+html body .wt-feat{margin-top:24px!important}
+html body .hcs-card{padding:24px!important}
+
+/* ── 회사소개·안내·고객센터·마이페이지 ── */
+html body .idn-g{gap:32px!important}
+html body .split,html body .wrap.split{gap:32px!important}
+html body .abw-3{margin-top:24px!important}
+html body .ychain{margin-top:24px!important}
+html body .faq details>summary,html body .qa details>summary{padding-block:12px!important}
+html body .faq details>div,html body .qa details>div{padding-block:0 12px!important}
+html body .jsec{padding:32px 0!important}
+html body .jch{padding:32px 0!important}
+html body .roll-sec,html body .cms-gallery{padding-block:32px!important}
+html body .empty,html body .cg-empty{padding:24px!important}
+
+/* ── 관리자 ── */
+html body .adm-main :is(fieldset,.adm-card,.sl-day){padding:12px 16px!important}
+html body .adm-main :is(label,p){line-height:1.4}
+html body .adm-main :is(fieldset,.adm-card,.sl-day)+*{margin-top:12px}
+</style>
 
 </body>
 </html>
