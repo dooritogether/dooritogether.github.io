@@ -4675,7 +4675,7 @@ function rail(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='package');
  return L.map(t=>`<a class="nm-tile" data-g="${grp(t)}" href="#trip-${esc(t.id)}"><img src="${IMG(t.img[0])}" alt="" loading="lazy"><div><span class="k">${esc(grp(t)==='ws'?'단체 워크숍':grp(t)==='ab'?'해외 연수·여행':'제주·국내')}</span><b>${esc(t.title)}</b><p>${esc(t.sum||'')}</p><div class="nm-tg">${(typeof piKeys==='function'?piKeys(t):[]).slice(0,3).map(k=>`<span>${esc((PICTO[k]||[k])[0])}</span>`).join('')}</div></div></a>`).join('');}
 V.home=function(){
  const orgs=(D.AUD||[]).filter(a=>a.grp==='org').map(a=>a.name);
- return `<section class="nm-hero" aria-label="무장애여행">${img('plaza-dusk-powerchair','',false)}
+ return `<section class="nm-hero" aria-label="무장애여행"><div class="nm-sl" aria-hidden="true">${img('plaza-dusk-powerchair','',false)}${img('ojo-port-bridge','',true)}${img('hallim-canola-path','',true)}${img('sanyang-forest-path','',true)}${img('stonepark-sky-lake','',true)}</div><button type="button" class="nm-pause" aria-pressed="false" aria-label="배경 사진 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
   <h1><span>갈 수 있는 여행지를 찾는 곳이 아니라,</span><span>갈 수 있는 여행을 만드는 곳</span></h1>
   <p class="nm-sub">직접 확인한 접근성 정보와 맞춤 설계로, 누구나 걱정 없이 떠나는 여행을 만듭니다.</p>
   <form class="nm-bar" id="nm-bar" aria-label="맞춤 견적 빠르게 요청">
@@ -4697,6 +4697,7 @@ V.home=function(){
 ${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'}
  ${typeof homeCs==='function'?homeCs():''}
  <section class="home-line hl-photo" aria-label="상담 및 견적 안내">${img('ojo-port-bridge','',true)}<div class="wrap wide"><div class="hl-tx"><p class="hl-k">갈 수 있는 여행에서, 가고 싶은 여행으로</p><p>인원과 장애유형, 필요한 지원만 알려 주시면 <b>일정표 초안과 견적서</b>를 드립니다. <a href="#docs">기관 담당자 준비 자료 →</a></p><p class="hl-tel">${telA('','전화 상담 ')} · 메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p></div><a class="btn btn-p" href="#quote?|">상담 및 견적 요청</a></div></section>`;};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-pause');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'배경 사진 넘김 다시 재생':'배경 사진 넘김 멈추기');b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';b.closest('.nm-hero').classList.toggle('paused',on);});
 document.addEventListener('submit',e=>{if(e.target.id!=='nm-bar')return;e.preventDefault();const f=e.target;
  Q.orgType=f.org.value||Q.orgType||'';Q.when=f.when.value||'';if(f.pax.value)Q.pax=f.pax.value;if(f.wc.value)Q.wheelchairs=f.wc.value;location.hash='#quote?|';});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-chips button');if(!b)return;
@@ -7102,7 +7103,7 @@ html body header .btn-p,html body .hd-cta{border-radius:999px!important}
 .nm-bar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .nm-bar button{flex:none;height:48px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:#0D2A3F;font-weight:700;font-size:15px;cursor:pointer}
 .nm-bar button:hover{background:#EEF2F7}
-.nm-note{font-size:14px;color:#0D2A3F;margin:14px 0 0;text-shadow:none}
+.nm-note{font-size:14px;color:#fff;margin:14px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.55);font-weight:600}
 /* 섹션 공통 */
 .nm-sec{padding:80px 0 0}
 .nm-hd{text-align:center;max-width:640px;margin:0 auto 40px}
@@ -7168,7 +7169,7 @@ html body header .btn-p,html body .hd-cta{border-radius:999px!important}
 .nm-bar{flex-direction:column;border-radius:20px;padding:8px;gap:0;background:rgba(255,255,255,.22)}
 .nm-bar label{width:100%;border-right:0;border-bottom:1px solid rgba(255,255,255,.3);height:46px;flex:none}
 .nm-bar button{width:100%;margin-top:8px}
-.nm-note{color:#4A5B6B}
+.nm-note{color:#fff}
 .nm-sec{padding-top:56px}
 .nm-hd{margin-bottom:28px;padding:0 16px}.nm-hd h2{font-size:28px!important}
 .nm-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}.nm-grid .nm-card{flex:0 0 80%;scroll-snap-align:start}
@@ -7176,6 +7177,20 @@ html body header .btn-p,html body .hd-cta{border-radius:999px!important}
 .nm-chips{margin-top:-8px;padding:0 16px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
 .nm-chips button{flex:none}
 }
+</style>
+<style id="nomira-slides">
+.nm-hero .nm-sl{position:absolute;inset:0;z-index:0}
+.nm-sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:nmKB 30s linear infinite;will-change:opacity,transform}
+.nm-sl img:nth-child(1){animation-delay:-1.5s}.nm-sl img:nth-child(2){animation-delay:4.5s}.nm-sl img:nth-child(3){animation-delay:10.5s}.nm-sl img:nth-child(4){animation-delay:16.5s}.nm-sl img:nth-child(5){animation-delay:22.5s}
+@keyframes nmKB{0%{opacity:0;transform:scale(1) translate3d(0,0,0)}5%{opacity:1}20%{opacity:1}25%{opacity:0;transform:scale(1.09) translate3d(-1.5%,-1%,0)}100%{opacity:0;transform:scale(1.09) translate3d(-1.5%,-1%,0)}}
+.nm-hero.paused .nm-sl img{animation-play-state:paused}
+.nm-hero::before{z-index:1}
+.nm-hero .nm-pause{position:absolute;right:20px;top:20px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(13,42,63,.45);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.nm-pause svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nm-pause[aria-pressed="true"] svg{fill:#fff}
+.nm-pause:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.nm-sl img{animation:none!important}.nm-sl img:first-child{opacity:1}.nm-hero .nm-pause{display:none}}
+@media (max-width:760px){.nm-pause{top:16px;bottom:auto;right:16px}}
 </style>
 <style id="numora-palette">
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap');
