@@ -40,7 +40,7 @@ window.__bfSend=function(b){
   --r:10px; --r-lg:16px; --shadow:0 6px 24px rgba(16,28,40,.08);
   --fs:16px;
 }
-:root[data-contrast="high"]{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#FFFFFF;--ink:#000;--muted:#1a1a1a;--line:#000;--brand:#00502F;--brand-dark:#003B22;--brand-soft:#FFFFFF}
+:root[data-contrast="high"]{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#FFFFFF;--ink:#000;--muted:#1a1a1a;--line:#000;--brand:#0B2540;--brand-dark:#061A2E;--brand-soft:#FFFFFF}
 html{font-size:var(--fs)}
 :root[data-size="lg"]{--fs:19px}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -283,7 +283,7 @@ table.t th{background:var(--surface);font-weight:700;white-space:nowrap}
 .tbl{overflow-x:auto}
 .lv{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.84rem}
 .lv i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.lv.g i{background:#1F9D55}.lv.y i{background:#E0A100}.lv.r i{background:#C8372D}
+.lv.g i{background:#12355B}.lv.y i{background:#E0A100}.lv.r i{background:#C8372D}
 .callout{background:var(--brand-soft);border-radius:var(--r);padding:16px 18px;font-size:.92rem}
 .callout b{color:var(--brand-dark)}
 
@@ -579,7 +579,7 @@ nav.gnb>ul>li>a{font-weight:600;font-size:.98rem;padding:26px 12px}
 .seal svg{width:16px;height:16px}
 .lvd{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;color:var(--muted)}
 .lvd i{width:8px;height:8px;border-radius:50%}
-.lvd.g i{background:#1F9D55}.lvd.y i{background:#E0A100}.lvd.r i{background:#C8372D}
+.lvd.g i{background:#12355B}.lvd.y i{background:#E0A100}.lvd.r i{background:#C8372D}
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;margin-top:4px}
 .pgrid span{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
 .pgrid .pi{width:26px;height:26px}.pgrid .pi svg{width:16px;height:16px}
@@ -4942,7 +4942,7 @@ function applySettings(){
   ((s.fonts)||[]).forEach(x=>loadFont(x.name));loadFont(f);
   document.body.style.fontFamily=f==='Pretendard'?'':ffCss(f);
   const px=+s.basePx||(s.scale?Math.round(16*s.scale/100):16); root.style.fontSize=px===16?'':px+'px';
-  if(/^#[0-9a-fA-F]{6}$/.test(s.brand||'')) root.style.setProperty('--brand',s.brand); else root.style.removeProperty('--brand');
+  if(/^#[0-9a-fA-F]{6}$/.test(s.brand||'')&&!((h=>{const r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);return g>r&&g>=b-8;})(s.brand))) root.style.setProperty('--brand',s.brand); else root.style.removeProperty('--brand');
   if(typeof fillTel==='function') fillTel();
 }
 async function uploadFont(file){
@@ -7007,6 +7007,20 @@ html body .td2-acc6>.tbd p{color:#4A5B6B!important}
 html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl)>*{grid-template-columns:44px 1fr;column-gap:16px}
 html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl)>*>:first-child,html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl)>*>:first-child>svg,html body .d2-know li>svg{width:44px!important;height:44px!important}
 html body :is(.td2-acc6,.d2-know ul,.tcopy,.enable .tl) b{font-size:17px!important;margin:2px 0 6px!important}}
+</style>
+<style id="mint-A">
+html body .home-line.hl-photo{background:#9FD6D3!important;min-height:340px;align-items:center}
+html body .home-line.hl-photo::after{display:none}
+html body .home-line.hl-photo>img{left:auto!important;right:24px;top:24px;bottom:24px;height:calc(100% - 48px)!important;width:44%!important;border-radius:20px;inset:24px 24px 24px auto}
+html body .home-line.hl-photo .wrap{padding:40px 48px!important;width:56%!important;margin:0!important;display:block}
+html body .home-line.hl-photo .hl-k{color:#0D2A3F!important;font-size:28px!important}
+html body .home-line.hl-photo p,html body .home-line.hl-photo p a,html body .home-line.hl-photo .hl-tel a{color:#0D2A3F!important}
+html body .home-line.hl-photo .btn-p{background:#12355B!important;border-color:#12355B!important;color:#fff!important;margin-top:16px}
+html body .sp-k{border-color:#9FD6D3!important}html body #main hr{border-top-color:#9FD6D3}
+@media(max-width:760px){html body .home-line.hl-photo{display:block;padding:16px!important}
+html body .home-line.hl-photo>img{position:relative!important;inset:auto;width:100%!important;height:180px!important;right:auto;top:auto;border-radius:16px}
+html body .home-line.hl-photo .wrap{width:100%!important;padding:20px 8px 12px!important}
+html body .home-line.hl-photo .hl-k{font-size:22px!important}}
 </style>
 
 </body>
