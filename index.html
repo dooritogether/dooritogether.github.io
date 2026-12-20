@@ -4669,29 +4669,78 @@ function popular(){const L=Q4();const gb=L.filter(t=>t.gb);const pick=[...gb.fil
   <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):''}</p><h3><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h3><p class="ds">${esc(t.sum||'')}</p>
     <p class="pr">${p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:'<b style="font-size:18px">상담 후 안내</b>'}</p>
   <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="#quote?|${esc(t.id)}">상담 및 견적 문의</a></div></article>`;}).join('');}
+function pickCards(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='package');const g=t=>(t.aud||[]).includes('workshop')?'ws':t.region==='abroad'?'ab':'jj';
+ const sp=new Set((typeof evList==='function'?evList(new Date()):[]).slice(0,2).map(t=>t.id));const L2=L.filter(t=>!sp.has(t.id));const S=[...L2.filter(t=>t.gb&&t.kind==='quote'),...L2.filter(t=>!(t.gb&&t.kind==='quote'))];
+ return S.map((t,i)=>{const p=tripPrice(t);
+  return `<article class="nm-card" data-nmg="${g(t)}" data-aud="${esc((t.aud||[]).join(' '))}"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${t.kind==='package'?'<span class="rb">출발일 확정</span>':''}</a>
+  <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):(t.deps&&t.deps[0]?' · '+esc(t.deps[0].days):'')}</p><h3><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h3><p class="ds">${esc(t.sum||'')}</p>
+  <p class="pr">${t.kind==='package'&&t.deps&&t.deps[0]?`<b>${won(t.deps[0].price)}~</b>/ 1인`:p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:'<b style="font-size:18px">상담 후 안내</b>'}</p>
+  <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="${t.kind==='package'?'#book?'+esc(t.id):'#quote?|'+esc(t.id)}">${t.kind==='package'?'예약 상담 신청':'상담 및 견적 문의'}</a></div></article>`;}).join('');}
+window.nmPick=function(all){const g=(document.querySelector('.nm-pick .nm-chips [aria-pressed=true]')||{}).dataset;const gv=g?g.nmg:'';const a=document.querySelector('.nm-audf .ad-i[aria-pressed=true]');const av=a?a.dataset.aud:'';
+ const C=[...document.querySelectorAll('.nm-all .nm-card')];let n=0;const mob=matchMedia('(max-width:760px)').matches;const show=all||mob;
+ C.forEach(c=>{const ok=(!gv||c.dataset.nmg===gv)&&(!av||c.dataset.aud.split(' ').includes(av));if(ok)n++;c.hidden=!ok||(!show&&n>8);});
+ const cnt=document.getElementById('nm-cnt');if(cnt)cnt.textContent=(gv||av)?`맞는 프로그램 ${n}개`:'';
+ const mb=document.getElementById('nm-morebtn');if(mb)mb.parentElement.hidden=show||n<=8;const no=document.getElementById('nm-none');if(no)no.hidden=n>0;};
 function rail(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='package');
  const grp=t=>(t.aud||[]).includes('workshop')?'ws':t.region==='abroad'?'ab':'jj';
  return L.map(t=>`<a class="nm-tile" data-g="${grp(t)}" href="#trip-${esc(t.id)}"><img src="${IMG(t.img[0])}" alt="" loading="lazy"><div><span class="k">${esc(grp(t)==='ws'?'단체 워크숍':grp(t)==='ab'?'해외 연수·여행':'제주·국내')}</span><b>${esc(t.title)}</b><p>${esc(t.sum||'')}</p><div class="nm-tg">${(typeof piKeys==='function'?piKeys(t):[]).slice(0,3).map(k=>`<span>${esc((PICTO[k]||[k])[0])}</span>`).join('')}</div></div></a>`).join('');}
+function nmTabs(){const tt=document.querySelector('.td-tabs');if(!tt||tt.dataset.tabs)return !!tt;
+ const KEY={'d-itin':'itin','d-ov':'story','d-shore':'shore','d-inc':'acc','d-fare':'fare','d-book':'book'};
+ const LB={'d-itin':'일정','d-inc':'접근성·포함'};
+ let L=[...tt.querySelectorAll('a[data-jump]')].map(a=>({id:a.dataset.jump,ic:(a.querySelector('svg')||{}).outerHTML||'',lb:LB[a.dataset.jump]||a.textContent.trim()})).filter(x=>document.getElementById(x.id));
+ if(!L.length)return false;const i0=L.findIndex(x=>x.id==='d-itin');if(i0>0)L.unshift(L.splice(i0,1)[0]);
+ tt.dataset.tabs='1';tt.removeAttribute('aria-label');
+ tt.innerHTML=`<div role="tablist" aria-label="프로그램 정보">${L.map(x=>`<button type="button" role="tab" id="tab-${x.id}" aria-controls="${x.id}" data-k="${KEY[x.id]||x.id}">${x.ic}${x.lb}</button>`).join('')}</div>`;
+ const tabs=[...tt.querySelectorAll('[role=tab]')];
+ L.forEach(x=>{const s=document.getElementById(x.id);s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby','tab-'+x.id);s.tabIndex=0;});
+ const sel=(k,focus,scroll)=>{const b=tabs.find(t=>t.dataset.k===k)||tabs[0];tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+  if(focus)b.focus();{const tl=b.parentElement;if(b.offsetLeft<tl.scrollLeft||b.offsetLeft+b.offsetWidth>tl.scrollLeft+tl.clientWidth)tl.scrollLeft=b.offsetLeft-16;}
+  const raw=location.hash.split('?')[0];try{history.replaceState(null,'',raw+(b===tabs[0]?'':'?'+b.dataset.k));}catch(_){}
+  if(scroll){const top=tt.getBoundingClientRect().top+scrollY-(parseInt(tt.style.top)||0);if(scrollY>top)scrollTo({top,behavior:'auto'});}};
+ tt.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)sel(b.dataset.k,false,true);});
+ tt.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;if(j===null)return;e.preventDefault();sel(tabs[j].dataset.k,true,false);});
+ const hd=document.querySelector('header.top');if(hd)tt.style.top=Math.ceil(hd.getBoundingClientRect().height)+'px';
+ sel(decodeURIComponent(location.hash).split('?')[1]||'',false,false);return true;}
+window.nmTabs=nmTabs;
+function nmSpecial(){const now=new Date();const L=evList(now);if(!L.length)return '';
+ const mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+ const bed='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg>';
+ const bus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M3 11h18M7 16v2M17 16v2"/></svg>';
+ return `<section class="nm-sp" aria-label="특별 기획">${L.slice(0,2).map((t,n)=>{const d=t.deps[0];const dd=t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-now)/864e5):null;
+  const ph=t.spImg||(/^cruise/.test(t.id)?'cruise-lounge':t.img[0]);
+  const hl=[t.spx?[bus,t.spx.replace(/ 포함$/,'')]:null,t.hl?[mic,t.hl]:null,d.seats?[bed,'정원 '+d.seats]:null].filter(Boolean).slice(0,3);
+  return `<article class="nm-spc"><a class="nm-sp-ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(ph)}" alt=""></a>
+  <div class="nm-sp-tx"><p class="nm-sp-k">특별 기획${t.special?' · '+esc(t.special):''}</p>
+  <h2 class="nm-sp-t" id="nm-sp-${n}"><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h2>
+  <p class="nm-sp-m">${esc(depShort(d.go))} 출발 · ${esc(d.days)} · ${esc(d.from.replace(' 국제여객터미널',''))} 출발</p>
+  <ul class="nm-sp-hl">${hl.map(h=>`<li>${h[0]}<span>${esc(h[1])}</span></li>`).join('')}</ul>
+  <div class="nm-sp-ft"><p class="nm-sp-pr"><small>1인</small><b>${won(d.price)}~</b><small>조기예약 · 2인 1실</small></p>
+  <a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a></div>
+  ${dd!==null?`<p class="nm-sp-dd">예약 마감 ${esc(fmtDay(t.close))} · <b>D-${dd}</b></p>`:''}</div></article>`;}).join('')}</section>`;}
 V.home=function(){
  const orgs=(D.AUD||[]).filter(a=>a.grp==='org').map(a=>a.name);
  return `<section class="nm-hero" aria-label="무장애여행"><div class="nm-sl" aria-hidden="true">${img('plaza-dusk-powerchair','',false)}${img('ojo-port-bridge','',true)}${img('hallim-canola-path','',true)}${img('sanyang-forest-path','',true)}${img('stonepark-sky-lake','',true)}</div><button type="button" class="nm-pause" aria-pressed="false" aria-label="배경 사진 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
   <h1><span>갈 수 있는 여행지를 찾는 곳이 아니라,</span><span>갈 수 있는 여행을 만드는 곳</span></h1>
   <p class="nm-sub">직접 확인한 접근성 정보와 맞춤 설계로, 누구나 걱정 없이 떠나는 여행을 만듭니다.</p>
+  <button type="button" class="nm-go" id="nm-go">프로그램 보기 <span aria-hidden="true">↓</span></button>
+  <p class="nm-note"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p></section>
+ <section class="nm-sec nm-first nm-pick" aria-labelledby="nm-pick"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-pick">우리 기관에 맞는 프로그램</h2><p>지역과 기관 유형을 고르면 맞는 프로그램만 보여 드립니다.</p></div>
+  <div class="nm-chips" role="group" aria-label="지역·종류 고르기"><button type="button" data-nmg="" aria-pressed="true">전체</button><button type="button" data-nmg="jj" aria-pressed="false">제주·국내</button><button type="button" data-nmg="ws" aria-pressed="false">단체 워크숍</button><button type="button" data-nmg="ab" aria-pressed="false">해외 연수·여행</button></div>
+  <div class="sand nm-audf">${audBar('link')}</div>
+  <p class="nm-cnt" id="nm-cnt" aria-live="polite"></p>
+  <div class="nm-grid nm-all">${pickCards()}</div>
+  <p class="nm-none" id="nm-none" hidden>고르신 조건에 맞는 프로그램이 아직 없습니다. <a href="#quote?|">맞춤 견적으로 문의</a>해 주시면 일정을 새로 설계해 드립니다.</p>
+  <p class="nm-more"><button type="button" class="nm-btn" id="nm-morebtn">프로그램 더 보기</button></p></div></section>
+ <section class="nm-ask" aria-labelledby="nm-ask-h"><div class="nm-ask-in"><h2 id="nm-ask-h">찾는 프로그램이 없나요?</h2><p>인원과 시기, 휠체어 이용 인원만 알려 주시면 우리 기관에 맞춰 설계해 드립니다.</p>
   <form class="nm-bar" id="nm-bar" aria-label="맞춤 견적 빠르게 요청">
    <label>${sv('org')}<span class="sr">기관 유형</span><select name="org"><option value="">기관 유형</option>${orgs.map(o=>`<option>${esc(o)}</option>`).join('')}<option>기타</option></select></label>
    <label>${sv('when')}<span class="sr">희망 시기</span><select name="when"><option value="">희망 시기</option>${qMonths().map(m=>`<option>${m}</option>`).join('')}</select></label>
    <label>${sv('ppl')}<span class="sr">총인원</span><input name="pax" type="number" min="1" inputmode="numeric" placeholder="총인원"></label>
    <label>${sv('wc')}<span class="sr">휠체어 이용 인원</span><input name="wc" type="number" min="0" inputmode="numeric" placeholder="휠체어 몇 명"></label>
-   <button type="submit">맞춤 견적 받기</button></form>
-  <p class="nm-note"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p></section>
- <section class="nm-sec nm-first" aria-labelledby="nm-pop"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-pop">많이 찾는 프로그램</h2><p>팀이 현장에서 가장 많이 운영해 온 무장애 여행 프로그램입니다.</p></div><div class="nm-grid">${popular()}</div></div></section>
- ${homeSpecial()}
- <div class="wrap wide nm-aud"><div class="sand">${audBar('link')}</div></div>
- <section class="nm-sec" aria-labelledby="nm-all"><div class="nm-hd"><h2 id="nm-all">어디로 떠날까요</h2><p>제주부터 해외 연수까지, 접근성을 먼저 확인한 프로그램만 모았습니다.</p></div>
-  <div class="nm-chips" role="group" aria-label="지역·유형 고르기"><button type="button" data-g="" aria-pressed="true">전체</button><button type="button" data-g="jj" aria-pressed="false">제주·국내</button><button type="button" data-g="ws" aria-pressed="false">단체 워크숍</button><button type="button" data-g="ab" aria-pressed="false">해외 연수·여행</button></div>
-  <div class="nm-rail">${rail()}</div></section>
+   <button type="submit">맞춤 견적 받기</button></form></div></section>
+ ${nmSpecial()}
  <section class="nm-sec nm-dark nm-faqs" aria-labelledby="nm-faq"><div class="wrap wide nm-fq">
-  <div class="nm-fq-l"><h2 id="nm-faq">자주 묻는 질문</h2><p>견적 전에 기관 담당자들이 가장 많이 물어보신 내용입니다.</p>
+  <div class="nm-fq-l"><h2 id="nm-faq">자주 묻는 질문</h2><p>견적 전에 기관 담당자들이 자주 물어보시는 내용입니다.</p>
    <a class="nm-btn fill nm-fq-cta" href="#quote?|">상담 및 견적 문의</a>
    <p class="nm-fq-tel">${telA('','전화 상담 ')}<br>메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p></div>
   <div class="nm-fq-r"><div class="nm-faq">${[2,3,5,7,8,1,6,0].map(i=>HOME_FAQ[i]).filter(Boolean).map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
@@ -4703,9 +4752,12 @@ ${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-pause');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'배경 사진 넘김 다시 재생':'배경 사진 넘김 멈추기');b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';b.closest('.nm-hero').classList.toggle('paused',on);});
 document.addEventListener('submit',e=>{if(e.target.id!=='nm-bar')return;e.preventDefault();const f=e.target;
  Q.orgType=f.org.value||Q.orgType||'';Q.when=f.when.value||'';if(f.pax.value)Q.pax=f.pax.value;if(f.wc.value)Q.wheelchairs=f.wc.value;location.hash='#quote?|';});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-chips button');if(!b)return;
- document.querySelectorAll('.nm-chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- document.querySelectorAll('.nm-tile').forEach(t=>t.hidden=!!b.dataset.g&&t.dataset.g!==b.dataset.g);const r=document.querySelector('.nm-rail');r&&r.scrollTo({left:0});});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target;if(!t)return;
+ const c=t.closest('.nm-pick .nm-chips button');if(c){c.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));nmPick();return;}
+ const a=t.closest('.nm-audf .ad-i');if(a){e.preventDefault();const on=a.getAttribute('aria-pressed')!=='true'&&!!a.dataset.aud;document.querySelectorAll('.nm-audf .ad-i').forEach(x=>x.setAttribute('aria-pressed',String(on?x===a:!x.dataset.aud)));nmPick();return;}
+ if(t.closest('#nm-morebtn')){nmPick(true);const h=document.querySelectorAll('.nm-all .nm-card:not([hidden])')[8];h&&h.querySelector('h3 a').focus();}});
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#nm-go')))return;const t=document.getElementById('nm-pick');if(!t)return;const hd=document.querySelector('header.top');scrollTo({top:t.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-16,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true});});
+new MutationObserver(()=>{const g=document.querySelector('.nm-all:not([data-ok])');if(g){g.dataset.ok='1';document.querySelectorAll('.nm-audf .ad-i').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.aud)));nmPick();}}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
 function render(keep){
@@ -4844,7 +4896,7 @@ function bind(h){
    if(dd)dd.onchange=apply; if(pp)pp.onchange=apply; apply();}
   document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
   /* v56 상세 탭: 화면에 보이는 구역에 맞춰 현재 탭 표시(스크롤 스파이) */
-  {const tt=document.querySelector('.td-tabs');if(tt){const hd=document.querySelector('header.top');if(hd)tt.style.top=Math.ceil(hd.getBoundingClientRect().height)+'px';}if(tt&&'IntersectionObserver' in window){const links=[...tt.querySelectorAll('a[data-jump]')];const setCur=id=>links.forEach(l=>{if(l.dataset.jump===id){l.setAttribute('aria-current','true');l.scrollIntoView({block:'nearest',inline:'nearest'});}else l.removeAttribute('aria-current');});
+  if(!(typeof nmTabs==='function'&&nmTabs())){const tt=document.querySelector('.td-tabs');if(tt){const hd=document.querySelector('header.top');if(hd)tt.style.top=Math.ceil(hd.getBoundingClientRect().height)+'px';}if(tt&&'IntersectionObserver' in window){const links=[...tt.querySelectorAll('a[data-jump]')];const setCur=id=>links.forEach(l=>{if(l.dataset.jump===id){l.setAttribute('aria-current','true');l.scrollIntoView({block:'nearest',inline:'nearest'});}else l.removeAttribute('aria-current');});
     const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top)[0];if(v)setCur(v.target.id);},{rootMargin:'-150px 0px -60% 0px'});
     links.forEach(l=>{const s=document.getElementById(l.dataset.jump);if(s)io.observe(s);});}}
   const jf=$('#jf'); if(jf){const ap=k=>{jf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k))); let n=0; [...$('#jgrid').children].forEach(c=>{const show=k==='all'?!c.dataset.cover:(c.dataset.care||'').split(' ').includes(k); c.hidden=!show; if(show)n++;}); $('#jempty').hidden=n>0;}; ap((jf.querySelector('[aria-pressed="true"]')||{}).dataset?.k||'all'); jf.onclick=e=>{const b=e.target.closest('button'); if(b) ap(b.dataset.k);};}
@@ -7282,6 +7334,44 @@ html body header .btn-p,html body .hd-cta{border-radius:999px!important}
 .vda-msg.ok{color:#12355B}.vda-msg.bad{color:#B42318;font-weight:600}
 .vda-more{font-size:14px;margin-top:8px}.vda-more label{font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0}
 @media (max-width:760px){.vda-it{grid-template-columns:1fr}}
+
+/* 상세 탭 + 연한 골드 구분선 + 제목 크기 통일 */
+.td-tabs[data-tabs] [role=tablist]{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}
+.td-tabs[data-tabs] [role=tab]{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:none;font:inherit;font-size:17px;font-weight:600;color:#4A5B6B;cursor:pointer;border-radius:0}
+.td-tabs[data-tabs] [role=tab] svg{width:20px;height:20px}
+.td-tabs[data-tabs] [role=tab][aria-selected=true]{color:#0D2A3F;border-bottom-color:#12355B;font-weight:700}
+.td-tabs[data-tabs] [role=tab]:hover{color:#0D2A3F}
+.td-tabs[data-tabs] [role=tab]:focus-visible{outline:2px solid #12355B;outline-offset:-2px}
+html body .td-tabs[data-tabs]{background:#F8F4EC!important;padding:0!important;border-bottom:1px solid #E6D7B0!important}
+.td2-s[role=tabpanel]{padding-top:32px}
+.td2-s[role=tabpanel]:focus-visible{outline:2px solid #12355B;outline-offset:4px}
+.td2-s[role=tabpanel] .td2-h3{font-size:26px!important;line-height:1.3!important;color:#0D2A3F!important;font-weight:700!important;margin:32px 0 16px!important;padding-top:32px!important;border-top:1px solid #E6D7B0!important}
+.td2-s[role=tabpanel] .d2-know{border-top:0}
+.td2-s[role=tabpanel] .td2-docs a{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0}
+.td2-s[role=tabpanel] .td2-acd{margin-top:32px;padding-top:16px;border-top:1px solid #E6D7B0}
+@media (max-width:760px){.td-tabs[data-tabs] [role=tab]{padding:0 12px;font-size:15px}.td2-s[role=tabpanel] .td2-h3{font-size:22px!important}}
+
+/* 특별 기획 큰 반반 카드 */
+.nm-sp{max-width:1280px;margin:48px auto 0;padding:0 32px;display:grid;gap:24px}
+.nm-spc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#F1EBDF;border-radius:24px;padding:20px 40px 20px 20px}
+.nm-sp-ph{display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#E6DECF}
+.nm-sp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+.nm-sp-k{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.02em;color:#8A6A2E}
+.nm-sp-t{margin:0 0 8px!important;font-family:'Noto Serif KR',Georgia,serif!important;font-size:30px!important;line-height:1.3!important;font-weight:600!important}
+.nm-sp-t a{color:#0D2A3F!important;text-decoration:none}
+.nm-sp-t a:hover{text-decoration:underline;text-underline-offset:5px}
+.nm-sp-m{margin:0 0 20px;font-size:16px;color:#4A5B6B;line-height:1.5}
+.nm-sp-hl{list-style:none;margin:0 0 24px;padding:16px 0 0;border-top:1px solid #DDD3C2;display:grid;gap:12px}
+.nm-sp-hl li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#243746}
+.nm-sp-hl svg{flex:none;width:24px;height:24px;color:#25314A}
+.nm-sp-ft{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nm-sp-pr{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#0D2A3F}
+.nm-sp-pr b{font-size:26px;font-weight:700}
+.nm-sp-pr small{font-size:14px;color:#4A5B6B}
+.nm-sp-dd{margin:16px 0 0;font-size:14px;color:#4A5B6B}
+.nm-sp-dd b{color:#0D2A3F}
+html body .sp-band{display:none!important}
+@media (max-width:900px){.nm-sp{padding:0 16px;margin-top:32px}.nm-spc{grid-template-columns:1fr;gap:20px;padding:12px 12px 24px}.nm-sp-tx{padding:0 8px}.nm-sp-t{font-size:23px!important}.nm-sp-ph{aspect-ratio:3/2}.nm-sp-ft .nm-btn{width:100%;justify-content:center}}
 </style>
 <style id="nomira-slides">
 .nm-hero .nm-sl{position:absolute;inset:0;z-index:0}
@@ -7339,11 +7429,38 @@ html body .nm-aud .ad-sub{font-size:16px!important;line-height:1.5;color:#4A5B6B
 html body .nm-aud .ad-pkg{margin:0!important;position:static!important}
 html body .hcs .nm-hd{margin-bottom:28px}
 @media (max-width:760px){html body .nm-aud{padding-top:40px}html body .nm-aud .dt-lb{font-size:28px!important}html body .nm-aud .ad-hd{margin-bottom:20px!important}}
+/* 상품 구역 하나로(대표님 "ㅇㅇ") */
+html body .nm-pick .nm-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+html body .nm-audf .ad-hd{display:none!important}
+html body .nm-audf{margin:0 0 24px;background:none!important;padding:0!important}
+html body .nm-audf .dt-list{scrollbar-width:none;-ms-overflow-style:none}
+html body .nm-audf .dt-list::-webkit-scrollbar{display:none}
+html body .nm-audf .ad-i[aria-pressed="true"] .ad-t{color:#0D2A3F;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+html body .nm-audf .ad-i[aria-pressed="true"] .ad-ic{background:#25314A!important;color:#F5EFE3!important}
+html body .nm-cnt{margin:0 0 12px;font-size:14px;color:#4A5B6B;text-align:center;min-height:0}
+html body .nm-cnt:empty{display:none}
+html body .nm-all{row-gap:40px}
+html body .nm-card[hidden]{display:none!important}
+html body .nm-none{text-align:center;color:#243746;margin:16px 0}
+html body .nm-pick .nm-more{text-align:center;margin:32px 0 0}
+html body .nm-pick .nm-more button{cursor:pointer;font:inherit;font-weight:600}
+@media (max-width:760px){html body .nm-pick .nm-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}html body .nm-pick .nm-chips::-webkit-scrollbar{display:none}html body .nm-audf{margin-bottom:16px}}
+/* 견적 줄은 상품 목록 아래 띠로(대표님 "첫 화면부터 넣기가") */
+html body .nm-hero{height:380px}
+html body .nm-go{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 28px;border:0;border-radius:999px;background:#F5EFE3;color:#25314A;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+html body .nm-go:hover{background:#fff}
+html body .nm-go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html body .nm-ask{width:min(1280px,calc(100% - 32px));margin:56px auto 0;background:#25314A;border-radius:24px;padding:40px 32px;text-align:center;color:#F5EFE3}
+html body .nm-ask h2{margin:0 0 8px!important;font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important;font-size:30px!important;line-height:1.3!important;color:#F5EFE3!important}
+html body .nm-ask p{margin:0 0 24px;color:#E9E2D3;font-size:16px;line-height:1.5}
+html body .nm-ask .nm-bar{margin:0 auto}
+html body .nm-ask .nm-bar select option{color:#0D2A3F}
+@media (max-width:760px){html body .nm-hero{height:auto}html body .nm-ask{padding:28px 20px;margin-top:40px}html body .nm-ask h2{font-size:22px!important}html body .nm-ask p{font-size:14px;margin-bottom:16px}html body .nm-go{width:100%;justify-content:center}}
 html body footer{background:#F1EBDF!important}
 </style>
 <style id="nomira-fit">
 /* v122b 대표님 "높이를 줄여줘, 상품을 보여 주고 돈을 벌어야 해서" + 휴대폰 "이상하다" */
-html body .nm-hero{height:440px}
+html body .nm-hero{height:380px}
 html body .nm-hero h1{font-size:40px!important;line-height:1.25!important;margin:0 0 10px!important}
 html body .nm-hero .nm-sub{font-size:16px;margin:0 0 20px}
 html body .nm-hero .nm-note{font-size:13px;margin:10px 0 0}
@@ -7372,6 +7489,8 @@ html body .tr-fav[aria-pressed="true"] svg,html body .td-fav[aria-pressed="true"
  html body .nm-bar button{margin:0;height:48px;width:100%}
  html body .nm-hero .nm-note{margin:10px 0 0}
  html body .nm-sec.nm-first{padding-top:28px}
+ html body .tr-btns{flex-direction:column!important}
+ html body .tr-btns a{width:100%;flex:none!important}
  /* 위 도구 줄 한 줄 */
  html body .util .wrap{padding-left:8px!important;padding-right:8px!important}
  html body .util .r{gap:0!important;flex-wrap:nowrap!important;justify-content:space-between;width:100%}
