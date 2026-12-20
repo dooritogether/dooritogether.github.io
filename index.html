@@ -6390,7 +6390,7 @@ const VID_DEMO=[
  {id:'v-seaside',title:'바닷가 돌길을 휠체어로 · 세기알포구',dur:'0:13',src:'media/doori-seaside-path.mp4',poster:'media/doori-seaside-path.jpg',cc:false,home:true,note:'휠내비길 원본 4분 46초 중 일부'},
  {id:'v-sangumburi',title:'산굼부리 구상나무길 · 동행 지원',dur:'0:13',src:'media/doori-sangumburi.mp4',poster:'media/doori-sangumburi.jpg',cc:false,home:true,note:'휠내비길 원본 2분 59초 중 일부'},
  {id:'v-liftbus',title:'리프트 특장버스 승차',dur:'0:14',src:'media/lift-bus-hero.mp4',poster:'media/lift-bus-hero.jpg',cc:false,home:true,note:'특장차량 홍보 영상 37초 중 일부'}];
-function vidData(){const v=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.videos;if(Array.isArray(v))return v;return DEMO_ON?VID_DEMO:[];}
+function vidData(){const v=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.videos;if(Array.isArray(v))return v;return VID_DEMO;} /* 대표님 '예시 영상 3개와 함께 올리기': 저장된 영상이 없으면 예시 3개를 실사이트에도 보여 줌 */
 function drvId(u){const m=String(u||'').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/);return m?m[1]:'';}
 function vidUrl(v){return v.url||v.yt||'';}
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:'';}
