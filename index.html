@@ -4683,6 +4683,17 @@ function nmFold(){[['.ab-sec-idn, #main .sec.idn','로고에 담긴 뜻'],['#mai
  const d=document.createElement('div');d.className='nm-fold';d.innerHTML=`<div class="wrap"><p class="nm-fold-t">${tt.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}</p><button type="button" class="nm-btn soft" aria-expanded="false" aria-controls="${s.id}">자세히 보기</button></div>`;
  s.before(d);d.querySelector('button').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(on));b.textContent=on?'접기':'자세히 보기';s.hidden=!on;d.classList.toggle('open',on);});});}
 new MutationObserver(()=>{if(/^#about/.test(location.hash))nmFold();}).observe(document.documentElement,{childList:true,subtree:true});
+
+function nmTopBar(){const ev=(typeof CMS!=='undefined'&&CMS.events)||{};const cf=ev.bar||{};const L=typeof evList==='function'?evList(new Date()):[];const t=L[0];
+ let off=!!cf.off||(!t&&!cf.text);try{if(sessionStorage.getItem('nm-top-x'))off=true;}catch(_){}
+ const dd=t&&t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-new Date())/864e5):null;
+ const txt=cf.text||(t?`${depShort(t.deps[0].go)} 출발 · ${t.title}${t.special?' · '+t.special:''}${dd!==null?' · D-'+dd:''}`:'');const href=cf.href||(t?'#trip-'+t.id:'#events');
+ const sig=off?'off':txt+'|'+href;let n=document.getElementById('nm-top');if(n&&n.dataset.sig===sig)return;if(n)n.remove();if(off)return;
+ n=document.createElement('div');n.id='nm-top';n.className='nm-top';n.dataset.sig=sig;n.setAttribute('role','region');n.setAttribute('aria-label','알림');
+ n.innerHTML=`<a href="${esc(href)}"><span class="nm-top-k">특별 기획</span><span class="nm-top-t">${esc(txt)}</span><span class="nm-top-go">자세히 보기 <span aria-hidden="true">→</span></span></a><button type="button" class="nm-top-x" aria-label="알림 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
+ n.querySelector('.nm-top-x').addEventListener('click',()=>{try{sessionStorage.setItem('nm-top-x','1');}catch(_){}n.remove();const s=document.querySelector('.skip');s&&s.focus&&0;});
+ const sk=document.querySelector('a.skip');(sk?sk:document.body.firstChild).after?(sk?sk.after(n):document.body.prepend(n)):document.body.prepend(n);}
+new MutationObserver(()=>{if(typeof D!=='undefined')nmTopBar();}).observe(document.getElementById('main')||document.body,{childList:true});
 window.nmPick=function(all){const w=(document.querySelector('.nm-wh[aria-pressed=true]')||{dataset:{wh:'dom'}}).dataset.wh;const sub=document.querySelector('.nm-sub');if(sub)sub.hidden=w!=='dom';const g=(document.querySelector('.nm-sub [aria-pressed=true]')||{}).dataset;const gv=w==='dom'&&g?g.nmg:'';
  document.querySelectorAll('[data-whn]').forEach(e=>{e.textContent=[...document.querySelectorAll('.nm-all .nm-card')].filter(c=>(e.dataset.whn==='ab')===(c.dataset.nmg==='ab')).length;});const a=document.querySelector('.nm-audf .ad-i[aria-pressed=true]');const av=a?a.dataset.aud:'';
  const C=[...document.querySelectorAll('.nm-all .nm-card')];let n=0;const mob=matchMedia('(max-width:760px)').matches;const show=all||mob;
@@ -4733,13 +4744,14 @@ V.home=function(){
   <button type="button" class="nm-go" id="nm-go">어디로 떠나세요? <span aria-hidden="true">↓</span></button>
   <p class="nm-note"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p></section>
  <section class="nm-sec nm-first nm-pick" aria-labelledby="nm-pick"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-pick">어디로 떠나세요?</h2><p>먼저 지역을 고르시면, 기관 유형에 맞춰 더 좁혀 드립니다.</p></div>
-  <div class="nm-where" role="group" aria-label="지역 고르기">${[['dom','제주·국내','hallim-canola-path'],['ab','해외 연수·여행','japan-park-path']].map(([k,l,im],i)=>`<button type="button" class="nm-wh" data-wh="${k}" aria-pressed="${i===0}"><img src="${IMG(im)}" alt=""><span><b>${l}</b><small>프로그램 <em data-whn="${k}">0</em>개</small></span></button>`).join('')}</div>
-  <div class="nm-chips nm-sub" role="group" aria-label="종류 고르기"><button type="button" data-nmg="" aria-pressed="true">전체</button><button type="button" data-nmg="ws" aria-pressed="false">단체 워크숍</button></div>
+  <div class="nm-where" role="group" aria-label="지역 고르기">${[['dom','제주·국내','hallim-canola-path'],['ab','해외 연수·여행','japan-park-path']].map(([k,l,im],i)=>`<button type="button" class="nm-wh" data-wh="${k}" aria-pressed="${i===0}"><img src="${IMG(im)}" alt=""><span><b>${l}</b><small>프로그램 <em data-whn="${k}">0</em>개</small></span></button>`).join('')}${(()=>{const c=typeof csData==='function'?csData():{};const tel=(typeof CONTACT_DEFAULT!=='undefined'&&CONTACT_DEFAULT.tel)||'064-742-0078';return `<a class="nm-wh nm-call" href="tel:${esc(tel.replace(/[^0-9]/g,''))}"><span class="nm-call-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a12 12 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span><span><b>전화 상담</b><small><span data-telno>${esc(tel)}</span>${c.hours?' · '+esc(c.hours):''}</small></span></a>`;})()}</div>
+  <div class="nm-chips nm-sub\" role="group" aria-label="종류 고르기"><button type="button" data-nmg="" aria-pressed="true">전체</button><button type="button" data-nmg="ws" aria-pressed="false">단체 워크숍</button></div>
   <div class="nm-audl"><span class="nm-audt" id="nm-audt">기관 유형으로 좁히기</span><div class="sand nm-audf">${audBar('link')}</div></div>
   <p class="nm-cnt" id="nm-cnt" aria-live="polite"></p>
   <div class="nm-grid nm-all">${pickCards()}</div>
   <p class="nm-none" id="nm-none" hidden>고르신 조건에 맞는 프로그램이 아직 없습니다. <a href="#quote?|">맞춤 견적으로 문의</a>해 주시면 일정을 새로 설계해 드립니다.</p>
   <p class="nm-more"><button type="button" class="nm-btn" id="nm-morebtn">프로그램 더 보기</button></p></div></section>
+ ${nmSpecial()}
  <section class="nm-ask" aria-labelledby="nm-ask-h"><div class="nm-ask-in"><h2 id="nm-ask-h">찾는 프로그램이 없나요?</h2><p>인원과 시기, 휠체어 이용 인원만 알려 주시면 우리 기관에 맞춰 설계해 드립니다.</p>
   <form class="nm-bar" id="nm-bar" aria-label="맞춤 견적 빠르게 요청">
    <label>${sv('org')}<span class="sr">기관 유형</span><select name="org"><option value="">기관 유형</option>${orgs.map(o=>`<option>${esc(o)}</option>`).join('')}<option>기타</option></select></label>
@@ -4747,7 +4759,6 @@ V.home=function(){
    <label>${sv('ppl')}<span class="sr">총인원</span><input name="pax" type="number" min="1" inputmode="numeric" placeholder="총인원"></label>
    <label>${sv('wc')}<span class="sr">휠체어 이용 인원</span><input name="wc" type="number" min="0" inputmode="numeric" placeholder="휠체어 몇 명"></label>
    <button type="submit">상담 및 견적 문의</button></form></div></section>
- ${nmSpecial()}
  <section class="nm-sec nm-dark nm-faqs" aria-labelledby="nm-faq"><div class="wrap wide nm-fq">
   <div class="nm-fq-l"><h2 id="nm-faq">자주 묻는 질문</h2><p>견적 전에 기관 담당자들이 자주 물어보시는 내용입니다.</p>
    <a class="nm-btn fill nm-fq-cta" href="#quote?|">상담 및 견적 문의</a>
@@ -6542,8 +6553,12 @@ function bindCs(){const f=document.getElementById('a-cs');if(!f)return;f.onsubmi
   CMS.cs=o;await cmsWrite(CMS.db.doc('settings/cs'),o).catch(()=>{});toast('공지·FAQ를 저장했습니다');rerender();};}
 function aEvent(){const hide=((CMS.events||{}).hide)||[];const now=new Date();const L=D.TRIPS.filter(t=>t.kind==='package'&&t.deps&&t.deps.length);
   return `<h1 class="adm-h">특별 기획</h1><p class="adm-sub">출발일이 정해진 패키지 상품이 메인 '특별 기획' 띠와 상단 '특별 기획' 페이지에 나옵니다. 모집 마감일이 지나면 자동으로 내려갑니다. 상품 내용·요금은 '상품 등록'에서 고칩니다.</p>
-  <form id="a-ev" class="abox"><div class="tbl"><table class="t"><thead><tr><th>노출</th><th>상품</th><th>출발</th><th>모집 마감</th><th>상태</th></tr></thead><tbody>${L.map(t=>{const end=t.close&&new Date(t.close+'T23:59:59+09:00')<now;return `<tr><td><input type="checkbox" name="${esc(t.id)}" aria-label="${esc(t.title)} 노출"${hide.includes(t.id)?'':' checked'}></td><td>${esc(t.title)}</td><td>${esc(t.deps[0].go)}</td><td>${esc(t.close||'—')}</td><td>${end?'마감(자동 숨김)':hide.includes(t.id)?'숨김':'노출 중'}</td></tr>`;}).join('')||'<tr><td colspan="5">출발일이 정해진 패키지 상품이 없습니다.</td></tr>'}</tbody></table></div><div class="adm-tools"><button type="submit" class="btn btn-p">저장</button></div></form>`;}
-function bindEvent(){const f=document.getElementById('a-ev');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const o={hide:[...f.querySelectorAll('input[type=checkbox]')].filter(c=>!c.checked).map(c=>c.name)};CMS.events=o;await cmsWrite(CMS.db.doc('settings/events'),o).catch(()=>{});toast('특별 기획 노출을 저장했습니다');rerender();};}
+  <form id="a-ev" class="abox"><div class="tbl"><table class="t"><thead><tr><th>노출</th><th>상품</th><th>출발</th><th>모집 마감</th><th>상태</th></tr></thead><tbody>${L.map(t=>{const end=t.close&&new Date(t.close+'T23:59:59+09:00')<now;return `<tr><td><input type="checkbox" name="${esc(t.id)}" aria-label="${esc(t.title)} 노출"${hide.includes(t.id)?'':' checked'}></td><td>${esc(t.title)}</td><td>${esc(t.deps[0].go)}</td><td>${esc(t.close||'—')}</td><td>${end?'마감(자동 숨김)':hide.includes(t.id)?'숨김':'노출 중'}</td></tr>`;}).join('')||'<tr><td colspan="5">출발일이 정해진 패키지 상품이 없습니다.</td></tr>'}</tbody></table></div><h2 class="adm-h" style="font-size:18px;margin-top:24px">맨 위 알림 띠</h2><p class="adm-sub">모든 페이지 맨 위 한 줄 띠입니다. 노출 중인 첫 특별 기획을 자동으로 알리고, 모집 마감일이 지나면 자동으로 사라집니다. 문구와 주소를 비워 두면 자동으로 만듭니다.</p>
+  <p><label><input type="checkbox" name="bar-on"${((CMS.events||{}).bar||{}).off?'':' checked'}> 알림 띠 보이기</label></p>
+  <p><label>띠 문구 (비우면 자동)<br><input type="text" name="bar-text" maxlength="80" style="width:100%" value="${esc(((CMS.events||{}).bar||{}).text||'')}" placeholder="예: 5월 7일 배리어프리 크루즈 · 16명 한정"></label></p>
+  <p><label>누르면 갈 주소 (비우면 특별 기획 상세)<br><input type="text" name="bar-href" style="width:100%" value="${esc(((CMS.events||{}).bar||{}).href||'')}" placeholder="#trip-cruise-fukuoka-shanghai"></label></p>
+  <div class="adm-tools"><button type="submit" class="btn btn-p">저장</button></div></form>`;}
+function bindEvent(){const f=document.getElementById('a-ev');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const o={hide:[...f.querySelectorAll('input[type=checkbox]:not([name=bar-on])')].filter(c=>!c.checked).map(c=>c.name),bar:{off:!f.elements['bar-on'].checked,text:f.elements['bar-text'].value.trim(),href:(h=>/^#[\w\-?|]+$/.test(h)?h:'')(f.elements['bar-href'].value.trim())}};CMS.events=o;await cmsWrite(CMS.db.doc('settings/events'),o).catch(()=>{});toast('특별 기획 노출을 저장했습니다');rerender();};}
 
 /* ===== v114b 대표님 "메인에 무장애여행에 맞게 이 페이지(jeju.com 고객센터 블록) 넣어줘" =====
    메인 맨 아래(상품·신뢰 근거 다음)에 고객센터 블록. 상담 시간은 관리자 입력값(미입력이면 숨김).
@@ -7534,6 +7549,77 @@ html body .tr-fav[aria-pressed="true"] svg,html body .td-fav[aria-pressed="true"
  html body .util .r{gap:0!important;flex-wrap:nowrap!important;justify-content:space-between;width:100%}
  html body .util .tg,html body .util .lang button{font-size:13px!important;padding:0 5px!important;min-width:0!important;letter-spacing:-.02em;white-space:nowrap}
  html body .util .lang{gap:0!important;flex-wrap:nowrap!important}
+}
+html body .nm-call{text-decoration:none;border-style:dashed!important;border-color:#25314A!important;background:transparent!important;color:#0D2A3F!important;width:auto!important;min-width:220px}
+html body .nm-call:hover{background:#EFE8DA!important}
+html body .nm-call-ic{flex:none;width:48px;height:48px;border-radius:50%;background:#25314A;color:#F5EFE3;display:grid;place-items:center}
+html body .nm-call-ic svg{width:24px;height:24px}
+html body .nm-call b{font-family:inherit!important;font-size:16px!important;font-weight:700!important}
+html body .nm-call small{color:#243746!important}
+/* 크루즈 카드: 기관 상품 다음, 더 낮게 */
+html body .nm-spc{grid-template-columns:2fr 3fr!important}
+html body .nm-sp-ph{aspect-ratio:auto!important;height:280px}
+/* 맨 위 알림 띠(팝업 대신, 대표님 "오케이") */
+.nm-top{display:flex;align-items:center;background:#25314A;color:#F5EFE3;min-height:38px;font-size:14px;line-height:1.4}
+.nm-top a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 8px 8px 16px;color:#F5EFE3;text-decoration:none}
+.nm-top a:hover .nm-top-go,.nm-top a:focus-visible .nm-top-go{text-decoration:underline;text-underline-offset:3px}
+.nm-top a:focus-visible,.nm-top-x:focus-visible{outline:2px solid #D9B77A;outline-offset:-3px}
+.nm-top-k{flex:none;color:#D9B77A;font-weight:700}
+.nm-top-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-top-go{flex:none;font-weight:700}
+.nm-top-x{flex:none;width:44px;height:38px;border:0;background:none;color:#F5EFE3;cursor:pointer;display:grid;place-items:center}
+.nm-top-x svg{width:18px;height:18px}
+@media (max-width:760px){.nm-top{font-size:13px}.nm-top a{justify-content:flex-start;padding-left:12px;gap:8px}.nm-top-go{display:none}}
+/* v124b 여백 줄이기(대표님 "공간 즉 여백이 너무 많아") */
+html body .nm-pick .nm-hd{margin-bottom:16px!important}
+html body .nm-where{display:flex!important;justify-content:center;gap:12px;max-width:none;margin:0 auto 12px}
+html body .nm-wh{flex:0 0 auto;width:280px;height:64px;padding:8px 16px 8px 8px;gap:12px;border-radius:16px}
+html body .nm-wh img{width:48px;height:48px;border-radius:12px}
+html body .nm-wh b{font-size:19px;line-height:1.25}
+html body .nm-wh small{font-size:13px;line-height:1.3}
+html body .nm-sub{margin:0 0 12px!important}
+html body .nm-sub[hidden]{display:none!important}
+html body .nm-audl{margin:0 0 16px!important;padding-top:12px}
+html body .nm-pick .nm-more{margin:20px 0 0!important}
+html body .nm-ask{margin-top:32px!important;padding:28px 32px!important}
+html body .nm-ask p{margin-bottom:16px!important}
+html body .nm-sp{margin-top:32px!important}
+html body .nm-spc{gap:32px!important;padding:16px 32px 16px 16px!important}
+html body .nm-sp-ph{aspect-ratio:16/10!important}
+html body .nm-sp-m{margin-bottom:12px!important}
+html body .nm-sp-hl{margin-bottom:16px!important;padding-top:12px!important;gap:8px!important}
+html body .nm-sp-dd{margin-top:10px!important}
+html body .nm-sec.nm-dark{margin-top:40px!important;padding:40px 0!important}
+html body .nm-fq{gap:48px!important}
+html body .nm-fq-l .nm-fq-cta{margin-top:16px!important}
+html body .hcs{padding:32px 0!important}
+html body .hcs .nm-hd{margin-bottom:20px!important}
+html body .hcs-card{padding:20px 24px!important;gap:16px!important}
+html body .hcs-ic{flex:0 0 52px!important;width:52px!important;height:52px!important}
+html body .hcs-ic svg{width:26px!important;height:26px!important}
+html body .hcs-bot{margin-top:12px!important;gap:12px!important}
+html body .hcs-box,html body .hcs-icons{padding:16px 18px!important}
+html body .hcs-icons a span{flex:0 0 44px!important;width:44px!important;height:44px!important}
+@media (max-width:760px){
+ html body .nm-where{gap:8px}
+ html body .nm-wh{flex:1 1 0;width:auto;height:auto;min-height:60px;flex-direction:row!important;align-items:center!important;padding:6px 10px 6px 6px}
+ html body .nm-wh img{width:40px;height:40px}
+ html body .nm-where{flex-wrap:wrap}
+ html body .nm-call{flex:1 1 100%!important;min-height:52px}
+ html body .nm-call-ic{width:36px;height:36px}
+ html body .nm-sp-ph{height:auto!important;aspect-ratio:16/9!important}
+ html body .nm-wh b{font-size:15px}
+ html body .nm-audl{gap:6px!important}
+ html body .nm-ask{margin-top:24px!important;padding:20px 16px!important}
+ html body .nm-sp{margin-top:24px!important}
+ html body .nm-spc{gap:16px!important;padding:12px 12px 20px!important}
+ html body .nm-sec.nm-dark{margin-top:32px!important;padding:32px 0!important}
+ html body .nm-fq{gap:20px!important}
+ html body .hcs{padding:24px 0!important}
+ html body .hcs-top{grid-template-columns:1fr!important}
+ html body .hcs-card{padding:16px!important}
+ html body .hcs-card+.hcs-card{border-left:0!important;border-top:1px solid #EEEDEA}
+ html body .hcs-bot{grid-template-columns:1fr!important}
 }
 </style>
 
