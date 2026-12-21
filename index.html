@@ -5871,8 +5871,8 @@ function tripPrice(t){const c=(typeof CMS!=='undefined'&&CMS.prices&&CMS.prices[
   const d=DEMO_ON&&PRICE_DEMO[t.id];return d?{from:d[0],min:d[1],tier:'standard',note:t.region==='abroad'?'항공 포함':'항공 불포함',demo:1}:null;}
 const TIER_NM={basic:'기본 수배형',standard:'표준 지원형',care:'전담 케어형'};
 function priceLine(t,big){const p=tripPrice(t);
-  /* v129 대표님 "상담 후 안내는 삭제, 모든 상품" → 카드엔 아무것도 안 보임(상세 큰 상자만 문구 유지) */
-  if(!p) return big?`<p class="tr-price none"><span class="pv">1인 요금</span> <b>상담 후 안내</b></p>`:'';
+  /* v129 대표님 "상담 후 안내는 삭제, 모든 상품" → 카드·상세 모두 표시 안 함 */
+  if(!p) return '';  /* v130 대표님 "ㅇ": 상세 견적 상자에서도 '상담 후 안내' 삭제 */
   const sub=[p.min?`최소 ${+p.min}명 기준`:'',TIER_NM[p.tier]||'',p.note||''].filter(Boolean).join(' · ');
   return `<p class="tr-price${p.demo?' demo':''}"><span class="pv">1인</span> <b>${manwon(p.from)}~</b>${p.demo?'<em class="pdemo">예시 금액</em>':''}${sub?`<small>${esc(sub)}</small>`:''}</p>`;}
 function aPrice(){const L=D.TRIPS.filter(t=>t.kind==='quote');const P=(CMS.prices||{});
@@ -6088,7 +6088,7 @@ function tripDetail(t,stops,aside){
   const scenes=onlyBlog?'':ims.slice(5,8).length?ims.slice(5,8):ims.slice(1,4);
   const tabs=[['d-ov','여행 이야기'],...(t.shore?[['d-shore','기항지 관광']]:[]),['d-itin','일차별 일정'],['d-inc','접근성·포함'],...(t.fares?[['d-fare','요금']]:[]),['d-book','예약 안내']];
   const cta=q?`#quote?${ctxAud(t)}|${t.id}`:`#book?${t.id}`,ctaL=q?'상담 및 견적 문의':t.kind==='package'?'예약 신청':'상담 신청';
-  const pr=tripPrice(t),prTxt=t.price?`1인 ${manwon(t.price)}부터`:pr?`1인 ${manwon(pr.from)}~`:'상담 후 안내';
+  const pr=tripPrice(t),prTxt=t.price?`1인 ${manwon(t.price)}부터`:pr?`1인 ${manwon(pr.from)}~`:'';
   return `<div class="wrap wide td td2">
    <div class="td-mo n${Math.min(n,5)}">${show.map((m,i)=>`<figure${i===4&&n>5?' class="more"':''}><img src="${IMG(m)}" alt="${esc(ALT[m]||(t.imgAlt||[])[i]||'')}"${i?' loading="lazy"':''}>${i===4&&n>5?`<span>+${n-5}장</span>`:''}</figure>`).join('')}${fieldPhoto(t)?`<span class="td2-real">${psvg('photo')}실제 현장 사진${fieldPhoto(t)===2?' <em class="pdemo">예시</em>':''}</span>`:''}${n>1?`<button type="button" class="td-all" data-allph="${esc(t.id)}">사진 ${n}장 모두 보기</button>`:''}</div>
    <div class="dt td-body td2-body"><div style="min-width:0">
@@ -6120,7 +6120,7 @@ function tripDetail(t,stops,aside){
       <details><summary>취소 규정</summary><div class="tbl"><table class="t"><thead><tr><th scope="col">취소 통보 시점</th><th scope="col">환불·배상 기준</th></tr></thead><tbody>${cancel.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:8px">${esc(t.cancelNote||'공정거래위원회 '+(t.region==='abroad'?'국외':'국내')+'여행 표준약관 기준입니다. 특별약관이 있는 상품은 신청 때 따로 안내하고 동의를 받습니다.')}</p></details>
       ${t.noFaq?'':`<details><summary>자주 묻는 질문</summary>${faqGrid(FAQ_TRIP)}</details>`}</div></section>
    </div>${aside}</div>
-   <div class="td2-mbar"><span><small>${/^1인/.test(prTxt)?'요금':'1인 요금'}</small><b>${esc(prTxt)}</b></span><a class="btn btn-p" href="${cta}">${q?'상담 및 견적 문의':ctaL}</a></div></div>`;}
+   <div class="td2-mbar">${prTxt?`<span><small>${/^1인/.test(prTxt)?'요금':'1인 요금'}</small><b>${esc(prTxt)}</b></span>`:'<span></span>'}<a class="btn btn-p" href="${cta}">${q?'상담 및 견적 문의':ctaL}</a></div></div>`;}
 
 document.addEventListener('click',async e=>{
   const sh=e.target.closest&&e.target.closest('[data-share]');if(sh){try{await navigator.clipboard.writeText(location.href);toast('상품 링크를 복사했습니다');}catch(_){toast('주소창의 링크를 복사해 주세요');}return;}
@@ -7957,6 +7957,7 @@ html body .hcs-icons a span{flex:0 0 44px!important;width:44px!important;height:
 <style id="nm-cardlink">
 /* v128 대표님 "버튼이 상품보다 먼저 보여서 눈에 띄지 않게" → 카드 전체 클릭 + 글자 링크 */
 .nm-card{position:relative}
+.ta-tel a{display:inline-flex;align-items:center;gap:6px}
 .nm-card p.pr:empty,.tr-price:empty{display:none}
 .nm-card .nm-bt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:2px;border-top:1px solid #EFE7D6}
 .nm-card .nm-bt .nm-btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0;background:none!important;border:0!important;border-radius:0;white-space:nowrap;font-size:14px;line-height:1;letter-spacing:0}
@@ -7982,6 +7983,87 @@ html body .nm-grid{gap:40px 32px}
 .nm-card .nm-bt .nm-btn.fill{height:40px!important;padding:0 18px!important;border:1px solid #12355B!important;border-radius:999px!important;color:#12355B!important;font-weight:600;transition:background .2s,color .2s}
 .nm-card:hover .nm-bt .nm-btn.fill,.nm-card .nm-bt .nm-btn.fill:focus-visible{background:#12355B!important;color:#fff!important}
 .nm-card .nm-bt{min-height:56px}
-</style>
+</style><style id="alt-look">
+html body,html body #main,html body header.top{background:#EEEBE5!important}
+html body .nm-hero::before{background:linear-gradient(180deg,rgba(13,42,63,.5) 0%,rgba(13,42,63,.38) 45%,rgba(238,235,229,0) 72%,#EEEBE5 100%)!important}
+html body .nm-hd h2,html body .vd-sec h2,html body .hcs h2,html body .nm-faqs h2{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:500!important;font-size:40px!important;letter-spacing:-.02em!important;line-height:1.25!important;color:#0D2A3F!important}
+html body .nm-faqs h2{color:#F5EFE3!important}
+html body .nm-card .nm-btn.soft{color:#566676!important}
+html body .nm-card .ph,html body .nm-card .ph img,html body .vd-card img,html body .vd-th,html body .vd-th img{border-radius:6px!important}
+html body .hcs-box,html body .hcs-card,html body .hcs-top>*{background:#fff!important}
+/* 특별 기획: 사진 + 흰 글 상자 엇갈려 겹침 */
+html body .nm-ad{background:transparent!important;color:#0D2A3F!important;height:auto!important;overflow:visible!important;border-radius:0!important;margin-top:56px!important;padding-bottom:48px}
+html body .nm-ad-s{position:relative!important;inset:auto!important;display:grid;grid-template-columns:7fr 5fr;align-items:start}
+html body .nm-ad-s[hidden]{display:none!important}
+html body .nm-ad-s::before{display:none!important}
+html body .nm-ad-s img{position:relative!important;grid-column:1;grid-row:1;width:100%!important;height:420px!important;aspect-ratio:auto!important;object-fit:cover;border-radius:6px}
+html body .nm-ad-tx{grid-column:2;grid-row:1;position:relative;z-index:2;margin:96px 0 0 -120px!important;max-width:none!important;height:auto!important;background:#fff;padding:44px 44px 40px!important;border-radius:2px;box-shadow:0 1px 2px rgba(13,42,63,.06)}
+html body .nm-ad-b{background:#12355B!important;color:#fff!important}
+html body .nm-ad-k{color:#4A5B6B!important}
+html body .nm-ad-t{color:#0D2A3F!important;font-weight:500!important;font-size:34px!important;line-height:1.3!important}
+html body .nm-ad-sub,html body .nm-ad-pr{color:#243746!important}
+html body .nm-ad-pts{color:#243746!important}
+html body .nm-ad-pts li::before{content:"· "!important;color:#12355B!important}
+html body .nm-ad-go{background:transparent!important;border:1px solid #12355B;color:#12355B!important}
+html body .nm-ad-go:hover{background:#12355B!important;color:#fff!important}
+html body .nm-ad-nav{right:auto!important;left:16px!important;bottom:auto!important;top:16px!important}
+@media(max-width:760px){
+ html body .nm-ad{margin-top:32px!important;padding-bottom:0}
+ html body .nm-ad-s{display:block}
+ html body .nm-ad-s img{height:240px!important}
+ html body .nm-ad-tx{margin:-40px 16px 0!important;padding:24px 20px!important}
+ html body .nm-ad-t{font-size:24px!important}
+ html body .nm-hd h2,html body .vd-sec h2,html body .hcs h2,html body .nm-faqs h2{font-size:28px!important}
+}
+/* v130b 대표님 "더 과감하게": 상단 메뉴·카드·고객센터·목록·상세까지 */
+html body .td-tabs[data-tabs]{background:#EEEBE5!important;border-bottom-color:#D9D3C8!important}
+html body header.top{border-bottom:1px solid #DAD4C9!important;box-shadow:none!important}
+html body #gnb{background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:4px}
+html body #gnb>li>a{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:8px 14px!important;color:#0D2A3F!important;font-weight:500!important}
+html body #gnb>li>a[aria-current="true"],html body #gnb>li>a:hover{background:transparent!important;box-shadow:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+html body .nm-hero{border-radius:6px!important}
+html body .nm-card .ph,html body .nm-card .ph img{border-radius:2px!important}
+html body .nm-card h3 a{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important;font-size:19px!important;line-height:1.4!important;letter-spacing:-.01em}
+html body .nm-card .rg{letter-spacing:.02em}
+html body .nm-card .tm-tags a{color:#35557A!important;font-weight:500!important}
+html body .nm-ask{border-radius:6px!important}
+html body .nm-faqs{border-radius:0!important}
+html body .hcs-box,html body .hcs-top>*{border:0!important;border-radius:4px!important;box-shadow:none!important}
+html body .vd-sec{padding-top:40px!important}
+html body .nm-faqs+div[style="height:48px"]{display:none!important}
+html body .tr-card .tr-ph,html body .tr-card img,html body .tr-ph img{border-radius:2px!important}
+html body .tr-card h3,html body .tr-card h3 a,html body .td2-hero h1,html body .td-hero h1,html body main h1.td-h,html body .tdh h1{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important;letter-spacing:-.015em}
+html body .page-h h1,html body .ph-h h1,html body main > .wrap > h1{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:500!important}
+@media(max-width:760px){html body .vd-sec{padding-top:28px!important}html body .nm-card h3 a{font-size:18px!important}}
+html body #crumb,html body .crumb{background:#EEEBE5!important;border-color:#DAD4C9!important}
+html body .td-mo figure,html body .td-mo img{border-radius:2px!important}
+html body .td2-hd h1{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important;letter-spacing:-.015em}
+/* 노란 연필 표시 */
+.pen{position:relative;display:inline-block;white-space:nowrap;z-index:0}
+.pen>svg{position:absolute;pointer-events:none;z-index:-1;overflow:visible}
+.pen.u>svg{left:-2%;width:104%;bottom:-.22em;height:.42em}
+.pen.o>svg{left:-9%;width:118%;top:-14%;height:128%}
+.pen path{fill:none;stroke:#EFD54A;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+@media print{.pen>svg{display:none}}
+</style><script id="alt-pen">
+(function(){
+/* 섹션마다 한 단어. [제목 선택자, 표시할 낱말, 모양(u 물결 밑줄 / o 동그라미), 손떨림 씨앗] */
+var MARKS=[['#nm-pick','떠나세요','u',3],['.nm-ad-t','무장애 여행','u',7],['#vd-h','현장','o',5]];
+function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280;};}
+function wave(r){var d='M2 '+(6+r()*3).toFixed(1),x=2;var n=5+Math.floor(r()*2);var step=96/n;
+ for(var i=0;i<n;i++){var cx=x+step/2,cy=(i%2?11:1)+r()*3,ex=x+step,ey=5+r()*4;d+=' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);x=ex;}
+ return '<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+d+'" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>';}
+function loop(r){/* 한 번에 그은 듯 끝이 겹치고 살짝 기운 타원 */
+ var a=-6+r()*4,b=2+r()*3;
+ var d='M'+(8+r()*4).toFixed(1)+' '+(30+b).toFixed(1)+' C'+(4).toFixed(1)+' '+(8+a).toFixed(1)+' 60 '+(2+r()*3).toFixed(1)+' 92 '+(12+r()*4).toFixed(1)+' S'+(98)+' '+(44+r()*3).toFixed(1)+' 50 '+(47+r()*2).toFixed(1)+' S0 '+(38+r()*4).toFixed(1)+' '+(14+r()*5).toFixed(1)+' '+(10+r()*4).toFixed(1);
+ return '<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+d+'" vector-effect="non-scaling-stroke" style="stroke-width:3.5px"/></svg>';}
+function mark(){MARKS.forEach(function(m){var h=document.querySelector(m[0]);if(!h||h.querySelector('.pen'))return;
+ var w=m[1];var html=h.innerHTML;var i=html.indexOf(w);if(i<0)return;var r=rnd(m[3]);
+ h.innerHTML=html.slice(0,i)+'<span class="pen '+m[2]+'">'+w+(m[2]==='u'?wave(r):loop(r))+'</span>'+html.slice(i+w.length);
+});}
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(mark,60);}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',mark);setTimeout(mark,300);
+})();
+</script>
 </body>
 </html>
