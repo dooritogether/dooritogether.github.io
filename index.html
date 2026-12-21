@@ -8038,32 +8038,6 @@ html body .page-h h1,html body .ph-h h1,html body main > .wrap > h1{font-family:
 html body #crumb,html body .crumb{background:#EEEBE5!important;border-color:#DAD4C9!important}
 html body .td-mo figure,html body .td-mo img{border-radius:2px!important}
 html body .td2-hd h1{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:600!important;letter-spacing:-.015em}
-/* 노란 연필 표시 */
-.pen{position:relative;display:inline-block;white-space:nowrap;z-index:0}
-.pen>svg{position:absolute;pointer-events:none;z-index:-1;overflow:visible}
-.pen.u>svg{left:-2%;width:104%;bottom:-.22em;height:.42em}
-.pen.o>svg{left:-9%;width:118%;top:-14%;height:128%}
-.pen path{fill:none;stroke:#EFD54A;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-@media print{.pen>svg{display:none}}
-</style><script id="alt-pen">
-(function(){
-/* 섹션마다 한 단어. [제목 선택자, 표시할 낱말, 모양(u 물결 밑줄 / o 동그라미), 손떨림 씨앗] */
-var MARKS=[['#nm-pick','떠나세요','u',3],['.nm-ad-t','무장애 여행','u',7],['#vd-h','현장','o',5]];
-function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280;};}
-function wave(r){var d='M2 '+(6+r()*3).toFixed(1),x=2;var n=5+Math.floor(r()*2);var step=96/n;
- for(var i=0;i<n;i++){var cx=x+step/2,cy=(i%2?11:1)+r()*3,ex=x+step,ey=5+r()*4;d+=' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);x=ex;}
- return '<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+d+'" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>';}
-function loop(r){/* 한 번에 그은 듯 끝이 겹치고 살짝 기운 타원 */
- var a=-6+r()*4,b=2+r()*3;
- var d='M'+(8+r()*4).toFixed(1)+' '+(30+b).toFixed(1)+' C'+(4).toFixed(1)+' '+(8+a).toFixed(1)+' 60 '+(2+r()*3).toFixed(1)+' 92 '+(12+r()*4).toFixed(1)+' S'+(98)+' '+(44+r()*3).toFixed(1)+' 50 '+(47+r()*2).toFixed(1)+' S0 '+(38+r()*4).toFixed(1)+' '+(14+r()*5).toFixed(1)+' '+(10+r()*4).toFixed(1);
- return '<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+d+'" vector-effect="non-scaling-stroke" style="stroke-width:3.5px"/></svg>';}
-function mark(){MARKS.forEach(function(m){var h=document.querySelector(m[0]);if(!h||h.querySelector('.pen'))return;
- var w=m[1];var html=h.innerHTML;var i=html.indexOf(w);if(i<0)return;var r=rnd(m[3]);
- h.innerHTML=html.slice(0,i)+'<span class="pen '+m[2]+'">'+w+(m[2]==='u'?wave(r):loop(r))+'</span>'+html.slice(i+w.length);
-});}
-var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(mark,60);}).observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener('DOMContentLoaded',mark);setTimeout(mark,300);
-})();
-</script>
+</style>
 </body>
 </html>
