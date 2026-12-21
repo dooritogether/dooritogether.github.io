@@ -4769,12 +4769,14 @@ const _accM=V['access-map'];V['access-map']=function(){return _accM().replace(/<
 function nmAdsData(){const ev=(typeof CMS!=='undefined'&&CMS.events)||{};const now=new Date();const day=s=>s?new Date(s+'T00:00:00+09:00'):null;
  const A=(Array.isArray(ev.ads)?ev.ads:[]).filter(a=>a&&!a.off&&a.title&&(!a.from||day(a.from)<=now)&&(!a.to||new Date(a.to+'T23:59:59+09:00')>=now));
  if(A.length)return A;const t=evList(now)[0];if(!t)return [];const d=t.deps[0];const dd=t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-now)/864e5):null;
- return [{img:/^cruise/.test(t.id)?'cruise-lounge':t.img[0],kicker:'특별 기획',title:/크루즈/.test(t.title)?'바다 위에서 만나는 무장애 여행':t.title,sub:`${depShort(d.go)} ${d.from.replace(' 국제여객터미널','')} 출발 · ${/크루즈/.test(t.title)?'배리어프리 크루즈 ':''}${d.days}`,badge:[dd!==null?'D-'+dd:'',t.special||''].filter(Boolean).join(' · '),price:d.price?`1인 ${won(d.price)}~`:'',href:'#trip-'+t.id,pts:[t.spx?t.spx.replace(/ 포함$/,''):'',t.hl||''].filter(Boolean).slice(0,2)}];}
+ return [{img:/^cruise/.test(t.id)?'cruise-lounge':t.img[0],kicker:'특별 기획',title:/크루즈/.test(t.title)?'바다 위에서 만나는 ==무장애 해외여행==':t.title,sub:`${depShort(d.go)} ${d.from.replace(' 국제여객터미널','')} 출발 · ${/크루즈/.test(t.title)?'**후쿠오카·상해** 배리어프리 크루즈 ':''}${d.days}`,badge:[dd!==null?'D-'+dd:'',t.special||''].filter(Boolean).join(' · '),price:d.price?`1인 ${won(d.price)}~`:'',href:'#trip-'+t.id,pts:[t.spx?t.spx.replace(/ 포함$/,'').replace(/^후쿠오카·상해\s*/,''):'',t.hl||''].filter(Boolean).slice(0,2)}];}
+/* v133 대표님 "무장애 해외여행 노란 형광펜, 후쿠오카·상해 강조색": 관리자 문구에서 ==글자== 는 옅은 노란 면, **글자** 는 강조색 굵게(글꼴·크기 그대로) */
+function adRich(t){return esc(t||'').replace(/==([^=]{1,30})==/g,'<mark class="nm-hl">$1</mark>').replace(/\*\*([^*]{1,30})\*\*/g,'<strong class="nm-em">$1</strong>');}
 function nmAds(){const A=nmAdsData();if(!A.length)return '';const n=A.length;
  return `<section class="nm-ad" aria-roledescription="광고 슬라이드" aria-label="특별 기획·이벤트">${A.map((a,i)=>`<div class="nm-ad-s${i?'':' on'}" role="group" aria-roledescription="슬라이드" aria-label="${i+1} / ${n}"${i?' hidden':''}>
   <img src="${IMG(a.img||'cruise-lounge')}" alt="">
-  <div class="nm-ad-tx">${a.badge?`<p class="nm-ad-b">${esc(a.badge)}</p>`:''}<p class="nm-ad-k">${esc(a.kicker||'특별 기획')}</p><h2 class="nm-ad-t">${esc(a.title)}</h2>${a.sub?`<p class="nm-ad-sub">${esc(a.sub)}</p>`:''}
-  ${(a.pts||[]).length?`<ul class="nm-ad-pts">${a.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="nm-ad-tx">${a.badge?`<p class="nm-ad-b">${esc(a.badge)}</p>`:''}<p class="nm-ad-k">${esc(a.kicker||'특별 기획')}</p><h2 class="nm-ad-t">${adRich(a.title)}</h2>${a.sub?`<p class="nm-ad-sub">${adRich(a.sub)}</p>`:''}
+  ${(a.pts||[]).length?`<ul class="nm-ad-pts">${a.pts.map(x=>`<li>${adRich(x)}</li>`).join('')}</ul>`:''}
   <p class="nm-ad-act"><a class="nm-ad-go" href="${esc(/^#[\w\-?|]+$/.test(a.href||'')?a.href:'#events')}">자세히 보기 <span aria-hidden="true">→</span></a>${a.price?`<span class="nm-ad-pr">${esc(a.price)}</span>`:''}</p></div></div>`).join('')}
   ${n>1?`<div class="nm-ad-nav"><button type="button" class="nm-ad-p" aria-pressed="false" aria-label="자동 넘김 멈춤">❚❚</button>${A.map((_,i)=>`<button type="button" class="nm-ad-dot" data-i="${i}" aria-label="${i+1}번째 광고 보기"${i?'':' aria-current="true"'}></button>`).join('')}</div>`:''}</section>`;}
 (function(){let tm=null;const go=(sec,i)=>{const S=[...sec.querySelectorAll('.nm-ad-s')];i=(i+S.length)%S.length;S.forEach((s,k)=>{s.hidden=k!==i;s.classList.toggle('on',k===i)});sec.querySelectorAll('.nm-ad-dot').forEach((d,k)=>d.toggleAttribute('aria-current',k===i));sec.dataset.i=i;};
@@ -6778,7 +6780,7 @@ function aAdRow(a,i){a=a||{};const v=k=>esc(a[k]||'');return `<fieldset class="a
  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 16px">
  <label>사진 (사진 이름 또는 https 주소)<br><input name="ad-img" list="ad-imgs" value="${v('img')}" placeholder="cruise-lounge" style="width:100%"></label>
  <label>작은 제목<br><input name="ad-kicker" value="${v('kicker')}" placeholder="특별 기획" maxlength="20" style="width:100%"></label>
- <label>큰 제목 (필수)<br><input name="ad-title" value="${v('title')}" placeholder="바다 위에서 만나는 무장애 여행" maxlength="30" style="width:100%"></label>
+ <label>큰 제목 (필수 · ==글자== 는 노란 면, **글자** 는 강조색)<br><input name="ad-title" value="${v('title')}" placeholder="바다 위에서 만나는 ==무장애 해외여행==" maxlength="40" style="width:100%"></label>
  <label>한 줄 설명<br><input name="ad-sub" value="${v('sub')}" placeholder="5월 7일(금) 부산항 출발 · 5박6일" maxlength="60" style="width:100%"></label>
  <label>배지<br><input name="ad-badge" value="${v('badge')}" placeholder="16명 한정" maxlength="20" style="width:100%"></label>
  <label>가격 표시<br><input name="ad-price" value="${v('price')}" placeholder="1인 2,246,000원~" maxlength="30" style="width:100%"></label>
@@ -7983,7 +7985,7 @@ html body .nm-grid{gap:40px 32px}
 .nm-card .nm-bt .nm-btn.fill{height:40px!important;padding:0 18px!important;border:1px solid #12355B!important;border-radius:999px!important;color:#12355B!important;font-weight:600;transition:background .2s,color .2s}
 .nm-card:hover .nm-bt .nm-btn.fill,.nm-card .nm-bt .nm-btn.fill:focus-visible{background:#12355B!important;color:#fff!important}
 .nm-card .nm-bt{min-height:56px}
-</style><style id="alt-look">
+</style><style id="nm-heroimg">html body .nm-hero>img[src*="seaside-rail"]{object-position:50% 100%!important}</style><style id="nm-adrich">html body .nm-ad mark.nm-hl{background:linear-gradient(180deg,transparent 64%,#F7E7A1 64%,#F7E7A1 94%,transparent 94%);color:inherit!important;padding:0 .08em;font:inherit!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}html body .nm-ad strong.nm-em{color:#B83227!important;font-weight:700;font-size:inherit!important;font-family:inherit!important}</style><style id="alt-look">
 html body,html body #main,html body header.top{background:#EEEBE5!important}
 html body .nm-hero::before{background:linear-gradient(180deg,rgba(13,42,63,.5) 0%,rgba(13,42,63,.38) 45%,rgba(238,235,229,0) 72%,#EEEBE5 100%)!important}
 html body .nm-hd h2,html body .vd-sec h2,html body .hcs h2,html body .nm-faqs h2{font-family:'Noto Serif KR',Georgia,serif!important;font-weight:500!important;font-size:40px!important;letter-spacing:-.02em!important;line-height:1.25!important;color:#0D2A3F!important}
