@@ -5463,7 +5463,7 @@ function cmsSendInquiry(kind,extra){
   const body={kind,createdAt:new Date().toISOString(),stage:'접수',erpExported:false,memo:'',
     customer:{type:Q.type||'',name:Q.name||'',manager:Q.manager||'',phone:Q.phone||'',email:Q.email||'',region:Q.region||''},
     inquiry:{title:Q.title||'',channel:'홈페이지',start:Q.start||'',end:Q.end||'',destination:Q.destination||'',purpose:Q.purpose||Q.orgType||'',pax:+Q.pax||0,paying:Q.paying||'',budget:+Q.budget||0,budgetType:Q.budgetType||'',wheelchairs:+Q.wheelchairs||0,rooms:Q.rooms||'',housing:Q.housing||'',transport:Q.transport||'',meals:Q.meals||'',communication:Q.communication||'',safety:Q.safety||'',tier:Q.tier||'',custom:Q.custom||'',exclude:Q.exclude||'',support:Q.support||'',docs:Q.docs||'',notes:Q.notes||'',ref:Q.ref||'',receipt:Q.receipt||''},...(extra||{})};
-  if(!CMS.db){if(window.__bfSend)window.__bfSend(body);return;}
+  if(window.__bfSend)window.__bfSend(body);if(!CMS.db){return;}
   CMS.db.collection('inquiries').add(body).then(()=>{}).catch(e=>{if(e&&e.code==='invalid_argument')toast('시안에서는 편집 권한이 있는 분의 접수만 관리자 문의함에 저장됩니다');});
 }
 
@@ -7947,5 +7947,21 @@ html body .hcs-icons a span{flex:0 0 44px!important;width:44px!important;height:
 }
 </style>
 
+<style id="nm-cardlink">
+/* v128 대표님 "버튼이 상품보다 먼저 보여서 눈에 띄지 않게" → 카드 전체 클릭 + 글자 링크 */
+.nm-card{position:relative}
+.nm-card .nm-bt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:2px;border-top:1px solid #EFE7D6}
+.nm-card .nm-bt .nm-btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0;background:none!important;border:0!important;border-radius:0;white-space:nowrap;font-size:14px;line-height:1;letter-spacing:0}
+.nm-card .nm-btn.fill{color:#35557A!important;font-weight:600}
+.nm-card .nm-btn.fill span{display:inline-block;margin-left:4px;transition:transform .2s}
+.nm-card:hover .nm-btn.fill span,.nm-card .nm-btn.fill:focus-visible span{transform:translateX(4px)}
+.nm-card .nm-btn.fill::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.nm-card .nm-btn.soft{position:relative;z-index:2;color:#5E6E7E!important;font-weight:500;text-decoration:none}
+.nm-card .nm-btn.soft:hover,.nm-card .nm-btn.soft:focus-visible{color:#12355B!important;text-decoration:underline;text-underline-offset:3px}
+.nm-card button,.nm-card .tm-tags a,.nm-card [data-wish]{position:relative;z-index:2}
+.nm-card .ph img{transition:transform .35s}
+.nm-card:hover .ph img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.nm-card .ph img,.nm-card .nm-btn.fill span{transition:none}}
+</style>
 </body>
 </html>
