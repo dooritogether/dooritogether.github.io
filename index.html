@@ -3950,7 +3950,7 @@ V.trip = t=>{
 V.access = (cat)=>{
   const c=cat||'all';
   const list=D.PLACES.filter(p=>c==='all'||p.cat===c);
-  const ttl={all:'접근성 정보 검색',spot:'관광지 접근성',stay:'숙소 접근성',move:'차량·교통'}[c];
+  const ttl={all:'접근성 정보 검색',spot:'관광지 접근성',stay:'숙소 접근성',move:'이동·차량'}[c];
   if(c==='spot'&&typeof daSpotList==='function') return head('접근성 정보','관광지 접근성','두리함께 팀이 현장을 다니며 기록한 제주 관광지의 주차·출입구·동선·화장실 정보입니다.','gangneung-ojukheon-ramp')+`<section class="sec"><div class="wrap"><div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','이동·차량'],['access-map','관광지 접근성 지도'],['videos','현장 영상']].map(([hh,n])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-spot'}">${n}</a>`).join('')}</div>${daSpotList()}</div></section>`;
   return head('무장애 여행정보',ttl,'무장애여행이 직접 재고 찍은 정보입니다. 장애유형별로 따로 판정하고, 확인일을 함께 적습니다.','gangneung-ojukheon-ramp')+
   `<section class="sec"><div class="wrap">
@@ -4741,7 +4741,7 @@ function nmSpecial(){const now=new Date();const L=evList(now);if(!L.length)retur
   <div class="nm-sp-ft"><p class="nm-sp-pr"><small>1인</small><b>${won(d.price)}~</b><small>조기예약 · 2인 1실</small></p>
   <a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a></div>
   ${dd!==null?`<p class="nm-sp-dd">예약 마감 ${esc(fmtDay(t.close))} · <b>D-${dd}</b></p>`:''}</div></article>`;}).join('')}</section>`;}
-const ACC_ASOF={spot:'2026년 12월',stay:'2026년 12월',move:'2026년 12월',map:'2022년 실측',video:'2026년 12월'};
+const ACC_ASOF={spot:'장소마다 표기',stay:'2024년 5월~10월',move:'차량 2024년 10월 · 항공 자료마다 표기',map:'2022년 실측',video:'2026년 12월'};
 function accAsof(k){const o=(typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.accAsof)||{};return o[k]||ACC_ASOF[k]||'';}
 window.accFoot=function(k){return `<aside class="ac-foot" aria-label="자료 안내와 상담"><div class="ac-src"><p><b>자료 제공</b> 두리함께 <span aria-hidden="true">·</span> <b>정보 확인 시점</b> ${esc(accAsof(k))}</p><p>현장 상황은 공사·계절에 따라 바뀔 수 있습니다. 일정을 짤 때 무장애여행 팀이 다시 확인해 드립니다.</p></div><a class="nm-btn ac-go" href="#quote?|">이 정보로 일정 상담하기 <span aria-hidden="true">→</span></a></aside>`;};
 function accHub(){if(typeof daLoad==='function'&&(typeof DA==='undefined'||!DA))daLoad();const spots=new Set();(typeof DOORI_SPOT!=='undefined'?DOORI_SPOT:[]).forEach(g=>g[2].forEach(x=>spots.add(x)));
@@ -4749,17 +4749,16 @@ function accHub(){if(typeof daLoad==='function'&&(typeof DA==='undefined'||!DA))
  const T=[['access-spot','pin','관광지 접근성',`제주 관광지 ${(typeof DA!=='undefined'&&DA&&DA.places)?DA.places.length:spots.size}곳`,'휠내비길·열린관광지·장애인 화장실 위치를 특징별로 정리했습니다.'],
   ['access-stay','bed','숙소 접근성',`${(typeof DOORI_STAY!=='undefined'?DOORI_STAY.length:0)+((F.stays||[]).filter(x=>!F.demo).length)}개 유형`,'장애인 객실 수, 문 폭, 침대 높이, 롤인 샤워를 확인한 숙소입니다.'],
   ['access-move','lift','이동·차량',`특장차량 ${(typeof DOORI_CAR!=='undefined'?DOORI_CAR.length:0)}종 · 항공 기종표`,'리프트 특장버스 제원과 기종별 기내 장애인 화장실·휠체어 크기입니다.'],
-  ['access-map','slope','관광지 접근성 지도',`${(typeof MAPS!=='undefined'?MAPS.length:0)+((typeof DA!=='undefined'&&DA&&DA.places&&typeof daHasMap==='function')?DA.places.filter(daHasMap).length:0)}곳 · 차례로 싣는 중`,'경사·거리·화장실·주차 위치를 직접 재어 한 장에 담았습니다.'],
+  ['access-map','slope','관광지 접근성 지도',`${(typeof MAPS!=='undefined'?MAPS.length:0)+((typeof DA!=='undefined'&&DA&&DA.places&&typeof daHasMap==='function')?DA.places.filter(daHasMap).length:0)}곳 · 차례로 싣는 중`,'경사·거리·화장실·주차 위치를 한 장에 담은 지도입니다.'],
   ['videos','photo','현장 영상',`${nv}편`,'휠체어로 직접 다녀 본 길과 차량 승차 장면을 영상으로 보여 드립니다.']];
  const ver=(D.PLACES||[]).filter(p=>p.status!=='pending'&&!/예정/.test(p.measured||'')&&!/예정/.test(typeof placeCard==='function'?placeCard(p):'')).slice(0,4);
- return head('접근성 정보','접근성 정보','여행지를 고르기 전에, 갈 수 있는지부터 확인하세요. 무장애여행 팀이 현장에서 직접 재고 다녀 본 정보입니다.','gangneung-ojukheon-ramp')+
+ return head('접근성 정보','접근성 정보','여행지를 고르기 전에, 갈 수 있는지부터 확인하세요. 두리함께가 현장을 다니며 기록한 주차·출입구·동선·화장실 자료를 정리했습니다.','gangneung-ojukheon-ramp')+
  `<section class="sec ac-hub"><div class="wrap"><ul class="ac-tiles">${T.map(t=>`<li><a class="ac-t" href="#${t[0]}"><span class="ac-ic">${psvg(t[1])}</span><span class="ac-tx"><b>${t[2]}</b><small>${esc(t[3])}</small><span>${t[4]}</span></span><span class="ac-ar" aria-hidden="true">→</span></a></li>`).join('')}</ul>
- ${ver.length?`<div class="ac-ver"><h2>직접 실측한 장소</h2><div class="grid4">${ver.map(placeCard).join('')}</div></div>`:''}
- <div class="ac-std"><h2>정보를 이렇게 만듭니다</h2><ol><li><b>직접 잽니다</b><span>경사·문 폭·단차를 줄자와 경사계로 잽니다.</span></li><li><b>장애유형별로 따로 봅니다</b><span>휠체어 이용인, 시각·청각장애인, 발달장애인, 보행약자 기준이 다릅니다.</span></li><li><b>확인 시점을 적습니다</b><span>오래된 정보는 일정에 넣기 전에 다시 확인합니다.</span></li></ol></div>
+ <div class="ac-std"><h2>정보를 이렇게 만듭니다</h2><ol><li><b>현장에서 기록합니다</b><span>주차·출입구·동선·화장실을 사진과 실측 메모로 남긴 두리함께 자료입니다.</span></li><li><b>장애유형별로 따로 봅니다</b><span>휠체어 이용인, 시각·청각장애인, 발달장애인, 보행약자 기준이 다릅니다.</span></li><li><b>확인 시점을 적습니다</b><span>오래된 정보는 일정에 넣기 전에 다시 확인합니다.</span></li></ol></div>
  ${accFoot('spot').replace(accAsof('spot'),'자료마다 표기')}</div></section>`;}
 const _accV=V.access;V.access=function(c,a){if(!c||c==='all')return accHub();const k={spot:'spot',stay:'stay',move:'move'}[c]||'spot';let x=_accV(c,a);
  const chips=`<div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','이동·차량'],['access-map','관광지 접근성 지도'],['videos','현장 영상']].map(([hh,nn])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-'+c}">${nn}</a>`).join('')}</div>`;
- x=x.replace(/<form class="finder"[\s\S]*?<\/form>/,chips).replace(/<p style="color:var\(--muted\);margin-bottom:16px">표기:[\s\S]*?<\/p>/,'').replace(/<div class="infostd">[\s\S]*?<\/ul><\/div>/,'').replace('<p class="eyebrow">무장애 여행정보</p>','<p class="eyebrow">접근성 정보</p>');
+ x=x.replace(/<form class="finder"[\s\S]*?<\/form>/,chips).replace(/<p style="color:var\(--muted\);margin-bottom:16px">표기:[\s\S]*?<\/p>/,'').replace(/<div class="infostd">[\s\S]*?<\/ul><\/div>/,'').replace('<p class="eyebrow">무장애 여행정보</p>','<p class="eyebrow">접근성 정보</p>').replace('무장애여행이 직접 재고 찍은 정보입니다. 장애유형별로 따로 판정하고, 확인일을 함께 적습니다.',{stay:'두리함께가 현장에서 확인한 숙소의 장애인 객실·욕실·동선 자료입니다. 자료마다 정보 확인 시점을 적습니다.',move:'리프트 특장버스와 항공 이용 정보입니다. 자료 제공 두리함께, 자료마다 정보 확인 시점을 적습니다.'}[c]||'자료 제공 두리함께. 자료마다 정보 확인 시점을 적습니다.').replace(/<div class="grid4" id="acc-grid">[\s\S]*?<\/div>\s*(?=<div class="dinfo"|<div class="callout"|<h2|<section|<div class="doori)/,'').replace(/<h1([^>]*)>차량·교통<\/h1>/,'<h1$1>이동·차량</h1>');
  x=x.replace(/<h2>접근 가능한 숙소 \(요약\)<\/h2>[\s\S]*?숙소별 실측표는 현장 확인을 마치는 대로 싣습니다\.<\/p>/,'');
  if(c==='move'){const F=typeof fleetData==='function'?fleetData():{cars:[]};const lv=(typeof vidData==='function'?vidData():[]).filter(v=>/lift|특장|리프트/.test(v.id+v.title));
   const cars=(F.cars||[]).filter(()=>!F.demo);
@@ -6506,12 +6505,13 @@ const DA_SEAN={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
 const DA_F=[['all','전체'],['toilet','장애인 화장실'],['bf','무장애·열린관광지'],['path','휠체어 길'],['map','무장애 지도 있음'],['in','실내'],['sea','바다'],['forest','숲·오름'],['spring','봄 추천'],['summer','여름 추천']];
 function daKeys(p){const t=p.tags||[];const k=['all'];if(t.includes('장애인화장실'))k.push('toilet');if(t.some(x=>/무장애관광지|열린관광지/.test(x)))k.push('bf');if(t.some(x=>/휠내비길|휠체어올레길/.test(x)))k.push('path');if(daHasMap(p))k.push('map');if(t.includes('실내'))k.push('in');if(t.includes('바다'))k.push('sea');if(t.some(x=>/숲|오름/.test(x)))k.push('forest');daSea(p).forEach(x=>k.push(x));return k.join(' ');}
 function daHasMap(p){let inMap=false;return (p.blocks||[]).some(b=>{if(b[0]==='h')inMap=/지도/.test(b[1]);return b[0]==='img'&&(inMap||/지도/.test(b[3]));});}
-function daCover(p){let inMap=false;const L=[];(p.blocks||[]).forEach(b=>{if(b[0]==='h'||b[0]==='c')inMap=/지도/.test(b[1]);if(b[0]==='img')L.push([b,inMap||/지도/.test(b[3])||b[4]>b[5]*1.7]);});const b=(L.find(x=>!x[1])||L[0]||[])[0];return b?b[1]:'';}
+const DA_COVER_SKIP={};const DA_COVER_PICK={'jd-96cf49cf':'media/da/6e6fdf1e.jpg','jd-9e317bc2':'media/da/f096fe78.jpg','jd-2995e138':'media/da/4ce79c4e.jpg'};/* 표지 직접 지정: 아이바가든 바닥 착시 무늬·산양곶자왈 주차장·스카이워터쇼 화장실 건물 대신 */
+function daCover(p){if(DA_COVER_PICK[p.id])return DA_COVER_PICK[p.id];let inMap=false;const L=[];(p.blocks||[]).forEach(b=>{if(b[0]==='h'||b[0]==='c')inMap=/지도/.test(b[1]);if(b[0]==='img')L.push([b,inMap||/지도/.test(b[3])||b[4]>b[5]*1.7]);});const BAD=/주차|출입구|접근로|경사|단차|화장실|매표|점자|블록|콜센터|안내/,SKIP=DA_COVER_SKIP[p.id]||[];const ok=L.filter(x=>!x[1]&&!SKIP.includes(x[0][1]));const b=(ok.find(x=>!BAD.test(x[0][3]||''))||ok[0]||L.find(x=>!x[1])||L[0]||[])[0];return b?b[1]:'';}
 function daNImg(p){return (p.blocks||[]).filter(x=>x[0]==='img').length;}
 const daCap=s=>esc(String(s||'').replace(/_/g,' ').replace(/\s*\/\s*/g,' · '));
 const daAsof=x=>`<p class="da-src"><span>자료 제공</span> 두리함께 <span aria-hidden="true">·</span> <span>정리 시점</span> ${esc(x.asof||'')}</p>`;
 function daCard(p){const cv=daCover(p),n=daNImg(p),mp=daHasMap(p);
- return `<li data-k="${daKeys(p)}"><a class="da-card" href="#${p.id}"><span class="da-cph">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span class="da-noph" aria-hidden="true">${psvg('pin')}</span>`}</span>
+ return `<li data-k="${daKeys(p)}"><a class="da-card" href="#${p.id}"><span class="da-cph">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span class="da-noph" aria-hidden="true">${psvg('pin')}<small>현장 사진 준비 중</small></span>`}</span>
   <span class="da-cbd"><b>${esc(p.name)}</b><small>${esc(p.reg||'제주')}</small><span class="da-tags">${(p.tags||[]).filter(t=>DA_ACC.includes(t)).map(t=>`<i>${DA_TAGN[t]}</i>`).join('')}</span>
   <span class="da-cm">${daSea(p).length?`${daSea(p).map(x=>DA_SEAN[x]).join('·')} 추천 · `:''}${mp?'무장애 지도 · ':''}${n>1?`현장 사진 ${n}장`:'요약 정보'}</span></span></a></li>`;}
 function daSpotList(){daLoad();if(!DA)return `<p class="da-wait" role="status">두리함께 관광지 접근성 자료를 불러오는 중입니다…</p>`;
@@ -6525,7 +6525,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  document.querySelectorAll('#da-grid>li').forEach(li=>{const on=li.dataset.k.split(' ').includes(k);li.hidden=!on;if(on)n++;});const c=document.getElementById('da-cnt');if(c)c.textContent=n+'곳';});
 const DA_TYPN={dev:'발달장애인',vis:'시각장애인',wheel:'휠체어 이용인',hear:'농인·청각장애인'};
 const DA_TYPI={dev:'dev',vis:'vis',wheel:'wheel',hear:'hear'};
-function daBlocks(B,opt){opt=opt||{};let h='',ph=[],li=[],rows=[],inMap=false;const seen=new Set();B=B.filter(b=>{if(b[0]!=='p'||b[1].length<30)return true;if(seen.has(b[1]))return false;seen.add(b[1]);return true;});
+function daBlocks(B,opt){opt=opt||{};let h='',ph=[],li=[],rows=[],inMap=false;const seen=new Set();B=B.filter(b=>{if(b[0]!=='p'||b[1].length<30)return true;if(seen.has(b[1]))return false;seen.add(b[1]);return true;});B=B.filter(b=>!(b[0]==='c'&&/^(발달|시각|지체|청각) 고객을 위한 여행 컨텐츠/.test(b[1])));{const isH=b=>b&&(b[0]==='h'||(b[0]==='c'&&b[1].length<30&&!/\n/.test(b[1])));const lvl=b=>b[0]==='h'?1:2;let ch=true;while(ch){ch=false;B=B.filter((b,i)=>{if(!isH(b))return true;const n=B[i+1];if(!n||(isH(n)&&lvl(n)<=lvl(b))||(n&&n[0]===b[0]&&n[1]===b[1])){ch=true;return false;}return true;});}}
  const flushP=()=>{if(!ph.length)return;const big=inMap||ph.length===1&&ph[0][4]>ph[0][5]*1.6;
    h+=`<div class="da-ph${inMap?' da-map':''}${ph.length===1?' one':''}">${ph.map(x=>`<figure><img src="${esc(x[1])}" alt="${esc(x[3])}" loading="lazy" width="${x[4]}" height="${x[5]}">${x[2]?`<figcaption>${daCap(x[2])}</figcaption>`:''}</figure>`).join('')}</div>`;ph=[];};
  const flushL=()=>{if(li.length){h+=`<ul class="da-ul">${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;li=[];}};
@@ -6833,7 +6833,7 @@ function bindQna(){document.querySelectorAll('tr[data-qid]').forEach(tr=>{const 
   const a=tr.querySelector('[data-qans]'),s=tr.querySelector('[data-qst]');
   if(a)a.onchange=()=>cmsWrite(ref(),{...cur(),answer:a.value,stage:a.value?'상담중':cur().stage});
   if(s)s.onchange=()=>{if(s.value==='답변대기')cmsWrite(ref(),{...cur(),answer:''});};});}
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{const b=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];const same=b===window.__lastRoute;window.__lastRoute=b;render(same);});window.__lastRoute=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];
 render();
 })();
 
@@ -7715,6 +7715,8 @@ html body .ac-foot .ac-go:focus-visible{outline:2px solid #D9B77A;outline-offset
 @media (max-width:1100px){.da-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.da-grid{grid-template-columns:repeat(2,1fr);gap:10px}.da-hd{grid-template-columns:1fr;gap:16px}.da-hd .da-hero{order:-1}.da-hd h1{font-size:26px}.da-typ ul{grid-template-columns:1fr}.da-ph{grid-template-columns:repeat(2,1fr);gap:8px}.da-fl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.da-fl .chip{flex:none}.da-sc{padding:16px}.da-lh h2,.da-h{font-size:22px}}
 .tm-tags{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0 8px}.tm-tags a{font-size:13px;font-weight:600;color:#12355B;text-decoration:none;padding:2px 0;min-height:24px;display:inline-flex;align-items:center}.tm-ed label.tm-ck{display:inline-flex!important;width:auto!important;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:500;min-height:32px}.tm-ed label.tm-ck input{width:18px!important;height:18px;margin:0;flex:none}.tm-ed p b{display:block;margin:10px 0 2px}
+.ac-chips{margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ac-chips>span{margin-right:4px;font-weight:700;color:#0D2A3F}
+.da-noph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.da-noph small{font-size:13px;color:#4A5B6B;font-weight:600}
 .tm-tags a:hover{text-decoration:underline}.tm-tags a[aria-current]{background:#12355B;color:#fff;border-radius:999px;padding:2px 10px}
 .tm-cat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 24px}.tm-cat b{color:#0D2A3F}
 .tm-cond{margin:8px 0 24px}.tm-cond ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;justify-content:space-between}.tm-cond li{flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
