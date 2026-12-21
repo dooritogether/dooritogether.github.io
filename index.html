@@ -4672,14 +4672,14 @@ function popular(){const L=Q4();const gb=L.filter(t=>t.gb);const pick=[...gb.fil
  return P.map((t,i)=>{const p=tripPrice(t);const px=typeof tripPax==='function'&&tripPax(t);
   return `<article class="nm-card"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${i<2?'<span class="rb">추천</span>':''}</a>
   <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):''}</p><h3><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h3><p class="ds">${esc(t.sum||'')}</p>
-    <p class="pr">${p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:'<b style="font-size:18px">상담 후 안내</b>'}</p>
+    <p class="pr">${p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:''}</p>
   <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="#quote?|${esc(t.id)}">상담 및 견적 문의</a></div></article>`;}).join('');}
 function pickCards(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='package');const g=t=>(t.aud||[]).includes('workshop')?'ws':t.region==='abroad'?'ab':'jj';
  const sp=new Set((typeof evList==='function'?evList(new Date()):[]).slice(0,2).map(t=>t.id));const L2=L.filter(t=>!sp.has(t.id)&&(t.gb||!L.some(x=>x.gb)));const S=[...L2.filter(t=>t.gb&&t.kind==='quote'),...L2.filter(t=>!(t.gb&&t.kind==='quote'))];
  return S.map((t,i)=>{const p=tripPrice(t);
   return `<article class="nm-card" data-nmg="${g(t)}" data-aud="${esc((t.aud||[]).join(' '))}"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${t.kind==='package'?'<span class="rb">출발일 확정</span>':''}</a>
   <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):(t.deps&&t.deps[0]?' · '+esc(t.deps[0].days):'')}</p><h3><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h3><p class="ds">${esc(t.sum||'')}</p>
-  <p class="pr">${t.kind==='package'&&t.deps&&t.deps[0]?`<b>${won(t.deps[0].price)}~</b>/ 1인`:p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:'<b style="font-size:18px">상담 후 안내</b>'}</p>
+  <p class="pr">${t.kind==='package'&&t.deps&&t.deps[0]?`<b>${won(t.deps[0].price)}~</b>/ 1인`:p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?' · 최소 '+(+p.min)+'명':''}`:''}</p>
   <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="${t.kind==='package'?'#book?'+esc(t.id):'#quote?|'+esc(t.id)}">${t.kind==='package'?'예약 상담 신청':'상담 및 견적 문의'}</a></div></article>`;}).join('');}
 
 (function(){const c=(D.TRIPS||[]).find(t=>t.id==='cruise-fukuoka-shanghai');if(c&&c.img&&c.img[0]==='fukuoka-night-group')c.img=['cruise-lounge',...c.img.filter(x=>x!=='cruise-lounge')];})();
@@ -5064,6 +5064,7 @@ document.querySelectorAll('.lang [data-lang]').forEach(b=>b.onclick=()=>toast(b.
    저장소: 아티팩트 db (content / settings / products / places / inquiries)
    사진: 아티팩트 assets (id를 content·products·places 문서에 저장)
    ERP: inquiries 문서는 ERP 접수 필드 이름을 그대로 씀 → JSON 내보내기로 인계 */
+D.TRIPS.forEach(t=>{t.title=tripTitle(t);});
 const BASE_TRIPS=D.TRIPS.slice(), BASE_PLACES=D.PLACES.slice();
 const ERP_STAGES=['접수','상담중','견적중','행사확정','행사진행','행사완료','정산중','정산보고 완료','취소'];
 const FONTS=[['Pretendard','프리텐다드(기본)'],['Noto Sans KR','본고딕'],['Nanum Gothic','나눔고딕'],['IBM Plex Sans KR','IBM Plex 한글'],['Gowun Dodum','고운돋움'],['Noto Serif KR','본명조'],['Nanum Myeongjo','나눔명조']];
@@ -5082,11 +5083,16 @@ function softRerender(){if(busy()){pendingRerender=true;return;}pendingRerender=
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRerender&&!busy())softRerender();},50));
 const blobSrc=id=>'/_blob/'+id;
 
+/* v129 대표님 "작은 글씨 2박3일이 중복" → 카드 위 '제주 · 2박3일' 줄이 지역·기간을 맡으니 상품명에서 기간(○박○일)과 그 앞 '제주'를 뺌. 모든 화면(메인·목록·상세·검색·찜·최근 본·관리자) 공통 */
+function tripTitle(t){let s=String(t.title||'');const o=s;
+  s=s.replace(/^\s*제주\s+(?=\d+\s*박\s*\d+\s*일)/,'').replace(/^\s*제주\s+(동쪽|서쪽|남쪽|북쪽)\s+(?=\d+\s*박)/,'$1 ').replace(/\s*\d+\s*박\s*\d+\s*일\s*/,' ').replace(/^\s*[—–-]\s*/,'').replace(/\s{2,}/g,' ').trim();
+  return s.length>=4?s:o;}
 /* ---- 데이터 합치기: 기본 상품·관광지 + 관리자 등록분 ---- */
 function mergeData(){
   const pm=Object.fromEntries(CMS.products.map(p=>[p.id,p]));
   const live=p=>p.kind!=='package'||!p.close||(typeof dday==='function'?dday(p.close)>=0:true);
   const trips=BASE_TRIPS.filter(t=>!pm[t.id]).concat(CMS.products.filter(p=>!p.hidden&&p.status!=='비공개'&&p.title&&live(p)&&p.kind!=='private'&&p.kind!=='dep'));
+  trips.forEach(t=>{t.title=tripTitle(t);});
   D.TRIPS=trips; Object.keys(TRIP).forEach(k=>delete TRIP[k]); trips.forEach(t=>TRIP[t.id]=t);
   BASE_TRIPS.forEach(t=>{if(pm[t.id]&&pm[t.id].hidden){}});
   const lm=Object.fromEntries(CMS.places.map(p=>[p.id,p]));
@@ -5530,7 +5536,7 @@ function aProd(){
   return `<h1 class="adm-h">상품 등록</h1><p class="adm-sub"><b>기획 패키지</b>는 판매 방식에서 '기획 패키지'를 고르고 모집 마감일을 넣으면 메인 첫 화면 바로 아래에 특별 섹션으로 나타나고, 마감일이 지나면 자동으로 내려갑니다. 행사가 끝나면 목록에서 '숨기기'나 '비공개'로 정리하세요.<br>등록한 상품은 바로 여행상품 목록과 메인 롤링에 나옵니다. 기본 상품은 '복사해 수정'하면 관리자 상품으로 바뀝니다.</p>
   <form class="aform" id="a-prod" novalidate><h2>${ed.id?'상품 수정':'새 상품'}</h2>
    <div class="wgrid">
-    <div class="fld"><label for="p-title">상품명 (필수)</label><input id="p-title" value="${esc(ed.title)}" required></div>
+    <div class="fld"><label for="p-title">상품명 (필수)</label><input id="p-title" value="${esc(ed.title)}" required aria-describedby="p-title-h"><small id="p-title-h" class="hint">지역·기간(예: 제주, 2박3일)은 카드 위에 따로 나오니 상품명에는 넣지 마세요. 넣어도 자동으로 빠집니다.</small></div>
     <div class="fld"><label for="p-kind">판매 방식</label><select id="p-kind">${Object.entries(kindN).map(([k,v])=>`<option value="${k}"${ed.kind===k?' selected':''}>${v}</option>`).join('')}</select></div>
     <div class="fld"><label for="p-region">지역</label><select id="p-region">${[['jeju','제주'],['korea','전국 출발'],['abroad','해외']].map(([k,v])=>`<option value="${k}"${ed.region===k?' selected':''}>${v}</option>`).join('')}</select></div>
     <div class="fld"><label for="p-days">일정</label><input id="p-days" value="${esc(ed.days)}" placeholder="예: 2박3일"></div>
@@ -5865,7 +5871,8 @@ function tripPrice(t){const c=(typeof CMS!=='undefined'&&CMS.prices&&CMS.prices[
   const d=DEMO_ON&&PRICE_DEMO[t.id];return d?{from:d[0],min:d[1],tier:'standard',note:t.region==='abroad'?'항공 포함':'항공 불포함',demo:1}:null;}
 const TIER_NM={basic:'기본 수배형',standard:'표준 지원형',care:'전담 케어형'};
 function priceLine(t,big){const p=tripPrice(t);
-  if(!p) return `<p class="tr-price none"><span class="pv">1인 요금</span> <b>상담 후 안내</b></p>`;
+  /* v129 대표님 "상담 후 안내는 삭제, 모든 상품" → 카드엔 아무것도 안 보임(상세 큰 상자만 문구 유지) */
+  if(!p) return big?`<p class="tr-price none"><span class="pv">1인 요금</span> <b>상담 후 안내</b></p>`:'';
   const sub=[p.min?`최소 ${+p.min}명 기준`:'',TIER_NM[p.tier]||'',p.note||''].filter(Boolean).join(' · ');
   return `<p class="tr-price${p.demo?' demo':''}"><span class="pv">1인</span> <b>${manwon(p.from)}~</b>${p.demo?'<em class="pdemo">예시 금액</em>':''}${sub?`<small>${esc(sub)}</small>`:''}</p>`;}
 function aPrice(){const L=D.TRIPS.filter(t=>t.kind==='quote');const P=(CMS.prices||{});
@@ -7950,6 +7957,7 @@ html body .hcs-icons a span{flex:0 0 44px!important;width:44px!important;height:
 <style id="nm-cardlink">
 /* v128 대표님 "버튼이 상품보다 먼저 보여서 눈에 띄지 않게" → 카드 전체 클릭 + 글자 링크 */
 .nm-card{position:relative}
+.nm-card p.pr:empty,.tr-price:empty{display:none}
 .nm-card .nm-bt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:2px;border-top:1px solid #EFE7D6}
 .nm-card .nm-bt .nm-btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0;background:none!important;border:0!important;border-radius:0;white-space:nowrap;font-size:14px;line-height:1;letter-spacing:0}
 .nm-card .nm-btn.fill{color:#35557A!important;font-weight:600}
@@ -7962,6 +7970,18 @@ html body .hcs-icons a span{flex:0 0 44px!important;width:44px!important;height:
 .nm-card .ph img{transition:transform .35s}
 .nm-card:hover .ph img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.nm-card .ph img,.nm-card .nm-btn.fill span{transition:none}}
+</style><style id="nm-cardv">
+/* v129 대표님 "너무 안 보여, 단추·라인·손가락, 세련되게" → 중간 강도 3안(CARDV=A/B/C) */
+html body .nm-grid{gap:40px 32px}
+.nm-card .nm-bt{border-top:0!important;padding-top:12px!important;margin-top:auto!important}
+.nm-card .nm-btn.soft{gap:6px;font-size:14px!important}
+.nm-card .nm-btn.soft::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--nmq) center/contain no-repeat;mask:var(--nmq) center/contain no-repeat}
+.nm-card{--nmq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9.5h8M8 12.5h5'/%3E%3C/svg%3E")}
+@media(max-width:760px){html body .nm-grid{gap:20px}}
+</style><style id="nm-cardv-a">
+.nm-card .nm-bt .nm-btn.fill{height:40px!important;padding:0 18px!important;border:1px solid #12355B!important;border-radius:999px!important;color:#12355B!important;font-weight:600;transition:background .2s,color .2s}
+.nm-card:hover .nm-bt .nm-btn.fill,.nm-card .nm-bt .nm-btn.fill:focus-visible{background:#12355B!important;color:#fff!important}
+.nm-card .nm-bt{min-height:56px}
 </style>
 </body>
 </html>
