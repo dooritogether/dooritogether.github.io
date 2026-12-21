@@ -3378,6 +3378,7 @@ const NAV = [
  {id:'trips-jeju',name:'제주·국내여행',groups:[['제주·국내여행',D.TRIPS.filter(t=>t.region==='jeju'||t.region==='korea').map(t=>['trip-'+t.id,t.title]).concat([['trips-korea','제주 밖 국내 (맞춤설계)']])]]},
  {id:'trips-workshop',name:'단체 워크숍',groups:[['단체 워크숍',D.TRIPS.filter(t=>(t.aud||[]).includes('workshop')).map(t=>['trip-'+t.id,t.title])]]},
  {id:'trips-abroad',name:'해외 연수·여행',groups:[['해외 연수·여행',D.TRIPS.filter(t=>t.region==='abroad').map(t=>['trip-'+t.id,t.title])]]},
+ {id:'access',name:'접근성 정보',groups:[['접근성 정보',[['access','접근성 정보 한눈에'],['access-spot','관광지 접근성'],['access-stay','숙소 접근성'],['access-move','이동·차량'],['access-map','관광지 접근성 지도'],['videos','현장 영상']]]]}, /* v126 대표님 "관광지 접근성 정보를 넣어야 영상·지도·차량까지 넣을 수 있다" */
  {id:'board',name:'무장애여행 이야기',groups:[['무장애여행 이야기',[['board','전체 글'],['board?guide','무장애여행 가이드'],['board?case','기관 여행 사례'],['board?service','서비스 안내']]]]},
 ];
 /* 오른쪽 위 작은 메뉴 */
@@ -3415,6 +3416,7 @@ BOARD_POSTS.forEach(p=>{if(!R[p[1]]||R[p[1]][1]==='home'||R[p[1]][3]==='board') 
 Object.assign(R,{field:['현장 이야기','board',2,'board'],stories:['기관 여행 사례','board',2,'board'],'stories-reviews':['여행 후기','stories',3,'board'],trend:['무장애여행 트렌드','board',2,'board'],
  for:['맞춤 견적 요청','ask',2,'ask'],planner:['맞춤 일정 바로 받기','ask',2,'ask'],'quote-done':['접수 완료','quote',3,'ask'],sitemap:['사이트맵','home',1,'sitemap']});
 R.support=['서비스 방식','board',2,'board'];
+R.access=['접근성 정보','home',1,'access'];['access-spot','access-stay','access-move','access-map','qa'].forEach(k=>{if(R[k])R[k]=[R[k][0],'access',2,'access'];});
 Object.assign(R,{'trips-jeju':['제주·국내여행','trips',2,'trips-jeju'],'trips-korea':['제주 밖 국내','trips-jeju',3,'trips-jeju'],'trips-workshop':['단체 워크숍','trips',2,'trips-workshop'],'trips-abroad':['해외 연수·여행','trips',2,'trips-abroad'],'trips-theme':['테마별 프로그램','trips',2,'trips-theme'],'trips-aud':['대상 기관별 프로그램','trips',2,'trips-aud'],'trips-package':['개별 패키지','trips',2,'trips-package']});
 D.AUD.forEach(a=>{if(!R['for-'+a.id])R['for-'+a.id]=[a.name,'trips-aud',2,'trips-aud'];}); /* 기관 유형 페이지: 주소·위치 표시는 유지 */
 
@@ -3422,7 +3424,8 @@ function routeInfo(h){
   if(R[h]) return {title:R[h][0],parent:R[h][1],depth:R[h][2],top:R[h][3]};
   let m;
   if(m=h.match(/^trip-(.+)$/)){const t=TRIP[m[1]]; if(!t) return null; const par=t.kind==='private'||t.kind==='package'?'trips-package':t.kind==='dep'?'trips-departure':(t.region==='abroad'?'trips-abroad':'trips-'+t.region); return {title:t.title,parent:par,depth:3,top:(t.kind==='package'||t.kind==='private')?'trips':t.region==='abroad'?'trips-abroad':(t.region==='jeju'||t.region==='korea')?'trips-jeju':'trips'};}
-  if(m=h.match(/^place-(.+)$/)){const p=PLACE[m[1]]; if(!p) return null; return {title:p.name,parent:'access-'+(p.cat==='move'?'move':p.cat),depth:3,top:'board'};}
+  if(/^jd-/.test(h)){const p=typeof DA!=='undefined'&&DA&&DA.places.find(x=>x.id===h);return {title:p?p.name:'관광지 접근성',parent:'access-spot',depth:3,top:'access'};}
+  if(m=h.match(/^place-(.+)$/)){const p=PLACE[m[1]]; if(!p) return null; return {title:p.name,parent:'access-'+(p.cat==='move'?'move':p.cat),depth:3,top:'access'};}
   if(m=h.match(/^story-(.+)$/)){const s=STORY[m[1]]; if(!s) return null; return {title:s.title,parent:'stories',depth:3,top:'board'};}
   if(m=h.match(/^field-(.+)$/)){const p=(typeof fieldPosts==='function'?fieldPosts(typeof CMS!=='undefined'&&CMS.edit):[]).find(x=>x.id===m[1]); if(!p) return null; return {title:p.title,parent:'field',depth:3,top:'board'};}
   return null;
@@ -3948,6 +3951,7 @@ V.access = (cat)=>{
   const c=cat||'all';
   const list=D.PLACES.filter(p=>c==='all'||p.cat===c);
   const ttl={all:'접근성 정보 검색',spot:'관광지 접근성',stay:'숙소 접근성',move:'차량·교통'}[c];
+  if(c==='spot'&&typeof daSpotList==='function') return head('접근성 정보','관광지 접근성','두리함께 팀이 현장을 다니며 기록한 제주 관광지의 주차·출입구·동선·화장실 정보입니다.','gangneung-ojukheon-ramp')+`<section class="sec"><div class="wrap"><div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','이동·차량'],['access-map','관광지 접근성 지도'],['videos','현장 영상']].map(([hh,n])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-spot'}">${n}</a>`).join('')}</div>${daSpotList()}</div></section>`;
   return head('무장애 여행정보',ttl,'무장애여행이 직접 재고 찍은 정보입니다. 장애유형별로 따로 판정하고, 확인일을 함께 적습니다.','gangneung-ojukheon-ramp')+
   `<section class="sec"><div class="wrap">
    <form class="finder" style="margin:0 0 20px;max-width:none" id="acc-search"><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fld" style="flex:1;min-width:200px"><label for="acc-q">장소 이름</label><input id="acc-q" placeholder="예: 산굼부리, 사려니숲"></div><button class="btn btn-p btn-lg" style="align-self:end" type="submit">검색</button></div>
@@ -3985,12 +3989,13 @@ const dooriInfo = (c)=>{
   if(c==='spot'||c==='all') return `<div class="dinfo"><h2>제주 관광지 접근성 목록</h2><p class="dlead">팀이 현장에서 확인해 정리해 온 제주 관광지를 접근성 특징별로 묶었습니다. 위 카드처럼 실측 수치가 정리된 곳은 차례로 상세 페이지로 옮깁니다. 목록에만 있는 곳은 경사·노면·화장실 위치를 방문 전에 다시 확인해 드립니다.</p>${DOORI_SRC()}
     <div class="dgrp">${DOORI_SPOT.map(g=>`<section><h3>${g[0]} <small>${g[2].length}곳</small></h3><p>${g[1]}</p><ul>${g[2].map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div></div>`;
   if(c==='stay') return `<div class="dinfo"><h2>접근 가능한 숙소 (요약)</h2><p class="dlead">객실 접근성이 확인된 숙소를 등급·지역으로만 공개합니다. 숙소 이름과 객실 실측값(출입문 폭, 침대 높이, 욕실 문턱, 샤워 공간)은 상담 때 일정에 맞춰 안내해 드립니다.</p>${DOORI_SRC()}
-    <div class="dstay">${DOORI_STAY.map(s=>`<div><b>${s[0]}</b><p>${s[1].join(' · ')}</p></div>`).join('')}</div><p class="muted">숙소별 실측표는 현장 확인을 마치는 대로 싣습니다.</p></div>`;
+    <div class="dstay">${DOORI_STAY.map(s=>`<div><b>${s[0]}</b><p>${s[1].join(' · ')}</p></div>`).join('')}</div><p class="muted">숙소별 실측표는 현장 확인을 마치는 대로 싣습니다.</p>${typeof daStays==='function'?daStays():''}</div>`;
   if(c==='move') return `<div class="dinfo"><h2>특장 차량 제원</h2><p class="dlead">휠체어를 탄 채로 오르내릴 수 있는 리프트 차량입니다. 보조기기 이용자 수에 맞춰 차종을 고릅니다.</p>${DOORI_SRC()}
     <div class="dcar">${DOORI_CAR.map(v=>`<div><h3>${v[0]}</h3><p class="muted">${v[1]}</p><dl>${v[2].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div>`).join('')}</div>
+    ${typeof daCar==='function'?daCar():''}
     <h2 style="margin-top:36px">항공 이용 정보</h2><p class="dlead">휠체어 사용자는 항공편을 예약할 때 보조기기 종류(수동·전동), 배터리 종류, 접었을 때의 크기를 미리 알려야 합니다. 기종에 따라 기내 장애인 화장실 유무와 화물칸에 실을 수 있는 휠체어 크기가 다릅니다.</p>${DOORI_SRC('원 출처: 델타항공 공개 자료')}
     <details class="dair"><summary>기종별 기내 장애인 화장실 · 화물칸 휠체어 최대 크기 보기</summary><div class="tbl"><table class="t"><thead><tr><th>기종</th><th>기내 장애인 화장실</th><th>화물칸 휠체어 최대 크기(높이 × 너비, cm)</th></tr></thead><tbody>${DOORI_AIR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="muted">해외 항공사 기준의 참고 자료입니다. 국내 항공사와 실제 배정 기종은 예약 때 다시 확인합니다.</p></details>
-    <p class="muted">공항별 휠체어 지원(제주·원주 공항)과 항공 위험물(전동휠체어 배터리) 안내는 정리 중입니다. 지금은 상담 때 항공사 기준으로 확인해 드립니다.</p></div>`;
+    ${typeof daAir==='function'?daAir():''}</div>`;
   return '';
 };
 /* v49 관광지 접근성 지도: 대표님 "두리함께 홈페이지에서 가져와" → jejudoori.com에는 지도 이미지가 없음(2026-12-16 확인). 보유 지도 파일을 받으면 MAPS에 추가. 출처 표기 = 자료 제공: 두리함께 (대표님 결정) */
@@ -4736,6 +4741,47 @@ function nmSpecial(){const now=new Date();const L=evList(now);if(!L.length)retur
   <div class="nm-sp-ft"><p class="nm-sp-pr"><small>1인</small><b>${won(d.price)}~</b><small>조기예약 · 2인 1실</small></p>
   <a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a></div>
   ${dd!==null?`<p class="nm-sp-dd">예약 마감 ${esc(fmtDay(t.close))} · <b>D-${dd}</b></p>`:''}</div></article>`;}).join('')}</section>`;}
+const ACC_ASOF={spot:'2026년 12월',stay:'2026년 12월',move:'2026년 12월',map:'2022년 실측',video:'2026년 12월'};
+function accAsof(k){const o=(typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.accAsof)||{};return o[k]||ACC_ASOF[k]||'';}
+window.accFoot=function(k){return `<aside class="ac-foot" aria-label="자료 안내와 상담"><div class="ac-src"><p><b>자료 제공</b> 두리함께 <span aria-hidden="true">·</span> <b>정보 확인 시점</b> ${esc(accAsof(k))}</p><p>현장 상황은 공사·계절에 따라 바뀔 수 있습니다. 일정을 짤 때 무장애여행 팀이 다시 확인해 드립니다.</p></div><a class="nm-btn ac-go" href="#quote?|">이 정보로 일정 상담하기 <span aria-hidden="true">→</span></a></aside>`;};
+function accHub(){if(typeof daLoad==='function'&&(typeof DA==='undefined'||!DA))daLoad();const spots=new Set();(typeof DOORI_SPOT!=='undefined'?DOORI_SPOT:[]).forEach(g=>g[2].forEach(x=>spots.add(x)));
+ const F=typeof fleetData==='function'?fleetData():{stays:[],cars:[]};const nv=typeof vidData==='function'?vidData().length:0;
+ const T=[['access-spot','pin','관광지 접근성',`제주 관광지 ${(typeof DA!=='undefined'&&DA&&DA.places)?DA.places.length:spots.size}곳`,'휠내비길·열린관광지·장애인 화장실 위치를 특징별로 정리했습니다.'],
+  ['access-stay','bed','숙소 접근성',`${(typeof DOORI_STAY!=='undefined'?DOORI_STAY.length:0)+((F.stays||[]).filter(x=>!F.demo).length)}개 유형`,'장애인 객실 수, 문 폭, 침대 높이, 롤인 샤워를 확인한 숙소입니다.'],
+  ['access-move','lift','이동·차량',`특장차량 ${(typeof DOORI_CAR!=='undefined'?DOORI_CAR.length:0)}종 · 항공 기종표`,'리프트 특장버스 제원과 기종별 기내 장애인 화장실·휠체어 크기입니다.'],
+  ['access-map','slope','관광지 접근성 지도',`${(typeof MAPS!=='undefined'?MAPS.length:0)+((typeof DA!=='undefined'&&DA&&DA.places&&typeof daHasMap==='function')?DA.places.filter(daHasMap).length:0)}곳 · 차례로 싣는 중`,'경사·거리·화장실·주차 위치를 직접 재어 한 장에 담았습니다.'],
+  ['videos','photo','현장 영상',`${nv}편`,'휠체어로 직접 다녀 본 길과 차량 승차 장면을 영상으로 보여 드립니다.']];
+ const ver=(D.PLACES||[]).filter(p=>p.status!=='pending'&&!/예정/.test(p.measured||'')&&!/예정/.test(typeof placeCard==='function'?placeCard(p):'')).slice(0,4);
+ return head('접근성 정보','접근성 정보','여행지를 고르기 전에, 갈 수 있는지부터 확인하세요. 무장애여행 팀이 현장에서 직접 재고 다녀 본 정보입니다.','gangneung-ojukheon-ramp')+
+ `<section class="sec ac-hub"><div class="wrap"><ul class="ac-tiles">${T.map(t=>`<li><a class="ac-t" href="#${t[0]}"><span class="ac-ic">${psvg(t[1])}</span><span class="ac-tx"><b>${t[2]}</b><small>${esc(t[3])}</small><span>${t[4]}</span></span><span class="ac-ar" aria-hidden="true">→</span></a></li>`).join('')}</ul>
+ ${ver.length?`<div class="ac-ver"><h2>직접 실측한 장소</h2><div class="grid4">${ver.map(placeCard).join('')}</div></div>`:''}
+ <div class="ac-std"><h2>정보를 이렇게 만듭니다</h2><ol><li><b>직접 잽니다</b><span>경사·문 폭·단차를 줄자와 경사계로 잽니다.</span></li><li><b>장애유형별로 따로 봅니다</b><span>휠체어 이용인, 시각·청각장애인, 발달장애인, 보행약자 기준이 다릅니다.</span></li><li><b>확인 시점을 적습니다</b><span>오래된 정보는 일정에 넣기 전에 다시 확인합니다.</span></li></ol></div>
+ ${accFoot('spot').replace(accAsof('spot'),'자료마다 표기')}</div></section>`;}
+const _accV=V.access;V.access=function(c,a){if(!c||c==='all')return accHub();const k={spot:'spot',stay:'stay',move:'move'}[c]||'spot';let x=_accV(c,a);
+ const chips=`<div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','이동·차량'],['access-map','관광지 접근성 지도'],['videos','현장 영상']].map(([hh,nn])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-'+c}">${nn}</a>`).join('')}</div>`;
+ x=x.replace(/<form class="finder"[\s\S]*?<\/form>/,chips).replace(/<p style="color:var\(--muted\);margin-bottom:16px">표기:[\s\S]*?<\/p>/,'').replace(/<div class="infostd">[\s\S]*?<\/ul><\/div>/,'').replace('<p class="eyebrow">무장애 여행정보</p>','<p class="eyebrow">접근성 정보</p>');
+ x=x.replace(/<h2>접근 가능한 숙소 \(요약\)<\/h2>[\s\S]*?숙소별 실측표는 현장 확인을 마치는 대로 싣습니다\.<\/p>/,'');
+ if(c==='move'){const F=typeof fleetData==='function'?fleetData():{cars:[]};const lv=(typeof vidData==='function'?vidData():[]).filter(v=>/lift|특장|리프트/.test(v.id+v.title));
+  const cars=(F.cars||[]).filter(()=>!F.demo);
+  const blk=`<div class="ac-car">${lv.length?`<div class="ac-cv"><h2>리프트 특장버스 승차 영상</h2><ul class="vd-grid ac-vg">${lv.map(vidCard).join('')}</ul></div>`:''}${cars.length?`<div class="ac-fl"><h2>운행 차량</h2><div class="fl-cards">${cars.map(C=>`<article class="fl-c"><div><p class="fl-k">${psvg('lift')}차량</p><h4>${esc([C.name,C.seats].filter(Boolean).join(' '))}</h4><ul>${C.wc?`<li>${esc(C.wc)}</li>`:''}${C.lift?`<li>${esc(C.lift)}</li>`:''}${C.rule?`<li>${esc(C.rule)}</li>`:''}</ul></div></article>`).join('')}</div></div>`:''}</div>`;
+  x=x.replace('<div class="dinfo"><h2>특장 차량 제원</h2>',blk+'<div class="dinfo"><h2>특장 차량 제원</h2>');}
+ return x.replace(/<\/div><\/section>$/,accFoot(k)+'</div></section>');};
+const _accM=V['access-map'];V['access-map']=function(){return _accM().replace(/<\/div><\/section>\s*$/,accFoot('map')+'</div></section>');};
+function nmAdsData(){const ev=(typeof CMS!=='undefined'&&CMS.events)||{};const now=new Date();const day=s=>s?new Date(s+'T00:00:00+09:00'):null;
+ const A=(Array.isArray(ev.ads)?ev.ads:[]).filter(a=>a&&!a.off&&a.title&&(!a.from||day(a.from)<=now)&&(!a.to||new Date(a.to+'T23:59:59+09:00')>=now));
+ if(A.length)return A;const t=evList(now)[0];if(!t)return [];const d=t.deps[0];const dd=t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-now)/864e5):null;
+ return [{img:/^cruise/.test(t.id)?'cruise-lounge':t.img[0],kicker:'특별 기획',title:/크루즈/.test(t.title)?'바다 위에서 만나는 무장애 여행':t.title,sub:`${depShort(d.go)} ${d.from.replace(' 국제여객터미널','')} 출발 · ${/크루즈/.test(t.title)?'배리어프리 크루즈 ':''}${d.days}`,badge:[dd!==null?'D-'+dd:'',t.special||''].filter(Boolean).join(' · '),price:d.price?`1인 ${won(d.price)}~`:'',href:'#trip-'+t.id,pts:[t.spx?t.spx.replace(/ 포함$/,''):'',t.hl||''].filter(Boolean).slice(0,2)}];}
+function nmAds(){const A=nmAdsData();if(!A.length)return '';const n=A.length;
+ return `<section class="nm-ad" aria-roledescription="광고 슬라이드" aria-label="특별 기획·이벤트">${A.map((a,i)=>`<div class="nm-ad-s${i?'':' on'}" role="group" aria-roledescription="슬라이드" aria-label="${i+1} / ${n}"${i?' hidden':''}>
+  <img src="${IMG(a.img||'cruise-lounge')}" alt="">
+  <div class="nm-ad-tx">${a.badge?`<p class="nm-ad-b">${esc(a.badge)}</p>`:''}<p class="nm-ad-k">${esc(a.kicker||'특별 기획')}</p><h2 class="nm-ad-t">${esc(a.title)}</h2>${a.sub?`<p class="nm-ad-sub">${esc(a.sub)}</p>`:''}
+  ${(a.pts||[]).length?`<ul class="nm-ad-pts">${a.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <p class="nm-ad-act"><a class="nm-ad-go" href="${esc(/^#[\w\-?|]+$/.test(a.href||'')?a.href:'#events')}">자세히 보기 <span aria-hidden="true">→</span></a>${a.price?`<span class="nm-ad-pr">${esc(a.price)}</span>`:''}</p></div></div>`).join('')}
+  ${n>1?`<div class="nm-ad-nav"><button type="button" class="nm-ad-p" aria-pressed="false" aria-label="자동 넘김 멈춤">❚❚</button>${A.map((_,i)=>`<button type="button" class="nm-ad-dot" data-i="${i}" aria-label="${i+1}번째 광고 보기"${i?'':' aria-current="true"'}></button>`).join('')}</div>`:''}</section>`;}
+(function(){let tm=null;const go=(sec,i)=>{const S=[...sec.querySelectorAll('.nm-ad-s')];i=(i+S.length)%S.length;S.forEach((s,k)=>{s.hidden=k!==i;s.classList.toggle('on',k===i)});sec.querySelectorAll('.nm-ad-dot').forEach((d,k)=>d.toggleAttribute('aria-current',k===i));sec.dataset.i=i;};
+ setInterval(()=>{const sec=document.querySelector('.nm-ad');if(!sec||sec.dataset.paused||matchMedia('(prefers-reduced-motion:reduce)').matches||sec.matches(':hover,:focus-within'))return;if(sec.querySelectorAll('.nm-ad-s').length>1)go(sec,(+sec.dataset.i||0)+1);},7000);
+ document.addEventListener('click',e=>{const sec=e.target.closest&&e.target.closest('.nm-ad');if(!sec)return;const d=e.target.closest('.nm-ad-dot');if(d){go(sec,+d.dataset.i);return;}
+  const p=e.target.closest('.nm-ad-p');if(p){const on=p.getAttribute('aria-pressed')!=='true';p.setAttribute('aria-pressed',String(on));p.setAttribute('aria-label',on?'자동 넘김 다시 시작':'자동 넘김 멈춤');p.textContent=on?'▶':'❚❚';if(on)sec.dataset.paused='1';else delete sec.dataset.paused;}});})();
 V.home=function(){
  const orgs=(D.AUD||[]).filter(a=>a.grp==='org').map(a=>a.name);
  return `<section class="nm-hero" aria-label="무장애여행"><div class="nm-sl" aria-hidden="true">${img('plaza-dusk-powerchair','',false)}${img('ojo-port-bridge','',true)}${img('hallim-canola-path','',true)}${img('sanyang-forest-path','',true)}${img('stonepark-sky-lake','',true)}</div><button type="button" class="nm-pause" aria-pressed="false" aria-label="배경 사진 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
@@ -4751,7 +4797,7 @@ V.home=function(){
   <div class="nm-grid nm-all">${pickCards()}</div>
   <p class="nm-none" id="nm-none" hidden>고르신 조건에 맞는 프로그램이 아직 없습니다. <a href="#quote?|">맞춤 견적으로 문의</a>해 주시면 일정을 새로 설계해 드립니다.</p>
   <p class="nm-more"><button type="button" class="nm-btn" id="nm-morebtn">프로그램 더 보기</button></p></div></section>
- ${nmSpecial()}
+ ${nmAds()}
  <section class="nm-ask" aria-labelledby="nm-ask-h"><div class="nm-ask-in"><h2 id="nm-ask-h">찾는 프로그램이 없나요?</h2><p>인원과 시기, 휠체어 이용 인원만 알려 주시면 우리 기관에 맞춰 설계해 드립니다.</p>
   <form class="nm-bar" id="nm-bar" aria-label="맞춤 견적 빠르게 요청">
    <label>${sv('org')}<span class="sr">기관 유형</span><select name="org"><option value="">기관 유형</option>${orgs.map(o=>`<option>${esc(o)}</option>`).join('')}<option>기타</option></select></label>
@@ -4795,6 +4841,7 @@ function render(keep){
   else if(m=h.match(/^trip-(.+)$/)) html=TRIP[m[1]]?V.trip(TRIP[m[1]]):'';
   else if(m=h.match(/^field-(.+)$/)){const p=fieldPosts(typeof CMS!=='undefined'&&CMS.edit).find(x=>x.id===m[1]); html=p?fieldPost(p):'';}
   else if(m=h.match(/^place-(.+)$/)) html=PLACE[m[1]]?V.place(PLACE[m[1]]):'';
+  else if(/^jd-/.test(h)&&typeof daPage==='function') html=daPage(h);
   else if(m=h.match(/^story-(.+)$/)) html=STORY[m[1]]?V.story(STORY[m[1]]):'';
   if(!html){h='home';html=V.home();}
   const main=$('#main'); main.innerHTML=html; try{cmsAfterRender(h);}catch(e){console.error(e);}
@@ -5500,7 +5547,7 @@ function aProd(){
    <p class="wl">대표 사진</p><div class="pimg" id="p-imgs">${(ed.img||[]).map((s,i)=>`<figure><img src="${esc(IMG(s))}" alt=""><button type="button" data-rmimg="${i}" aria-label="사진 ${i+1} 빼기">×</button>${ALT[s]?`<small class="pim-alt lib">${esc(ALT[s].slice(0,40))}</small>`:`<input class="pim-alt" data-imalt="${i}" value="${esc((ed.imgAlt||[])[i]||'')}" placeholder="사진 설명 (필수)" aria-label="대표 사진 ${i+1} 설명">`}</figure>`).join('')}</div>
    <div class="wgrid"><div class="fld"><label for="p-file">사진 올리기</label><input type="file" id="p-file" accept="image/jpeg,image/png,image/webp"${CMS.assets?'':' disabled'}></div><div class="fld"><label for="p-lib">또는 보유 사진에서 고르기</label><select id="p-lib"><option value="">선택</option>${Object.keys(ALT).map(n=>`<option value="${n}">${esc(n)} · ${esc(ALT[n].slice(0,24))}</option>`).join('')}</select></div></div>
    ${typeof BFStory!=='undefined'?`<textarea id="p-itin" hidden aria-hidden="true">${esc((ed.itin||[]).map(d=>[d[0],d[1],(d[2]||[]).join(', ')].join(' | ')).join('\n'))}</textarea>
-   <p class="wl">일차별 일정 · 블로그 글쓰기처럼 하루씩 쌓아 주세요 (오른쪽에 바로 미리보기)</p>${BFStory.picker(ed,'days')}${typeof fleetCarPick==='function'?fleetCarPick(ed):''}`:`<div class="fld full"><label for="p-itin">일정 (한 줄에 하루: 1일차 | 제목 | 할 일1, 할 일2)</label><textarea id="p-itin" rows="4">${esc((ed.itin||[]).map(d=>[d[0],d[1],(d[2]||[]).join(', ')].join(' | ')).join('\n'))}</textarea></div>`}
+   <p class="wl">일차별 일정 · 블로그 글쓰기처럼 하루씩 쌓아 주세요 (오른쪽에 바로 미리보기)</p>${BFStory.picker(ed,'days')}${typeof fleetCarPick==='function'?fleetCarPick(ed):''}${typeof tmEditor==='function'?tmEditor(ed):''}`:`<div class="fld full"><label for="p-itin">일정 (한 줄에 하루: 1일차 | 제목 | 할 일1, 할 일2)</label><textarea id="p-itin" rows="4">${esc((ed.itin||[]).map(d=>[d[0],d[1],(d[2]||[]).join(', ')].join(' | ')).join('\n'))}</textarea></div>`}
    <div class="fld full"><label for="p-inc">포함 지원 (한 줄에 하나: 항목 | 설명)</label><textarea id="p-inc" rows="3">${esc((ed.inc||[]).map(x=>x.join(' | ')).join('\n'))}</textarea></div>
    ${typeof accEditorHtml==='function'?accEditorHtml(ed):''}
    ${ed.kind==='dep'||ed.dates?.length?`<div class="fld full"><label for="p-dates">출발일 (한 줄에 하나: 2026-12-12 | 12월 12일(토) | 요금 | 잔여 | 휠체어석)</label><textarea id="p-dates" rows="3">${esc((ed.dates||[]).map(x=>x.join(' | ')).join('\n'))}</textarea></div>`:'<div class="fld full"><label for="p-dates">출발일 (소규모 합류 상품만: 2026-12-12 | 12월 12일(토) | 요금 | 잔여 | 휠체어석)</label><textarea id="p-dates" rows="2"></textarea></div>'}
@@ -5595,6 +5642,7 @@ function bindAdmin(){
         itin:lines('p-itin').map(r=>[r[0]||'',r[1]||'',(r[2]||'').split(',').map(x=>x.trim()).filter(Boolean)]),
         inc:lines('p-inc').map(r=>[r[0]||'',r[1]||'']),dates:lines('p-dates').map(r=>[r[0]||'',r[1]||r[0]||'',+r[2]||0,+r[3]||0,+r[4]||0]),updatedAt:new Date().toISOString()};
       ['exc','info','shore','deps','fares','start','end','noFaq','spx','all','pax','cancelNote'].forEach(k=>{if(ed[k]!==undefined&&t[k]===undefined)t[k]=ed[k];});
+      if(typeof tmFields==='function')Object.assign(t,tmFields());
       if(typeof accFields==='function')Object.assign(t,accFields(ed));{const c=document.getElementById('p-car');if(c){if(c.value)t.carId=c.value;else delete t.carId;}}if(typeof ezFields==='function'){const z=ezFields();if(z.easy)t.easy=z.easy;else delete t.easy;}if(typeof d2Fields==='function'){const z=d2Fields();if(z)for(const k of ['hls','know','walk','roomAcc']){if(z[k])t[k]=z[k];else delete t[k];}}t.imgAlt=(t.img||[]).map((s,i)=>((ed.imgAlt||[])[i]||'').trim());
       {const k=(t.img||[]).findIndex((s,i)=>!ALT[s]&&!t.imgAlt[i]);if(k>=0){err.textContent=`대표 사진 ${k+1}번의 설명(대체 텍스트)을 적어 주세요. 화면낭독기가 읽어 주는 문장입니다.`;err.hidden=false;try{err.scrollIntoView({block:'center'});toast(err.textContent);}catch(_){}return;}}
       if(typeof BFStory!=='undefined'){Object.assign(t,BFStory.fields(ed));const m=BFStory.validate(ed);if(m){err.textContent=m;err.hidden=false;try{err.scrollIntoView({block:'center'});toast(err.textContent);}catch(_){}return;}}
@@ -6389,6 +6437,7 @@ V.field=()=>V.board('field');
 const VID_DEMO=[
  {id:'v-seaside',title:'바닷가 돌길을 휠체어로 · 세기알포구',dur:'0:13',src:'media/doori-seaside-path.mp4',poster:'media/doori-seaside-path.jpg',cc:false,home:true,note:'휠내비길 원본 4분 46초 중 일부'},
  {id:'v-sangumburi',title:'산굼부리 구상나무길 · 동행 지원',dur:'0:13',src:'media/doori-sangumburi.mp4',poster:'media/doori-sangumburi.jpg',cc:false,home:true,note:'휠내비길 원본 2분 59초 중 일부'},
+ {id:'v-gimnyeong',title:'김녕 세기알해변 방파제 길 · 휠체어 직접 주행',dur:'0:13',src:'media/doori-gimnyeong-pier.mp4',poster:'media/doori-gimnyeong-pier.jpg',cc:false,home:true,note:'휠내비길 원본 2분 25초 중 일부'},
  {id:'v-liftbus',title:'리프트 특장버스 승차',dur:'0:14',src:'media/lift-bus-hero.mp4',poster:'media/lift-bus-hero.jpg',cc:false,home:true,note:'특장차량 홍보 영상 37초 중 일부'}];
 function vidData(){const v=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.videos;if(Array.isArray(v))return v;return VID_DEMO;} /* 대표님 '예시 영상 3개와 함께 올리기': 저장된 영상이 없으면 예시 3개를 실사이트에도 보여 줌 */
 function drvId(u){const m=String(u||'').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/);return m?m[1]:'';}
@@ -6402,9 +6451,9 @@ function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" 
 function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)return '';
  return `<section class="nm-sec vd-sec" aria-labelledby="vd-h"><div class="wrap wide"><div class="nm-hd"><h2 id="vd-h">현장 영상</h2><p>휠체어로 직접 다녀 본 길과 차량을 영상으로 확인해 보세요.</p></div>
   <ul class="vd-rail">${L.slice(0,4).map(vidCard).join('')}</ul><p class="nm-more"><a class="nm-btn" href="#videos">영상 모두 보기</a></p></div></section>`;}
-V.videos=()=>head('무장애여행 이야기','현장 영상','휠체어로 직접 다녀 본 길, 리프트 차량, 숙소를 영상으로 보여 드립니다. 영상은 누를 때만 재생되고, 소리가 없는 영상은 자막이 없어도 내용을 알 수 있도록 제목에 장소를 적었습니다.')+
+V.videos=()=>head('접근성 정보','현장 영상','휠체어로 직접 다녀 본 길, 리프트 차량, 숙소를 영상으로 보여 드립니다. 영상은 누를 때만 재생되고, 소리가 없는 영상은 자막이 없어도 내용을 알 수 있도록 제목에 장소를 적었습니다.')+
  `<section class="sec"><div class="wrap"><ul class="vd-grid">${vidData().map(vidCard).join('')||'<li>아직 올린 영상이 없습니다.</li>'}</ul>
- <p class="vd-src">영상 제공: 두리함께 · 무장애여행은 두리함께에서 14년간 현장을 맡아 온 팀이 2026년에 새로 세운 회사입니다.</p></div></section>`;
+ <p class="vd-src">영상 제공: 두리함께 · 무장애여행은 두리함께에서 14년간 현장을 맡아 온 팀이 2026년에 새로 세운 회사입니다.</p>${typeof accFoot==='function'?accFoot('video'):''}</div></section>`;
 function vidOpen(id){const v=vidData().find(x=>x.id===id);if(!v)return;let d=document.getElementById('vd-dlg');if(!d){d=document.createElement('dialog');d.id='vd-dlg';d.className='vd-dlg';document.body.appendChild(d);
   d.addEventListener('close',()=>{d.innerHTML='';const b=document.querySelector(`[data-vid="${d.dataset.from||''}"]`);b&&b.focus();});d.addEventListener('click',e=>{if(e.target===d)d.close();});}
  d.dataset.from=id;const y=ytId(vidUrl(v)),g=drvId(vidUrl(v));
@@ -6442,6 +6491,163 @@ function bindVideo(){const f=document.getElementById('a-video');if(!f)return;
   if(bad){const it=f.querySelector(`.vda-it[data-id="${bad.id}"] [name=url]`);it&&it.focus();toast(bad.url?'링크를 다시 확인해 주세요. 칸 아래 안내를 봐 주세요.':'링크 칸이 비어 있어요. 공유 링크를 붙여 넣어 주세요.');return;}
   const nt=L.find(v=>!v.title);if(nt){const it=f.querySelector(`.vda-it[data-id="${nt.id}"] [name=title]`);it&&it.focus();toast('제목(장소 이름)을 적어 주세요.');return;}
   CMS.settings={...(CMS.settings||{}),videos:L};if(CMS.db)await cmsWrite(CMS.db.doc('settings/site'),CMS.settings).catch(()=>{});toast('저장했습니다. 홈페이지 반영은 "홈페이지에 반영해 줘"라고 말씀해 주세요.');rerender();};}
+/* v126 두리함께 무장애여행정보 옮기기(2026-12-20 대표님 "jejudoori.com 무장애여행정보 자료를 다 가지고 와 줘")
+   자료: jejudoori.com 접근가능한 관광지 52곳·숙소 3곳·공항/항공·특장차량 원문과 사진(media/da/, 얼굴·사람이 보일 수 있는 사진 제외).
+   표기: 자료 제공 두리함께 + 정리 시점(원문 페이지의 마지막 수정 달). 전화번호·실제 숙소명·연락처·가격은 옮기지 않음.
+   데이터는 media/da/da.json을 접근성 정보 화면에서만 불러옴(다른 페이지 무게 0). */
+let DA=null,DA_LOADING=null;
+function daLoad(){if(DA||DA_LOADING)return;DA_LOADING=fetch('media/da/da.json').then(r=>r.json()).then(j=>{DA=j;if(/^#(access|jd-)/.test(location.hash))render(true);}).catch(()=>{DA_LOADING=null;});}
+const DA_ACC=['장애인화장실','무장애관광지','열린관광지','휠내비길','휠체어올레길','문화관광해설사'];
+const DA_TAGN={'장애인화장실':'장애인 화장실','무장애관광지':'무장애 관광지','열린관광지':'열린관광지','휠내비길':'휠내비길','휠체어올레길':'휠체어 올레길','문화관광해설사':'문화관광해설사'};
+/* 계절: 원문에 계절이 분명히 적힌 곳만(나머지는 비움) */
+const DA_SEA={'녹산로':['spring'],'가파도':['spring'],'노리매':['spring'],'월령리':['summer'],'함덕해수욕장':['summer'],'김녕해수욕장':['summer']};
+function daSea(p){const k=Object.keys(DA_SEA).find(k=>p.name.indexOf(k)===0);return k?DA_SEA[k]:[];}
+const DA_SEAN={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
+const DA_F=[['all','전체'],['toilet','장애인 화장실'],['bf','무장애·열린관광지'],['path','휠체어 길'],['map','무장애 지도 있음'],['in','실내'],['sea','바다'],['forest','숲·오름'],['spring','봄 추천'],['summer','여름 추천']];
+function daKeys(p){const t=p.tags||[];const k=['all'];if(t.includes('장애인화장실'))k.push('toilet');if(t.some(x=>/무장애관광지|열린관광지/.test(x)))k.push('bf');if(t.some(x=>/휠내비길|휠체어올레길/.test(x)))k.push('path');if(daHasMap(p))k.push('map');if(t.includes('실내'))k.push('in');if(t.includes('바다'))k.push('sea');if(t.some(x=>/숲|오름/.test(x)))k.push('forest');daSea(p).forEach(x=>k.push(x));return k.join(' ');}
+function daHasMap(p){let inMap=false;return (p.blocks||[]).some(b=>{if(b[0]==='h')inMap=/지도/.test(b[1]);return b[0]==='img'&&(inMap||/지도/.test(b[3]));});}
+function daCover(p){let inMap=false;const L=[];(p.blocks||[]).forEach(b=>{if(b[0]==='h'||b[0]==='c')inMap=/지도/.test(b[1]);if(b[0]==='img')L.push([b,inMap||/지도/.test(b[3])||b[4]>b[5]*1.7]);});const b=(L.find(x=>!x[1])||L[0]||[])[0];return b?b[1]:'';}
+function daNImg(p){return (p.blocks||[]).filter(x=>x[0]==='img').length;}
+const daCap=s=>esc(String(s||'').replace(/_/g,' ').replace(/\s*\/\s*/g,' · '));
+const daAsof=x=>`<p class="da-src"><span>자료 제공</span> 두리함께 <span aria-hidden="true">·</span> <span>정리 시점</span> ${esc(x.asof||'')}</p>`;
+function daCard(p){const cv=daCover(p),n=daNImg(p),mp=daHasMap(p);
+ return `<li data-k="${daKeys(p)}"><a class="da-card" href="#${p.id}"><span class="da-cph">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span class="da-noph" aria-hidden="true">${psvg('pin')}</span>`}</span>
+  <span class="da-cbd"><b>${esc(p.name)}</b><small>${esc(p.reg||'제주')}</small><span class="da-tags">${(p.tags||[]).filter(t=>DA_ACC.includes(t)).map(t=>`<i>${DA_TAGN[t]}</i>`).join('')}</span>
+  <span class="da-cm">${daSea(p).length?`${daSea(p).map(x=>DA_SEAN[x]).join('·')} 추천 · `:''}${mp?'무장애 지도 · ':''}${n>1?`현장 사진 ${n}장`:'요약 정보'}</span></span></a></li>`;}
+function daSpotList(){daLoad();if(!DA)return `<p class="da-wait" role="status">두리함께 관광지 접근성 자료를 불러오는 중입니다…</p>`;
+ const L=DA.places.slice().sort((a,b)=>daNImg(b)-daNImg(a));
+ return `<div class="da-list"><div class="da-lh"><h2>제주 관광지 접근성 <small>${L.length}곳</small></h2>${daAsof({asof:'곳마다 표기'})}</div>
+  <p class="da-lead">두리함께 팀이 현장에서 직접 다니며 주차장·출입구·관람 동선·장애인 화장실을 사진과 수치로 기록한 자료입니다. 원하는 조건으로 좁혀 보세요.</p>
+  <div class="da-fl" role="group" aria-label="관광지 조건으로 좁히기">${DA_F.map((f,i)=>`<button type="button" class="chip" data-daf="${f[0]}" aria-pressed="${i?'false':'true'}">${f[1]}</button>`).join('')}</div>
+  <p class="da-cnt" id="da-cnt" role="status">${L.length}곳</p><ul class="da-grid" id="da-grid">${L.map(daCard).join('')}</ul></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-daf]');if(!b)return;const k=b.dataset.daf;
+ document.querySelectorAll('[data-daf]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let n=0;
+ document.querySelectorAll('#da-grid>li').forEach(li=>{const on=li.dataset.k.split(' ').includes(k);li.hidden=!on;if(on)n++;});const c=document.getElementById('da-cnt');if(c)c.textContent=n+'곳';});
+const DA_TYPN={dev:'발달장애인',vis:'시각장애인',wheel:'휠체어 이용인',hear:'농인·청각장애인'};
+const DA_TYPI={dev:'dev',vis:'vis',wheel:'wheel',hear:'hear'};
+function daBlocks(B,opt){opt=opt||{};let h='',ph=[],li=[],rows=[],inMap=false;const seen=new Set();B=B.filter(b=>{if(b[0]!=='p'||b[1].length<30)return true;if(seen.has(b[1]))return false;seen.add(b[1]);return true;});
+ const flushP=()=>{if(!ph.length)return;const big=inMap||ph.length===1&&ph[0][4]>ph[0][5]*1.6;
+   h+=`<div class="da-ph${inMap?' da-map':''}${ph.length===1?' one':''}">${ph.map(x=>`<figure><img src="${esc(x[1])}" alt="${esc(x[3])}" loading="lazy" width="${x[4]}" height="${x[5]}">${x[2]?`<figcaption>${daCap(x[2])}</figcaption>`:''}</figure>`).join('')}</div>`;ph=[];};
+ const flushL=()=>{if(li.length){h+=`<ul class="da-ul">${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;li=[];}};
+ const flushR=()=>{if(rows.length){h+=`<div class="tbl"><table class="t"><thead><tr>${rows[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c).replace(/\n/g,'<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;rows=[];}};
+ const flush=()=>{flushP();flushL();flushR();};
+ B.forEach(b=>{const t=b[0];if(t!=='img')flushP();if(t!=='li')flushL();if(t!=='row')flushR();
+  if(t==='img'){ph.push(b);return;} if(t==='li'){li.push(b[1]);return;} if(t==='row'){rows.push(b[1]);return;}
+  if(opt.skip&&opt.skip.test(b[1]||''))return;
+  if(t==='h'){inMap=/지도/.test(b[1]);h+=`<h2 class="da-h">${esc(b[1])}</h2>`;return;}
+  if(t==='c'){inMap=false;h+=`<div class="da-c"><h3>${esc(b[1])}</h3>${b[2]?`<p>${esc(b[2]).replace(/\n/g,'<br>')}</p>`:''}</div>`;return;}
+  if(t==='q'){h+=`<p class="da-q">${esc(b[1])}</p>`;return;}
+  if(t==='link'){h+=`<p class="da-lk"><a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[2]||'지도 보기')} 열기 (새 창)</a></p>`;return;}
+  if(t==='p'){const r=/^\[.*\]$/.test(b[1])||/^(전체|무장애)\s*(코스|거리|여행코스)/.test(b[1]);h+=r?`<p class="da-rt"><b>${esc(b[1].replace(/^\[|\]$/g,''))}</b></p>`:`<p>${esc(b[1])}</p>`;}});
+ flush();return h;}
+function daPage(id){daLoad();if(!DA)return `<div class="wrap"><p class="da-wait" role="status">자료를 불러오는 중입니다…</p></div>`;
+ const p=DA.places.find(x=>x.id===id);if(!p)return '';const B=p.blocks.slice();const cv=B.findIndex(b=>b[0]==='img');const hero=cv===0?B.shift():null;
+ const tags=(p.tags||[]).filter(t=>DA_ACC.includes(t));
+ return `<article class="da-pg"><div class="wrap"><header class="da-hd"><div><p class="eyebrow">관광지 접근성 · ${esc(p.reg||'제주')}</p><h1>${esc(p.name)}</h1>${p.lead?`<p class="da-ld">${esc(p.lead)}</p>`:''}
+  ${daSea(p).length?`<p class="da-sea"><b>추천 계절</b> ${daSea(p).map(x=>DA_SEAN[x]).join(' · ')}</p>`:''}${tags.length?`<p class="da-tags">${tags.map(t=>`<i>${DA_TAGN[t]}</i>`).join('')}</p>`:''}
+  <dl class="da-meta">${p.addr?`<div><dt>주소</dt><dd>${esc(p.addr)}</dd></div>`:''}${p.map?`<div><dt>지도</dt><dd><a href="${esc(p.map)}" target="_blank" rel="noopener">지도 앱에서 보기 (새 창)</a></dd></div>`:''}</dl>${daAsof(p)}
+  <p class="da-btns"><a class="nm-btn ac-go2" href="#quote?|${esc(p.name)}">이 관광지로 일정 상담하기 →</a><a class="nm-btn" href="#access-spot">관광지 목록</a></p></div>
+  ${hero?`<figure class="da-hero"><img src="${esc(hero[1])}" alt="${esc(hero[3])}" width="${hero[4]}" height="${hero[5]}"></figure>`:''}</header>
+  ${p.types&&p.types.length?`<section class="da-typ" aria-labelledby="da-typ-h"><h2 id="da-typ-h" class="da-h">장애유형별로 이렇게 즐겨요</h2><ul>${p.types.map(t=>`<li><span class="da-ti">${psvg(DA_TYPI[t[0]]||'pin')}</span><div><b>${DA_TYPN[t[0]]}</b><p>${esc(t[1])}</p></div></li>`).join('')}</ul></section>`:''}
+  <div class="da-body">${daBlocks(B)}</div>${typeof accFoot==='function'?accFoot('spot').replace(/(<b>정보 확인 시점<\/b>) [^<]*/,'$1 '+esc(p.asof)):''}</div></article>`;}
+function daStays(){daLoad();if(!DA)return '';return `<div class="da-st"><h2 class="da-h">숙소 객실 접근성 사진 <small>${DA.stays.length}곳</small></h2><p class="da-lead">숙소 이름은 일정이 정해지면 상담 때 안내해 드립니다. 객실 문 폭·욕실·침대 높이는 사진 설명에 적었습니다.</p>
+ ${DA.stays.map(s=>`<section class="da-sc"><h3>${esc(s.name)}</h3>${daAsof(s)}${daBlocks(s.blocks,{skip:/주요 포인트/})}</section>`).join('')}</div>`;}
+function daCar(){daLoad();if(!DA||!DA.car)return '';return `<div class="da-car"><h2 class="da-h">특장 카니발·특장버스 사진과 좌석 운영도</h2>${daAsof(DA.car)}${daBlocks(DA.car.blocks.filter(b=>!(b[0]==='p'&&/^(전화|차량 예약 및 이용 상담|특장차량 이용에 관련된)/.test(b[1]))))}</div>`;}
+function daAir(){daLoad();if(!DA)return '';const A=DA.air.filter(a=>/공항|위험물/.test(a.name)&&a.blocks.length);
+ return `<div class="da-air"><h2 class="da-h">공항 편의시설과 항공 위험물</h2>${A.map(a=>`<details class="da-ad"><summary>${esc(a.name)}</summary>${daAsof(a)}${daBlocks(a.blocks)}</details>`).join('')}
+ <p class="muted">공항 시설 수치는 한국공항공사 공개 자료를 두리함께가 정리한 것입니다. 항공 위험물 기준은 항공사마다 다를 수 있어 예약 때 다시 확인해 드립니다.</p></div>`;}
+/* v126 해시태그·계절·상품 구성 조건(2026-12-20 대표님 "상품에 해시태그", "계절도 볼 수 있으면", "이러한 상품 구성조건도 좋을 것 같아" → 코디 기획안 "오케 추천으로 해 줘")
+   - 해시태그: 정해진 목록(지원·경험·분위기)에서 고르기. 관리자 > 콘텐츠·디자인에서 목록 추가·수정(CMS.settings.tagCat). 카드에 3~4개, 누르면 #tag?이름 목록.
+   - 추천 계절: t.sea=['spring',...]. 대표 11개는 일정 사실로 만든 초안(t.seaDraft) → 시안에서만 보이고, 관리자에서 저장(t.seaOk)하면 실사이트에 보임.
+   - 상품 구성 조건: 상세 제목 아래 흰 원 아이콘 줄(한눈에 보기 표 대체). 값이 있는 항목만. '쇼핑·선택관광 없음'은 t.cond.noShop을 체크했을 때만.
+   - 계절 대체 코스(2단계 준비): t.seaAlt={'1-2':{spring:{p,src,l},...}} 관리자 입력 칸만, 비어 있으면 상세에 안 보임.
+   데이터 파일(data_gb2026.py)은 상품 스레드 소관이라 건드리지 않고, 초안은 여기 TM_DRAFT에 둠. */
+const TAG_CAT_DEF={sup:['리프트특장차량','장애인객실','무장애여행코디','트래블헬퍼','쉬운말안내서','해설프로그램','글로보는안내','우천대체일정'],exp:['바다','숲길','오감체험','감귤따기','공연관람','해녀문화','전통마을','온천','야시장','도시관광'],mood:['힐링','첫해외여행','직원워크숍','가족휴식','자립체험']};
+const TAG_GRP=[['sup','지원'],['exp','경험'],['mood','분위기']];
+function tagCat(){const c=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.tagCat;return c&&c.sup?c:TAG_CAT_DEF;}
+const SEA=[['spring','봄'],['summer','여름'],['autumn','가을'],['winter','겨울']];const SEAN=Object.fromEntries(SEA);
+const SEA_TIP={spring:'일교차가 큽니다. 얇은 겉옷을 챙겨 주시고, 꽃가루에 민감한 분은 미리 알려 주세요.',summer:'더위와 자외선이 강합니다. 그늘 쉼터와 실내 대체 코스를 일정마다 함께 잡고, 이동 중 물을 자주 챙깁니다.',autumn:'억새길·해안은 바람이 셉니다. 바람막이와 무릎 담요를 권합니다.',winter:'바람이 차고 해가 짧습니다. 보온 담요와 핫팩을 준비하고, 눈·비가 오면 노면을 확인해 실내 코스로 바꿉니다.'};
+function curSea(){const m=new Date(Date.now()+9*36e5).getUTCMonth()+1;return m>=3&&m<=5?'spring':m<=8&&m>=6?'summer':m>=9&&m<=11?'autumn':'winter';}
+const ALLSEA=['spring','summer','autumn','winter'];
+const TM_DRAFT={
+ 'jeju-dev-senses':{tags:['오감체험','감귤따기','공연관람','숲길','쉬운말안내서','힐링'],sea:ALLSEA},
+ 'jeju-wheel-healing':{tags:['리프트특장차량','무장애여행코디','트래블헬퍼','장애인객실','바다','감귤따기','우천대체일정','힐링'],sea:['autumn','winter']},
+ 'jeju-il-camp':{tags:['리프트특장차량','무장애여행코디','장애인객실','숲길','공연관람','감귤따기','자립체험'],sea:['autumn','winter']},
+ 'jeju-staff-healing':{tags:['리프트특장차량','무장애여행코디','장애인객실','숲길','바다','직원워크숍','힐링'],sea:ALLSEA},
+ 'jeju-color-trip':{tags:['글로보는안내','바다','공연관람','해녀문화'],sea:ALLSEA},
+ 'jeju-voice-guide':{tags:['해설프로그램','숲길','전통마을','공연관람'],sea:ALLSEA},
+ 'jeju-family-respite':{tags:['리프트특장차량','오감체험','공연관람','가족휴식'],sea:ALLSEA},
+ 'jeju-east-1n2d':{tags:['리프트특장차량','바다','감귤따기','해녀문화','공연관람','힐링'],sea:['autumn','winter']},
+ 'abroad-taiwan':{tags:['리프트특장차량','장애인객실','야시장','도시관광'],sea:ALLSEA},
+ 'abroad-osaka':{tags:['리프트특장차량','장애인객실','전통마을','도시관광'],sea:ALLSEA,cond:{noShop:true}},
+ 'abroad-kyushu-onsen':{tags:['리프트특장차량','장애인객실','온천','첫해외여행'],sea:['autumn','winter']}};
+function tmT(t){if(!t||t._tm)return t;t._tm=1;const d=TM_DRAFT[t.id];if(d){if(!t.tags)t.tags=d.tags.slice();if(!t.sea){t.sea=d.sea.slice();t.seaDraft=!t.seaOk;}if(!t.cond&&d.cond)t.cond={...d.cond};}return t;}
+function tmSea(t){tmT(t);if(!t.sea||!t.sea.length)return [];if(t.seaDraft&&!DEMO_ON)return [];return t.sea;}
+function tmOrder(L){const C=tagCat(),g=k=>L.filter(x=>(C[k]||[]).includes(x)),o=g('other');const ex=g('exp'),md=g('mood'),sp=g('sup');const rest=L.filter(x=>!ex.includes(x)&&!md.includes(x)&&!sp.includes(x));return [...ex.slice(0,2),...md.slice(0,1),...sp.slice(0,1),...ex.slice(2),...md.slice(1),...sp.slice(1),...rest];}
+function tmTags(t,n){tmT(t);const L=(n||4)<=4?tmOrder(t.tags||[]):(t.tags||[]);return `<p class="tm-tags">${L.slice(0,n||4).map(x=>`<a href="#tag?${encodeURIComponent(x)}">#${esc(x)}</a>`).join('')}</p>`;}
+if(typeof tripRow==='function'){const _tr=tripRow;tripRow=function(t){const h=_tr(t);tmT(t);const s=tmSea(t);return h.replace('<article class="trow"',`<article data-sea="${s.join(' ')}" class="trow"`).replace('<div class="tr-btns">',(t.tags&&t.tags.length?tmTags(t,4):'')+'<div class="tr-btns">');};}
+/* 해시태그 목록 페이지 */
+V.tag=function(arg){const q=decodeURIComponent(arg||'');const L=D.TRIPS.filter(t=>(tmT(t).tags||[]).includes(q)&&(t.kind==='quote'||t.kind==='package'));const C=tagCat();
+ return head('여행 프로그램',q?'#'+q:'해시태그로 찾기',q?`#${q} 태그가 달린 프로그램 ${L.length}개입니다.`:'지원·경험·분위기로 프로그램을 찾아보세요.')+
+ `<section class="sec"><div class="wrap wide"><div class="tm-cat">${TAG_GRP.map(([k,n])=>`<div><b>${n}</b><p class="tm-tags">${(C[k]||[]).map(x=>`<a href="#tag?${encodeURIComponent(x)}"${x===q?' aria-current="page"':''}>#${esc(x)}</a>`).join('')}</p></div>`).join('')}</div>
+ ${q?(L.length?`<div class="trips-grid">${L.map(t=>tripRow(t)).join('')}</div>`:'<p class="empty">아직 이 태그가 달린 프로그램이 없습니다. 원하시는 여행을 상담으로 알려 주시면 맞춰 설계합니다.</p>'):''}
+ <p style="margin-top:24px"><a class="nm-btn" href="#quote?|">상담 및 견적 문의</a></p></div></section>`;};
+if(typeof R!=='undefined')R.tag=['해시태그','trips',2,'trips'];
+/* 상품 구성 조건 아이콘 줄 */
+const TM_IC={bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M4 4l16 16"/>',seat:'<path d="M7 4v9h9"/><path d="M7 13l-1 7M16 13l1 7"/><path d="M10 4h-3"/>'};
+const tmIc=k=>TM_IC[k]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TM_IC[k]}</svg>`:psvg(k).replace('stroke-width="1.7"','stroke-width="1.5"');
+function tmCond(t,o){tmT(t);const inc=t.inc||[],c=t.cond||{},f=re=>inc.find(x=>re.test(x[0]+' '+x[1]));const I=[];
+ if(t.days)I.push(['cal',t.days,'']);
+ if(t.kind==='package'&&t.deps&&t.deps[0]){const d=t.deps[0];if(d.seats)I.push(['seat','잔여 '+d.seats+'석',t.paxMin?'최소 출발 '+t.paxMin+'명':''],);}
+ else if(o&&o.pax)I.push(['org',String(o.pax).replace(/^권장\s*/,''),o.wc||'']);
+ const car=f(/리프트|특장|재활버스/);if(car)I.push(['lift','휠체어 리프트','특장차량']);else{const b=f(/버스|차량/);if(b)I.push(['lift',b[0],''])}
+ const hp=f(/코디|헬퍼/)||f(/인솔자|가이드/);if(hp)I.push(['helper',/코디/.test(hp[0])?'전담 코디':hp[0].replace(/^현지 /,''),/헬퍼/.test(hp[0]+hp[1])?'트래블헬퍼 함께':/코디/.test(hp[0])?'무장애여행코디':'전 일정 동행']);
+ const rm=f(/숙박|호텔|숙소/);if(rm&&/편의객실|장애인 객실|배리어프리|장애인객실/.test(rm[0]+rm[1]))I.push(['bed','장애인 객실','포함']);
+ if(t.air)I.push(['plane',t.air,'']);
+ if(c.noShop)I.push(['bag','쇼핑·선택관광','없음']);
+ if(f(/보험/))I.push(['shield','여행자보험','포함']);
+ return I.slice(0,7);}
+function tmCondRow(t,o){const I=tmCond(t,o);if(I.length<3)return '';return `<section class="tm-cond" aria-label="상품 구성 조건"><ul>${I.map(i=>`<li><span class="tm-ci">${tmIc(i[0])}</span><span class="tm-cl">${esc(i[1])}${i[2]?`<br><small>${esc(i[2])}</small>`:''}</span></li>`).join('')}</ul></section>`;}
+function tmSeaBox(t){const s=tmSea(t);const alt=t.seaAlt&&Object.keys(t.seaAlt).length?t.seaAlt:null;if(!s.length&&!alt)return '';const cur=s.includes(curSea())?curSea():s[0]||curSea();
+ const days=t.itin||[];const altRows=k=>alt?Object.entries(alt).map(([pos,v])=>{const a=v&&v[k];if(!a||!(a.p||'').trim())return '';const [di,ci]=pos.split('-').map(Number);const orig=((days[di]||[])[2]||[])[ci]||'';
+   return `<li>${a.src?`<img src="${esc(IMG(a.src))}" alt="${esc(a.p)}" loading="lazy">`:''}<div><small>${di+1}일차 · ${esc(orig)}</small><b>${esc(a.p)}</b>${a.l?`<p>${esc(a.l)}</p>`:''}</div></li>`;}).join(''):'';
+ return `<section class="tm-sea" aria-labelledby="tm-sea-h"><h2 id="tm-sea-h">추천 계절${t.seaDraft?' <span class="pdemo">초안 · 확인 전</span>':''}</h2>
+  <div class="tm-sc" role="tablist" aria-label="계절">${SEA.map(([k,n])=>`<button type="button" role="tab" data-tmsea="${k}" aria-selected="${k===cur}"${s.includes(k)?' class="rec"':''}>${n}${s.includes(k)?' <small>추천</small>':''}</button>`).join('')}</div>
+  ${SEA.map(([k,n])=>`<div class="tm-sp" data-tmsp="${k}" role="tabpanel"${k===cur?'':' hidden'}><p class="tm-tip"><b>${n}에 챙길 점</b> ${SEA_TIP[k]}</p>${altRows(k)?`<ul class="tm-alt">${altRows(k)}</ul>`:''}</div>`).join('')}</section>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tmsea]');if(!b)return;const box=b.closest('.tm-sea');box.querySelectorAll('[data-tmsea]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));box.querySelectorAll('[data-tmsp]').forEach(p=>p.hidden=p.dataset.tmsp!==b.dataset.tmsea);});
+if(typeof d2Sum==='function'){const _ds=d2Sum;d2Sum=function(t,o){const row=tmCondRow(t,o);return (row||_ds(t,o))+tmSeaBox(t)+(t.tags&&t.tags.length?`<div class="tm-dtags">${tmTags(t,8)}</div>`:'');};}
+/* 메인 '어디로 떠나세요?' 계절 칩: 지금 계절 추천을 앞에, 칩으로 거르기 */
+(function(){const run=()=>{const g=document.querySelector('.nm-all');if(!g||g.dataset.tm)return;g.dataset.tm='1';const cs=curSea();
+  [...g.querySelectorAll('.nm-card')].forEach(c=>{const a=c.querySelector('a[href^="#trip-"]')||c;const id=(a.getAttribute('href')||'').replace('#trip-','');const t=(typeof TRIP!=='undefined'&&TRIP[id])||D.TRIPS.find(x=>x.id===id);const s=t?tmSea(t):[];c.dataset.sea=s.join(' ');if(t&&(tmT(t).tags||[]).length&&!c.querySelector('.tm-tags')){const hd=c.querySelector('h3')||c.querySelector('.bd');if(hd)hd.insertAdjacentHTML('afterend',tmTags(t,3));}if(s.includes(cs)&&s.length<4){c.classList.add('tm-now');}});
+  [...g.querySelectorAll('.nm-card.tm-now')].reverse().forEach(c=>g.prepend(c));
+  const anyS=[...g.querySelectorAll('.nm-card')].some(c=>c.dataset.sea);if(!anyS)return;
+  const row=document.createElement('div');row.className='nm-chips tm-seac';row.setAttribute('role','group');row.setAttribute('aria-label','계절로 좁히기');
+  row.innerHTML=`<span class="tm-sl">계절</span>`+[['','전체']].concat(SEA).map(([k,n])=>`<button type="button" class="nm-chip" data-tms="${k}" aria-pressed="${k?'false':'true'}">${n}${k===cs?' · 지금':''}</button>`).join('');
+  const at=document.querySelector('.nm-audl')||document.getElementById('nm-cnt');at&&at.parentNode.insertBefore(row,at.nextSibling);if(typeof window.nmPick==='function')window.nmPick();};
+ new MutationObserver(run).observe(document.getElementById('main')||document.body,{childList:true});setTimeout(run,0);
+ const _p=window.nmPick;if(typeof _p==='function')window.nmPick=function(all){_p(all);const b=document.querySelector('[data-tms][aria-pressed=true]');const k=b?b.dataset.tms:'';if(!k)return;let n=0;
+  document.querySelectorAll('.nm-all .nm-card').forEach(c=>{if(c.hidden)return;const ok=(c.dataset.sea||'').split(' ').includes(k);if(!ok)c.hidden=true;else n++;});
+  document.querySelectorAll('.nm-all .nm-card').forEach(c=>{const base=!c.dataset._h;});const cnt=document.getElementById('nm-cnt');if(cnt)cnt.textContent=`${SEAN[k]} 추천 ${n}개`;const no=document.getElementById('nm-none');if(no)no.hidden=n>0;};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tms]');if(!b)return;document.querySelectorAll('[data-tms]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));window.nmPick&&window.nmPick(!!b.dataset.tms);});})();
+/* 관리자 > 상품 등록: 해시태그·추천 계절·구성 조건·계절 대체 코스 */
+function tmEditor(ed){tmT(ed);const C=tagCat(),T=ed.tags||[],S=ed.sea||[],c=ed.cond||{};const days=ed.itin||[];const alt=ed.seaAlt||{};
+ return `<fieldset class="fld full tm-ed"><legend>해시태그 (카드에는 앞 4개가 보여요)</legend>${TAG_GRP.map(([k,n])=>`<p><b>${n}</b> ${(C[k]||[]).map(x=>`<label class="tm-ck"><input type="checkbox" name="tm-tag" value="${esc(x)}"${T.includes(x)?' checked':''}> #${esc(x)}</label>`).join(' ')}</p>`).join('')}<p class="wnote">목록에 없는 태그는 관리자 > 콘텐츠·디자인 > 해시태그 목록에서 추가해 주세요.</p></fieldset>
+ <fieldset class="fld full tm-ed"><legend>추천 계절</legend>${SEA.map(([k,n])=>`<label class="tm-ck"><input type="checkbox" name="tm-sea" value="${k}"${S.includes(k)?' checked':''}> ${n}</label>`).join(' ')}${ed.seaDraft?'<p class="wnote">지금 체크는 일정으로 만든 초안입니다. 확인 후 저장하면 홈페이지에 보입니다.</p>':''}</fieldset>
+ <fieldset class="fld full tm-ed"><legend>상품 구성 조건 (값이 있는 것만 상세 아이콘 줄에 보여요)</legend>
+  <label class="tm-ck"><input type="checkbox" name="tm-noshop"${c.noShop?' checked':''}> 쇼핑·선택관광 없음 (사실일 때만 체크)</label>
+  <label>항공사 (날짜 확정 상품)<br><input name="tm-air" value="${esc(ed.air||'')}" placeholder="예: 대한항공"></label>
+  <p class="wnote">기간·리프트 차량·동행 인력·장애인 객실·여행자보험은 '포함 사항'에 적힌 내용으로 자동 표시됩니다.</p></fieldset>
+ <fieldset class="fld full tm-ed"><legend>계절 대체 코스 (2단계 · 비워 두면 상세에 안 보여요)</legend><p class="wnote">계절에 따라 바뀌는 코스만 적어 주세요. 예: 1일차 '돌문화공원 억새길' → 봄에는 '녹산로 유채꽃길'.</p>
+  ${days.map((d,di)=>(d[2]||[]).map((cname,ci)=>{const pos=di+'-'+ci;const v=alt[pos]||{};return `<details class="tm-alted"${SEA.some(([k])=>v[k]&&v[k].p)?' open':''}><summary>${di+1}일차 · ${esc(cname)}</summary><div class="tm-altg">${SEA.map(([k,n])=>`<div><b>${n}</b><input data-alt="${pos}|${k}|p" placeholder="장소" value="${esc((v[k]||{}).p||'')}"><input data-alt="${pos}|${k}|src" placeholder="사진 이름" value="${esc((v[k]||{}).src||'')}"><input data-alt="${pos}|${k}|l" placeholder="한 줄 설명" value="${esc((v[k]||{}).l||'')}"></div>`).join('')}</div></details>`;}).join('')).join('')||'<p class="wnote">일정을 먼저 입력해 주세요.</p>'}</fieldset>`;}
+function tmFields(){const f=document.getElementById('a-prod')||document;const o={tags:[...f.querySelectorAll('[name=tm-tag]:checked')].map(x=>x.value),sea:[...f.querySelectorAll('[name=tm-sea]:checked')].map(x=>x.value),seaOk:true,cond:{noShop:!!(f.querySelector('[name=tm-noshop]')||{}).checked},seaAlt:{}};
+ const air=((f.querySelector('[name=tm-air]')||{}).value||'').trim();if(air)o.air=air;
+ f.querySelectorAll('[data-alt]').forEach(i=>{const v=i.value.trim();if(!v)return;const [pos,k,fld]=i.dataset.alt.split('|');o.seaAlt[pos]=o.seaAlt[pos]||{};o.seaAlt[pos][k]=o.seaAlt[pos][k]||{};o.seaAlt[pos][k][fld]=v;});return o;}
+/* 관리자 > 콘텐츠·디자인: 해시태그 목록 고치기(한 줄에 하나) */
+if(typeof aContent==='function'){const _ac=aContent;aContent=function(){const C=tagCat();return _ac()+`<section class="abox" id="a-tagcat" style="margin-top:24px"><h2 class="adm-h" style="font-size:18px">해시태그 목록</h2><p class="adm-sub">상품 등록에서 고를 수 있는 태그입니다. 한 줄에 하나씩, # 없이 적어 주세요. 같은 뜻의 태그를 두 개 만들지 않도록 주의해 주세요.</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">${TAG_GRP.map(([k,n])=>`<label>${n}<br><textarea data-tagcat="${k}" rows="8" style="width:100%">${esc((C[k]||[]).join('\n'))}</textarea></label>`).join('')}</div>
+ <p><button type="button" class="btn btn-p" id="tagcat-save">해시태그 목록 저장</button></p></section>`;};}
+document.addEventListener('click',e=>{if(!(e.target&&e.target.id==='tagcat-save'))return;const o={};document.querySelectorAll('[data-tagcat]').forEach(t=>{o[t.dataset.tagcat]=[...new Set(t.value.split('\n').map(x=>x.trim().replace(/^#/,'').replace(/\s+/g,'')).filter(Boolean))];});
+ CMS.settings={...(CMS.settings||{}),tagCat:o};cmsWrite(CMS.db.doc('settings/site'),CMS.settings);toast('해시태그 목록을 저장했습니다');});
 
 /* ===== v114 (2026-12-20) 대표님 "찜하기·내가 본 상품·고객 상세 페이지(마이페이지)·jeju.com 같은 상단 줄·관리자" =====
    1단계 = 로그인 없이 이 브라우저(localStorage)에만 저장. 서버로 보내지 않음. 이름·연락처는 저장하지 않음(공용 PC 배려).
@@ -6553,12 +6759,32 @@ function bindCs(){const f=document.getElementById('a-cs');if(!f)return;f.onsubmi
   CMS.cs=o;await cmsWrite(CMS.db.doc('settings/cs'),o).catch(()=>{});toast('공지·FAQ를 저장했습니다');rerender();};}
 function aEvent(){const hide=((CMS.events||{}).hide)||[];const now=new Date();const L=D.TRIPS.filter(t=>t.kind==='package'&&t.deps&&t.deps.length);
   return `<h1 class="adm-h">특별 기획</h1><p class="adm-sub">출발일이 정해진 패키지 상품이 메인 '특별 기획' 띠와 상단 '특별 기획' 페이지에 나옵니다. 모집 마감일이 지나면 자동으로 내려갑니다. 상품 내용·요금은 '상품 등록'에서 고칩니다.</p>
-  <form id="a-ev" class="abox"><div class="tbl"><table class="t"><thead><tr><th>노출</th><th>상품</th><th>출발</th><th>모집 마감</th><th>상태</th></tr></thead><tbody>${L.map(t=>{const end=t.close&&new Date(t.close+'T23:59:59+09:00')<now;return `<tr><td><input type="checkbox" name="${esc(t.id)}" aria-label="${esc(t.title)} 노출"${hide.includes(t.id)?'':' checked'}></td><td>${esc(t.title)}</td><td>${esc(t.deps[0].go)}</td><td>${esc(t.close||'—')}</td><td>${end?'마감(자동 숨김)':hide.includes(t.id)?'숨김':'노출 중'}</td></tr>`;}).join('')||'<tr><td colspan="5">출발일이 정해진 패키지 상품이 없습니다.</td></tr>'}</tbody></table></div><h2 class="adm-h" style="font-size:18px;margin-top:24px">맨 위 알림 띠</h2><p class="adm-sub">모든 페이지 맨 위 한 줄 띠입니다. 노출 중인 첫 특별 기획을 자동으로 알리고, 모집 마감일이 지나면 자동으로 사라집니다. 문구와 주소를 비워 두면 자동으로 만듭니다.</p>
+  <form id="a-ev" class="abox"><div class="tbl"><table class="t"><thead><tr><th>노출</th><th>상품</th><th>출발</th><th>모집 마감</th><th>상태</th></tr></thead><tbody>${L.map(t=>{const end=t.close&&new Date(t.close+'T23:59:59+09:00')<now;return `<tr><td><input type="checkbox" data-hide name="${esc(t.id)}" aria-label="${esc(t.title)} 노출"${hide.includes(t.id)?'':' checked'}></td><td>${esc(t.title)}</td><td>${esc(t.deps[0].go)}</td><td>${esc(t.close||'—')}</td><td>${end?'마감(자동 숨김)':hide.includes(t.id)?'숨김':'노출 중'}</td></tr>`;}).join('')||'<tr><td colspan="5">출발일이 정해진 패키지 상품이 없습니다.</td></tr>'}</tbody></table></div><h2 class="adm-h" style="font-size:18px;margin-top:24px">맨 위 알림 띠</h2><p class="adm-sub">모든 페이지 맨 위 한 줄 띠입니다. 노출 중인 첫 특별 기획을 자동으로 알리고, 모집 마감일이 지나면 자동으로 사라집니다. 문구와 주소를 비워 두면 자동으로 만듭니다.</p>
   <p><label><input type="checkbox" name="bar-on"${((CMS.events||{}).bar||{}).off?'':' checked'}> 알림 띠 보이기</label></p>
   <p><label>띠 문구 (비우면 자동)<br><input type="text" name="bar-text" maxlength="80" style="width:100%" value="${esc(((CMS.events||{}).bar||{}).text||'')}" placeholder="예: 5월 7일 배리어프리 크루즈 · 16명 한정"></label></p>
   <p><label>누르면 갈 주소 (비우면 특별 기획 상세)<br><input type="text" name="bar-href" style="width:100%" value="${esc(((CMS.events||{}).bar||{}).href||'')}" placeholder="#trip-cruise-fukuoka-shanghai"></label></p>
+  ${aAdsBox()}
   <div class="adm-tools"><button type="submit" class="btn btn-p">저장</button></div></form>`;}
-function bindEvent(){const f=document.getElementById('a-ev');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const o={hide:[...f.querySelectorAll('input[type=checkbox]:not([name=bar-on])')].filter(c=>!c.checked).map(c=>c.name),bar:{off:!f.elements['bar-on'].checked,text:f.elements['bar-text'].value.trim(),href:(h=>/^#[\w\-?|]+$/.test(h)?h:'')(f.elements['bar-href'].value.trim())}};CMS.events=o;await cmsWrite(CMS.db.doc('settings/events'),o).catch(()=>{});toast('특별 기획 노출을 저장했습니다');rerender();};}
+/* v126 메인 광고 자리(대표님 "특별 프로그램·이벤트 광고 이미지"): 여러 개 등록 → 7초마다 넘김(멈춤 버튼). 글자는 이미지가 아니라 입력 칸에서. */
+function aAdRow(a,i){a=a||{};const v=k=>esc(a[k]||'');return `<fieldset class="ad-row" data-ad="${i}" style="border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 12px"><legend style="font-weight:700;padding:0 6px">광고 ${i+1}</legend>
+ <p><label><input type="checkbox" name="ad-on"${a.off?'':' checked'}> 보이기</label> <button type="button" class="btn btn-o" data-addel="${i}" style="margin-left:12px">이 광고 삭제</button></p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 16px">
+ <label>사진 (사진 이름 또는 https 주소)<br><input name="ad-img" list="ad-imgs" value="${v('img')}" placeholder="cruise-lounge" style="width:100%"></label>
+ <label>작은 제목<br><input name="ad-kicker" value="${v('kicker')}" placeholder="특별 기획" maxlength="20" style="width:100%"></label>
+ <label>큰 제목 (필수)<br><input name="ad-title" value="${v('title')}" placeholder="바다 위에서 만나는 무장애 여행" maxlength="30" style="width:100%"></label>
+ <label>한 줄 설명<br><input name="ad-sub" value="${v('sub')}" placeholder="5월 7일(금) 부산항 출발 · 5박6일" maxlength="60" style="width:100%"></label>
+ <label>배지<br><input name="ad-badge" value="${v('badge')}" placeholder="16명 한정" maxlength="20" style="width:100%"></label>
+ <label>가격 표시<br><input name="ad-price" value="${v('price')}" placeholder="1인 2,246,000원~" maxlength="30" style="width:100%"></label>
+ <label>누르면 갈 주소<br><input name="ad-href" value="${v('href')}" placeholder="#trip-cruise-fukuoka-shanghai" style="width:100%"></label>
+ <label>보이기 시작일<br><input type="date" name="ad-from" value="${v('from')}"></label>
+ <label>보이기 끝날<br><input type="date" name="ad-to" value="${v('to')}"></label></div>
+ <label style="display:block;margin-top:8px">핵심 내용 (한 줄에 하나, 최대 3줄)<br><textarea name="ad-pts" rows="3" style="width:100%">${esc((a.pts||[]).join('\n'))}</textarea></label></fieldset>`;}
+function aAdsBox(){const A=((CMS.events||{}).ads)||[];return `<h2 class="adm-h" style="font-size:18px;margin-top:24px">메인 광고 자리</h2><p class="adm-sub">메인 상품 목록 아래 가로 광고입니다. 여러 개를 등록하면 7초마다 넘어가고, 방문자가 멈출 수 있습니다. 끝날이 지나면 자동으로 내려갑니다. 하나도 없으면 노출 중인 첫 특별 기획으로 자동으로 만듭니다. 사람 얼굴이 크게 나온 사진은 게시 동의를 받은 것만 써 주세요.</p>
+ <datalist id="ad-imgs">${Object.keys(ALT).map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+ <div id="ad-list">${A.map(aAdRow).join('')}</div><p><button type="button" class="btn btn-o" id="ad-add">+ 광고 추가</button></p>`;}
+function adCollect(f){return [...f.querySelectorAll('.ad-row')].map(r=>{const g=n=>(r.querySelector(`[name=${n}]`)||{}).value||'';const href=g('ad-href').trim();return {off:!r.querySelector('[name=ad-on]').checked,img:g('ad-img').trim(),kicker:g('ad-kicker').trim(),title:g('ad-title').trim(),sub:g('ad-sub').trim(),badge:g('ad-badge').trim(),price:g('ad-price').trim(),href:/^#[\w\-?|]+$/.test(href)?href:'',from:g('ad-from'),to:g('ad-to'),pts:g('ad-pts').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3)};});}
+function bindEvent(){const f=document.getElementById('a-ev');if(!f)return;f.addEventListener('click',ev=>{if(ev.target.id==='ad-add'){const A=adCollect(f);A.push({});CMS.events={...(CMS.events||{}),ads:A};document.getElementById('ad-list').innerHTML=A.map(aAdRow).join('');const t=f.querySelectorAll('[name=ad-title]');t[t.length-1].focus();}
+  const d=ev.target.closest&&ev.target.closest('[data-addel]');if(d){const A=adCollect(f);A.splice(+d.dataset.addel,1);CMS.events={...(CMS.events||{}),ads:A};document.getElementById('ad-list').innerHTML=A.map(aAdRow).join('');}});f.onsubmit=async e=>{e.preventDefault();const o={hide:[...f.querySelectorAll('input[type=checkbox][data-hide]')].filter(c=>!c.checked).map(c=>c.name),ads:adCollect(f).filter(a=>a.title),bar:{off:!f.elements['bar-on'].checked,text:f.elements['bar-text'].value.trim(),href:(h=>/^#[\w\-?|]+$/.test(h)?h:'')(f.elements['bar-href'].value.trim())}};CMS.events=o;await cmsWrite(CMS.db.doc('settings/events'),o).catch(()=>{});toast('특별 기획 노출을 저장했습니다');rerender();};}
 
 /* ===== v114b 대표님 "메인에 무장애여행에 맞게 이 페이지(jeju.com 고객센터 블록) 넣어줘" =====
    메인 맨 아래(상품·신뢰 근거 다음)에 고객센터 블록. 상담 시간은 관리자 입력값(미입력이면 숨김).
@@ -7397,6 +7623,35 @@ html body .td-tabs[data-tabs]{background:#F8F4EC!important;padding:0!important;b
 .nm-sp-dd b{color:#0D2A3F}
 html body .sp-band{display:none!important}
 @media (max-width:900px){.nm-sp{padding:0 16px;margin-top:32px}.nm-spc{grid-template-columns:1fr;gap:20px;padding:12px 12px 24px}.nm-sp-tx{padding:0 8px}.nm-sp-t{font-size:23px!important}.nm-sp-ph{aspect-ratio:3/2}.nm-sp-ft .nm-btn{width:100%;justify-content:center}}
+
+/* 특별 기획·이벤트 광고 자리 */
+.nm-ad{position:relative;width:min(1280px,calc(100% - 32px));margin:32px auto 0;height:280px;border-radius:24px;overflow:hidden;background:#25314A;color:#F5EFE3}
+.nm-ad-s{position:absolute;inset:0}
+.nm-ad-s img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover}
+.nm-ad-s::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#25314A 0%,#25314A 38%,rgba(37,49,74,.85) 50%,rgba(37,49,74,.15) 75%,rgba(37,49,74,0) 100%)}
+.nm-ad-tx{position:relative;z-index:2;height:100%;max-width:620px;padding:28px 40px;display:flex;flex-direction:column;justify-content:center}
+.nm-ad-b{align-self:flex-start;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:#D9B77A;color:#25314A;font-size:13px;font-weight:700}
+.nm-ad-k{margin:0 0 4px;font-size:14px;font-weight:600;color:#D9B77A}
+.nm-ad-t{margin:0 0 6px!important;font-family:'Noto Serif KR',Georgia,serif!important;font-weight:700!important;font-size:34px!important;line-height:1.25!important;color:#F5EFE3!important}
+.nm-ad-sub{margin:0 0 10px;font-size:16px;color:#F5EFE3}
+.nm-ad-pts{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#E9E2D3}
+.nm-ad-pts li::before{content:"✓ ";color:#D9B77A}
+.nm-ad-act{margin:0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nm-ad-go{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 22px;border-radius:999px;background:#F5EFE3;color:#25314A!important;font-weight:700;text-decoration:none}
+.nm-ad-go:hover{background:#fff}.nm-ad-go:focus-visible{outline:2px solid #D9B77A;outline-offset:3px}
+.nm-ad-pr{font-size:16px;font-weight:700;color:#F5EFE3}
+.nm-ad-nav{position:absolute;z-index:3;right:20px;bottom:16px;display:flex;align-items:center;gap:6px}
+.nm-ad-nav button{border:0;cursor:pointer}
+.nm-ad-p{width:36px;height:36px;border-radius:50%;background:rgba(37,49,74,.7);color:#F5EFE3;font-size:12px}
+.nm-ad-dot{width:24px;height:24px;border-radius:50%;background:transparent;position:relative}
+.nm-ad-dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(245,239,227,.5)}
+.nm-ad-dot[aria-current]::after{background:#F5EFE3}
+.nm-ad-nav button:focus-visible{outline:2px solid #D9B77A;outline-offset:2px}
+html body .sp-band,html body .nm-sp{display:none!important}
+@media (max-width:760px){.nm-ad{height:auto;margin-top:24px;border-radius:16px}.nm-ad-s{position:relative}.nm-ad-s[hidden]{display:none}
+ .nm-ad-s img{position:relative;width:100%;height:auto;aspect-ratio:16/9;display:block}
+ .nm-ad-s::before{display:none}
+ .nm-ad-tx{padding:18px 20px 24px;margin-top:0;max-width:none}.nm-ad-t{font-size:24px!important}.nm-ad-sub{font-size:14px}.nm-ad-go{width:100%;justify-content:center}.nm-ad-nav{top:12px;bottom:auto;right:12px}}
 </style>
 <style id="nomira-slides">
 .nm-hero .nm-sl{position:absolute;inset:0;z-index:0}
@@ -7412,7 +7667,74 @@ html body .sp-band{display:none!important}
 @media (prefers-reduced-motion:reduce){.nm-sl img{animation:none!important}.nm-sl img:first-child{opacity:1}.nm-hero .nm-pause{display:none}}
 @media (max-width:760px){.nm-pause{top:16px;bottom:auto;right:16px}}
 </style>
-<style id="numora-palette">
+<style id="nomira-acc">
+.ac-tiles{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ac-t{display:flex;flex-direction:column;gap:12px;height:100%;padding:24px 20px;border-radius:16px;background:#fff;border:1px solid #E6D7B0;text-decoration:none;color:#0D2A3F;transition:border-color .15s,box-shadow .15s}
+.ac-t:hover{border-color:#12355B;box-shadow:0 6px 18px rgba(18,53,91,.08)}.ac-t:focus-visible{outline:3px solid #12355B;outline-offset:2px}
+.ac-ic{width:48px;height:48px;color:#12355B}.ac-ic svg{width:48px;height:48px;stroke-width:1.4}
+.ac-tx{display:flex;flex-direction:column;gap:4px}.ac-tx b{font-family:'Noto Serif KR',Georgia,serif;font-size:19px;font-weight:700}.ac-tx small{font-size:13px;font-weight:700;color:#12355B}.ac-tx span{font-size:14px;line-height:1.5;color:#4A5B6B}
+.ac-ar{margin-top:auto;font-weight:700;color:#12355B}
+.ac-ver,.ac-std{margin:0 0 40px}.ac-ver h2,.ac-std h2,.ac-car h2{font-family:'Noto Serif KR',Georgia,serif;font-size:24px;margin:0 0 16px;color:#0D2A3F}
+.ac-std ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:a}
+.ac-std li{counter-increment:a;padding:20px;border-top:2px solid #E6D7B0;display:flex;flex-direction:column;gap:4px}.ac-std li::before{content:"0" counter(a);font-family:'Noto Serif KR',serif;color:#12355B;font-weight:700}
+.ac-std li b{color:#0D2A3F}.ac-std li span{color:#4A5B6B;font-size:15px;line-height:1.5}
+.ac-car{margin:0 0 32px}.ac-vg{max-width:420px;grid-template-columns:1fr!important}.ac-fl{margin-top:24px}
+.ac-foot{margin:40px 0 0;padding:24px 28px;border-radius:16px;background:#25314A;color:#F5EFE3;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.ac-src p{margin:0;font-size:14px;line-height:1.5;color:#E9E2D3}.ac-src p:first-child{font-size:15px;color:#F5EFE3;margin-bottom:4px}.ac-src b{color:#D9B77A;font-weight:700}
+html body .ac-foot .ac-go{background:#F5EFE3!important;color:#25314A!important;border-color:#F5EFE3!important;white-space:nowrap}
+html body .ac-foot .ac-go:focus-visible{outline:2px solid #D9B77A;outline-offset:3px}
+.da-wait{padding:40px 0;color:#4A5B6B}
+.da-lh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.da-lh h2,.da-h{font-family:'Noto Serif KR',Georgia,serif;font-size:26px;color:#0D2A3F;margin:32px 0 12px}.da-lh h2{margin-top:8px}.da-h small,.da-lh small{font-family:inherit;font-size:15px;color:#4A5B6B;font-weight:600;margin-left:6px}
+.da-src{margin:0;font-size:13px;color:#4A5B6B}.da-src span{font-weight:700;color:#12355B}
+.da-lead{color:#4A5B6B;margin:0 0 16px;max-width:760px}
+.da-fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.da-fl .chip[aria-pressed="true"]{background:#12355B;color:#fff;border-color:#12355B}
+.da-cnt{font-size:14px;color:#4A5B6B;margin:0 0 12px}
+.da-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.da-grid>li[hidden]{display:none}
+.da-card{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #EFE8DA;text-decoration:none;color:#0D2A3F}
+.da-card:hover{border-color:#12355B}.da-card:focus-visible{outline:3px solid #12355B;outline-offset:2px}
+.da-cph{aspect-ratio:3/2;background:#EFE8DA;display:block;overflow:hidden}.da-cph img{width:100%;height:100%;object-fit:cover;display:block}.da-noph{display:flex;align-items:center;justify-content:center;height:100%;color:#12355B}.da-noph svg{width:40px;height:40px}
+.da-cbd{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}.da-cbd b{font-size:16px;line-height:1.35}.da-cbd small{font-size:13px;color:#4A5B6B}
+.da-tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0}.da-tags i{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#EAF0F7;color:#12355B}
+.da-cm{font-size:12px;color:#4A5B6B;margin-top:auto;padding-top:4px}
+.da-pg{padding:24px 0 8px}.da-hd{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start;margin-bottom:24px}
+.da-hd h1{font-family:'Noto Serif KR',Georgia,serif;font-size:34px;line-height:1.25;color:#0D2A3F;margin:4px 0 10px}.da-ld{font-size:17px;color:#243746;margin:0 0 12px}
+.da-meta{margin:12px 0;display:grid;gap:4px}.da-meta div{display:flex;gap:12px;font-size:14px}.da-meta dt{font-weight:700;color:#12355B;min-width:36px}.da-meta dd{margin:0;color:#243746}
+.da-btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}html body .da-btns .ac-go2{background:#12355B;color:#fff!important;border-color:#12355B}
+.da-hero{margin:0;border-radius:16px;overflow:hidden}.da-hero img{width:100%;height:auto;display:block}
+.da-typ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}.da-typ li{display:flex;gap:14px}.da-ti{width:44px;height:44px;flex:none;color:#12355B}.da-ti svg{width:44px;height:44px;stroke-width:1.4}.da-typ b{color:#0D2A3F}.da-typ p{margin:4px 0 0;color:#4A5B6B;font-size:15px;line-height:1.5}
+.da-body{max-width:1040px}.da-body>p{color:#243746;line-height:1.6;margin:0 0 8px}.da-q{border-left:3px solid #E6D7B0;padding:4px 0 4px 16px;color:#243746;line-height:1.65}
+.da-rt{margin:12px 0 2px!important;color:#12355B!important}
+.da-c{margin:24px 0 10px;padding-top:16px;border-top:1px solid #E6D7B0}.da-c h3{font-size:18px;color:#0D2A3F;margin:0 0 4px}.da-c p{margin:0;color:#243746;line-height:1.6}
+.da-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 8px}.da-ph.one{grid-template-columns:minmax(0,480px)}.da-ph.one.da-map{grid-template-columns:1fr}.da-ph.da-map{grid-template-columns:1fr}
+.da-ph figure{margin:0}.da-ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block;background:#EFE8DA}.da-ph.da-map img,.da-ph.one img{aspect-ratio:auto;object-fit:contain}
+.da-ph figcaption{font-size:13px;line-height:1.45;color:#4A5B6B;margin-top:6px}
+.da-ul{margin:8px 0 12px;padding-left:20px;color:#243746;line-height:1.6}
+.da-sc{margin:0 0 32px;padding:20px 24px;border-radius:16px;background:#fff;border:1px solid #EFE8DA}.da-sc h3{font-size:20px;margin:0 0 4px;color:#0D2A3F}
+.da-ad{border-top:1px solid #E6D7B0;padding:12px 0}.da-ad summary{cursor:pointer;font-weight:700;color:#0D2A3F;min-height:44px;display:flex;align-items:center}
+.da-lk a{color:#12355B;font-weight:600}
+@media (max-width:1100px){.da-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.da-grid{grid-template-columns:repeat(2,1fr);gap:10px}.da-hd{grid-template-columns:1fr;gap:16px}.da-hd .da-hero{order:-1}.da-hd h1{font-size:26px}.da-typ ul{grid-template-columns:1fr}.da-ph{grid-template-columns:repeat(2,1fr);gap:8px}.da-fl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.da-fl .chip{flex:none}.da-sc{padding:16px}.da-lh h2,.da-h{font-size:22px}}
+.tm-tags{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0 8px}.tm-tags a{font-size:13px;font-weight:600;color:#12355B;text-decoration:none;padding:2px 0;min-height:24px;display:inline-flex;align-items:center}.tm-ed label.tm-ck{display:inline-flex!important;width:auto!important;align-items:center;gap:6px;margin:4px 14px 4px 0;font-weight:500;min-height:32px}.tm-ed label.tm-ck input{width:18px!important;height:18px;margin:0;flex:none}.tm-ed p b{display:block;margin:10px 0 2px}
+.tm-tags a:hover{text-decoration:underline}.tm-tags a[aria-current]{background:#12355B;color:#fff;border-radius:999px;padding:2px 10px}
+.tm-cat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 24px}.tm-cat b{color:#0D2A3F}
+.tm-cond{margin:8px 0 24px}.tm-cond ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;justify-content:space-between}.tm-cond li{flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
+.tm-ci{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#12355B;box-shadow:0 1px 0 rgba(18,53,91,.06)}.tm-ci svg{width:32px;height:32px}
+.tm-cl{font-size:14px;line-height:1.35;word-break:keep-all;color:#0D2A3F;font-weight:600}.tm-cl small{font-size:13px;font-weight:400;color:#4A5B6B}
+.tm-sea{margin:0 0 24px;padding:20px 24px;border-radius:16px;background:#fff;border:1px solid #EFE8DA}.tm-sea h2{font-size:18px;margin:0 0 12px;color:#0D2A3F}
+.tm-sc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tm-sc button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #D8D2C4;background:#fff;color:#243746;font-weight:600;cursor:pointer}.tm-sc button.rec{border-color:#12355B;color:#12355B}.tm-sc button small{font-size:12px;font-weight:500}
+@media(max-width:480px){.tm-sc{flex-wrap:nowrap;gap:6px}.tm-sc button{flex:1 1 auto;padding:0 8px;font-size:14px;min-height:44px;white-space:nowrap}.tm-sc button small{font-size:11px}}.tm-sc button[aria-selected=true]{background:#12355B;color:#fff;border-color:#12355B}.tm-sc button:focus-visible{outline:3px solid #12355B;outline-offset:2px}
+.tm-tip{margin:0;color:#243746;line-height:1.6}.tm-tip b{color:#12355B;margin-right:6px}
+.tm-alt{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.tm-alt li{display:flex;gap:12px}.tm-alt img{width:96px;height:72px;object-fit:cover;border-radius:8px}.tm-alt small{color:#4A5B6B;font-size:12px}.tm-alt b{display:block;color:#0D2A3F}.tm-alt p{margin:2px 0 0;font-size:14px;color:#4A5B6B}
+.tm-dtags{margin:-8px 0 20px}
+.tm-seac{margin-top:8px}.tm-sl{font-size:14px;font-weight:700;color:#4A5B6B;margin-right:4px;align-self:center}
+.nm-card.tm-now{position:relative}.nm-card.tm-now::after{content:"지금 추천";position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#12355B;color:#fff}
+.tm-ed legend{font-weight:700}.tm-ck{display:inline-flex;gap:4px;align-items:center;margin:2px 10px 2px 0;min-height:32px}.tm-altg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.tm-altg div{display:flex;flex-direction:column;gap:4px}
+.da-sea{margin:4px 0 8px;font-size:14px;color:#243746}.da-sea b{color:#12355B;margin-right:6px}
+@media (max-width:760px){.tm-cond ul{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px}.tm-ci{width:56px;height:56px}.tm-ci svg{width:26px;height:26px}.tm-cl{font-size:12.5px}.tm-cl small{font-size:12px}.tm-cat{grid-template-columns:1fr}.tm-sea{padding:16px}}
+@media (max-width:1100px){.ac-tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.ac-tiles{grid-template-columns:1fr;gap:8px;margin-bottom:28px}.ac-t{flex-direction:row;align-items:center;padding:16px}.ac-ic,.ac-ic svg{width:40px;height:40px;flex:none}.ac-tx span{display:none}.ac-ar{margin:0 0 0 auto}
+ .ac-std ol{grid-template-columns:1fr}.ac-foot{padding:20px}.ac-foot .ac-go{width:100%;justify-content:center}}
+</style><style id="numora-palette">
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap');
 /* numoratravel 색: 따뜻한 크림 바탕 + 진한 남색 띠 1~2곳(크림 글씨, 옅은 골드 보조 글씨) + 큰 제목만 세리프 */
 html body,html body #main,html body header.top{background-color:#F8F4EC!important}
