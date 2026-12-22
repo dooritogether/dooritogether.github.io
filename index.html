@@ -5713,7 +5713,7 @@ const fmtD=s=>{try{const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} 
 V.admin=(arg)=>{
   const tab=ATABS.find(t=>t[0]===arg)?arg:'dash';
   if(!CMS.ready&&!CMS.db) return head('관리자 모드','관리자 모드','')+`<section class="sec"><div class="wrap"><p class="callout">관리자 기능을 불러오는 중입니다. 저장 기능을 쓸 수 없는 화면이면 이 메시지가 계속 보입니다.</p></div></section>`;
-  if(!CMS.canEdit) return head('관리자 모드','관리자만 볼 수 있는 화면입니다','이 시안을 편집할 수 있는 계정으로 열면 상품·관광지 등록과 문의 관리 화면이 보입니다.')+'';
+  if(!CMS.canEdit) return head('관리자 모드','관리자 화면 열기','상품 등록·수정과 홈페이지 문구 편집은 저장이 되는 관리자 화면에서 합니다.')+`<section class="sec"><div class="wrap" style="max-width:720px"><div class="callout" style="font-size:17px;line-height:1.7"><p style="margin:0 0 14px"><a class="btn btn-p" href="https://claude.ai/artifact/Karf6ZArikQB8kfxGk9Prv#admin" target="_blank" rel="noopener">관리자 열기 →</a> <a class="btn btn-o" href="https://claude.ai/artifact/Karf6ZArikQB8kfxGk9Prv#bfedit" target="_blank" rel="noopener">✎ 홈페이지 보면서 편집</a></p><p style="margin:0 0 8px">Claude에 대표님 계정으로 로그인되어 있어야 저장할 수 있습니다. 저장한 내용은 '홈페이지에 반영해 줘'라고 말씀하시면 이 홈페이지에 올라갑니다.</p><p style="margin:0">이 기기에서는 이제 모든 화면 오른쪽 아래에 '관리자 모드' 버튼이 보입니다. 손님 기기에는 보이지 않습니다. <button type="button" class="btn btn-o sm" onclick="try{localStorage.removeItem('bf-admin-door')}catch(_){};document.querySelectorAll('.bf-door').forEach(function(x){x.remove()});this.textContent='이 기기에서 버튼을 숨겼습니다'">이 기기에서 버튼 숨기기</button></p></div></div></section>`;
   /* v116 대표님 "사진 올리기 하면 등록이 안 돼": 저장소가 없는 화면(bftour.kr·보기용 미리보기)에서는 저장·사진 올리기가 안 된다는 것을 맨 위에 분명히 */
   const roBanner=!CMS.db||!CMS.assets?`<div class="adm-ro" role="note"><b>이 화면은 보기용이라 저장과 사진 올리기가 되지 않습니다.</b> 상품·사진은 대표님 전용 관리자 시안(Claude 아티팩트 '무장애여행 시안')에서 올리고 저장해 주세요. 저장한 내용은 '홈페이지에 반영해 줘'라고 말씀하시면 bftour.kr에 올려 드립니다.</div>`:'';
   const body={dash:aDash,inq:aInq,prod:aProd,place:aPlace,content:aContent,season:aSeason,price:aPrice,acc:aAcc,fleet:aFleet,video:aVideo,album:aAlbum,field:aField,erp:aErp,cs:aCs,qna:aQna,event:aEvent,member:aMember}[tab]();
@@ -8563,5 +8563,18 @@ html body .dtp-gal .td2-real{position:absolute;left:10px;top:12px;bottom:auto;z-
  html body .dtp .td2-sum{padding-bottom:18px}
  html body .dtp-bt .btn{flex:1 1 auto;justify-content:center;text-align:center}}
 </style>
+<script id="bf-door">(function(){var K='https://claude.ai/artifact/Karf6ZArikQB8kfxGk9Prv';
+function on(){try{return localStorage.getItem('bf-admin-door')==='1'}catch(_){return false}}
+function mark(){if(/^#admin/.test(location.hash)){try{localStorage.setItem('bf-admin-door','1')}catch(_){}}}
+function draw(){if(!on())return;var f=document.querySelector('.fab');if(!f||f.querySelector('.bf-door'))return;
+ var e=document.createElement('a');e.className='btn btn-g bf-door';e.href=K+'#bfedit';e.target='_blank';e.rel='noopener';e.textContent='\u270E 홈페이지 편집';
+ var a=document.createElement('a');a.className='btn btn-g bf-door';a.href=K+'#admin';a.target='_blank';a.rel='noopener';a.textContent='관리자 모드';
+ f.prepend(a);f.prepend(e);
+ /* 휴대폰: 오른쪽 아래 버튼 묶음(.fab)이 숨겨지고 하단 상담 바가 나오므로, 상담 바 위에 작은 '관리자' 버튼 */
+ var m=document.createElement('a');m.className='bf-door bf-door-m';m.href=K+'#admin';m.target='_blank';m.rel='noopener';m.textContent='관리자 모드';
+ m.style.cssText='position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:80;display:none;padding:10px 14px;border-radius:999px;background:#fff;color:#12355B;border:1px solid #12355B;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(13,42,63,.18)';
+ document.body.appendChild(m);var fit=function(){m.style.display=getComputedStyle(f).display==='none'?'block':'none';};fit();addEventListener('resize',fit);}
+mark();addEventListener('hashchange',function(){mark();draw();});
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',draw);else draw();setTimeout(draw,800);})();</script>
 </body>
 </html>
