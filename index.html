@@ -10065,5 +10065,211 @@ html:root body .nm-top,html:root body .nm-ask,html:root body button.nm-chip[aria
 html:root body button.nm-chip{border-color:#D6DCE3!important}
 html:root body button.nm-chip[aria-pressed="true"]{color:#FFFFFF!important;border-color:#12355B!important}
 </style>
+<style id="bench-v150">
+/* v150 벤치마킹 적용(2026-12-22): 실제 운영 배지 · 사진으로 미리 보기 · 하루 동선 · 현장 영상 · 객실 확인 항목 */
+.bx-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 11px;border-radius:8px;background:#E6F4F1;color:#12355B;font-size:.8125rem;font-weight:700;line-height:1.4}
+.bx-badge svg{width:15px;height:15px;flex:none}
+.bx-badge-note{display:block;margin:-4px 0 12px;font-size:.8125rem;color:#5E6E7E}
+.bx-peek{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.9375rem;font-weight:600;color:#12355B;text-decoration:none;min-height:44px}
+.bx-peek svg{width:20px;height:20px}
+.bx-peek:hover{text-decoration:underline}
+.bx-sec{margin:36px 0 8px;scroll-margin-top:150px}
+.bx-sec>h3{font-size:1.1875rem;color:#0D2A3F;margin:0 0 4px;line-height:1.4;font-weight:600}
+.bx-sec>.bx-lede{color:#5E6E7E;font-size:.9375rem;margin:0 0 14px;line-height:1.6}
+.bx-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.bx-tabs::-webkit-scrollbar{display:none}
+.bx-tabs button{flex:none;font:inherit;font-size:.9375rem;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D6DCE3;background:#fff;color:#12355B;cursor:pointer}
+.bx-tabs button[aria-selected=true]{background:#12355B;border-color:#12355B;color:#fff}
+.bx-tabs button span{font-weight:400;opacity:.75;margin-left:4px}
+.bx-pane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bx-pane figure{margin:0}
+.bx-pane img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block;background:#EDF1F5}
+.bx-pane figcaption{font-size:.875rem;color:#3A4A59;margin-top:6px;line-height:1.5}
+.bx-pane .bx-common{display:inline-block;font-size:.75rem;color:#5E6E7E;border:1px solid #D6DCE3;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.bx-room{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.bx-room .bx-room-fact{background:#F4F6F8;border-radius:12px;padding:16px 18px;font-size:.9375rem;line-height:1.65;color:#243746}
+.bx-room .bx-room-fact b{display:block;color:#12355B;margin-bottom:4px}
+.bx-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.bx-checks li{display:flex;gap:10px;align-items:flex-start;border:1px solid #E3E7EC;border-radius:12px;padding:12px 14px;background:#fff}
+.bx-checks svg{width:30px;height:30px;flex:none;color:#12355B}
+.bx-checks b{display:block;font-size:.9375rem;color:#0D2A3F}
+.bx-checks small{display:block;font-size:.8125rem;color:#5E6E7E;line-height:1.5;margin-top:2px}
+.bx-route{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:12px;counter-reset:r;margin:0;padding:0;list-style:none}
+.bx-route li{counter-increment:r;margin:0}
+.bx-route img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#EDF1F5}
+.bx-route p{margin:8px 0 0;font-size:.875rem;line-height:1.5;color:#3A4A59}
+.bx-route p::before{content:counter(r);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#12355B;color:#fff;font-size:.75rem;font-weight:700;margin-right:6px;vertical-align:1px}
+.bx-route b{color:#0D2A3F;font-weight:600}
+.bx-vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bx-vid{display:flex;flex-direction:column}
+.bx-vid .bx-th{position:relative;border-radius:10px;overflow:hidden;background:#0D2A3F;aspect-ratio:16/9}
+.bx-vid .bx-th img,.bx-vid .bx-th video{width:100%;height:100%;object-fit:cover;display:block}
+.bx-vid .bx-play{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:12px}
+.bx-vid .bx-play i{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.bx-vid .bx-play i::after{content:"";border-left:14px solid #12355B;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.bx-vid .bx-len{background:rgba(0,0,0,.62);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:6px;font-style:normal}
+.bx-vid h4{margin:10px 0 4px;font-size:1rem;color:#0D2A3F;line-height:1.45;font-weight:600}
+.bx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.bx-chips span{font-size:.75rem;font-weight:600;color:#12355B;border:1px solid #D6DCE3;border-radius:999px;padding:1px 9px}
+.bx-vid details{margin-top:auto;font-size:.875rem;color:#3A4A59}
+.bx-vid summary{cursor:pointer;color:#12355B;font-weight:600;min-height:36px;display:flex;align-items:center}
+.bx-vid details p{margin:4px 0 0;line-height:1.6}
+.bx-vid .bx-meta{font-size:.75rem;color:#5E6E7E;margin-top:6px}
+.bx-later{margin-top:12px;font-size:.8125rem;color:#5E6E7E}
+.bx-together{margin:10px 0 0;padding:12px 16px;border-left:3px solid #BFE6DF;background:#F4F6F8;border-radius:0 10px 10px 0;color:#12355B;font-weight:600;font-size:.9375rem;line-height:1.6}
+.bx-hubline{margin:6px 0 0;color:#12355B;font-weight:600}
+@media(max-width:900px){.bx-pane{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .bx-pane{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bx-pane figcaption{font-size:.8125rem}
+ .bx-room{grid-template-columns:minmax(0,1fr)}
+ .bx-checks{grid-template-columns:minmax(0,1fr)}
+ .bx-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bx-vids{grid-template-columns:minmax(0,1fr)}
+ .bx-sec{margin-top:28px}
+}
+</style>
+<script id="bench-v150-js">
+/* v150 벤치마킹 적용(2026-12-22) — 상품 상세에만 덧붙이는 층. 데이터는 #doori-data를 읽기만 함 */
+(function(){
+var D=null;try{D=JSON.parse(document.getElementById('doori-data').textContent)}catch(e){return}
+var TRIPS={};(D.TRIPS||[]).forEach(function(t){TRIPS[t.id]=t});
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var IC={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h12v17"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r=".8" fill="currentColor"/></svg>',
+ shower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V6a3 3 0 0 1 6 0"/><path d="M8 9h7"/><path d="M10 12v1M13 12v1M16 12v1M11.5 15v1M14.5 15v1"/><path d="M3 21h18"/></svg>',
+ rail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M6 9v4M18 9v4"/><path d="M8 21v-5h8v5"/><path d="M7 16h10"/></svg>',
+ bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7"/><path d="M3 15h18v4"/><path d="M3 11h7a3 3 0 0 1 3 3v1"/><path d="M13 11h6a2 2 0 0 1 2 2v2"/><path d="M17 15v-2"/></svg>'
+};
+var CAT=[
+ {k:'veh',name:'이동 차량',re:/bus|lift-bus|lowfloor/},
+ {k:'room',name:'객실·욕실',re:/cruise-bf-room|cruise-bf-shower|cruise-bf-basin/},
+ {k:'exp',name:'체험',re:/footbath|tea-class|haenyeo|strawberry|touch-flower|tactile|sound-recording|riding|kayak|yacht|boat|zipline|dance|show|market|sign-talk|postcard|care-touch|teu|gokart|railbike|tractor|paraglide|cablecar|sled|bubbles|safety-brief/},
+ {k:'tog',name:'함께한 순간',re:/group|pose|together/},
+ {k:'path',name:'길·관광지',re:/.*/}
+];
+var catOf=function(f){for(var i=0;i<CAT.length;i++)if(CAT[i].re.test(f))return CAT[i].k};
+var COMMON={
+ 'lift-bus-onboard':'리프트 특장버스에 휠체어로 오르는 모습',
+ 'jeju-airport-helpers':'제주공항 도착장에서 동행 인력이 여행자를 맞이하는 모습'
+};
+var VIDS={
+ lift:{src:'media/lift-bus-hero',t:'리프트 특장버스 승차',len:'0:14',d:'차량 옆문에서 리프트 발판이 펼쳐져 땅까지 내려옵니다. 휠체어 이용인이 발판에 올라 앉은 채로 차량 높이까지 올라갑니다. 계단을 오르거나 옮겨 앉을 필요가 없습니다.'},
+ sangumburi:{src:'media/doori-sangumburi',t:'산굼부리 구상나무길',len:'0:13',d:'돌담 사이로 넓은 판석 길이 이어집니다. 첫 구간은 동행 인력이 휠체어를 함께 밀고, 이후 휠체어 이용인이 스스로 이동합니다. 길 폭이 넓고 큰 턱이 없습니다.'}
+};
+/* 그 상품 지역 사진만: 제주 상품엔 다른 지역 사진, 해외 상품엔 그 나라가 아닌 사진을 넣지 않음 */
+var OFFJ=/^(maisan|namwon|gangneung|chungju|nami|songdo|wando|sacheon|pyeongchang|mudeung|byeonsan|metasequoia|lift-access|lowfloor|bangkok|chiangmai|thailand|pattaya|danang|japan|fukuoka|okinawa|shanghai|cruise)/;
+var ABR=[[/taiwan/,/^taiwan/],[/osaka|kyoto|nara/,/^(japan|osaka|kyoto|nara)/],[/kyushu|fukuoka/,/^(japan|fukuoka|kyushu)/],[/thai|bangkok|chiangmai|pattaya/,/^(thailand|bangkok|chiangmai|pattaya)/],[/danang|vietnam/,/^danang/],[/shanghai/,/^shanghai/],[/okinawa/,/^okinawa/]];
+function placeOK(f,t,isJeju){
+ if(isJeju)return !OFFJ.test(f);
+ if(t.region!=='abroad')return true;
+ for(var i=0;i<ABR.length;i++)if(ABR[i][0].test(t.id))return ABR[i][1].test(f);
+ return false;
+}
+function photoTour(t,jj,isJeju){
+ var groups={};CAT.forEach(function(c){groups[c.k]=[]});
+ var lift=/리프트/.test(jj);
+ if(lift&&isJeju)groups.veh.push({f:'lift-bus-onboard',a:COMMON['lift-bus-onboard'],c:1});
+ (t.img||[]).forEach(function(f,i){if(!placeOK(f,t,isJeju))return;var k=catOf(f);groups[k].push({f:f,a:(t.imgAlt||[])[i]||''})});
+ return groups;
+}
+function roomChecks(t){
+ var r=(t.acc&&t.acc.room)||'';
+ var L=[
+  {i:'door',n:'출입문과 문턱',ok:/문턱 없|넓은 출입/.test(r)},
+  {i:'shower',n:'욕실 샤워 형태',ok:/문턱 없/.test(r)&&/욕실/.test(r)},
+  {i:'rail',n:'손잡이·샤워 의자',ok:/손잡이/.test(r)},
+  {i:'bed',n:'침대 높이와 옆 공간',ok:false}
+ ];
+ return '<ul class="bx-checks">'+L.map(function(x){return '<li>'+IC[x.i]+'<span><b>'+x.n+'</b><small>'+(x.ok?'여정안내서에서 확인한 항목입니다.':'객실 조건을 확인해 안내해 드립니다.')+'</small></span></li>'}).join('')+'</ul>';
+}
+function hub(){
+ if(location.hash!=='#access')return;var h=document.querySelector('main h1');if(!h||h.textContent.trim()!=='접근성 정보')return;var p=h.nextElementSibling;if(!p||p.tagName!=='P'||document.querySelector('.bx-hubline'))return;
+ p.insertAdjacentHTML('afterend','<p class="bx-hubline">좋다·나쁘다는 여행자가 정합니다. 우리는 경사로와 화장실 위치를 사실 그대로 적습니다.</p>');
+}
+function enhance(){
+ hub();
+ var m=/^#trip-([^?&]+)/.exec(location.hash);if(!m)return;
+ var t=TRIPS[decodeURIComponent(m[1])];if(!t)return;
+ var dtp=document.querySelector('.dtp');var inc=document.getElementById('d-inc');
+ if(!dtp||!inc||dtp.getAttribute('data-bx')===t.id)return;
+ dtp.setAttribute('data-bx',t.id);
+ var jj=JSON.stringify(t);var isJeju=t.region==='jeju';
+ /* 1. 실제 운영 일정 기반 배지 */
+ var k=dtp.querySelector('.dtp-k');
+ if(t.gb&&k&&!dtp.querySelector('.bx-badge')){
+  k.insertAdjacentHTML('beforebegin','<span class="bx-badge">'+IC.check+'우리 팀이 운영해 본 일정</span><span class="bx-badge-note">지난 여행의 여정안내서를 바탕으로 만든 일정입니다.</span>');
+ }
+ /* 미리 보기 바로가기 */
+ var bt=dtp.querySelector('.dtp-bt');
+ if(bt&&!dtp.querySelector('.bx-peek')){
+  bt.insertAdjacentHTML('afterend','<a class="bx-peek" href="#trip-'+esc(t.id)+'" data-bx-peek="1">'+IC.cam+'차량·길·객실을 사진과 영상으로 미리 보기 →</a>');
+ }
+ if(inc.querySelector('.bx-sec'))return;
+ var acc6=inc.querySelector('.td2-acc6');var at=acc6||inc.querySelector('.td2-lede');if(!at)return;
+ var html='';
+ /* 2. 함께 하는 문장 */
+ if(/트래블헬퍼/.test(jj))html+='<p class="bx-together">트래블헬퍼는 대신 해 드리는 사람이 아니라, 같은 풍경을 같이 보는 사람입니다.</p>';
+ /* 3. 사진으로 미리 보기 (공간별) */
+ var g=photoTour(t,jj,isJeju);var tabs=[];
+ ['path','exp','tog','veh','room'].forEach(function(key){
+  var c=CAT.filter(function(x){return x.k===key})[0];
+  if(key==='room'||g[key].length)tabs.push({k:key,name:c.name,n:g[key].length});
+ });
+ var onlyRoom=tabs.length===1;
+ if(onlyRoom){var pk0=dtp.querySelector('.bx-peek');if(pk0)pk0.innerHTML=IC.cam+'객실 확인 항목 미리 보기 →'}
+ html+='<div class="bx-sec" id="bx-photos"><h3>'+(onlyRoom?'객실 미리 보기':'사진으로 미리 보기')+'</h3><p class="bx-lede">'+(onlyRoom?'이 지역 현장 사진은 준비 중입니다. 객실에서 확인해 드리는 항목을 먼저 보여 드립니다.':'결재 전에 확인하시는 곳을 공간별로 모았습니다. 모두 무장애여행 현장 사진입니다.')+'</p><div class="bx-tabs" role="tablist" aria-label="사진 공간">'+
+  tabs.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-bx-tab="'+x.k+'">'+x.name+(x.n?'<span>'+x.n+'</span>':'')+'</button>'}).join('')+
+  '</div><div class="bx-pane" role="tabpanel"></div></div>';
+ /* 4. 하루 동선 */
+ var steps=[];var used={};
+ var push=function(f,a,cap){if(!f||used[f])return;used[f]=1;steps.push({f:f,a:a,cap:cap})};
+ if(isJeju)push('jeju-airport-helpers',COMMON['jeju-airport-helpers'],'<b>공항 도착</b> · 동행 인력과 만나 휠체어 받기');
+ if(isJeju&&/리프트/.test(jj))push('lift-bus-onboard',COMMON['lift-bus-onboard'],'<b>리프트 특장버스</b> · 앉은 채로 승차');
+ ['path','exp','tog'].forEach(function(key){var p=g[key].filter(function(x){return !x.c})[0];if(p&&steps.length<4)push(p.f,p.a,'<b>'+(key==='path'?'방문지':key==='exp'?'체험':'함께한 시간')+'</b> · '+esc(p.a))});
+ if(steps.length>=3){
+  html+='<div class="bx-sec"><h3>하루 동선</h3><p class="bx-lede">도착부터 방문지까지 하루가 어떻게 이어지는지 순서대로 보여 드립니다.</p><ol class="bx-route" style="--n:'+steps.length+'">'+
+   steps.map(function(s){return '<li><img loading="lazy" src="img/'+esc(s.f)+'.jpg" alt="'+esc(s.a)+'"><p>'+s.cap+'</p></li>'}).join('')+'</ol></div>';
+ }
+ /* 5. 현장 영상 */
+ var vids=[];if(isJeju&&/리프트/.test(jj))vids.push(VIDS.lift);if(/산굼부리/.test(jj))vids.push(VIDS.sangumburi);
+ if(vids.length){
+  html+='<div class="bx-sec"><h3>현장 영상</h3><p class="bx-lede">누르면 재생됩니다. 소리 없이도 알 수 있게 찍었고, 같은 내용을 글로도 적었습니다.</p><div class="bx-vids">'+
+   vids.map(function(v,i){return '<div class="bx-vid"><div class="bx-th"><img loading="lazy" src="'+v.src+'.jpg" alt=""><button type="button" class="bx-play" data-bx-vid="'+v.src+'" aria-label="'+esc(v.t)+' 영상 재생, '+v.len+'"><i></i><em class="bx-len">'+v.len+'</em></button></div><h4>'+esc(v.t)+'</h4><div class="bx-chips"><span>소리 없는 영상</span></div><details><summary>글로 보기</summary><p>'+esc(v.d)+'</p></details><div class="bx-meta">영상 제공 두리함께</div></div>'}).join('')+
+   '</div></div>';
+ }
+ at.insertAdjacentHTML('afterend',html);
+ /* 사진 탭 동작 */
+ var sec=inc.querySelector('#bx-photos');var pane=sec.querySelector('.bx-pane');
+ var show=function(key){
+  sec.querySelectorAll('[data-bx-tab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-bx-tab')===key)});
+  if(key==='room'){
+   var fact=(t.acc&&t.acc.room)||'';
+   var pics=g.room.map(function(p){return '<figure><img loading="lazy" src="img/'+esc(p.f)+'.jpg" alt="'+esc(p.a)+'"><figcaption>'+esc(p.a)+'</figcaption></figure>'}).join('');
+   pane.innerHTML=pics+'<div class="bx-room"><div class="bx-room-fact"><b>이 프로그램의 객실</b>'+(fact?esc(fact):'숙소는 인원과 장애유형에 맞춰 견적 때 정합니다.')+'</div>'+roomChecks(t)+'</div>';
+   return;
+  }
+  pane.innerHTML=g[key].map(function(p){return '<figure><img loading="lazy" src="img/'+esc(p.f)+'.jpg" alt="'+esc(p.a)+'"><figcaption>'+esc(p.a)+(p.c?'<span class="bx-common">공통</span>':'')+'</figcaption></figure>'}).join('');
+ };
+ sec.querySelector('.bx-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-bx-tab]');if(b)show(b.getAttribute('data-bx-tab'))});
+ sec.querySelector('.bx-tabs').addEventListener('keydown',function(e){var bs=[].slice.call(this.querySelectorAll('button'));var i=bs.indexOf(document.activeElement);if(i<0)return;var n=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i-1+bs.length)%bs.length:-1;if(n<0)return;e.preventDefault();bs[n].focus();show(bs[n].getAttribute('data-bx-tab'))});
+ show(tabs[0].k);
+}
+document.addEventListener('click',function(e){
+ var p=e.target.closest('[data-bx-vid]');
+ if(p){var th=p.parentNode;var src=p.getAttribute('data-bx-vid');
+  th.innerHTML='<video controls playsinline preload="metadata" poster="'+src+'.jpg"><source src="'+src+'.mp4" type="video/mp4"></video>';
+  var v=th.querySelector('video');try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(_){} v.focus();return}
+ var pk=e.target.closest('[data-bx-peek]');
+ if(pk){e.preventDefault();var tb=document.getElementById('tab-d-inc');if(tb)tb.click();
+  setTimeout(function(){var s=document.getElementById('bx-photos');if(s)s.scrollIntoView({block:'start'})},60)}
+});
+var q=0;var run=function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{enhance()}catch(e){}})};
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('hashchange',run);run();
+})();
+</script>
 </body>
 </html>
