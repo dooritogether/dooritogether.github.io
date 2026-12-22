@@ -7531,6 +7531,146 @@ function bindQna(){document.querySelectorAll('tr[data-qid]').forEach(tr=>{const 
   const a=tr.querySelector('[data-qans]'),s=tr.querySelector('[data-qst]');
   if(a)a.onchange=()=>cmsWrite(ref(),{...cur(),answer:a.value,stage:a.value?'상담중':cur().stage});
   if(s)s.onchange=()=>{if(s.value==='답변대기')cmsWrite(ref(),{...cur(),answer:''});};});}
+/* v145 맞춤여행상담 양식 A안 */
+/* 맞춤여행상담 A안 미리보기 (2026-12-22). 기존 V.quote를 바꿔 끼움. 미리보기에서는 메일을 보내지 않음. */
+(function(){
+const PREVIEW=false;
+
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=window.Q2=window.Q2||{dest:'',when:'',season:'',months:[],len:'',dow:'',crit:[],tiles:[],n:{power:0,manual:0,scooter:0,room:0,stay:0},port:'',car:'',imp:[],ok:false};
+const SEASON={'봄':[3,4,5],'여름':[6,7,8],'가을':[9,10,11],'겨울':[12,1,2]};
+function monthsOf(se){const d=new Date(),o=[];for(let i=1;i<=18;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1);if(SEASON[se].includes(x.getMonth()+1))o.push(x.getFullYear()+'.'+(x.getMonth()+1)+'월');}return o;}
+const ICO={
+ wc:'<circle cx="15" cy="5" r="2.2"/><path d="M14 9v7h7l3 6"/><path d="M14 12h6"/><circle cx="12" cy="19" r="6"/>',
+ ship:'<path d="M3 18c4 0 5-3 11-3s8 3 11 3"/><path d="M6 18v4h16v-4"/><path d="M12 15V8h6l2 4"/>',
+ bus:'<rect x="4" y="7" width="20" height="13" rx="2"/><path d="M4 13h20"/><circle cx="9" cy="22" r="2"/><circle cx="19" cy="22" r="2"/>',
+ walk:'<circle cx="14" cy="5" r="2.2"/><path d="M14 8v8l-3 8M14 16l3 8M10 12h8"/><path d="M21 12v12"/>',
+ easy:'<rect x="5" y="4" width="18" height="20" rx="2"/><path d="M9 10h10M9 14h10M9 18h6"/>',
+ eye:'<path d="M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14z"/><circle cx="14" cy="14" r="3"/>',
+ hand:'<path d="M10 22v-9M10 13V6a1.5 1.5 0 013 0v6M13 12V5a1.5 1.5 0 013 0v7M16 12V7a1.5 1.5 0 013 0v8c0 4-3 7-7 7h-1c-2 0-3-1-4-2l-3-4a1.5 1.5 0 012-2l2 2"/>',
+ bed:'<path d="M3 21V8M3 16h22v5M25 16v-3a3 3 0 00-3-3h-9v6"/><circle cx="8" cy="12" r="2"/>'};
+const TILES=[['wc','휠체어·스쿠터'],['ship','배·기차로 이동'],['bus','차량은 기관이 준비'],['walk','오래 걷기 어려움'],['easy','쉬운 안내가 필요'],['eye','시각 안내가 필요'],['hand','수어·문자 소통'],['bed','객실 조건이 있음']];
+const IMP=['모두 함께 참여하는 프로그램','짧은 차량 이동','여유로운 일정','편안한 숙소','만족스러운 식사','인솔 직원 부담 줄이기','특별한 체험','정해진 예산 안에서','결과보고 자료'];
+const CRIT=['야외 활동하기 좋은 날씨','꽃·단풍 등 계절 볼거리','관광객이 적은 한적한 때','경비가 합리적인 때','기관 사업 일정에 맞춰'];
+const LEN=['당일','1박2일','2박3일','3박4일','4박5일 이상','상담 후'];
+const svg=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${ICO[k]}</svg>`;
+const chips=(g,arr,cur,multi)=>`<div class="q2-chips" role="group">${arr.map(x=>`<button type="button" class="q2-chip${(multi?cur.includes(x):cur===x)?' on':''}" data-qg="${g}" data-v="${E(x)}" aria-pressed="${(multi?cur.includes(x):cur===x)}">${E(x)}</button>`).join('')}</div>`;
+const step=(k,l)=>`<div class="q2-row"><span>${l}</span><div class="q2-step"><button type="button" data-st="${k}" data-d="-1" aria-label="${l} 줄이기">−</button><output id="q2-${k}">${S.n[k]}</output><button type="button" data-st="${k}" data-d="1" aria-label="${l} 늘리기">+</button></div></div>`;
+const on=t=>S.tiles.includes(t);
+
+function whenPanel(){
+ if(S.when==='date')return `<div class="q2-open"><div class="q2-two"><div class="q2-f"><label for="q2-start">출발일</label><input id="q2-start" type="date" value="${E(Q.start||'')}"></div><div class="q2-f"><label for="q2-end">도착일</label><input id="q2-end" type="date" value="${E(Q.end||'')}"></div></div><label class="q2-ck"><input type="checkbox" id="q2-flex"${S.flex?' checked':''}> 날짜는 조정할 수 있어요</label></div>`;
+ if(S.when==='season')return `<div class="q2-open"><p class="q2-q">계절 <small>누르면 그 달이 나옵니다</small></p>${chips('season',Object.keys(SEASON),S.season)}${S.season?chips('months',monthsOf(S.season),S.months,true):''}<p class="q2-q">기간</p>${chips('len',LEN,S.len)}<p class="q2-q">출발 요일 <small>선택</small></p>${chips('dow',['평일','주말 포함','관계없음'],S.dow)}</div>`;
+ if(S.when==='none')return `<div class="q2-open"><p class="q2-q">무장애여행 전문가가 시기를 추천해 드립니다. 무엇을 기준으로 고를까요? <small>선택</small></p>${chips('crit',CRIT,S.crit,true)}<p class="q2-q">기간</p>${chips('len',LEN,S.len)}</div>`;
+ return '';
+}
+function tilePanels(){
+ let h='';
+ if(on('wc'))h+=`<div class="q2-open"><h3>휠체어·스쿠터 몇 대인가요?</h3><div class="q2-rows">${step('power','전동휠체어')}${step('manual','수동휠체어')}${step('scooter','전동스쿠터')}${step('room','휠체어 접근 객실')}</div><div class="q2-rows">${step('stay','버스 좌석으로 옮겨 앉기 어려운 수동휠체어')}</div><p class="q2-note">모르면 0으로 두세요. 차량과 객실은 이 숫자로 먼저 잡습니다.</p></div>`;
+ if(on('ship')||on('bus'))h+=`<div class="q2-open"><h3>${on('ship')?'배·기차':''}${on('ship')&&on('bus')?' · ':''}${on('bus')?'차량':''}</h3>${on('ship')?chips('port',['목포항','완도항','여수항','고흥 녹동항','부산항','기차'],S.port):''}${on('bus')?chips('car',['기관 차량을 배에 싣고 감','제주에서만 기관 차량','상담 후 결정'],S.car)+'<p class="q2-note">기관이 차량을 준비하면 견적에서 차량 비용을 뺍니다.</p>':''}</div>`;
+ const t=[];
+ if(on('walk'))t.push(['walk','걷는 거리','예: 한 번에 100m 정도, 계단 어려움']);
+ if(on('easy'))t.push(['easy','쉬운 안내','예: 그림 일정표, 조용한 쉼 공간 필요']);
+ if(on('eye'))t.push(['eye','시각 안내','예: 안내 동행, 음성 해설, 만지는 체험']);
+ if(on('hand'))t.push(['hand','소통','예: 수어통역 2명, 문자 안내']);
+ if(on('bed'))t.push(['bed','객실','예: 욕실 손잡이, 온돌방, 같은 층 배정']);
+ t.forEach(([k,l,p])=>{h+=`<div class="q2-open q2-one"><label for="q2-t-${k}">${l}</label><input id="q2-t-${k}" data-tn="${k}" value="${E((S.tn||{})[k]||'')}" placeholder="${p}"></div>`;});
+ return h;
+}
+function sumRows(){
+ const r=[];const d=Q.destination||S.dest;
+ const w=S.when==='date'?[Q.start,Q.end].filter(Boolean).join(' ~ '):S.months.length?S.months.join(', '):S.season;
+ if(d||w||S.len)r.push(['여행',[d,S.len,w].filter(Boolean).join(' · ')]);
+ if(+Q.pax)r.push(['인원',Q.pax+'명']);
+ const n=S.n;if(on('wc')&&(n.power||n.manual||n.scooter))r.push(['휠체어·스쿠터',[n.power&&'전동 '+n.power,n.manual&&'수동 '+n.manual,n.scooter&&'스쿠터 '+n.scooter].filter(Boolean).join(' · ')]);
+ if(on('wc')&&n.room)r.push(['객실','휠체어 접근 '+n.room+'실']);
+ if(on('ship')||on('bus'))r.push(['이동',[on('ship')&&(S.port||'배·기차'),on('bus')&&'기관 차량'].filter(Boolean).join(' · ')]);
+ if(S.imp.length)r.push(['중요한 것',S.imp.join(', ')]);
+ return r.length?r.map(x=>`<div><span>${x[0]}</span><b>${E(x[1])}</b></div>`).join(''):'<p class="q2-note">왼쪽을 채우면 여기에 정리됩니다.</p>';
+}
+const v=k=>E(Q[k]||'');
+V.quote=(arg)=>{
+ if(arg!==undefined){const [aud,ref]=(arg||'').split('|');if(aud&&AUD[aud])Q.orgType=AUD[aud].name;if(ref&&TRIP[ref]){Q.ref=ref;Q.title=TRIP[ref].title;Q.destination=REG[TRIP[ref].region];}else if(!aud){Q.ref='';}}
+ const tr=Q.ref&&TRIP[Q.ref];const tel=(typeof telNo==='function'&&telNo())||'064-742-0078';
+ return `<section class="ph-plain"><div class="wrap"><p class="eyebrow">맞춤여행상담</p><h1>우리 팀에 맞는 여행, 무엇이 필요한지부터 듣겠습니다</h1><p>별표 칸만 채우면 보낼 수 있습니다. 모르는 것은 비워 두세요.</p></div></section>
+ <section class="sec"><div class="wrap q2-wrap"><form id="q2form" class="q2" novalidate>
+ ${PREVIEW?'<p class="q2-pv">미리보기 화면입니다. 눌러 보셔도 메일은 나가지 않습니다.</p>':''}
+ <p class="q2-tip">${typeof psvg==='function'?psvg('cal'):''}<span>금액부터 보고 싶으신가요? 상품을 고르면 <b>기초예산</b>이 바로 나옵니다.</span><a href="#estimate?${tr?E(Q.ref):''}">기초예산 알아보기 →</a></p>
+ ${tr?`<p class="q2-tip"><span>선택한 프로그램 <b>${E(tr.title)}</b></span><a href="#quote?|">다른 프로그램으로</a></p>`:''}
+ <div class="q2-blk"><h2><em>1</em>누가 가시나요</h2><div class="q2-grid">
+  <div class="q2-f"><label for="q2-name">기관·단체명<i>*</i></label><input id="q2-name" data-q="name" value="${v('name')}" autocomplete="organization" placeholder="예: ○○복지관"></div>
+  <div class="q2-f"><label for="q2-manager">담당자<i>*</i></label><input id="q2-manager" data-q="manager" value="${v('manager')}" autocomplete="name" placeholder="성함"></div>
+  <div class="q2-f"><label for="q2-phone">연락처<i>*</i></label><input id="q2-phone" data-q="phone" type="tel" inputmode="tel" value="${v('phone')}" autocomplete="tel" placeholder="010-0000-0000"></div>
+  <div class="q2-f"><label for="q2-pax">총인원<i>*</i></label><div class="q2-step big"><button type="button" data-px="-1" aria-label="인원 줄이기">−</button><input id="q2-pax" data-q="pax" type="number" min="1" inputmode="numeric" value="${v('pax')}" placeholder="0"><button type="button" data-px="1" aria-label="인원 늘리기">+</button></div></div>
+ </div></div>
+ <div class="q2-blk"><h2><em>2</em>어디로, 언제쯤</h2>
+  ${chips('dest',['제주','국내 내륙','해외','추천받고 싶어요'],Q.destination||S.dest)}
+  <div class="q2-when">${[['date','날짜가 정해져 있어요'],['season','시기만 정했어요'],['none','아직 미정이에요']].map(x=>`<button type="button" class="q2-big${S.when===x[0]?' on':''}" data-when="${x[0]}" aria-pressed="${S.when===x[0]}">${x[1]}</button>`).join('')}</div>
+  <div id="q2-whenp">${whenPanel()}</div>
+  <div class="q2-grid q2-g2"><div class="q2-f"><label for="q2-budget">1인 예산 <small>선택</small></label><input id="q2-budget" data-q="budget" inputmode="numeric" value="${v('budget')}" placeholder="예: 50만원, 미정"></div><div class="q2-f"><label for="q2-email">이메일 <small>견적서 받을 곳</small></label><input id="q2-email" data-q="email" type="email" value="${v('email')}" autocomplete="email"></div></div>
+ </div>
+ <div class="q2-blk"><h2><em>3</em>우리 팀에 해당하는 것<small>누르면 칸이 열립니다</small></h2>
+  <div class="q2-tiles">${TILES.map(t=>`<button type="button" class="q2-tile${on(t[0])?' on':''}" data-tile="${t[0]}" aria-pressed="${on(t[0])}">${svg(t[0])}<b>${t[1]}</b></button>`).join('')}</div>
+  <div id="q2-tp">${tilePanels()}</div>
+ </div>
+ <div class="q2-blk"><h2><em>4</em>이번 여행에서 가장 중요한 것<small>3개까지</small></h2>${chips('imp',IMP,S.imp,true)}
+  <label class="sr" for="q2-notes">남기실 말</label><textarea id="q2-notes" data-q="notes" rows="3" placeholder="꼭 해 보고 싶은 것, 지난 여행에서 아쉬웠던 점 (선택)">${v('notes')}</textarea></div>
+ <label class="q2-agree"><input type="checkbox" id="q2-agree"${S.ok?' checked':''}><span><b>개인정보 수집·이용에 동의합니다</b> (필수)<small>기관명·담당자·연락처와 팀 인원 정보를 상담에만 쓰고, 상담이 끝나면 지체 없이 파기합니다. 참가자 이름과 건강정보는 적지 마세요.</small></span></label>
+ <p id="q2-err" class="q2-err" role="alert"></p>
+ <button type="submit" class="q2-send">우리 팀 여행 설계 요청하기</button>
+ <p class="q2-brand">여행지를 고르기 전에, 여행하는 사람을 먼저 이해합니다.<small>이동·숙박·식사·관광·체험까지 우리 팀에 맞게 설계해 일정표 초안과 견적서로 답드립니다.</small></p>
+ </form>
+ <aside class="q2-side" aria-label="알려 주신 내용"><div class="q2-card"><h3>지금까지 알려 주신 것</h3><div class="q2-sum" id="q2-sum">${sumRows()}</div>
+  <ul class="q2-get"><li>${typeof psvg==='function'?psvg('cal'):''}일차별 일정표 초안</li><li>${typeof psvg==='function'?psvg('lift'):''}차량·객실 구성</li><li>${typeof psvg==='function'?psvg('shield'):''}항목별 견적서</li></ul>
+  <a class="q2-tel" href="tel:${E(tel)}">전화 상담 ${E(tel)}</a><p class="q2-note">농인·청각장애인은 문자와 메일로 상담합니다.</p></div></aside>
+ </div></section>`;
+};
+function rp(id,html){const el=document.getElementById(id);if(el)el.innerHTML=html;}
+function sum(){rp('q2-sum',sumRows());}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('#q2form,.q2-side');if(!f)return;
+ const c=e.target.closest('[data-qg]');
+ if(c){const g=c.dataset.qg,x=c.dataset.v;
+  if(g==='dest'){Q.destination=x;S.dest=x;}
+  else if(['season','len','dow','port','car'].includes(g)){S[g]=S[g]===x?'':x;if(g==='season')S.months=[];}
+  else{const a=S[g];const i=a.indexOf(x);if(i>=0)a.splice(i,1);else{if(g==='imp'&&a.length>=3){rp('q2-err','가장 중요한 것은 3개까지 고를 수 있습니다.');return;}a.push(x);}rp('q2-err','');}
+  const box=c.closest('.q2-chips');const multi=['months','crit','imp'].includes(g);
+  box.querySelectorAll('.q2-chip').forEach(b=>{const s=multi?S[g].includes(b.dataset.v):(g==='dest'?S.dest:S[g])===b.dataset.v;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s);});
+  if(g==='season')rp('q2-whenp',whenPanel());
+  sum();return;}
+ const w=e.target.closest('[data-when]');if(w){S.when=S.when===w.dataset.when?'':w.dataset.when;document.querySelectorAll('[data-when]').forEach(b=>{b.classList.toggle('on',b.dataset.when===S.when);b.setAttribute('aria-pressed',b.dataset.when===S.when);});rp('q2-whenp',whenPanel());sum();return;}
+ const t=e.target.closest('[data-tile]');if(t){const k=t.dataset.tile,i=S.tiles.indexOf(k);if(i>=0)S.tiles.splice(i,1);else S.tiles.push(k);t.classList.toggle('on',i<0);t.setAttribute('aria-pressed',i<0);rp('q2-tp',tilePanels());sum();return;}
+ const st=e.target.closest('[data-st]');if(st){const k=st.dataset.st;S.n[k]=Math.max(0,S.n[k]+(+st.dataset.d));const o=document.getElementById('q2-'+k);if(o)o.textContent=S.n[k];sum();return;}
+ const px=e.target.closest('[data-px]');if(px){const el=document.getElementById('q2-pax');Q.pax=Math.max(0,(+el.value||0)+(+px.dataset.px));el.value=Q.pax||'';sum();return;}
+});
+document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.closest('#q2form'))return;
+ if(el.dataset.q)Q[el.dataset.q]=el.value;
+ if(el.dataset.tn){S.tn=S.tn||{};S.tn[el.dataset.tn]=el.value;}
+ if(el.id==='q2-start')Q.start=el.value;if(el.id==='q2-end')Q.end=el.value;if(el.id==='q2-flex')S.flex=el.checked;if(el.id==='q2-agree')S.ok=el.checked;
+ sum();});
+document.addEventListener('change',e=>{if(e.target.id==='q2-agree')S.ok=e.target.checked;if(e.target.id==='q2-flex')S.flex=e.target.checked;});
+document.addEventListener('submit',e=>{if(e.target.id!=='q2form')return;e.preventDefault();
+ const miss=[];if(!(Q.name||'').trim())miss.push(['q2-name','기관·단체명']);if(!(Q.manager||'').trim())miss.push(['q2-manager','담당자']);if(!(Q.phone||'').trim())miss.push(['q2-phone','연락처']);if(!(+Q.pax>0))miss.push(['q2-pax','총인원']);if(!S.ok)miss.push(['q2-agree','개인정보 동의']);
+ if(miss.length){rp('q2-err','꼭 필요한 칸을 채워 주세요: '+miss.map(m=>m[1]).join(', '));document.getElementById(miss[0][0]).focus();return;}
+ const n=S.n,L=[];
+ const w=S.when==='date'?[Q.start,Q.end].filter(Boolean).join(' ~ ')+(S.flex?' (조정 가능)':''):S.when==='season'?(S.months.join(', ')||S.season||'')+(S.dow?' · '+S.dow:''):S.when==='none'?'미정 · 추천 기준: '+(S.crit.join(', ')||'없음'):'';
+ if(w)L.push('희망 시기: '+w);if(S.len)L.push('기간: '+S.len);
+ if(on('wc'))L.push(`휠체어·스쿠터: 전동 ${n.power} · 수동 ${n.manual}(옮겨 앉기 어려움 ${n.stay}) · 스쿠터 ${n.scooter} · 휠체어 접근 객실 ${n.room}`);
+ if(on('ship'))L.push('배·기차: '+(S.port||'예'));if(on('bus'))L.push('차량: 기관 준비'+(S.car?' ('+S.car+')':''));
+ const TL={walk:'걷는 거리',easy:'쉬운 안내',eye:'시각 안내',hand:'소통',bed:'객실'};Object.keys(TL).forEach(k=>{if(on(k))L.push(TL[k]+': '+(((S.tn||{})[k])||'필요'));});
+ if(S.imp.length)L.push('가장 중요한 것: '+S.imp.join(', '));
+ if(Q.notes)L.push('남기신 말: '+Q.notes);
+ const nt0=Q.notes;Q.type='기관';Q.wheelchairs=n.power+n.manual+n.scooter;Q.rooms=n.room?'휠체어 접근 '+n.room+'실':'';Q.transport=[on('ship')&&(S.port||'배·기차'),on('bus')&&'기관 차량'].filter(Boolean).join(', ');Q.budgetType='1인당';Q.notes=L.join('\n');if(!Q.title)Q.title=(Q.name||'기관')+' 맞춤여행상담';
+ if(!Q.receipt)Q.receipt='Q'+Date.now().toString(36).toUpperCase().slice(-6);
+ cmsSendInquiry('맞춤여행상담');Q.notes=nt0;location.hash='quote-done';});
+const done0=V['quote-done'];
+V['quote-done']=a=>{let h=done0(a);const b=window.__bfLast;if(PREVIEW&&b){const i=b.inquiry||{},c=b.customer||{};const rows=[['기관·단체명',c.name],['담당자',c.manager],['연락처',c.phone],['총인원',i.pax],['희망 지역',i.destination],['요청 내용',i.notes]].filter(r=>r[1]);h=h.replace('</section>',`</section><section class="sec"><div class="wrap" style="max-width:860px"><div class="q2-mail"><p class="q2-pv">미리보기: 실제 사이트에서는 아래 내용이 tour@bftour.kr 메일로 갑니다. 지금은 보내지 않았습니다.</p><table>${rows.map(r=>`<tr><th>${E(r[0])}</th><td>${E(r[1]).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table></div></div></section>`);}return h;};
+/* 메뉴 이름: 상단·전체메뉴의 견적 버튼 → '맞춤여행상담' */
+function relabel(){document.body&&(document.body.dataset.q2=/^#quote(\?|$)/.test(location.hash)?'1':'');document.querySelectorAll('header a[href^="#quote"], .gnb a[href^="#quote"], nav a[href^="#quote"], .mbar a[href^="#quote"]').forEach(a=>{if(/상담 및 견적|견적 요청/.test(a.textContent)&&!a.children.length)a.textContent='맞춤여행상담';});}
+new MutationObserver(relabel).observe(document.documentElement,{childList:true,subtree:true});relabel();
+
+})();
+
 window.addEventListener('hashchange',()=>{const b=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];const same=b===window.__lastRoute;window.__lastRoute=b;render(same);});window.__lastRoute=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];
 render();
 })();
@@ -9614,6 +9754,83 @@ html body .nm-bar select option{color:#0D2A3F;background:#fff;font-size:15px;pad
 html body .nm-bar select option:checked{background:#EAF6F5;color:#12355B;font-weight:700}
 html body .nm-bar select:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 html body select option{color:#0D2A3F;background-color:#fff}
+</style>
+<style id="q2css">/* 맞춤여행상담 A안 미리보기 */
+.q2-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:1000px){.q2-wrap{grid-template-columns:minmax(0,1fr) 340px}}
+.q2{min-width:0}
+.q2 *,.q2-side *{box-sizing:border-box}
+.q2-pv{background:#FFF7E0;border-radius:10px;padding:10px 14px;font-size:14px;color:#5A4500;margin:0 0 14px}
+.q2-tip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #E3E8ED;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 10px}
+.q2-tip svg{width:20px;height:20px}.q2-tip a{margin-left:auto;font-weight:700;color:#12355B}
+.q2-blk{margin-top:26px}
+.q2-blk h2{font-size:18px!important;color:#0D2A3F;display:flex;align-items:center;gap:8px;margin:0 0 12px!important;line-height:1.3}
+.q2-blk h2 em{font-style:normal;width:26px;height:26px;border-radius:50%;background:#12355B;color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+.q2-blk h2 small{font-weight:500;color:#5B6B78;font-size:13px;margin-left:auto}
+.q2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1000px){.q2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.q2-grid.q2-g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.q2-g2{margin-top:14px}
+.q2-f label{display:block;font-size:13px;font-weight:600;color:#0D2A3F;margin-bottom:5px}
+.q2-f label i{font-style:normal;color:#B3261E;margin-left:3px}
+.q2-f label small{font-weight:400;color:#5B6B78}
+.q2 input:not([type=checkbox]),.q2 textarea{width:100%;height:48px;border:1px solid #C9D2DA;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;color:#0D2A3F;background:#fff}
+.q2 textarea{height:auto;padding:12px;margin-top:12px;resize:vertical}
+.q2 input:focus,.q2 textarea:focus,.q2 button:focus-visible{outline:2px solid #12355B;outline-offset:1px}
+.q2-step{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;height:42px;border:1px solid #C9D2DA;border-radius:10px;background:#fff;text-align:center;font-weight:700;color:#0D2A3F}
+.q2-step.big{height:48px;grid-template-columns:44px minmax(0,1fr) 44px}
+.q2-step button{height:100%;border:0;background:none;font-size:20px;color:#12355B;cursor:pointer}
+.q2-step input{border:0!important;height:100%!important;text-align:center;font-weight:700;padding:0!important;-moz-appearance:textfield}
+.q2-step input::-webkit-outer-spin-button,.q2-step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.q2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.q2-chip{min-height:40px;padding:0 14px;border:1px solid #C9D2DA;border-radius:20px;background:#fff;font:inherit;font-size:14px;color:#243746;cursor:pointer}
+.q2-chip.on{background:#12355B;border-color:#12355B;color:#fff;font-weight:600}
+.q2-when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:600px){.q2-when{grid-template-columns:minmax(0,1fr)}}
+.q2-big{height:50px;border:1px solid #C9D2DA;border-radius:12px;background:#fff;font:inherit;font-weight:600;color:#0D2A3F;cursor:pointer;text-align:left;padding:0 14px}
+.q2-big.on{border:2px solid #12355B;background:#F2F5F9}
+.q2-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1000px){.q2-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.q2-tile{height:92px;border:1px solid #C9D2DA;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:#fff;font:inherit;cursor:pointer;text-align:left}
+.q2-tile svg{width:28px;height:28px;stroke:#12355B;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.q2-tile b{font-size:14px;font-weight:600;color:#0D2A3F}
+.q2-tile.on{border:2px solid #12355B;background:#F2F5F9}
+.q2-open{border-left:3px solid #12355B;background:#F7F9FB;border-radius:0 10px 10px 0;padding:14px;margin-top:10px}
+.q2-open h3{font-size:14px!important;margin:0!important;color:#0D2A3F}
+.q2-open.q2-one label{display:block;font-size:13px;font-weight:600;color:#0D2A3F;margin-bottom:6px}
+.q2-q{font-size:13px;font-weight:600;color:#0D2A3F;margin:12px 0 0}.q2-q:first-child{margin-top:0}
+.q2-q small{font-weight:400;color:#5B6B78}
+.q2-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.q2-ck{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.q2-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+@media(min-width:1000px){.q2-rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+.q2-row{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.q2-row output{display:block}
+.q2-note{font-size:12.5px;color:#5B6B78;margin:8px 0 0}
+.q2-agree{display:flex;gap:10px;margin-top:22px;font-size:14px;align-items:flex-start}
+.q2-agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#12355B}
+.q2-agree small{display:block;color:#5B6B78;font-size:12.5px}
+.q2-err{color:#B3261E;font-size:14px;min-height:1em;margin:10px 0 0}
+.q2-send{margin-top:10px;width:100%;height:56px;border:0;border-radius:12px;background:#12355B;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.q2-brand{margin-top:26px;padding-top:18px;border-top:1px solid #E3E8ED;color:#0D2A3F;font-weight:600}
+.q2-brand small{display:block;font-weight:400;color:#5B6B78;margin-top:4px;font-size:13px}
+.q2-side{min-width:0}
+@media(min-width:1000px){.q2-side{position:sticky;top:90px}}
+.q2-card{border:1px solid #E3E8ED;border-radius:14px;padding:20px;background:#fff}
+.q2-card h3{font-size:16px!important;margin:0!important;color:#0D2A3F}
+.q2-sum{margin-top:12px;display:grid;gap:8px;font-size:14px}
+.q2-sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #EEF1F4;padding-bottom:8px}
+.q2-sum span{color:#5B6B78;flex:none}.q2-sum b{text-align:right;font-weight:600;color:#0D2A3F}
+.q2-get{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.q2-get li{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;color:#0D2A3F}
+.q2-get svg{width:22px;height:22px}
+.q2-tel{margin-top:16px;height:48px;border:1px solid #12355B;border-radius:10px;display:grid;place-items:center;color:#12355B!important;font-weight:700;text-decoration:none}
+.q2-mail{border:1px solid #E3E8ED;border-radius:14px;padding:18px}
+.q2-mail table{width:100%;border-collapse:collapse;font-size:14px}
+.q2-mail th{text-align:left;width:120px;color:#5B6B78;font-weight:500;vertical-align:top;padding:8px 0;border-bottom:1px solid #EEF1F4}
+.q2-mail td{padding:8px 0;border-bottom:1px solid #EEF1F4;color:#0D2A3F}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+body[data-q2="1"] .mbar{display:none!important}
 </style>
 </body>
 </html>
