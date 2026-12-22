@@ -9968,5 +9968,59 @@ html body .ea-carcard .ea-ck,html body .ea-carcard .ea-ph.on .ea-ck{display:none
 })();
 </script>
 <style id="q2-stay-css">html body .q2-stay{margin-top:18px}html body .q2-stay .q2-chips{margin-bottom:4px}</style>
+<style id="compact-v148">/* v148 줄높이·간격 줄이기(12-22 대표님 "줄높이 줄여서 너무 길게 느껴지지 않도록") — 이 블록만 빼면 이전 모습.
+   누르는 칸(버튼·칩·±)은 44px 아래로 줄이지 않음(휠체어·손 떨림 이용자 터치 기준). 글줄 간격과 빈 여백만 줄임. */
+/* 글줄 간격: 본문 1.5→1.45, 작은 설명 1.4 */
+html:root body main p[data-ty],html:root body main li[data-ty],html:root body main dd[data-ty]{line-height:1.45!important}
+html:root body main small[data-ty],html:root body .sub,html:root body .q2-note,html:root body .ea-fare{line-height:1.4!important}
+/* ── 맞춤여행상담(#quote) ── */
+html:root body .q2-blk{margin-top:18px!important}
+html:root body .q2-chips{margin-top:6px!important;gap:6px!important}
+html:root body .q2-big{min-height:44px!important;height:auto!important;padding-top:8px!important;padding-bottom:8px!important}
+html:root body .q2-tile{display:flex!important;justify-content:flex-start!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:56px!important;height:auto!important;padding:8px 12px!important;text-align:left!important}
+html:root body .q2-tile svg{flex:none;width:22px!important;height:22px!important;margin:0!important}
+html:root body .q2-note{margin:6px 0!important}
+/* ── 기초예산(#estimate) ── */
+html:root body .ea-lb{margin:14px 0 6px!important}
+html:root body .ea-rows{margin-top:10px!important}
+html:root body .ea-row{min-height:52px!important;padding-top:4px!important;padding-bottom:4px!important}
+html:root body .ea-fare{margin:8px 0 6px!important}
+@media (max-width:640px){
+ /* 메인 구역 위아래 여백 */
+ html:root body .nm-hero{padding-top:56px!important}
+ html:root body .nm-sec{padding-top:20px!important}
+ html:root body .nm-sec.al-home{padding-top:36px!important}
+ html:root body .nm-ad{margin-top:20px!important}
+ html:root body .nm-ask{margin-top:16px!important;padding-top:16px!important;padding-bottom:16px!important}
+ html:root body .nm-faqs{margin-top:20px!important;padding-top:20px!important;padding-bottom:20px!important}
+ html:root body .nm-faqs .nm-faq summary{min-height:44px!important;padding:8px 0!important}
+ html:root body .nm-hd{margin-bottom:14px!important}
+ html:root body .sec.hcs{padding-top:16px!important;padding-bottom:16px!important}
+ html:root body .hcs-box,html:root body .hcs-card{padding:14px 16px!important}
+ html:root body .hcs-list li{padding-top:6px!important;padding-bottom:6px!important}
+ /* 바닥글 링크 줄 44→34px(AA 기준 24px 이상 유지) */
+ html:root body footer a{min-height:34px!important}
+ html:root body footer{padding-top:24px!important}
+ /* 상품 상세 */
+ html:root body .td-s{padding-top:20px!important}
+ html:root body .sld-basic details.sld{margin-bottom:6px!important}
+ html:root body .td2-cards li.tc:has(.tc-empty){min-height:60px!important;padding:8px 12px 8px 10px!important}
+ html:root body .td2-cards li.tc .tc-empty{width:40px!important;height:40px!important}
+ html:root body .td2-cards li.tc:has(.tc-empty){grid-template-columns:40px minmax(0,1fr)!important}
+ html:root body .td2-cards li.tc:has(.tc-empty) figure{width:40px!important;height:40px!important}
+ html:root body .sld-tx{margin:6px 0!important}
+ html:root body .sld-f>div{padding-top:6px!important;padding-bottom:6px!important}
+
+ /* 바닥글 메뉴: 세로 한 줄씩 → 묶음마다 가로로 이어 쓰기 */
+ html:root body footer>.wrap>div:not(:first-child):not(.cp){grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;column-gap:16px!important;row-gap:0!important;align-items:center}
+ html:root body footer>.wrap>div:not(:first-child):not(.cp)>b{flex:0 0 100%;margin:10px 0 2px!important}
+ html:root body footer>.wrap>div:not(:first-child):not(.cp)>a{flex:none}
+ html:root body footer p[data-ty]{line-height:1.45!important}
+ /* 현장 영상·앨범 설명 줄 간격 */
+ html:root body .vd-rail{row-gap:16px!important}
+ html:root body .nm-sec.vd-sec{padding-bottom:8px!important}
+}
+html:root body .q2-tile>*{text-align:left!important}
+</style>
 </body>
 </html>
