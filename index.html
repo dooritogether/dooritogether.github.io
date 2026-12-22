@@ -4883,7 +4883,7 @@ new MutationObserver(()=>{const g=document.querySelector('.nm-all:not([data-ok])
 /* v137 크루즈 전용 상세 — 여정안내서 내용 그대로(회사명 무장애여행, 가수 손빈아) */
 const CR_ID='cruise-fukuoka-shanghai';
 (function(){const c=(D.TRIPS||[]).find(t=>t.id===CR_ID);if(!c)return;
- c.img=['cruise-adora-sea','cruise-bf-room','cruise-osiris-theater','cruise-argentieri-dining','cruise-buffet-perla','shanghai-lift-bus',...(c.img||[]).filter(x=>!/^cruise-|^shanghai-lift/.test(x))];
+ c.img=['cruise-adora-sea','cruise-bf-room','cruise-bf-shower','cruise-bf-basin','cruise-osiris-theater','cruise-isolabella-theater','cruise-argentieri-dining','cruise-buffet-perla','cruise-disco-selva','cruise-shops','shanghai-lift-bus',...(c.img||[]).filter(x=>!/^cruise-|^shanghai-lift/.test(x))];
  c.spImg='cruise-adora-sea';c.title='부산 출발 후쿠오카·상해 배리어프리 크루즈 5박 6일';
  c.sum='바다 위에서 함께 걷는 여행. 아도라 메디테라니아호(85,619톤)의 배리어프리 객실 8실을 모두 확보한 5박 6일 크루즈입니다. 후쿠오카·상해 기항지는 휠체어 리프트 특장버스로 함께 다니고, 선상에서는 손빈아의 특별 공연 「더 트롯쇼」가 열립니다.';
  Object.assign(ALT,{'cruise-adora-sea':'푸른 바다 위를 항해하는 대형 크루즈선 아도라 메디테라니아호','cruise-bf-room':'트윈 침대 두 개와 넓은 바닥이 있는 크루즈 배리어프리 객실','cruise-bf-shower':'문턱 없는 샤워 공간에 벽 고정 접이식 샤워 의자와 안전손잡이, 벽걸이 변기가 있는 객실 욕실','cruise-bf-basin':'객실 욕실 세면대와 수건걸이','cruise-osiris-theater':'세 개 층에 걸친 붉은 좌석의 오리시스 대극장','cruise-isolabella-theater':'아늑한 좌석의 이솔라벨라 소극장','cruise-disco-selva':'화려한 조명의 선내 클럽 디스코 셀바','cruise-shops':'대리석 바닥의 선내 면세점 거리','cruise-argentieri-dining':'둥근 테이블이 넓게 놓인 정찬 레스토랑 아르젠티에리','cruise-buffet-perla':'통창 너머 바다가 보이는 뷔페 레스토랑 페를라 델 라고','shanghai-lift-bus':'차체 옆 휠체어 리프트가 내려온 상해 현지 특장버스'});
@@ -4997,11 +4997,13 @@ function cruisePage(t){
   <h2>출발 전 준비 일정</h2>${crTbl(['시기','할 일'],[['예약 즉시','배리어프리 객실 8실 배정 확인 · 휠체어 8명 정보 제출 · 예약금 입금'],['출발 1개월 전','기항지 특장버스·가이드 최종 확정 · 관광 코스 확정'],['출발 2주 전','여권 사본 제출 · 선실 배정 확인 · 승선 터미널·집결 시각 안내'],['출발 1주 전','사전 오리엔테이션 · 여정안내서 최종본 전달']])}`;
  const facts=[['cal','일정','2027. 5. 7(금) ~ 5. 12(수)','5박 6일 · 선내 5박'],['ship','선박','아도라 메디테라니아호','85,619톤 · 배리어프리 객실 8실 확보'],['route','항로','부산 → 후쿠오카 → 상해 → 부산','기항지 2곳 특장버스 관광 포함'],['mic','특별 공연','선상의 「더 트롯쇼」','손빈아']];
  return `<div class="wrap wide cr td td2">
-  <div class="cr-hero"><figure><img src="${IMG('cruise-adora-sea')}" alt="${esc(ALT['cruise-adora-sea'])}"></figure>
-   <div class="cr-box"><p class="cr-k"><span class="on">배리어프리 크루즈</span><span>16명 한정 · 휠체어 8석</span></p><h1>바다 위에서 함께 걷는 여행</h1><p class="cr-sub">부산 출발 후쿠오카 · 상해 크루즈 5박 6일</p>
+  <div class="cr-top">
+   <div class="cr-intro"><p class="cr-k">배리어프리 크루즈 <i aria-hidden="true">·</i> 16명 한정 <i aria-hidden="true">·</i> 휠체어 8석</p><h1>바다 위에서 함께 걷는 여행</h1><p class="cr-sub">부산 출발 후쿠오카 · 상해 크루즈 5박 6일</p>
     <p class="cr-lead">휠체어 이용자 8명과 일행이 같은 배, 같은 차량, 같은 동선으로 떠납니다. 배리어프리 객실 8실을 모두 확보했고, 두 기항지에서는 휠체어 리프트 특장버스로 함께 다닙니다.</p>
-    <div class="cr-buy"><p class="pr" style="margin:0"><small>조기예약 · 2인 1실 · 인사이드 클래식 · 선상팁·출국세 포함</small><b>1인 2,246,000원<span>부터</span></b></p><div class="bt"><a class="btn btn-p" href="#book?${t.id}">예약 상담 신청</a><button type="button" class="btn btn-o" data-crgo="fare">요금·취소 규정</button></div></div></div>
-  <div class="cr-facts">${facts.map(f=>`<div>${crIc(f[0])}<span><small>${f[1]}</small><b>${f[2]}</b><em>${f[3]}</em></span></div>`).join('')}</div></div>
+    <p class="cr-pr"><small>조기예약 · 2인 1실 · 인사이드 클래식 · 선상팁·출국세 포함</small><b>1인 2,246,000원<span>부터</span></b></p>
+    <div class="cr-bt"><a class="btn btn-p" href="#book?${t.id}">예약 상담 신청</a><button type="button" class="btn btn-o" data-crgo="fare">요금·취소 규정</button></div></div>
+   <div class="cr-gal" aria-label="배와 객실·선내 사진">${[['cruise-adora-sea','아도라 메디테라니아호'],['cruise-bf-room','배리어프리 객실'],['cruise-bf-shower','롤인 샤워 욕실'],['cruise-osiris-theater','오리시스 대극장'],['cruise-argentieri-dining','정찬 레스토랑']].map((g,k)=>`<figure><img src="${IMG(g[0])}" alt="${esc(ALT[g[0]])}"${k?'':' fetchpriority="high"'}><figcaption>${g[1]}</figcaption></figure>`).join('')}<button type="button" class="all" data-allph="${esc(t.id)}">사진 ${t.img.length}장 모두 보기</button></div></div>
+  <div class="cr-facts">${facts.map(f=>`<div>${crIc(f[0])}<span><small>${f[1]}</small><b>${f[2]}</b><em>${f[3]}</em></span></div>`).join('')}</div>
   <div class="dt td-body td2-body"><div style="min-width:0">
    <div class="cr-tabs" role="tablist" aria-label="크루즈 상품 정보">${tabs.map((x,i)=>`<button type="button" role="tab" id="crt-${x[0]}" aria-controls="crp-${x[0]}" aria-selected="${i===0}" tabindex="${i?-1:0}">${x[1]}</button>`).join('')}</div>
    ${tabs.map((x,i)=>`<section class="cr-p" role="tabpanel" id="crp-${x[0]}" aria-labelledby="crt-${x[0]}"${i?' hidden':''}>${P[x[0]]}</section>`).join('')}
@@ -8454,6 +8456,41 @@ html body .vd-sec .vd-pl{width:44px!important;height:44px!important}
  .cr-port{padding:16px}
  .cr-t{font-size:14px}.cr-t th,.cr-t td{padding:9px 8px}
 }
+.cr-gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:190px 190px;gap:8px;margin:28px 0 0;position:relative}
+.cr-gal figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#e9eef2}
+.cr-gal figure:first-child{grid-row:span 2}
+.cr-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(13,42,63,.82);color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px}
+.cr-gal .all{position:absolute;right:12px;bottom:12px;border:0;background:#fff;color:#12355B;font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
+.cr-gal .all:hover{background:#12355B;color:#fff}
+@media (max-width:760px){.cr-gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px 120px;margin-top:16px}.cr-gal figure:first-child{grid-row:auto;grid-column:1/-1}.cr-gal figcaption{font-size:13px;left:8px;bottom:8px}.cr-gal .all{bottom:auto;top:12px;right:12px;font-size:14px;padding:7px 12px}}
+/* v137d 대표님 "네모난 칸이 답답" → 겹친 흰 상자 없앰: 왼쪽 글(흰 바탕) + 오른쪽 사진 묶음(배·객실·욕실·극장·식당) */
+.cr .cr-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;margin:16px 0 0}
+.cr .cr-k{display:block;margin:0 0 14px;font-size:15px;font-weight:700;color:#12355B;letter-spacing:.01em}
+.cr .cr-k i{font-style:normal;color:#9AA7B4;margin:0 4px}
+.cr .cr-intro h1{margin:0 0 10px;color:#0D2A3F;line-height:1.22}
+.cr .cr-sub{margin:0 0 16px;font-size:19px;font-weight:700;color:#243746}
+.cr .cr-lead{margin:0!important;padding-bottom:22px;color:#243746;line-height:1.65}
+.cr .cr-pr{margin:0 0 18px}
+.cr .cr-pr small{display:block;font-size:14px;color:#5E6E7E;margin-bottom:2px}
+.cr .cr-pr b{font-size:28px;color:#12355B}
+.cr .cr-pr b span{font-size:16px;color:#243746;font-weight:600;margin-left:3px}
+.cr .cr-bt{display:flex;gap:8px;flex-wrap:wrap}
+.cr .cr-gal{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:300px 130px;gap:8px;margin:0;position:relative}
+.cr .cr-gal figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:#e9eef2;grid-row:auto}
+.cr .cr-gal figure:first-child{grid-column:1/-1;grid-row:auto}
+.cr .cr-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.cr .cr-gal figure:first-child img{object-position:50% 58%}
+.cr .cr-gal figcaption{position:absolute;left:8px;bottom:8px;background:rgba(13,42,63,.78);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px}
+.cr .cr-gal .all{position:absolute;right:12px;top:12px;bottom:auto;border:0;background:#fff;color:#12355B;font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
+.cr .cr-gal .all:hover{background:#12355B;color:#fff}
+.cr .cr-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:36px 0 0;border-top:1px solid #E6E2DA;border-bottom:1px solid #E6E2DA}
+.cr .cr-facts>div{padding:18px 16px;border-top:0;border-left:1px solid #E6E2DA}
+.cr .cr-facts>div:first-child{border-left:0;padding-left:0}
+@media (max-width:1080px){.cr .cr-top{grid-template-columns:1fr;gap:24px}.cr .cr-gal{order:-1}.cr .cr-facts{grid-template-columns:1fr 1fr}.cr .cr-facts>div:nth-child(3){border-left:0;padding-left:0}.cr .cr-facts>div:nth-child(n+3){border-top:1px solid #E6E2DA}}
+@media (max-width:760px){.cr .cr-top{margin-top:8px;gap:18px}.cr .cr-gal{grid-template-rows:210px 84px;gap:6px}.cr .cr-gal figcaption{display:none}.cr .cr-gal figure:first-child figcaption{display:block}.cr .cr-gal .all{font-size:14px;padding:6px 12px;top:10px;right:10px}
+ .cr .cr-sub{font-size:17px}.cr .cr-pr b{font-size:24px}.cr .cr-bt .btn{flex:1;justify-content:center}
+ .cr .cr-facts{grid-template-columns:1fr;margin-top:20px}.cr .cr-facts>div{border-left:0!important;padding:12px 0!important;border-top:1px solid #E6E2DA}.cr .cr-facts>div:first-child{border-top:0}}
 </style>
 </body>
 </html>
