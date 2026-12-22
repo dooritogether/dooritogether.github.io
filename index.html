@@ -8563,6 +8563,7 @@ html body .dtp-gal .td2-real{position:absolute;left:10px;top:12px;bottom:auto;z-
  html body .dtp .td2-sum{padding-bottom:18px}
  html body .dtp-bt .btn{flex:1 1 auto;justify-content:center;text-align:center}}
 </style>
+<style id="bf-door-css">@media (max-width:760px){.fab:has(.bf-door){display:flex!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.fab:has(.bf-door)>*:not(.bf-door){display:none!important}.fab .bf-door{display:inline-flex!important;padding:9px 14px;font-size:14px;box-shadow:0 4px 14px rgba(13,42,63,.18)}}</style>
 <script id="bf-door">(function(){var K='https://claude.ai/artifact/Karf6ZArikQB8kfxGk9Prv';
 function on(){try{return localStorage.getItem('bf-admin-door')==='1'}catch(_){return false}}
 function mark(){if(/^#admin/.test(location.hash)){try{localStorage.setItem('bf-admin-door','1')}catch(_){}}}
@@ -8570,10 +8571,7 @@ function draw(){if(!on())return;var f=document.querySelector('.fab');if(!f||f.qu
  var e=document.createElement('a');e.className='btn btn-g bf-door';e.href=K+'#bfedit';e.target='_blank';e.rel='noopener';e.textContent='\u270E 홈페이지 편집';
  var a=document.createElement('a');a.className='btn btn-g bf-door';a.href=K+'#admin';a.target='_blank';a.rel='noopener';a.textContent='관리자 모드';
  f.prepend(a);f.prepend(e);
- /* 휴대폰: 오른쪽 아래 버튼 묶음(.fab)이 숨겨지고 하단 상담 바가 나오므로, 상담 바 위에 작은 '관리자' 버튼 */
- var m=document.createElement('a');m.className='bf-door bf-door-m';m.href=K+'#admin';m.target='_blank';m.rel='noopener';m.textContent='관리자 모드';
- m.style.cssText='position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:80;display:none;padding:10px 14px;border-radius:999px;background:#fff;color:#12355B;border:1px solid #12355B;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(13,42,63,.18)';
- document.body.appendChild(m);var fit=function(){m.style.display=getComputedStyle(f).display==='none'?'block':'none';};fit();addEventListener('resize',fit);}
+ }
 mark();addEventListener('hashchange',function(){mark();draw();});
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',draw);else draw();setTimeout(draw,800);})();</script>
 </body>
