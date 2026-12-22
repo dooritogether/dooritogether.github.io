@@ -3384,7 +3384,7 @@ const NAV = [
 /* 오른쪽 위 작은 메뉴 */
 const UTIL_NAV=[
  {id:'about',name:'회사소개',groups:[['회사소개',[['about','브랜드 스토리'],['about-record','팀 경력·회사 정보'],['about-location','오시는 길']]]]},
- {id:'ask',name:'고객센터',groups:[['고객센터',[['ask','고객센터 안내'],['quote','견적 요청'],['for','맞춤설계 안내'],['service-tiers','서비스 단계 안내'],['faq','자주 묻는 질문'],['docs','기관 담당자 준비 자료'],['qa','접근성 바로 묻기'],['book','개별 여행 신청·상담']]]]},
+ {id:'ask',name:'고객센터',groups:[['고객센터',[['ask','고객센터 안내'],['quote','견적 요청'],['estimate','기초예산 알아보기'],['for','맞춤설계 안내'],['service-tiers','서비스 단계 안내'],['faq','자주 묻는 질문'],['docs','기관 담당자 준비 자료'],['qa','접근성 바로 묻기'],['book','개별 여행 신청·상담']]]]},
 ];
 /* 무장애여행 이야기 게시판: 분류와 글(기존 설명 페이지를 글 한 편씩으로) */
 const BOARD_CAT=[['guide','무장애여행 가이드'],['field','현장 이야기'],['case','기관 여행 사례'],['service','서비스 안내']]; /* v96 대표님 "블로그처럼": 6분류→4분류(이해·여행 준비·자료실 → 가이드) */
@@ -3415,7 +3415,7 @@ const R = {home:['홈',null,0]};
 [TRIPS_ALL].concat(NAV,UTIL_NAV).forEach(n=>{R[n.id]=R[n.id]||[n.name,'home',1,n.id]; n.groups.forEach(g=>g[1].forEach(([id,nm])=>{ if(id!==n.id&&!R[id]&&!id.includes('?')) R[id]=[nm,n.id,2,n.id]; }));});
 BOARD_POSTS.forEach(p=>{if(!R[p[1]]||R[p[1]][1]==='home'||R[p[1]][3]==='board') R[p[1]]=[p[2],'board',2,'board'];});
 Object.assign(R,{field:['현장 이야기','board',2,'board'],stories:['기관 여행 사례','board',2,'board'],'stories-reviews':['여행 후기','stories',3,'board'],trend:['무장애여행 트렌드','board',2,'board'],
- for:['맞춤 견적 요청','ask',2,'ask'],planner:['맞춤 일정 바로 받기','ask',2,'ask'],'quote-done':['접수 완료','quote',3,'ask'],sitemap:['사이트맵','home',1,'sitemap']});
+ for:['맞춤 견적 요청','ask',2,'ask'],planner:['맞춤 일정 바로 받기','ask',2,'ask'],estimate:['기초예산 알아보기','ask',2,'ask'],'quote-done':['접수 완료','quote',3,'ask'],sitemap:['사이트맵','home',1,'sitemap']});
 R.support=['서비스 방식','board',2,'board'];
 R.access=['접근성 정보','home',1,'access'];['access-spot','access-stay','access-move','access-map','qa'].forEach(k=>{if(R[k])R[k]=[R[k][0],'access',2,'access'];});
 Object.assign(R,{'trips-jeju':['제주·국내여행','trips',2,'trips-jeju'],'trips-korea':['제주 밖 국내','trips-jeju',3,'trips-jeju'],'trips-workshop':['단체 워크숍','trips',2,'trips-workshop'],'trips-abroad':['해외 연수·여행','trips',2,'trips-abroad'],'trips-theme':['테마별 프로그램','trips',2,'trips-theme'],'trips-aud':['대상 기관별 프로그램','trips',2,'trips-aud'],'trips-package':['개별 패키지','trips',2,'trips-package']});
@@ -3783,7 +3783,7 @@ V.for = ()=>{
   return head('맞춤설계','기관·단체 맞춤 견적','기관명·담당자·연락처·인원만 보내 주시면 일정표 초안과 견적서를 보내 드립니다.','stone-bridge-group')+
   `<section class="sec fsec"><div class="wrap fgrid"><div class="fmain">
    <div class="fquick"><h2>견적 요청은 한 장이면 됩니다</h2><p>기관명·담당자·연락처·인원만 적어 보내 주시면, 담당자가 전화로 조건을 여쭙고 일정표 초안과 견적서를 보내 드립니다. 장애유형별 지원·예산·서류는 선택해서 적으시면 됩니다.</p>
-    <div class="fq-btns"><a class="btn btn-p btn-lg" href="#quote?|">견적 요청 쓰기</a><a class="btn btn-o btn-lg" href="#planner">일정 초안 먼저 보기</a></div></div></div>
+    <div class="fq-btns"><a class="btn btn-p btn-lg" href="#quote?|">견적 요청 쓰기</a><a class="btn btn-o btn-lg" href="#estimate?">기초예산 먼저 알아보기</a></div></div></div>
    <aside class="fside">
     <div class="fbox fcall"><p class="fc-k">전화로 먼저 상담</p>${telA('fc-tel','')}<p>메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p></div>
     <div class="fbox"><h3 data-k="for.inc.h">견적서와 함께 받는 것</h3><ul class="fget">${GET.map((g,i)=>`<li>${psvg(g[0])}<span data-k="for.get.${i}">${g[1]}</span></li>`).join('')}</ul><a class="lk" href="#docs">기관 제출 서류 목록 →</a></div>
@@ -3941,7 +3941,7 @@ V.trip = t=>{
      <ul class="ta-inc">${(t.inc||[]).slice(0,3).map(x=>`<li>${psvg('shield')}${esc(x[0])}</li>`).join('')}</ul>
      <div class="ta-tier"><b>서비스 단계</b><p>${SVC_TIER.map(x=>esc(x.name)).join(' · ')} 중 기관 조건에 맞춰 고릅니다.</p><a href="#service-tiers">단계별로 무엇을 맡는지 보기 →</a></div>
      <a class="btn btn-p btn-lg" style="width:100%" href="#quote?${ctxAud(t)}|${t.id}">상담 및 견적 문의</a>
-     <a class="btn btn-o" style="width:100%;margin-top:8px" href="#planner">우리 팀 조건으로 일정 바꿔 보기</a>
+     ${t.kind==='quote'?`<a class="btn btn-o" style="width:100%;margin-top:8px" href="#estimate?${t.id}">예산 알아보기</a>`:''}
      <p class="ta-tel">${telA('','전화 상담 ')}</p><p class="ta-docs"><a href="#docs">견적서·증빙 서류 미리 보기 →</a></p>
      <p class="sub" style="margin-top:10px">일정은 조정할 수 있습니다. 같은 접근성 수준의 대체 관광지도 함께 드립니다.</p></div>`
    :`<div class="aside"><h3>출발일 선택</h3><div class="dates" role="radiogroup" aria-label="출발일">${t.dates.map((d,i)=>`<label><span><input type="radio" name="dep" value="${d[0]}"${i?'':' checked'}> ${d[1]}</span><span>${won(d[2])}<br><small style="color:var(--muted)">잔여 ${d[3]} · 휠체어석 ${d[4]}</small></span></label>`).join('')}</div>
@@ -4531,6 +4531,7 @@ V.quote = (arg)=>{
   const tr=Q.ref&&(TRIP[Q.ref]||PLACE[Q.ref]||Q.title);
   return head('견적·상담','견적 요청','네 칸만 채우면 보낼 수 있습니다. 담당자가 확인하고 연락드립니다.')+
   `<section class="sec"><div class="wrap qs-wrap"><form id="qform" class="qs" novalidate>
+   <p class="es-tip">${psvg('cal')}<span>금액부터 보고 싶으신가요? 인원과 항목을 고르면 <b>기초예산</b>이 바로 나옵니다.</span><a href="#estimate?${esc(Q.ref&&TRIP[Q.ref]?Q.ref:'')}">기초예산 알아보기 →</a></p>
    ${tr?`<p class="qs-pick">${psvg('pin')}<span>선택한 프로그램 <b>${esc(TRIP[Q.ref]?.title||PLACE[Q.ref]?.name||Q.title)}</b></span><a href="#quote?|" data-qclear>다른 프로그램으로</a></p>`:''}
    <div class="form-grid">
     <div class="fld"><label for="q-name">기관명 <em class="req">필수</em></label><input id="q-name" name="name" value="${v('name')}" required autocomplete="organization" placeholder="예: ○○장애인복지관"></div>
@@ -4725,6 +4726,210 @@ V['service-tiers']=()=>head('서비스 안내','서비스 단계 안내','무장
    <tbody>${SVC_ROWS.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
   <div class="stp-cta"><a class="btn btn-p btn-lg" href="#quote?|">견적 요청하기</a><a class="btn btn-o btn-lg" href="#for">필요한 서비스만 직접 고르기</a><a class="btn btn-o btn-lg" href="#helper">트래블헬퍼가 하는 일</a></div>
  </div></section>`;
+/* v142 기초예산 알아보기(#estimate) — 대표님 12-22
+   "우리 기관에 맞는 맞춤여행 견적란, 항공 등 체크해서" + "관리자에서 기본값을 넣어 두면 인원만 넣어도 대략 금액" + "클릭하면 요금이 바로 산정"
+   + "차량·가이드·전문코디·트래블헬퍼는 공통 항목".
+   계산 = ① 1인 비용(항공·숙박·식사·입장·체험·보험) + ② 공통 비용(차량·가이드·전문 코디·트래블헬퍼, 팀 전체 ÷ 인원)
+        + ③ 무장애여행 전문 기획·운영비(서비스 단계별 기본료 + 1인당) + ④ 선택형 서비스 → 부가세 10% → 총액·1인 금액.
+   기준값: 관리자 > 견적 기본값(CMS.settings.est). 서버 없는 사이트라 방문자도 볼 수 있음 → 판매 기준값만.
+   bftour.kr에서 기본값이 없으면 금액 칸 대신 '견적서로 안내'(시안 예시 값은 bftour.kr에 절대 안 보임). */
+Object.assign(PICTO,{pen:['맞춤','<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'],dine:['식사','<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-1.7 0-3 2.2-3 5v4h3v9"/>'],ticket:['입장','<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V5H3z"/><path d="M14 5v11" stroke-dasharray="2 2"/>'],flag:['가이드','<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'],check:['확인','<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'],bus:['차량','<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v3M16 17v3"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>']});
+const EST_DEMO={demo:true,on:true,vat:true,lo:5,hi:10,
+ air:[['김포',110000,110000,160000,180000],['김해(부산)',100000,100000,150000,170000],['청주',100000,100000,150000,170000],['대구',100000,100000,150000,170000],['광주',90000,90000,130000,150000],['포항경주',130000,130000,180000,190000],['울산',110000,110000,160000,180000],['군산',100000,100000,150000,170000],['여수',100000,100000,150000,170000],['사천',110000,110000,160000,180000],['원주',110000,110000,160000,180000],['무안',90000,90000,130000,150000]].map(([n,sev,comp,mild,gen])=>({name:n+' 출발',sev,comp,mild,gen})),
+ seat:5000,
+ stay:[{name:'리조트·콘도 (3인 1실 기준)',acc:110000,gen:100000,cap:3},{name:'호텔 (2인 1실 기준)',acc:160000,gen:140000,cap:2}],
+ meal:15000,special:25000,bf:12000,ticket:15000,ins:3000,
+ lift:{name:'리프트 특장버스 33인승',price:700000,wc:4,seats:21},big:{name:'대형버스 45인승',price:550000,seats:44},mid:{name:'중형버스 25인승',price:450000,seats:24},
+ guide:200000,coord:200000,helper:200000,
+ tier:{basic:{base:300000,per:0},standard:{base:300000,per:15000},care:{base:500000,per:25000}},
+ opt:{sign:300000,text:300000,desc:250000,rent:50000,survey:300000,report:200000}};
+const EST_OPT=[['sign','수어통역','1명·1일','sign'],['text','문자통역','1일','sign'],['desc','음성·묘사해설','1명·1일','braille'],['rent','편의용품 대여','이동식 경사로·목욕의자·샤워 휠체어, 여행 기간','bed'],['survey','사전 답사','1회','ruler'],['report','결과보고서·현장 사진','1회','book']];
+const EST_TIER=[['basic','기본 수배형','예약과 사전 접근성 확인'],['standard','표준 지원형','예약부터 출발 전 준비까지'],['care','전담 케어형','준비부터 현장·결과보고까지']];
+function estData(){const s=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.est;if(s&&typeof s==='object'&&s.on!==false)return s;return (typeof DEMO_ON!=='undefined'&&DEMO_ON)?EST_DEMO:null;}
+const QE={region:'jeju',pax:20,wc:2,power:0,dev:0,vis:0,deaf:0,staff:3,days:'2박3일',when:'',ref:'',
+ air:true,airIx:0,sev:0,comp:null,mild:0,seat:true,stay:true,stayIx:0,acc:null,gen:null,meal:true,meals:null,special:1,bf:true,ticket:true,ins:true,
+ bus:true,guide:true,coord:false,helper:false,helpers:null,tier:'standard',opt:{},touched:{}};
+const EST_DAYS=['당일','1박2일','2박3일','3박4일','4박5일'];
+const estN=v=>Math.max(0,Math.floor(+v||0));
+const esWon=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esMan=n=>{const m=Math.round(n/10000);return m>=1?m.toLocaleString('ko-KR')+'만원':esWon(n);};
+/* 상품에서 '예산 알아보기'로 들어오면 그 상품 구성(기간·포함 항목·참고 요금의 최소 인원·단계)으로 시작 */
+function estPreset(t){const inc=(t.inc||[]).map(x=>Array.isArray(x)?x.join(' '):String(x)).join(' ');const P=typeof tripPrice==='function'?tripPrice(t):null;
+  QE.ref=t.id;QE.region=t.region==='abroad'?'abroad':'jeju';if(EST_DAYS.includes(t.days))QE.days=t.days;
+  QE.pax=P&&+P.min?+P.min:Math.max(t.pax&&t.pax.lo||0,20);if(P&&P.tier)QE.tier=P.tier;
+  QE.air=/항공/.test(inc);QE.guide=/가이드/.test(inc);QE.coord=/코디/.test(inc);QE.helper=/트래블헬퍼|헬퍼/.test(inc)||QE.tier==='care';
+  QE.meal=QE.ticket=QE.stay=QE.bus=QE.ins=true;QE.acc=QE.gen=QE.meals=QE.helpers=QE.comp=null;QE.sev=0;QE.mild=0;
+  QE.opt={sign:/수어/.test(inc),text:/문자통역/.test(inc),desc:/해설/.test(inc),report:/보고/.test(inc)};}
+function estAuto(){const q=QE,E=estData()||EST_DEMO;const pax=Math.max(1,estN(q.pax)),wc=Math.min(estN(q.wc),pax),nights=EST_DAYS.indexOf(q.days),days=nights+1;
+  const cap=(E.stay[q.stayIx]||E.stay[0]||{cap:3}).cap||3;
+  const acc=Math.ceil(wc/2), gen=Math.max(0,Math.ceil((pax-acc*2)/cap));
+  const meals=Math.max(1,days*2-1);
+  const helpers=Math.ceil(wc/2+estN(q.dev)/5+estN(q.vis)/3);
+  /* 차량: 휠체어석 기준 리프트 특장버스 대수 → 남은 인원은 대형·중형 */
+  const L=E.lift||{wc:4,seats:16},B=E.big||{seats:44},M=E.mid||{seats:24};
+  const lift=wc?Math.ceil(wc/(L.wc||4)):0; let rem=Math.max(0,pax-wc-lift*(L.seats||0)); let big=Math.floor(rem/(B.seats||44)), mid=0; const r=rem-big*(B.seats||44); if(r>0){if(r<=(M.seats||24))mid=1;else big++;}
+  return {pax,wc,nights,days,acc,gen,meals,helpers,lift,big,mid};}
+/* 항공 운임 인원: 복지카드 기준. 동반 할인은 '장애 정도가 심한 장애인' 1명당 1명까지(1:1), 넘는 동반자와 나머지는 일반 운임 */
+function estFare(){const q=QE,P=Math.max(1,estN(q.pax));const sIn=estN(q.sev),mIn=estN(q.mild);const sev=Math.min(sIn,P),mild=Math.min(mIn,P-sev);
+  const cIn=q.comp==null?sev:estN(q.comp);const comp=Math.min(cIn,sev,P-sev-mild);const gen=P-sev-mild-comp;const msg=[];
+  if(sIn+mIn>P)msg.push('복지카드 인원('+(sIn+mIn)+'명)이 총인원('+P+'명)보다 많습니다. 총인원을 먼저 확인해 주세요.');
+  if(cIn>comp)msg.push('동반 할인은 심한 장애인 1명당 1명까지라, 동반 보호자 '+(cIn-comp)+'명은 일반 운임으로 계산했습니다.');
+  if(!sIn&&!mIn)msg.push('복지카드 인원을 넣으면 할인 운임으로 다시 계산됩니다. 지금은 모두 일반 운임입니다.');
+  return {sev,comp,mild,gen,P,msg,cIn};}
+function estFareHTML(){const f=estFare();return `<p class="es-fare"><b>할인 ${f.sev}쌍</b> (심한 장애인 ${f.sev} + 동반 ${f.comp}) · 심하지 않은 장애인 ${f.mild} · 일반 운임 ${f.gen} <span>= 총 ${f.P}명</span></p>${f.msg.map(m=>`<p class="es-warn">${esc(m)}</p>`).join('')}`;}
+/* 서비스 단계 추천: 장애 정도가 아니라 '현장 인력이 얼마나 필요한가' */
+function estRec(){const q=QE,need=estN(q.wc)+estN(q.dev)+estN(q.vis),st=estN(q.staff);
+  if(estN(q.power)>=3||(need>0&&need>st*2))return ['care',estN(q.power)>=3?'전동휠체어 이용인이 3명 이상이면 승하차·이동에 현장 인력이 꼭 필요합니다':'현장 지원이 필요한 분('+need+'명)이 기관 인솔 인력('+st+'명)의 두 배를 넘습니다'];
+  if(need>0||estN(q.deaf)>0)return ['standard','휠체어 이용인·발달·시각·청각 참가자가 있어 좌석·객실·동선 조율이 필요합니다'];
+  return ['basic','예약과 사전 접근성 확인만 맡기셔도 되는 구성입니다'];}
+function estCalc(){const q=QE,E=estData();if(!E||q.region==='abroad')return null;const a=estAuto(),P=a.pax;const G={per:[],com:[],fee:[],opt:[]};
+  const L=(g,label,unit,qty,times,note)=>{const amt=(+unit||0)*qty*times;if(qty>0&&times>0)G[g].push({label,unit:+unit||0,qty,times,amt,note:note||''});};
+  if(q.air){const A=E.air[q.airIx]||E.air[0]||{};const F=estFare();
+    L('per','항공 복지할인 · 심한 장애인 본인',A.sev,F.sev,1,'왕복');L('per','항공 복지할인 · 동반 보호자 (1:1)',A.comp==null?A.sev:A.comp,F.comp,1,'왕복');L('per','항공 복지할인 · 심하지 않은 장애인',A.mild,F.mild,1,'왕복');L('per','항공 일반 운임',A.gen,F.gen,1,'왕복');
+    if(q.seat)L('per','항공 사전 좌석 배정',E.seat,P,2,'편도 2회');}
+  if(q.stay&&a.nights>0){const S=E.stay[q.stayIx]||E.stay[0]||{};const acc=q.acc==null?a.acc:estN(q.acc),gen=q.gen==null?a.gen:estN(q.gen);
+    L('per','숙박 장애인 객실',S.acc,acc,a.nights,'실 × 박');L('per','숙박 일반 객실',S.gen,gen,a.nights,'실 × 박');}
+  if(q.meal){const n=q.meals==null?a.meals:estN(q.meals),sp=Math.min(estN(q.special),n);L('per','식사 (중식·석식)',E.meal,P,n-sp,'명 × 회');L('per','식사 특식 (흑돼지 등)',E.special,P,sp,'명 × 회');if(q.bf&&a.nights>0)L('per','조식',E.bf,P,a.nights,'명 × 회');}
+  if(q.ticket)L('per','관광지 입장·체험 (1일 평균)',E.ticket,P,a.days,'명 × 일');
+  if(q.ins)L('per','여행자보험',E.ins,P,1,'명');
+  if(q.bus){L('com',(E.lift||{}).name||'리프트 특장버스',(E.lift||{}).price,a.lift,a.days,'대 × 일');L('com',(E.big||{}).name||'대형버스',(E.big||{}).price,a.big,a.days,'대 × 일');L('com',(E.mid||{}).name||'중형버스',(E.mid||{}).price,a.mid,a.days,'대 × 일');}
+  if(q.guide)L('com','가이드',E.guide,1,a.days,'명 × 일');
+  if(q.coord)L('com','무장애 전문 코디네이터',E.coord,1,a.days,'명 × 일');
+  if(q.helper){const h=q.helpers==null?a.helpers:estN(q.helpers);L('com','트래블헬퍼',E.helper,h,a.days,'명 × 일');}
+  const T=(E.tier||{})[q.tier]||{base:0,per:0};L('fee','무장애여행 전문 기획·운영비 (단체 기본료)',T.base,1,1,'회');L('fee','무장애여행 전문 기획·운영비 (1인당)',T.per,P,1,'명');
+  EST_OPT.forEach(([k,n])=>{if(!q.opt[k])return;if(estIncl(k))return;const d=['sign','desc'].includes(k)?a.days:k==='text'?a.days:1;L('opt',n,(E.opt||{})[k],1,d,['sign','desc','text'].includes(k)?'명 × 일':'회');});
+  const sum=g=>G[g].reduce((s,x)=>s+x.amt,0);const S={per:sum('per'),com:sum('com'),fee:sum('fee'),opt:sum('opt')};const net=S.per+S.com+S.fee+S.opt,vat=E.vat?Math.round(net*.1):0,tot=net+vat;
+  return {G,S,net,vat,tot,per:tot/P,P,a,E};}
+/* 단계에 이미 포함된 선택 항목 */
+function estIncl(k){const t=QE.tier;return (t==='care'&&['survey','report','rent'].includes(k))||(t==='standard'&&k==='rent');}
+function estLock(k){return QE.tier==='basic'&&['survey','report'].includes(k);}
+function estSumHTML(){const R=estCalc(),a=estAuto(),q=QE;
+  if(!R)return `<div class="es-tot"><p class="es-k">기초예산</p><p class="es-big">금액은 견적서로 안내합니다</p><p class="es-s">아래에서 고른 항목으로 담당자가 항목별 견적서를 보내 드립니다.</p></div>`;
+  const row=x=>`<li><span class="es-l">${esc(x.label)}<small>${esWon(x.unit)} × ${x.qty}${x.times>1?' × '+x.times:''} <em>${esc(x.note)}</em></small></span><b>${esWon(x.amt)}</b></li>`;
+  const grp=(g,t,s)=>R.G[g].length?`<div class="es-g"><p class="es-gh"><span>${t}</span><b>${esWon(R.S[g])}</b></p>${s?`<p class="es-gs">${s}</p>`:''}<ul>${R.G[g].map(row).join('')}</ul></div>`:'';
+  const lo=R.tot*(1-(+R.E.lo||0)/100),hi=R.tot*(1+(+R.E.hi||0)/100);
+  return `<div class="es-tot" aria-live="polite"><p class="es-k">기초예산 · ${R.P}명 · ${esc(q.days)}${R.E.demo?' <em class="pdemo">예시 값</em>':''}</p>
+   <p class="es-big"><small>1인</small> 약 ${esMan(R.per)}</p><p class="es-must">지금 금액은 <b>기초예산</b>입니다. 정확한 상세 요금은 상담 후 확정됩니다.</p><p class="es-all">총 ${esWon(R.tot)} <small>${R.E.vat?'부가세 포함':'부가세 별도'}</small></p>
+   ${(+R.E.lo||+R.E.hi)?`<p class="es-s">시기·운임에 따라 ${esMan(lo)} ~ ${esMan(hi)}</p>`:''}</div>
+   <div class="es-bd">${grp('per','① 1인 비용','항공·숙박·식사·입장·보험')}${grp('com','② 공통 비용',`팀 전체 비용 ÷ ${R.P}명 = 1인 ${esWon(R.S.com/R.P)}`)}${grp('fee','③ 무장애여행 전문 기획·운영비',esc((EST_TIER.find(t=>t[0]===q.tier)||[])[1]||''))}${grp('opt','④ 선택형 서비스','')}
+   <p class="es-gh es-net"><span>합계</span><b>${esWon(R.net)}</b></p>${R.E.vat?`<p class="es-gh es-net"><span>부가세 10%</span><b>${esWon(R.vat)}</b></p>`:''}</div>
+   <p class="es-note">홈페이지 기준값으로 바로 계산한 기초예산입니다. 항공 운임·출발 시기·숙소에 따라 달라지며, 확정 금액은 담당자가 항목별 견적서로 드립니다.</p>`;}
+function estBar(){const R=estCalc();return R?`<span>1인 약 <b>${esMan(R.per)}</b> <small>기초예산 · 상담 후 확정</small></span>`:'<span>고른 구성으로 견적서를 보내 드립니다</span>';}
+V.estimate=(arg)=>{
+  if(arg!==undefined&&!INTERNAL){const t=TRIP[arg];if(t&&QE.ref!==t.id)estPreset(t);else if(!t&&!arg){QE.ref='';if(Q.pax)QE.pax=estN(Q.pax)||QE.pax;if(Q.wheelchairs!=null&&Q.wheelchairs!=='')QE.wc=estN(Q.wheelchairs);}}
+  const E=estData(),q=QE,a=estAuto(),rec=estRec(),t=q.ref&&TRIP[q.ref];
+  const num=(k,label,val,ph,hint)=>`<div class="fld"><label for="e-${k}">${label}</label><input id="e-${k}" data-e="${k}" type="number" min="0" inputmode="numeric" value="${val==null?'':val}"${ph!=null?` placeholder="${ph}"`:''}>${hint?`<small class="es-h">${hint}</small>`:''}</div>`;
+  const chk=(k,title,sub,ic,body)=>`<div class="es-it${q[k]?' on':''}" data-it="${k}"><label class="es-ck"><input type="checkbox" data-e="${k}"${q[k]?' checked':''}>${psvg(ic)}<span><b>${title}</b><small>${sub}</small></span></label>${body?`<div class="es-sub"${q[k]?'':' hidden'}>${body}</div>`:''}</div>`;
+  const sel=(k,list,cur)=>`<select id="e-${k}" data-e="${k}">${list.map((x,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  const air=E?E.air.map(x=>x.name):EST_DEMO.air.map(x=>x.name), stay=(E||EST_DEMO).stay.map(x=>x.name);
+  const P=t&&typeof tripPrice==='function'?tripPrice(t):null;
+  return head('견적·상담','기초예산 알아보기',E?'인원을 넣고 항목을 고르면 기초예산이 바로 나옵니다. 사업계획·예산 편성에 쓰시고, 그대로 정식 견적을 요청하셔도 됩니다.':'인원을 넣고 필요한 항목을 고르면, 그 구성 그대로 항목별 견적서를 보내 드립니다.')+
+  `<section class="sec es"><div class="wrap es-wrap"><form id="eform" class="es-main" novalidate>
+   ${t?`<p class="qs-pick">${psvg('pin')}<span>이 프로그램 구성으로 시작합니다 <b>${esc(t.title)}</b></span><a href="#estimate?" data-eclear>단독 맞춤으로 바꾸기</a></p>`:`<p class="qs-pick">${psvg('pen')}<span><b>단독 맞춤</b> 여행지와 항목을 처음부터 고릅니다</span><a href="#trips">상품에서 고르기</a></p>`}
+   ${QE.region==='abroad'?`<p class="es-abroad">해외 일정은 항공·환율·현지 차량에 따라 차이가 커서 기초예산 대신 <b>상담 후 견적서</b>로 안내합니다. 아래 항목을 고르고 보내 주시면 같은 구성으로 계산해 드립니다.</p>`:''}
+   <fieldset class="es-sec"><legend><em>1</em>우리 팀</legend>
+    <div class="es-grid">
+     ${t?'':`<div class="fld"><label for="e-region">여행지</label><select id="e-region" data-e="region">${[['jeju','제주'],['korea','국내 내륙'],['abroad','해외']].map(x=>`<option value="${x[0]}"${QE.region===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></div>`}
+     <div class="fld"><label for="e-days">기간</label>${`<select id="e-days" data-e="days">${EST_DAYS.map(d=>`<option${q.days===d?' selected':''}>${d}</option>`).join('')}</select>`}</div>${num('pax','총인원 <em class="req">필수</em>',q.pax,'예: 20','직원·보호자 포함')}${num('staff','그중 기관 직원·보호자',q.staff,'0')}${num('wc','휠체어 이용인',q.wc,'0','수동·전동 합계')}${num('power','그중 전동휠체어',q.power,'0')}${num('dev','발달장애인',q.dev,'0')}${num('vis','시각장애인',q.vis,'0')}${num('deaf','농인·청각장애인',q.deaf,'0')}</div>
+    <p class="es-priv">인원수만 받습니다. 이름·진단명 같은 건강정보는 적지 않으셔도 됩니다.</p></fieldset>
+   <fieldset class="es-sec"><legend><em>2</em>1인 비용 <small>포함할 항목을 고르세요</small></legend>
+    ${chk('air','항공 (왕복)','장애인 복지할인 운임을 나눠 계산합니다','plane',`<div class="es-grid"><div class="fld"><label for="e-airIx">출발 공항</label>${sel('airIx',air,q.airIx)}</div>${num('sev','복지카드 · 심한 장애',q.sev,'0','휠체어 이용 여부와 관계없이')}${num('comp','동반 보호자',q.comp==null?estFare().sev:q.comp,'0','심한 장애인 1명당 1명까지 할인')}${num('mild','복지카드 · 심하지 않은 장애',q.mild,'0')}</div><div id="es-fare">${estFareHTML()}</div>
+      <label class="es-mini"><input type="checkbox" data-e="seat"${q.seat?' checked':''}> 사전 좌석 배정 (휠체어 이용인·보호자 붙여 앉기)</label><p class="es-h">복지할인 운임은 항공사·노선·출발 공항마다 다르고, 발권 때 복지카드(장애인등록증)를 확인합니다.</p>`)}
+    ${chk('stay','숙박',a.nights?a.nights+'박 · 객실 수는 인원에 맞춰 자동으로 잡습니다':'당일 일정은 숙박이 없습니다','bed',a.nights?`<div class="es-grid"><div class="fld es-w2"><label for="e-stayIx">숙소 유형</label>${sel('stayIx',stay,q.stayIx)}</div>${num('acc','장애인 객실',q.acc==null?a.acc:q.acc,null,'추천 '+a.acc+'실 (휠체어 이용인 2명당 1실)')}${num('gen','일반 객실',q.gen==null?a.gen:q.gen,null,'추천 '+a.gen+'실')}</div>`:'')}
+    ${chk('meal','식사','중식·석식'+(a.nights?' + 숙소 조식':''),'dine',`<div class="es-grid">${num('meals','중식·석식 횟수',q.meals==null?a.meals:q.meals,null,'추천 '+a.meals+'회')}${num('special','그중 특식',q.special,'0','흑돼지·해산물 등')}</div>${a.nights?`<label class="es-mini"><input type="checkbox" data-e="bf"${q.bf?' checked':''}> 숙소 조식 ${a.nights}회</label>`:''}<p class="es-h">다짐식·잘게 썬 식사, 좌식이 아닌 테이블 식당은 요청사항에 적어 주시면 같은 금액 안에서 맞춥니다.</p>`)}
+    ${chk('ticket','관광지 입장·체험','1인 1일 평균 기준','ticket','')}
+    ${chk('ins','여행자보험','국내 여행자보험 (상해)','shield','')}
+   </fieldset>
+   <fieldset class="es-sec"><legend><em>3</em>공통 비용 <small>팀 전체 비용을 인원으로 나눕니다</small></legend>
+    ${chk('bus','전용 차량',`휠체어 이용인 ${a.wc}명 → ${[a.lift&&'리프트 특장버스 '+a.lift+'대',a.big&&'대형버스 '+a.big+'대',a.mid&&'중형버스 '+a.mid+'대'].filter(Boolean).join(' + ')||'차량 없음'} · ${a.days}일`,'bus','')}
+    ${chk('guide','가이드','1명 · 공항 도착부터 출발까지','flag','')}
+    ${chk('coord','무장애 전문 코디네이터','접근성 확인·현장 동선·변수 대응 · 1명','shield','')}
+    ${chk('helper','트래블헬퍼 동행','승하차·식사·화장실·숙소 이동을 함께합니다','helper','<div class="es-grid">'+num('helpers','트래블헬퍼 인원',q.helpers==null?a.helpers:q.helpers,null,'추천 '+a.helpers+'명 (휠체어 2명·발달 5명·시각 3명당 1명)')+'</div>')}
+   </fieldset>
+   <fieldset class="es-sec"><legend><em>4</em>무장애여행 전문 기획·운영비 <small><a href="#service-tiers" target="_blank" rel="noopener">단계 설명 보기, 새 창</a></small></legend>
+    <p class="es-rec">${psvg('check')}<span>입력하신 조건에는 <b>${esc((EST_TIER.find(x=>x[0]===rec[0])||[])[1])}</b>이 맞습니다. <small>${esc(rec[1])}</small></span></p>
+    <div class="es-tiers" role="radiogroup" aria-label="서비스 단계">${EST_TIER.map(x=>`<label class="es-tier${q.tier===x[0]?' on':''}"><input type="radio" name="e-tier" data-e="tier" value="${x[0]}"${q.tier===x[0]?' checked':''}><b>${x[1]}${x[0]===rec[0]?' <em>추천</em>':''}</b><small>${x[2]}</small></label>`).join('')}</div></fieldset>
+   <fieldset class="es-sec"><legend><em>5</em>선택형 서비스</legend><div class="es-opts">
+    ${EST_OPT.map(([k,n,u,ic])=>{const inc=estIncl(k),lock=estLock(k),sug=(k==='sign'||k==='text')&&estN(q.deaf)>0||k==='desc'&&estN(q.vis)>0;
+      return `<label class="es-opt${q.opt[k]||inc?' on':''}${lock?' off':''}"><input type="checkbox" data-opt="${k}"${q.opt[k]||inc?' checked':''}${inc||lock?' disabled':''}>${psvg(ic)}<span><b>${n}${sug&&!inc?' <em>추천</em>':''}</b><small>${inc?'선택하신 단계에 포함':lock?'표준 지원형부터 고를 수 있어요':esc(u)}</small></span></label>`;}).join('')}</div></fieldset>
+   <fieldset class="es-sec" id="es-send"><legend><em>6</em>이 구성으로 정식 견적 요청</legend><p class="es-h es-lead">기초예산 내역이 담당자에게 그대로 전달됩니다. 정확한 상세 요금은 상담 후 항목별 견적서로 확정해 드립니다.</p>
+    <div class="es-grid es-g2"><div class="fld"><label for="e-name">기관명 <em class="req">필수</em></label><input id="e-name" name="name" required autocomplete="organization" value="${esc(Q.name||'')}"></div><div class="fld"><label for="e-manager">담당자 <em class="req">필수</em></label><input id="e-manager" name="manager" required autocomplete="name" value="${esc(Q.manager||'')}"></div>
+     <div class="fld"><label for="e-phone">연락처 <em class="req">필수</em></label><input id="e-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="010-0000-0000" value="${esc(Q.phone||'')}"></div><div class="fld"><label for="e-email">이메일</label><input id="e-email" name="email" type="email" autocomplete="email" value="${esc(Q.email||'')}"></div>
+     <div class="fld"><label for="e-when">희망 시기</label><select id="e-when" name="when"><option value="">아직 미정</option>${qMonths().map(m=>`<option${Q.when===m?' selected':''}>${m}</option>`).join('')}</select></div>
+     <div class="fld full"><span class="es-lb" id="e-bill-l">세금계산서 발행</span><div class="es-seg" role="radiogroup" aria-labelledby="e-bill-l">${['발행 필요','발행 필요 없음 (카드·현금영수증)','상담 때 정하기'].map((x,i)=>`<label><input type="radio" name="e-bill" value="${x}"${(QE.bill||'상담 때 정하기')===x?' checked':''}><span>${x}</span></label>`).join('')}</div><small class="es-h">어느 쪽을 고르셔도 기초예산은 부가세 포함 금액으로 보여 드립니다.</small></div>
+     <div class="fld full"><label for="e-notes">요청사항</label><textarea id="e-notes" name="notes" rows="3" placeholder="예: 전동휠체어 배터리 규격 확인, 다짐식 식사 2명, 결과보고서 필요">${esc(Q.notes||'')}</textarea></div></div>
+    <label class="qs-agree"><input type="checkbox" id="e-agree" required> <span>개인정보 수집·이용에 동의합니다 <em class="req">필수</em><small>기관명·담당자·연락처를 상담에만 쓰고, 상담이 끝나면 지체 없이 파기합니다.</small></span></label>
+    <p id="e-err" role="alert" class="qs-err"></p><button type="submit" class="btn btn-p btn-lg qs-send">이 구성으로 정식 견적 요청</button></fieldset>
+  </form>
+  <aside class="es-side" aria-label="기초예산"><div id="es-sum">${estSumHTML()}</div>${P?`<p class="es-ref">상품 참고 요금: 최소 ${esc(P.min||'')}명 기준 1인 ${esMan(+P.from)}~ <small>고르신 인원·항목에 따라 기초예산은 달라질 수 있습니다.</small></p>`:''}<a class="btn btn-p btn-lg es-go" href="#es-send" data-jump="es-send">이 구성으로 정식 견적 요청</a></aside></div>
+  <a class="es-bar" href="#es-sum" data-jump="es-sum">${estBar()}<b>내역 보기</b></a></section>`;
+};
+function estText(){const R=estCalc(),q=QE,a=estAuto();const L=['※ 홈페이지 기초예산입니다. 정확한 상세 요금은 상담 후 확정됩니다.',`[기초예산] ${a.pax}명 · ${q.days} · 휠체어 ${a.wc}명(전동 ${estN(q.power)}) · 발달 ${estN(q.dev)} · 시각 ${estN(q.vis)} · 청각 ${estN(q.deaf)} · 기관 인솔 ${estN(q.staff)}`,'서비스 단계: '+((EST_TIER.find(t=>t[0]===q.tier)||[])[1]||'')];
+  if(QE.air){const f=estFare();L.push(`항공 운임 인원: 심한 장애인 ${f.sev} + 동반 ${f.comp}(입력 ${f.cIn}) · 심하지 않은 장애인 ${f.mild} · 일반 ${f.gen}`);}
+  if(!R){L.push('고른 항목: '+['air','stay','meal','ticket','ins','bus','guide','coord','helper'].filter(k=>q[k]).join(', '));return L.join('\n');}
+  [['per','① 1인 비용'],['com','② 공통 비용'],['fee','③ 전문 기획·운영비'],['opt','④ 선택형 서비스']].forEach(([g,t])=>{if(!R.G[g].length)return;L.push(t+' '+esWon(R.S[g]));R.G[g].forEach(x=>L.push(` - ${x.label}: ${esWon(x.unit)} × ${x.qty}${x.times>1?' × '+x.times:''} = ${esWon(x.amt)}`));});
+  L.push('세금계산서: '+(QE.bill||'상담 때 정하기'));
+  L.push(`합계 ${esWon(R.net)}${R.E.vat?' / 부가세 '+esWon(R.vat):''} / 총 ${esWon(R.tot)} / 1인 ${esWon(R.per)}${R.E.demo?' (시안 예시 값)':''}`);return L.join('\n');}
+function estRefresh(){const s=$('#es-sum');if(s)s.innerHTML=estSumHTML();const fr=$('#es-fare');if(fr)fr.innerHTML=estFareHTML();const b=document.querySelector('.es-bar');if(b)b.innerHTML=estBar()+'<b>내역 보기</b>';}
+function bindEstimate(){const f=$('#eform');if(!f)return;
+  const soft=new Set(['pax','wc','power','dev','vis','deaf','staff','sev','comp','mild','acc','gen','meals','special','helpers']);
+  const read=el=>{const k=el.dataset.e;if(!k)return;if(el.type==='checkbox')QE[k]=el.checked;else if(el.type==='radio'){if(el.checked)QE[k]=el.value;}else if(/Ix$/.test(k))QE[k]=+el.value;else if(soft.has(k))QE[k]=el.value===''?(['acc','gen','meals','helpers','comp'].includes(k)?null:0):estN(el.value);else QE[k]=el.value;QE.touched[k]=1;};
+  f.addEventListener('input',e=>{const el=e.target;if(el.dataset.e&&el.type==='number'){read(el);estRefresh();}});
+  f.addEventListener('change',e=>{const el=e.target;
+    if(el.dataset.opt){QE.opt[el.dataset.opt]=el.checked;el.closest('.es-opt').classList.toggle('on',el.checked);estRefresh();return;}
+    if(!el.dataset.e)return;read(el);const k=el.dataset.e;
+    if(el.type==='checkbox'&&el.closest('.es-it')&&el.closest('.es-ck')){const it=el.closest('.es-it');it.classList.toggle('on',el.checked);const sb=it.querySelector('.es-sub');if(sb)sb.hidden=!el.checked;}
+    if(k==='tier'){if(QE.tier==='care'){QE.coord=true;QE.helper=true;}}
+    /* 인원·기간·단계가 바뀌면 추천 수량·포함 항목 문구가 같이 바뀌어야 해서 화면을 다시 그림(입력 위치 유지) */
+    if(k==='region'&&QE.region==='korea')QE.air=false;
+    if(['pax','wc','power','dev','vis','deaf','staff','days','tier','stayIx','region'].includes(k)){const id=el.id,y=window.scrollY;rerender();window.scrollTo(0,y);const n=document.getElementById(id);if(n&&n.type!=='radio')n.focus({preventScroll:true});return;}
+    estRefresh();});
+  f.querySelectorAll('[data-eclear]').forEach(b=>b.onclick=()=>{QE.ref='';QE.region='jeju';});
+  f.onsubmit=e=>{e.preventDefault();const err=$('#e-err');const miss=[...f.querySelectorAll('[required]')].filter(el=>el.type==='checkbox'?!el.checked:!el.value.trim());
+    if(miss.length){err.textContent='꼭 필요한 칸을 채워 주세요: '+miss.map(el=>el.id==='e-agree'?'개인정보 동의':(f.querySelector(`label[for="${el.id}"]`)?.firstChild?.textContent||'').trim()).join(', ');miss[0].focus();return;}
+    err.textContent='';const g=id=>(($('#'+id)||{}).value||'').trim();const a=estAuto(),R=estCalc(),t=QE.ref&&TRIP[QE.ref];
+    Object.assign(Q,{type:'기관',name:g('e-name'),manager:g('e-manager'),phone:g('e-phone'),email:g('e-email'),when:g('e-when'),pax:a.pax,wheelchairs:a.wc,ref:QE.ref||'',title:(t?t.title:(g('e-name')+' 맞춤 여행'))+(R?' · 기초예산 1인 약 '+esMan(R.per):''),tier:(EST_TIER.find(x=>x[0]===QE.tier)||[])[1]||'',
+      rooms:QE.stay&&a.nights?`장애인 객실 ${QE.acc==null?a.acc:QE.acc} · 일반 ${QE.gen==null?a.gen:QE.gen}`:'',transport:QE.bus?[a.lift&&'리프트 특장버스 '+a.lift,a.big&&'대형 '+a.big,a.mid&&'중형 '+a.mid].filter(Boolean).join(' · '):'',custom:estText()});
+    QE.bill=((f.querySelector('input[name="e-bill"]:checked')||{}).value)||'상담 때 정하기';Q.docs='세금계산서: '+QE.bill;Q.custom=estText();const nt=g('e-notes');Q.notes=(Q.when?'희망 시기: '+Q.when+(nt?'\n':''):'')+nt;cmsSendInquiry('기초예산 → 정식 견적 요청');Q.notes=nt;location.hash='quote-done';};}
+{const _b=bind;bind=function(h){_b(h);if(h==='estimate')bindEstimate();};}
+
+/* ---- 관리자 > 견적 기본값 ---- */
+function aEst(){const real=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.est;const E=real||EST_DEMO;
+  const n=(k,v,l,w)=>`<label class="ae-f"${w?` style="max-width:${w}px"`:''}><span>${l}</span><input type="number" min="0" step="1000" name="${k}" value="${v==null?'':v}"></label>`;
+  return `<h1 class="adm-h">견적 기본값</h1><p class="adm-sub">여기에 판매 기준값을 넣어 두면, 고객이 <a href="#estimate" target="_blank" rel="noopener">기초예산 알아보기</a> 화면에서 인원과 항목을 고를 때마다 금액이 바로 계산됩니다.</p>
+   <p class="wnote"><b>홈페이지 방문자도 이 값을 볼 수 있습니다.</b> 서버가 없는 홈페이지라 계산에 쓰는 값이 화면 코드에 함께 실립니다. 원가·거래처 단가·업체명은 적지 말고, 견적서에 그대로 적어도 되는 판매 기준값만 넣어 주세요.${real?'':' <b>지금 보이는 값은 시안 예시입니다.</b> 저장하기 전까지 bftour.kr에는 금액이 나오지 않고 \'견적서로 안내\'로 보입니다.'}</p>
+   <form class="abox ae" id="a-est">
+    <label class="ae-on"><input type="checkbox" name="on"${E.on!==false?' checked':''}> 홈페이지에 금액 계산 보이기</label><label class="ae-on"><input type="checkbox" name="vat"${E.vat?' checked':''}> 부가세 10% 더해 보이기</label>
+    <div class="ae-row">${n('lo',E.lo,'범위 아래 (%)',140)}${n('hi',E.hi,'범위 위 (%)',140)}</div>
+    <h2>① 1인 비용</h2>
+    <h3>항공 (1인 왕복) <small>출발 공항마다 한 줄. 항공사마다 할인 규정이 다르면 '포항경주 출발 · 진에어'처럼 나눠 적으세요</small></h3><div class="tbl"><table class="t" id="ae-air"><thead><tr><th>출발 공항·항공사</th><th>심한 장애인 본인</th><th>동반 보호자 (1:1)</th><th>심하지 않은 장애인</th><th>일반 운임</th><th></th></tr></thead><tbody>${E.air.map(x=>`<tr><td><input name="name" value="${esc(x.name)}"></td><td><input type="number" name="sev" value="${x.sev}"></td><td><input type="number" name="comp" value="${x.comp==null?x.sev:x.comp}"></td><td><input type="number" name="mild" value="${x.mild}"></td><td><input type="number" name="gen" value="${x.gen}"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="adm-tools"><button type="button" class="btn btn-o" data-aeadd="air">+ 출발 공항 추가</button></div>
+    <div class="ae-row">${n('seat',E.seat,'사전 좌석 배정 (1인 편도)')}</div>
+    <h3>숙박 (1실 1박) <small>숙소 유형마다 한 줄</small></h3><div class="tbl"><table class="t" id="ae-stay"><thead><tr><th>숙소 유형</th><th>장애인 객실</th><th>일반 객실</th><th>일반 객실 1실 인원</th><th></th></tr></thead><tbody>${E.stay.map(x=>`<tr><td><input name="name" value="${esc(x.name)}"></td><td><input type="number" name="acc" value="${x.acc}"></td><td><input type="number" name="gen" value="${x.gen}"></td><td><input type="number" name="cap" min="1" value="${x.cap}"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="adm-tools"><button type="button" class="btn btn-o" data-aeadd="stay">+ 숙소 유형 추가</button></div>
+    <div class="ae-row">${n('meal',E.meal,'식사 1회 (1인)')}${n('special',E.special,'특식 1회 (1인)')}${n('bf',E.bf,'조식 1회 (1인)')}${n('ticket',E.ticket,'입장·체험 1일 평균 (1인)')}${n('ins',E.ins,'여행자보험 (1인)')}</div>
+    <h2>② 공통 비용 <small>팀 전체 비용 → 인원으로 나눔</small></h2>
+    <div class="tbl"><table class="t" id="ae-car"><thead><tr><th>차량</th><th>차종 이름</th><th>1대 1일</th><th>휠체어석</th><th>함께 앉는 좌석</th></tr></thead><tbody>${[['lift','리프트 특장버스'],['big','대형버스'],['mid','중형버스']].map(([k,l])=>{const c=E[k]||{};return `<tr data-k="${k}"><th scope="row">${l}</th><td><input name="name" value="${esc(c.name||'')}"></td><td><input type="number" name="price" value="${c.price||''}"></td><td>${k==='lift'?`<input type="number" name="wc" value="${c.wc||4}">`:'—'}</td><td><input type="number" name="seats" value="${c.seats||''}"></td></tr>`;}).join('')}</tbody></table></div>
+    <p class="wnote">차량 대수는 자동입니다: 리프트 특장버스 = 휠체어 이용인 ÷ 휠체어석(올림), 남은 인원은 리프트 버스의 함께 앉는 좌석을 먼저 채우고 대형·중형버스로 배정합니다.</p>
+    <div class="ae-row">${n('guide',E.guide,'가이드 1명·1일')}${n('coord',E.coord,'전문 코디네이터 1명·1일')}${n('helper',E.helper,'트래블헬퍼 1명·1일')}</div>
+    <h2>③ 무장애여행 전문 기획·운영비</h2>
+    <div class="tbl"><table class="t" id="ae-tier"><thead><tr><th>서비스 단계</th><th>단체 기본료</th><th>1인당</th></tr></thead><tbody>${EST_TIER.map(([k,l])=>{const t=(E.tier||{})[k]||{};return `<tr data-k="${k}"><th scope="row">${l}</th><td><input type="number" name="base" value="${t.base||0}"></td><td><input type="number" name="per" value="${t.per||0}"></td></tr>`;}).join('')}</tbody></table></div>
+    <h2>④ 선택형 서비스</h2><div class="ae-row">${EST_OPT.map(([k,l,u])=>n('o-'+k,(E.opt||{})[k],l+' ('+u.split(',')[0]+')')).join('')}</div>
+    <div class="adm-tools"><button type="submit" class="btn btn-p">견적 기본값 저장</button><a class="btn btn-o" href="#estimate" target="_blank" rel="noopener">계산 화면 열기</a></div></form>`;}
+function bindEst(){const f=document.getElementById('a-est');if(!f)return;
+  const rowAir='<tr><td><input name="name" placeholder="예: 포항경주 출발"></td><td><input type="number" name="sev"></td><td><input type="number" name="comp"></td><td><input type="number" name="mild"></td><td><input type="number" name="gen"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>';
+  const rowStay='<tr><td><input name="name" placeholder="예: 호텔 (2인 1실 기준)"></td><td><input type="number" name="acc"></td><td><input type="number" name="gen"></td><td><input type="number" name="cap" min="1" value="2"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>';
+  f.addEventListener('click',e=>{const a=e.target.closest('[data-aeadd]');if(a){f.querySelector('#ae-'+a.dataset.aeadd+' tbody').insertAdjacentHTML('beforeend',a.dataset.aeadd==='air'?rowAir:rowStay);return;}if(e.target.closest('[data-aedel]'))e.target.closest('tr').remove();});
+  f.onsubmit=async e=>{e.preventDefault();const v=n=>{const x=f.querySelector(`[name="${n}"]`);return x?(x.type==='checkbox'?x.checked:+x.value||0):0;};const c=(tr,n)=>{const x=tr.querySelector(`[name="${n}"]`);return x?(x.type==='number'?+x.value||0:x.value.trim()):'';};
+    const est={on:v('on'),vat:v('vat'),lo:v('lo'),hi:v('hi'),air:[...f.querySelectorAll('#ae-air tbody tr')].map(tr=>({name:c(tr,'name'),sev:c(tr,'sev'),comp:c(tr,'comp'),mild:c(tr,'mild'),gen:c(tr,'gen')})).filter(x=>x.name),
+     seat:v('seat'),stay:[...f.querySelectorAll('#ae-stay tbody tr')].map(tr=>({name:c(tr,'name'),acc:c(tr,'acc'),gen:c(tr,'gen'),cap:Math.max(1,c(tr,'cap')||1)})).filter(x=>x.name),
+     meal:v('meal'),special:v('special'),bf:v('bf'),ticket:v('ticket'),ins:v('ins'),guide:v('guide'),coord:v('coord'),helper:v('helper'),tier:{},opt:{}};
+    f.querySelectorAll('#ae-car tr[data-k]').forEach(tr=>{est[tr.dataset.k]={name:c(tr,'name'),price:c(tr,'price'),seats:c(tr,'seats'),...(tr.dataset.k==='lift'?{wc:Math.max(1,c(tr,'wc')||4)}:{})};});
+    f.querySelectorAll('#ae-tier tr[data-k]').forEach(tr=>{est.tier[tr.dataset.k]={base:c(tr,'base'),per:c(tr,'per')};});
+    EST_OPT.forEach(([k])=>est.opt[k]=v('o-'+k));
+    if(!est.air.length||!est.stay.length){toast('출발 공항과 숙소 유형을 한 줄 이상 남겨 주세요');return;}
+    CMS.settings={...(CMS.settings||{}),est};if(CMS.db)await cmsWrite(CMS.db.doc('settings/site'),CMS.settings).catch(()=>{});toast('견적 기본값을 저장했습니다');rerender();};}
+
 /* ---------- 라우터 ---------- */
 /* v121 nomira home */
 (function(){
@@ -4919,7 +5124,7 @@ V.home=function(){
    <label>${sv('when')}<span class="sr">희망 시기</span><select name="when"><option value="">희망 시기</option>${qMonths().map(m=>`<option>${m}</option>`).join('')}</select></label>
    <label>${sv('ppl')}<span class="sr">총인원</span><input name="pax" type="number" min="1" inputmode="numeric" placeholder="총인원"></label>
    <label>${sv('wc')}<span class="sr">휠체어 이용 인원</span><input name="wc" type="number" min="0" inputmode="numeric" placeholder="휠체어 몇 명"></label>
-   <button type="submit">상담 및 견적 문의</button></form></div></section>
+   <button type="submit">단독 맞춤 예산 알아보기</button></form></div></section>
  <section class="nm-sec nm-dark nm-faqs" aria-labelledby="nm-faq"><div class="wrap wide nm-fq">
   <div class="nm-fq-l"><h2 id="nm-faq">자주 묻는 질문</h2><p>견적 전에 기관 담당자들이 자주 물어보시는 내용입니다.</p>
    <a class="nm-btn fill nm-fq-cta" href="#quote?|">상담 및 견적 문의</a>
@@ -4933,7 +5138,7 @@ ${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'
  `;};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-pause');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'배경 사진 넘김 다시 재생':'배경 사진 넘김 멈추기');b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';b.closest('.nm-hero').classList.toggle('paused',on);});
 document.addEventListener('submit',e=>{if(e.target.id!=='nm-bar')return;e.preventDefault();const f=e.target;
- Q.orgType=f.org.value||Q.orgType||'';Q.when=f.when.value||'';if(f.pax.value)Q.pax=f.pax.value;if(f.wc.value)Q.wheelchairs=f.wc.value;location.hash='#quote?|';});
+ Q.orgType=f.org.value||Q.orgType||'';Q.when=f.when.value||'';if(f.pax.value)Q.pax=f.pax.value;if(f.wc.value)Q.wheelchairs=f.wc.value;location.hash='#estimate?';});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target;if(!t)return;
  const wh=t.closest('.nm-wh');if(wh){document.querySelectorAll('.nm-wh').forEach(x=>x.setAttribute('aria-pressed',String(x===wh)));document.querySelectorAll('.nm-sub button').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.nmg)));nmPick();return;}
  const c=t.closest('.nm-pick .nm-chips button');if(c){c.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));nmPick();return;}
@@ -5099,7 +5304,7 @@ function dtpTop(t,html){
  const gal=n?`<div class="dtp-gal n${n}" aria-label="${esc(t.title)} 사진">${ims.slice(0,n).map((m,i)=>`<figure><img src="${IMG(m)}" alt="${esc(ALT[m]||(t.imgAlt||[])[i]||'')}"${i?' loading="lazy"':' fetchpriority="high"'}></figure>`).join('')}${real?real.outerHTML:''}${ims.length>1?`<button type="button" class="td-all" data-allph="${esc(t.id)}">사진 ${ims.length}장 모두 보기</button>`:''}</div>`:'';
  const ut=(tags?[...tags.querySelectorAll('button')].map(b=>b.outerHTML).join(''):'')+(typeof favBtn==='function'&&!(tags&&tags.querySelector('.td-fav'))?favBtn(t,'td-fav'):'');/* 찜 버튼은 원래 render 뒤 .td2-tags에 붙음 → 여기서 바로 넣음 */
  const top=document.createElement('div');top.className='dtp';
- top.innerHTML=`<div class="dtp-in">${kick?`<p class="dtp-k">${kick}</p>`:''}${h1?h1.outerHTML:`<h1>${esc(t.title)}</h1>`}${sub?`<p class="dtp-sub">${sub}</p>`:''}${sum?sum.outerHTML:''}${pr?`<div class="dtp-pr">${pr}</div>`:''}<div class="dtp-bt"><a class="btn btn-p" href="${cta}">${ctaL}</a><a class="btn btn-o" href="#trip-${esc(t.id)}" data-jump="d-itin">일차별 일정 보기</a></div>${ut?`<div class="dtp-ut">${ut}</div>`:''}</div>${gal}`;
+ top.innerHTML=`<div class="dtp-in">${kick?`<p class="dtp-k">${kick}</p>`:''}${h1?h1.outerHTML:`<h1>${esc(t.title)}</h1>`}${sub?`<p class="dtp-sub">${sub}</p>`:''}${sum?sum.outerHTML:''}${pr?`<div class="dtp-pr">${pr}</div>`:''}<div class="dtp-bt">${t.kind==='quote'?`<a class="btn btn-p" href="#estimate?${esc(t.id)}">예산 알아보기</a><a class="btn btn-o" href="${cta}">${ctaL}</a>`:`<a class="btn btn-p" href="${cta}">${ctaL}</a>`}<a class="dtp-itin" href="#trip-${esc(t.id)}" data-jump="d-itin">일차별 일정 보기 →</a></div>${ut?`<div class="dtp-ut">${ut}</div>`:''}</div>${gal}`;
  [tags,h1,sum].forEach(x=>x&&x.remove());
  mo.replaceWith(top);
  return box.innerHTML;}
@@ -5110,6 +5315,7 @@ function render(keep){
   let html='', m;
   const sub={'trips-jeju':'jeju','trips-korea':'korea','trips-abroad':'abroad','access-spot':'spot','access-stay':'stay','access-move':'move','stories-reviews':'reviews','stories-news':'news'};
   if(h==='support') h='helper';
+  if(h==='planner'){h='estimate';arg=arg||'';}
   if(h==='onlyyou'||h==='trips-departure') h='trips'; /* 2026-12-16 개인·가족 상품 삭제: 옛 주소는 프로그램 목록으로 */
   if(h==='for-family') h='book';
   if(V[h]) html=V[h](arg);
@@ -5772,7 +5978,7 @@ function cmsAfterRender(h){
 }
 
 /* ================= 관리자 모드 ================= */
-const ATABS=[['dash','대시보드'],['inq','문의 접수'],['member','회원 관리'],['qna','여행상담 답변'],['cs','공지·FAQ'],['event','특별 기획'],['prod','상품 등록'],['place','관광지 등록'],['price','상품 요금'],['acc','접근성 항목'],['fleet','숙소·차량'],['season','계절 섹션'],['field','현장 이야기'],['video','현장 영상'],['album','여행 앨범'],['content','콘텐츠·디자인'],['erp','ERP 연동']];
+const ATABS=[['dash','대시보드'],['inq','문의 접수'],['member','회원 관리'],['qna','여행상담 답변'],['cs','공지·FAQ'],['event','특별 기획'],['prod','상품 등록'],['place','관광지 등록'],['price','상품 요금'],['acc','접근성 항목'],['fleet','숙소·차량'],['est','견적 기본값'],['season','계절 섹션'],['field','현장 이야기'],['video','현장 영상'],['album','여행 앨범'],['content','콘텐츠·디자인'],['erp','ERP 연동']];
 const fmtD=s=>{try{const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}catch(_){return '';}};
 V.admin=(arg)=>{
   const tab=ATABS.find(t=>t[0]===arg)?arg:'dash';
@@ -5780,7 +5986,7 @@ V.admin=(arg)=>{
   if(!CMS.canEdit) return head('관리자 모드','관리자 화면 열기','상품 등록·수정과 홈페이지 문구 편집은 저장이 되는 관리자 화면에서 합니다.')+`<section class="sec"><div class="wrap" style="max-width:720px"><div class="callout" style="font-size:17px;line-height:1.7"><p style="margin:0 0 14px"><a class="btn btn-p" href="https://claude.ai/artifact/Karf6ZArikQB8kfxGk9Prv#admin" target="_blank" rel="noopener">관리자 열기 →</a> <a class="btn btn-o" href="https://claude.ai/artifact/Karf6ZArikQB8kfxGk9Prv#bfedit" target="_blank" rel="noopener">✎ 홈페이지 보면서 편집</a></p><p style="margin:0 0 8px">Claude에 대표님 계정으로 로그인되어 있어야 저장할 수 있습니다. 저장한 내용은 '홈페이지에 반영해 줘'라고 말씀하시면 이 홈페이지에 올라갑니다.</p><p style="margin:0">이 기기에서는 이제 모든 화면 오른쪽 아래에 '관리자 모드' 버튼이 보입니다. 손님 기기에는 보이지 않습니다. <button type="button" class="btn btn-o sm" onclick="try{localStorage.removeItem('bf-admin-door')}catch(_){};document.querySelectorAll('.bf-door').forEach(function(x){x.remove()});this.textContent='이 기기에서 버튼을 숨겼습니다'">이 기기에서 버튼 숨기기</button></p></div></div></section>`;
   /* v116 대표님 "사진 올리기 하면 등록이 안 돼": 저장소가 없는 화면(bftour.kr·보기용 미리보기)에서는 저장·사진 올리기가 안 된다는 것을 맨 위에 분명히 */
   const roBanner=!CMS.db||!CMS.assets?`<div class="adm-ro" role="note"><b>이 화면은 보기용이라 저장과 사진 올리기가 되지 않습니다.</b> 상품·사진은 대표님 전용 관리자 시안(Claude 아티팩트 '무장애여행 시안')에서 올리고 저장해 주세요. 저장한 내용은 '홈페이지에 반영해 줘'라고 말씀하시면 bftour.kr에 올려 드립니다.</div>`:'';
-  const body={dash:aDash,inq:aInq,prod:aProd,place:aPlace,content:aContent,season:aSeason,price:aPrice,acc:aAcc,fleet:aFleet,video:aVideo,album:aAlbum,field:aField,erp:aErp,cs:aCs,qna:aQna,event:aEvent,member:aMember}[tab]();
+  const body={dash:aDash,inq:aInq,prod:aProd,place:aPlace,content:aContent,season:aSeason,price:aPrice,acc:aAcc,fleet:aFleet,est:aEst,video:aVideo,album:aAlbum,field:aField,erp:aErp,cs:aCs,qna:aQna,event:aEvent,member:aMember}[tab]();
   return `<div class="adm"><aside class="adm-nav" aria-label="관리자 메뉴"><p class="adm-t">ADMIN<small>관리자 모드 · 시안</small></p>${ATABS.map(t=>`<a href="#admin?${t[0]}"${t[0]===tab?' aria-current="page"':''}>${t[1]}${t[0]==='inq'?`<span class="n">${CMS.inquiries.filter(q=>q.stage==='접수').length}</span>`:''}</a>`).join('')}
     <a href="#home" class="back">← 홈페이지로</a></aside><div class="adm-main">${roBanner}${body}</div></div>`;
 };
@@ -5894,7 +6100,7 @@ function aErp(){
 }
 
 function bindAdmin(){
-  bindSeason();bindPaxQuick();bindField();bindPrice();bindAcc();if(typeof bindFleet==='function')bindFleet();if(typeof bindVideo==='function')bindVideo();if(typeof bindAlbum==='function')bindAlbum();try{bindCs();bindEvent();bindQna();}catch(e){console.error(e);}
+  bindSeason();bindPaxQuick();bindField();bindPrice();bindAcc();if(typeof bindFleet==='function')bindFleet();if(typeof bindEst==='function')bindEst();if(typeof bindVideo==='function')bindVideo();if(typeof bindAlbum==='function')bindAlbum();try{bindCs();bindEvent();bindQna();}catch(e){console.error(e);}
   const val=id=>{const e=$('#'+id);return e?e.value.trim():'';};
   // 문의
   document.querySelectorAll('tr[data-id]').forEach(tr=>{const id=tr.dataset.id,ref=()=>CMS.db.doc('inquiries/'+id);
@@ -8813,6 +9019,141 @@ html body .stp-cta{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
  html body .stp-common h2,html body .stp-fee-sec h2{font-size:21px}
  html body .stp-cta .btn{flex:1 1 100%;justify-content:center}
 }
+</style>
+<style id="est-css">
+html body .es{padding-top:36px}
+html body .es-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:start}
+html body .es-main{min-width:0}
+html body .es-main .qs-pick{margin:0 0 8px}
+html body .es-abroad{margin:12px 0 0!important;padding:14px 18px;background:#EAF6F5;border-radius:6px;font-size:15.5px;line-height:1.6;color:#243746}
+html body .es-sec{border:0;margin:0;padding:28px 0 6px;border-top:1px solid #E3E7EC;min-width:0}
+html body .es-sec:first-of-type{border-top:0;padding-top:8px}
+html body .es-sec legend{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;float:left;width:100%;padding:0;margin:0 0 16px;font-size:21px;font-weight:700;color:#0D2A3F;letter-spacing:-.01em}
+html body .es-sec legend+*{clear:both}
+html body .es-sec legend em{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#12355B;color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-2px)}
+html body .es-sec legend small{font-size:15px;font-weight:500;color:#4A5B6B}
+html body .es-sec legend small a{color:#12355B;text-decoration:underline;text-underline-offset:3px}
+html body .es-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;align-items:start}
+html body .es-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .es-grid .full{grid-column:1/-1}
+html body .es-grid .es-w2{grid-column:span 2}
+html body .es-bar small{font-size:14px;opacity:.85;margin-left:6px}
+html body .es .fld label{font-size:14px;color:#4A5B6B;font-weight:600;margin-bottom:6px}
+html body .es .fld input,html body .es .fld select,html body .es .fld textarea{background:#fff;border:1px solid #CFD6DE;border-radius:6px;min-height:46px;font-size:16px;color:#0D2A3F}
+html body .es .fld input:focus,html body .es .fld select:focus,html body .es .fld textarea:focus{outline:2px solid #12355B;outline-offset:1px;border-color:#12355B}
+html body .es-h{display:block;margin:6px 0 0;font-size:13.5px;line-height:1.5;color:#5E6E7E}
+html body .es-lead{margin:0 0 16px!important;font-size:15px}
+html body .es-priv{margin:14px 0 0!important;font-size:14px;color:#5E6E7E}
+html body .es-it{border-top:1px solid #EDF0F3}
+html body .es-it:first-of-type{border-top:0}
+html body .es-ck{display:flex;align-items:center;gap:14px;padding:16px 4px;cursor:pointer}
+html body .es-ck input,html body .es-mini input,html body .es-opt input,html body .es-tier input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #9AA6B2;border-radius:5px;background:#fff;display:grid;place-content:center;cursor:pointer}
+html body .es-ck input:checked,html body .es-mini input:checked,html body .es-opt input:checked{background:#12355B;border-color:#12355B}
+html body .es-ck input:checked:after,html body .es-mini input:checked:after,html body .es-opt input:checked:after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+html body .es-ck input:focus-visible,html body .es-opt input:focus-visible,html body .es-tier input:focus-visible,html body .es-mini input:focus-visible{outline:2px solid #12355B;outline-offset:2px}
+html body .es-ck svg,html body .es-opt svg{flex:none;width:30px;height:30px;color:#12355B;stroke-width:1.5}
+html body .es-ck span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .es-ck b{font-size:17px;color:#0D2A3F}
+html body .es-ck small{font-size:14.5px;color:#5E6E7E;line-height:1.5}
+html body .es-it:not(.on) .es-ck b{color:#5E6E7E}
+html body .es-sub{padding:2px 4px 18px 82px}
+html body .es-mini{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:#243746;cursor:pointer}
+html body .es-mini input{width:20px;height:20px}
+html body .es-rec{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px!important;padding:14px 16px;background:#EAF6F5;border-radius:6px;font-size:15.5px;line-height:1.55;color:#0D2A3F}
+html body .es-rec svg{flex:none;width:22px;height:22px;color:#0E5A57;margin-top:1px}
+html body .es-rec small{display:block;color:#3F5566;font-size:14px}
+html body .es-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body .es-tier{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 16px 16px 48px;border:1px solid #CFD6DE;border-radius:8px;cursor:pointer;background:#fff}
+html body .es-tier input{position:absolute;left:16px;top:18px;border-radius:50%}
+html body .es-tier input:checked{border:7px solid #12355B}
+html body .es-tier.on{border:2px solid #12355B;padding:15px 15px 15px 47px}
+html body .es-tier.on input{left:15px;top:17px}
+html body .es-tier b{font-size:16.5px;color:#0D2A3F}
+html body .es-tier small{font-size:14px;color:#5E6E7E;line-height:1.45}
+html body .es-tier em,html body .es-opt em{font-style:normal;font-size:12.5px;font-weight:700;color:#0E5A57;background:#DDF1EF;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:2px}
+html body .es-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+html body .es-opt{display:flex;align-items:center;gap:12px;padding:14px 2px;border-top:1px solid #EDF0F3;cursor:pointer}
+html body .es-opt:nth-child(-n+2){border-top:0}
+html body .es-opt span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .es-opt b{font-size:16px;color:#0D2A3F}
+html body .es-opt small{font-size:14px;color:#5E6E7E;line-height:1.45}
+html body .es-opt.off{cursor:default}
+html body .es-opt.off b,html body .es-opt.off svg{color:#9AA6B2}
+html body .es-opt input:disabled{background:#EDF0F3;border-color:#CFD6DE}
+html body .es-opt input:disabled:checked{background:#7C93AA;border-color:#7C93AA}
+html body #es-send{padding-bottom:0}
+html body #es-send .qs-agree{margin-top:18px}
+html body #es-send .qs-send{margin-top:8px;width:100%;max-width:360px}
+html body .es-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+html body #es-sum{background:#F4FAF9;border-radius:10px;padding:26px 26px 22px}
+html body .es-k{margin:0!important;font-size:14.5px;font-weight:700;color:#0E5A57;letter-spacing:.01em}
+html body .es-big{margin:6px 0 0!important;font-size:38px;font-weight:700;line-height:1.15;color:#0D2A3F;letter-spacing:-.02em}
+html body .es-big small{font-size:17px;font-weight:600;color:#4A5B6B;margin-right:6px;letter-spacing:0}
+html body .es-all{margin:6px 0 0!important;font-size:17px;font-weight:600;color:#12355B}
+html body .es-all small{font-size:13.5px;font-weight:500;color:#5E6E7E;margin-left:4px}
+html body .es-s{margin:4px 0 0!important;font-size:14px;color:#5E6E7E}
+html body .es-bd{margin-top:18px;border-top:1px solid #D6E6E4;padding-top:6px;max-height:min(52vh,520px);overflow:auto}
+html body .es-g{padding:10px 0 6px}
+html body .es-gh{display:flex;justify-content:space-between;gap:10px;margin:0!important;font-size:15.5px;font-weight:700;color:#0D2A3F}
+html body .es-gs{margin:2px 0 4px!important;font-size:13.5px;color:#5E6E7E}
+html body .es-g ul{list-style:none;margin:4px 0 0;padding:0}
+html body .es-g li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14.5px;color:#243746}
+html body .es-g li b{font-weight:600;white-space:nowrap;color:#243746}
+html body .es-l{display:flex;flex-direction:column;min-width:0}
+html body .es-l small{font-size:12.5px;color:#7A8896}
+html body .es-l small em{font-style:normal}
+html body .es-net{border-top:1px solid #D6E6E4;padding-top:10px;margin-top:6px!important}
+html body .es-net+.es-net{border-top:0;padding-top:2px;margin-top:0!important;font-weight:600}
+html body .es-note{margin:14px 0 0!important;font-size:13.5px;line-height:1.55;color:#5E6E7E}
+html body .es-ref{margin:0!important;font-size:14px;line-height:1.55;color:#243746;padding:0 4px}
+html body .es-ref small{display:block;color:#5E6E7E}
+html body .es-go{width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+html body .es-bar{display:none}
+html body .es-tip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px!important;padding:12px 16px;background:#EAF6F5;border-radius:6px;font-size:15px;color:#243746}
+html body .es-tip svg{width:20px;height:20px;color:#0E5A57;flex:none}
+html body .es-tip span{flex:1 1 260px}
+html body .es-tip a{color:#12355B;font-weight:700;white-space:nowrap}
+html body .ae h2{font-size:19px;margin:26px 0 10px!important}
+html body .ae h2 small,html body .ae h3 small{font-size:14px;font-weight:500;color:#5E6E7E}
+html body .ae h3{font-size:16px;margin:16px 0 8px!important}
+html body .ae-on{display:inline-flex;align-items:center;gap:8px;margin-right:22px;font-size:15px}
+html body .ae-row{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+html body .ae-f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#4A5B6B;flex:1 1 180px;max-width:240px}
+html body .ae-f input,html body .ae table input{border:1px solid #CFD6DE;border-radius:6px;padding:8px 10px;font:inherit;min-width:0;width:100%;box-sizing:border-box}
+@media (max-width:1100px){html body .es-wrap{grid-template-columns:minmax(0,1fr) 340px;gap:32px}html body .es-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body .es-big{font-size:32px}}
+@media (max-width:860px){
+ html body .es{padding-top:20px;padding-bottom:96px}
+ html body .es-wrap{grid-template-columns:1fr;gap:28px}
+ html body .es-side{position:static}
+ html body #es-sum{padding:22px 18px 18px}
+ html body .es-bd{max-height:none}
+ html body .es-sec legend{font-size:19px}
+ html body .es-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html body .es-g2{grid-template-columns:1fr}
+ html body .es-sub{padding:0 2px 16px 2px}
+ html body .es-tiers,html body .es-opts{grid-template-columns:1fr}
+ html body .es-opt:nth-child(2){border-top:1px solid #EDF0F3}
+ html body #es-send .qs-send{max-width:none}
+ html body .es-bar{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:54;background:#12355B;color:#fff;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));font-size:15px;text-decoration:none}
+ html body .es-bar b{font-weight:700}
+ html body .es-bar span b{font-size:17px}
+ html body .es-bar>b{flex:none;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 12px;font-size:14px}
+}
+
+html body .dtp-bt{align-items:center}
+html body .dtp-itin{font-size:15.5px;font-weight:600;color:#12355B;text-decoration:underline;text-underline-offset:4px;padding:8px 4px;white-space:nowrap}
+html body .es-fare{margin:14px 0 0!important;padding:12px 14px;background:#F4FAF9;border-radius:6px;font-size:15px;color:#0D2A3F}
+html body .es-fare span{color:#5E6E7E}
+html body .es-warn{margin:8px 0 0!important;padding-left:14px;border-left:3px solid #B4532A;font-size:14.5px;line-height:1.55;color:#7A3412}
+html body .es-must{margin:10px 0 2px!important;padding:10px 12px;background:#fff;border-left:3px solid #12355B;border-radius:4px;font-size:15px;line-height:1.5;color:#0D2A3F}
+html body .es-lb{display:block;font-size:14px;color:#4A5B6B;font-weight:600;margin-bottom:8px}
+html body .es-seg{display:flex;flex-wrap:wrap;gap:8px}
+html body .es-seg label{position:relative;cursor:pointer}
+html body .es-seg input{position:absolute;opacity:0;width:1px;height:1px}
+html body .es-seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #CFD6DE;border-radius:999px;font-size:15px;color:#243746;background:#fff}
+html body .es-seg input:checked+span{border:2px solid #12355B;padding:0 15px;color:#12355B;font-weight:700;background:#F4FAF9}
+html body .es-seg input:focus-visible+span{outline:2px solid #12355B;outline-offset:2px}
+
 </style>
 </body>
 </html>
