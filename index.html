@@ -8574,5 +8574,58 @@ function draw(){if(!on())return;var f=document.querySelector('.fab');if(!f||f.qu
  }
 mark();addEventListener('hashchange',function(){mark();draw();});
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',draw);else draw();setTimeout(draw,800);})();</script>
+<style id="five-css">
+@media (min-width:1360px){
+html body .nm-grid.nm-all{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:24px!important;row-gap:44px!important}
+html body .trows{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:40px 20px!important}
+html body .nm-card h3{font-size:18px!important}
+}
+@media (min-width:1101px){
+html body .nm-card .nm-bt{flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;gap:2px!important}
+html body .nm-card .nm-bt .nm-btn.fill{justify-content:center!important;width:100%!important}
+html body .nm-card .nm-bt .nm-btn.soft{justify-content:center!important;height:38px!important;width:100%!important}
+html body .trow .tr-btns{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+html body .trow .tr-btns>a{width:100%!important;justify-content:center!important;text-align:center;box-sizing:border-box;margin:0!important}
+}
+html body .nm-more{display:none}
+html body .nm-more.on{display:flex;margin:0!important;flex-direction:column;justify-content:center;align-self:start;gap:10px;padding:28px 32px;border-radius:14px;background:#F3F5F8;color:#0D2A3F;text-decoration:none;box-sizing:border-box}
+html body .nm-more b{font-size:20px;font-weight:700;line-height:1.35}
+html body .nm-more span{font-size:15px;line-height:1.6;color:#4A5B6B;max-width:30em}
+html body .nm-more i{font-style:normal;font-size:15px;font-weight:600;color:#12355B;margin-top:6px}
+html body .nm-more:hover{background:#E9EEF4}
+html body .nm-more:hover i{text-decoration:underline;text-underline-offset:3px}
+</style>
+<script id="five-js">
+(function(){
+  function fit(){
+    var g=document.querySelector('.nm-grid.nm-all');if(!g)return;
+    var t=g.querySelector('.nm-more');
+    if(!t){t=document.createElement('a');t.className='nm-more';t.href='#trips';
+      t.innerHTML='<b>모든 프로그램 한눈에 보기</b><span>제주·국내부터 단체 워크숍, 해외 연수까지 한곳에서 비교해 보세요.</span><i>프로그램 목록으로 →</i>';
+      g.appendChild(t);}
+    var cs=getComputedStyle(g);
+    if(cs.display!=='grid'){t.classList.remove('on');return;}
+    var cols=cs.gridTemplateColumns.split(' ').filter(Boolean).length;
+    var vis=[].filter.call(g.querySelectorAll('.nm-card'),function(c){return !c.hidden&&c.offsetParent!==null;});
+    var r=vis.length%cols;
+    if(!vis.length||r===0||cols<2){t.classList.remove('on');return;}
+    t.style.gridColumn='span '+(cols-r);
+    var ph=vis[0].querySelector('.ph');t.style.minHeight=ph?ph.getBoundingClientRect().height+'px':'';
+    if(g.lastElementChild!==t)g.appendChild(t);
+    t.classList.add('on');
+  }
+  var mo=null;
+  function hook(){
+    var g=document.querySelector('.nm-grid.nm-all');
+    if(g&&!g.dataset.five){g.dataset.five='1';mo=new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){var x=ms[k].target;if(!(x.closest&&x.closest('.nm-more'))&&!(ms[k].type==='childList'&&[].every.call(ms[k].addedNodes,function(n){return n.classList&&n.classList.contains('nm-more');})&&ms[k].removedNodes.length===0)){requestAnimationFrame(fit);return;}}});
+      mo.observe(g,{attributes:true,subtree:true,attributeFilter:['hidden','style','class'],childList:true});}
+    fit();
+  }
+  var q=0;function soon(){clearTimeout(q);q=setTimeout(hook,60);}
+  window.addEventListener('resize',soon);window.addEventListener('hashchange',function(){setTimeout(hook,200);});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(hook,300);});else setTimeout(hook,300);
+  setTimeout(hook,1500);
+})();
+</script>
 </body>
 </html>
