@@ -3394,7 +3394,7 @@ const BOARD_POSTS=[
  ['understand','trend','무장애여행 트렌드','2012년과 지금, 여행자가 묻는 질문이 어떻게 달라졌는지 현장 자료로 살펴봅니다.'],
  ['understand','standard','서비스 전문성 기준','같은 여행지라도 준비가 다릅니다. 서비스마다 지키는 기준을 표로 봅니다.'],
  ['understand','levels','서비스 수준 기준','상품과 사례에 붙는 다섯 가지 서비스 수준 표시의 뜻입니다.'],
- ['service','service-tiers','서비스 단계 안내','기본 수배형·표준 지원형·전담 케어형이 각각 무엇을 맡는지, 서비스 운영비가 왜 달라지는지 정리했습니다.'],
+ ['service','service-tiers','서비스 단계 안내','기본 수배형·표준 지원형·전담 케어형이 각각 무엇을 맡는지, 무장애여행 전문 기획·운영비가 왜 필요한지 정리했습니다.'],
  ['service','process','서비스 방식 7단계','상담에서 결과보고까지, 기관 여행이 진행되는 순서입니다.'],
  ['service','helper','트래블헬퍼','참가자가 돌봄 노동자가 되지 않는 여행. 동행 인력이 하는 일과 하지 않는 일.'],
  ['service','communication','소통 지원','수어통역, 문자 안내, 점자·음성 일정표, 사진 일정표, 쉬운 정보.'],
@@ -3793,7 +3793,7 @@ V.for = ()=>{
   <section class="sec ff5-sec"><div class="wrap"><h2 class="ff5-h">견적 요청 후 진행</h2>
    <ol class="ff5">${FFLOW.map((x,i)=>`<li title="${esc(x[1])}">${psvg(FLOW_IC[i]||'chat')}<em class="cms-skip">${i+1}</em><b data-k="for.flow.${i}.t">${x[0]}</b></li>`).join('')}</ol></div></section>
   <section class="sec tint svc3" id="svc-tier"><div class="wrap">
-   <div class="sh"><div><h2 data-k="svc.h">필요한 만큼, 세 단계로 고릅니다</h2><p data-k="svc.lead2">어느 단계든 장애인 객실·리프트 차량·화장실을 먼저 확인합니다. 서비스 운영비는 단계에 따라 달라지며 견적서로 안내합니다.</p><p class="svc3-def"><a href="#service-tiers">단계별 정의와 서비스 운영비 기준 자세히 보기 →</a></p></div></div>
+   <div class="sh"><div><h2 data-k="svc.h">필요한 만큼, 세 단계로 고릅니다</h2><p data-k="svc.lead2">어느 단계든 장애인 객실·리프트 차량·화장실을 먼저 확인합니다. 무장애여행 전문 기획·운영비는 단계에 따라 달라지며 견적서로 안내합니다.</p><p class="svc3-def"><a href="#service-tiers">단계별 정의와 전문 기획·운영비 자세히 보기 →</a></p></div></div>
    <div class="svc3-g">${SVC_TIER.map((t,i)=>`<article class="svc3-c${t.id==='standard'?' rec':''}"><div class="ph">${img(TIER_IMG[t.id])}${t.id==='standard'?'<span class="svc3-b">휠체어 이용자가 있으면</span>':t.id==='care'?'<span class="svc3-b">중증·중복·전동 여러 명이면</span>':''}</div>
      <div class="bd"><p class="n">${i+1}단계</p><h3 data-k="svc.t${i}.n">${t.name}</h3><ul>${TIER_PT[t.id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
      <a class="btn ${t.id==='standard'?'btn-p':'btn-o'}" href="#for" data-tier="${esc(t.name)}">이 단계로 견적 요청</a></div></article>`).join('')}</div>
@@ -4675,11 +4675,11 @@ const SVC_DEF={
  standard:{def:'예약에 더해 좌석·객실·동선·편의용품까지 여행 설계를 맡습니다. 현장 인솔은 기관이 맡습니다.',
   inc:['기본 수배형의 모든 일','항공 좌석·객실 배정 조율','이동 동선·화장실·휴식 지점 설계','편의용품 수배·대여: 이동식 경사로, 목욕의자, 샤워 휠체어 등','출발 전 안내: 사진 일정표, 쉬운 글, 집합 안내'],
   exc:['현장 인솔과 일정 변수 대응'],opt:'사전 답사, 트래블헬퍼, 결과보고서, 통역·해설 연계',
-  staff:'트래블헬퍼를 고르신 경우에만',fee:'단체 기본료 + 1인 운영비'},
+  staff:'트래블헬퍼를 고르신 경우에만',fee:'단체 기본료 + 1인당 금액'},
  care:{def:'준비부터 현장, 결과보고까지 여행 전 과정을 무장애여행 현장 인력이 함께합니다.',
   inc:['표준 지원형의 모든 일','사전 답사 (국내·제주)','트래블헬퍼 동행: 승하차, 식사, 화장실, 숙소','현장 인솔과 변수 대응: 대체 동선, 일정 조정','결과보고서·현장 사진'],
   exc:['투약·처치 등 의료행위'],opt:'통역·해설 연계',
-  staff:'인솔자 + 트래블헬퍼 (참가자 조건에 맞춰 인원 배치)',fee:'단체 기본료 + 1인 운영비 + 트래블헬퍼(1명·1일 기준)'}};
+  staff:'인솔자 + 트래블헬퍼 (참가자 조건에 맞춰 인원 배치)',fee:'단체 기본료 + 1인당 금액 + 트래블헬퍼(1명·1일 기준)'}};
 V['service-tiers']=()=>head('서비스 안내','서비스 단계 안내','무장애여행은 세 단계로 일합니다. 단계는 참가자의 장애 정도가 아니라, 무장애여행 팀이 여행의 어디까지를 함께 맡는지에 따라 나뉩니다.','group-wheelchairs')+
  `<section class="sec stp"><div class="wrap">
   <div class="stp-g">${SVC_TIER.map((t,i)=>{const d=SVC_DEF[t.id];return `<article class="stp-c${t.id==='standard'?' rec':''}" aria-labelledby="stp-${t.id}">
@@ -4690,21 +4690,36 @@ V['service-tiers']=()=>head('서비스 안내','서비스 단계 안내','무장
     <div><dt>포함되지 않는 일</dt><dd><ul class="stp-out">${d.exc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd></div>
     <div><dt>더할 수 있는 일</dt><dd>${esc(d.opt)}</dd></div>
     <div><dt>현장 인력</dt><dd>${esc(d.staff)}</dd></div>
-    <div class="stp-fee"><dt>서비스 운영비</dt><dd>${esc(d.fee)}</dd></div>
+    <div class="stp-fee"><dt>전문 기획·운영비</dt><dd>${esc(d.fee)}</dd></div>
    </dl>
    <a class="btn ${t.id==='standard'?'btn-p':'btn-o'} stp-go" href="#quote?|" data-tier="${esc(t.name)}">이 단계로 견적 요청</a></article>`;}).join('')}</div>
   <div class="stp-common"><h2>모든 단계에 공통으로</h2><ul>
    <li><b>사전 접근성 확인은 빠지지 않습니다.</b> 가장 기본 단계에도 장애인 객실, 리프트 차량, 화장실을 먼저 확인한 뒤 예약합니다. 확인 없이 예약만 대행하지 않습니다.</li>
    <li><b>통역·해설은 어느 단계에서든 더할 수 있습니다.</b> 수어·문자통역, 음성·묘사해설처럼 외부 전문 인력이 필요한 서비스는 실비로 연계합니다.</li>
    <li><b>단계는 상담에서 함께 정합니다.</b> 휠체어 이용자가 함께하면 표준 지원형 이상을 권합니다. 견적을 받아 보신 뒤에도 단계를 바꿀 수 있습니다.</li></ul></div>
-  <div class="stp-fee-sec"><h2>서비스 운영비가 단계마다 다른 이유</h2>
-   <p class="stp-lead">무장애여행의 견적서는 두 부분으로 나뉩니다. 단계가 올라갈수록 무장애여행 팀이 맡는 일이 늘어나, 서비스 운영비가 달라집니다.</p>
-   <div class="stp-two"><div><p class="k">1</p><h3>여행 실비</h3><p>항공, 숙박, 차량, 관광지, 식사처럼 여행에 실제로 드는 비용입니다. 단계와 관계없이 같은 기준으로 계산합니다.</p></div>
-    <div><p class="k">2</p><h3>무장애 서비스 운영비</h3><p>접근성 확인, 동선 설계, 장비 준비, 현장 인력처럼 전문 인력이 여행을 설계하고 운영하는 일에 대한 비용입니다.</p></div></div>
-   <ol class="stp-why"><li><b>기본 수배형</b><span>사전 접근성 확인과 예약에 드는 시간</span></li><li><b>표준 지원형</b><span>여기에 좌석·객실 조율, 동선 설계, 편의용품 준비가 더해집니다</span></li><li><b>전담 케어형</b><span>여기에 답사와 현장 인력(인솔자·트래블헬퍼)이 더해집니다</span></li></ol>
-   <ul class="stp-note"><li>운영비는 장애 여부로 정하지 않습니다. 고르신 단계와 서비스 범위로 정하며, 같은 단계라면 참가자 모두에게 같은 기준을 적용합니다.</li>
-    <li>견적서에 운영비를 따로 적어 드려, 기관 예산의 기획·운영비 항목으로 결재를 올리실 수 있습니다.</li>
-    <li>금액은 인원·일정·서비스 구성에 따라 견적서로 안내합니다. 상품 카드의 1인 요금은 여행 실비와 기준 단계 운영비를 합친 시작 금액입니다.</li></ul></div>
+  <div class="stp-fee-sec"><h2>여행 비용과 무장애여행 전문 기획·운영비</h2>
+   <p class="stp-key">여행상품에는 여행의 비용이 있습니다. 무장애여행에는 그 여행을 가능하게 만드는 전문서비스가 있습니다.</p>
+   <p class="stp-lead">항공, 숙박, 차량, 식사, 입장료는 여행을 이루는 기본 비용입니다. 여기에 더해 참가자의 필요를 이해하고, 이동부터 숙박·식사·관광까지 생길 수 있는 제약을 미리 확인하고 해결하는 일에는 전문 지식과 경험, 인력과 시간이 듭니다. 이 일에 대한 비용이 무장애여행 전문 기획·운영비입니다.</p>
+   <div class="stp-ex"><p class="stp-ex-h">호텔을 예약하는 것과, 이용할 수 있는 호텔을 확인하는 것은 다른 일입니다.</p>
+    <div class="stp-ex-g"><div><h3>숙소에서 확인하는 것</h3><ul><li>장애인 객실이 실제로 몇 개인지</li><li>전동휠체어로 객실과 욕실에 들어갈 수 있는지</li><li>침대 옆에 휠체어를 둘 공간이 있는지</li><li>욕실 단차, 목욕의자와 안전손잡이</li><li>동행인과 같은 객실을 쓸 수 있는지</li></ul></div>
+     <div><h3>관광지에서 확인하는 것</h3><ul><li>입구부터 주요 관람 지점까지 갈 수 있는지</li><li>휠체어로 실제 어디까지 볼 수 있는지</li><li>장애인 화장실을 쓸 수 있는지</li><li>시각장애인도 내용을 충분히 경험할 수 있는지</li><li>발달장애인이 편안하게 머물 수 있는 환경인지</li></ul></div></div>
+    <p class="stp-ex-f">예약은 여행의 시작입니다. 실제로 이용하고 즐길 수 있게 만드는 것이 무장애여행의 일입니다.</p></div>
+   <h3 class="stp-h3">같은 여행지, 다른 준비</h3>
+   <div class="stp-cmp" role="table" aria-label="일반적인 단체여행 준비와 무장애여행 준비 비교">
+    <div class="r chd" role="row"><span role="columnheader">구분</span><span role="columnheader">일반적인 단체여행 준비</span><span role="columnheader">무장애여행 준비</span></div>
+    ${[['사전 상담','인원·예산·희망 일정 확인','이동 방법, 보조기기, 의사소통 방식, 필요한 서비스까지 파악'],['항공','항공권 예약·발권','휠체어 위탁, 탑승 지원, 좌석을 항공사와 미리 협의'],['차량','인원에 맞는 차량 배정','휠체어 종류에 맞춰 리프트와 고정 공간 확인'],['숙박','객실 예약·배정','출입구, 욕실 단차, 침대 옆 공간까지 실제 이용 가능 여부 확인'],['관광지·식당','선정·예약','경사, 노면, 이동 거리, 화장실, 테이블 구조 확인'],['일정','일반적인 소요 시간 적용','승하차·휴식·화장실 시간을 일정에 반영']].map(r=>`<div class="r" role="row"><b role="rowheader">${r[0]}</b><span role="cell" data-l="일반적인 단체여행 준비">${r[1]}</span><span role="cell" data-l="무장애여행 준비">${r[2]}</span></div>`).join('')}</div>
+   <p class="stp-cmp-n">무장애여행이 어디까지 맡는지는 고르신 단계에 따라 다릅니다. 현장 인솔과 상황 대응은 전담 케어형에 포함됩니다.</p>
+   <h3 class="stp-h3">견적서는 세 부분으로 나뉩니다</h3>
+   <div class="stp-q">
+    <div><p class="k">1</p><h4>기본 여행경비</h4><p>항공, 숙박, 차량, 식사, 관광지 입장료, 체험비, 여행자보험. 단계와 관계없이 같은 기준으로 계산합니다.</p></div>
+    <div class="main"><p class="k">2</p><h4>무장애여행 전문 기획·운영비</h4><ul>
+     <li><b>모든 단계</b>사전 맞춤 상담, 숙소·식당·관광지 접근성 확인</li>
+     <li><b>표준 지원형부터</b>항공·숙소·차량 사전 협의, 동선과 일정 설계, 편의용품 준비</li>
+     <li><b>전담 케어형</b>사전 답사, 현장 운영과 상황 대응</li></ul></div>
+    <div><p class="k">3</p><h4>선택형 서비스</h4><ul class="pl"><li>트래블헬퍼 동행 (전담 케어형은 기본 포함)</li><li>수어·문자통역</li><li>음성·묘사해설</li><li>편의용품 대여 (표준 지원형부터 기본 포함)</li><li>별도 사전 답사 (전담 케어형은 기본 포함)</li></ul></div></div>
+   <ul class="stp-note"><li>기획·운영비는 장애 여부로 정하지 않습니다. 고르신 단계와 실제 투입 인력·시간·일정의 복잡도로 정하며, 같은 단계라면 참가자 모두에게 같은 기준을 적용합니다.</li>
+    <li>견적서에 따로 적어 드려, 기관 예산의 기획·운영비 항목으로 결재를 올리실 수 있습니다. 기본 여행경비와 겹치지 않게 나눕니다.</li>
+    <li>금액은 인원·일정·서비스 구성에 따라 견적서로 안내합니다. 상품 카드의 1인 요금은 기본 여행경비와 기준 단계의 기획·운영비를 합친 시작 금액입니다.</li></ul></div>
   <details class="svc3-more stp-more"><summary>항목별 전체 비교표</summary>
    <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">항목</th>${SVC_TIER.map(t=>`<th scope="col" class="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)}</span></th>`).join('')}</tr></thead>
    <tbody>${SVC_ROWS.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
@@ -8662,61 +8677,6 @@ html body .nm-more i{font-style:normal;font-size:15px;font-weight:600;color:#123
 html body .nm-more:hover{background:#E9EEF4}
 html body .nm-more:hover i{text-decoration:underline;text-underline-offset:3px}
 </style>
-<style id="tiers-css">
-html body .svc3-def{margin:8px 0 0!important;font-size:15px}
-html body .svc3-def a,html body .ta-tier a[href="#service-tiers"]{color:#12355B;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-html body .svct-t td.opt{color:#12355B;font-weight:500}
-html body .stp{padding-top:48px}
-html body .stp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-html body .stp-c{display:grid;grid-row:span 10;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1px solid #DDE2E8;border-radius:16px;padding:28px 26px 26px;color:#0D2A3F}
-html body .stp-c.rec{border:2px solid #12355B;padding:27px 25px 25px}
-html body .stp-n{margin:0 0 6px!important;font-size:14px;font-weight:600;color:#4A5B6B;letter-spacing:.02em}
-html body .stp-c h2{margin:0 0 12px!important;font-size:26px;font-weight:700;line-height:1.3;color:#0D2A3F}
-html body .stp-d{margin:0 0 20px!important;font-size:16px;line-height:1.65;font-weight:500;color:#12355B}
-html body .stp-c dl{display:contents}
-html body .stp-c dl>div{padding:14px 0;border-top:1px solid #E6EAEF}
-html body .stp-c dt{margin:0 0 6px;font-size:14px;font-weight:700;color:#4A5B6B}
-html body .stp-c dd{margin:0;font-size:15.5px;line-height:1.6;color:#0D2A3F}
-html body .stp-c ul{margin:0;padding:0;list-style:none}
-html body .stp-c li{position:relative;padding-left:20px;margin:3px 0}
-html body .stp-in li:before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid #12355B;border-bottom:2px solid #12355B;transform:rotate(-45deg)}
-html body .stp-out li{color:#4A5B6B}
-html body .stp-out li:before{content:"";position:absolute;left:3px;top:.75em;width:9px;height:2px;background:#8C99A6}
-html body .stp-fee dd{font-weight:700;color:#12355B}
-html body .stp-go{margin-top:18px;align-self:end;width:100%;justify-content:center;text-align:center;box-sizing:border-box}
-html body .stp-common,html body .stp-fee-sec{margin-top:48px}
-html body .stp-common h2,html body .stp-fee-sec h2{font-size:24px;font-weight:700;margin:0 0 14px!important;color:#0D2A3F}
-html body .stp-common ul,html body .stp-note{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-html body .stp-common li{background:#F3F5F8;border-radius:12px;padding:16px 20px;font-size:16px;line-height:1.65;color:#243746}
-html body .stp-common li b{display:block;color:#0D2A3F;margin-bottom:2px}
-html body .stp-lead{font-size:16.5px;line-height:1.7;color:#243746;margin:0 0 18px!important;max-width:46em}
-html body .stp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-html body .stp-two>div{border:1px solid #DDE2E8;border-radius:14px;padding:22px 24px;background:#fff}
-html body .stp-two>div:last-child{border:2px solid #12355B;padding:21px 23px}
-html body .stp-two .k{margin:0 0 4px!important;width:28px;height:28px;border-radius:50%;background:#12355B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
-html body .stp-two h3{font-size:19px;font-weight:700;margin:6px 0 6px!important;color:#0D2A3F}
-html body .stp-two p{margin:0;font-size:15.5px;line-height:1.65;color:#243746}
-html body .stp-why{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #DDE2E8;border-radius:14px;overflow:hidden}
-html body .stp-why li{padding:16px 20px;border-left:1px solid #DDE2E8;display:flex;flex-direction:column;gap:4px}
-html body .stp-why li:first-child{border-left:0}
-html body .stp-why b{font-size:16px;color:#12355B}
-html body .stp-why span{font-size:15px;line-height:1.6;color:#243746}
-html body .stp-note{margin-top:18px}
-html body .stp-note li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.65;color:#243746}
-html body .stp-note li:before{content:"";position:absolute;left:4px;top:.7em;width:6px;height:6px;border-radius:50%;background:#12355B}
-html body .stp-more{margin-top:40px}
-html body .stp-cta{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:1100px){html body .stp-g{grid-template-columns:1fr;max-width:640px}html body .stp-c{grid-row:auto;grid-template-rows:none}html body .stp-d{min-height:0}}
-@media (max-width:760px){
- html body .stp{padding-top:28px}
- html body .stp-c{padding:22px 18px 20px}html body .stp-c.rec{padding:21px 17px 19px}
- html body .stp-c h2{font-size:23px}
- html body .stp-two,html body .stp-why{grid-template-columns:1fr}
- html body .stp-why li{border-left:0;border-top:1px solid #DDE2E8}html body .stp-why li:first-child{border-top:0}
- html body .stp-common h2,html body .stp-fee-sec h2{font-size:21px}
- html body .stp-cta .btn{flex:1 1 100%;justify-content:center}
-}
-</style>
 <script id="five-js">
 (function(){
   function fit(){
@@ -8763,6 +8723,96 @@ html body .trows .trow .tr-q::before{content:"";width:16px;height:16px;flex:none
 html body .trows .trow .tr-q:hover,html body .trows .trow .tr-q:focus-visible{color:#12355B!important;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:1101px){html body .trows .trow .tr-btns{gap:2px!important}}
 @media (max-width:760px){html body .trows .trow .tr-ph{aspect-ratio:4/3!important;margin-bottom:10px}html body .trows .trow h3 a{font-size:17px!important}}
+</style>
+<style id="tiers-css">
+html body .svc3-def{margin:8px 0 0!important;font-size:15px}
+html body .svc3-def a,html body .ta-tier a[href="#service-tiers"]{color:#12355B;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html body .svct-t td.opt{color:#12355B;font-weight:500}
+html body .stp{padding-top:48px}
+html body .stp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+html body .stp-c{display:grid;grid-row:span 10;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1px solid #DDE2E8;border-radius:16px;padding:28px 26px 26px;color:#0D2A3F}
+html body .stp-c.rec{border:2px solid #12355B;padding:27px 25px 25px}
+html body .stp-n{margin:0 0 6px!important;font-size:14px;font-weight:600;color:#4A5B6B;letter-spacing:.02em}
+html body .stp-c h2{margin:0 0 12px!important;font-size:26px;font-weight:700;line-height:1.3;color:#0D2A3F}
+html body .stp-d{margin:0 0 20px!important;font-size:16px;line-height:1.65;font-weight:500;color:#12355B}
+html body .stp-c dl{display:contents}
+html body .stp-c dl>div{padding:14px 0;border-top:1px solid #E6EAEF}
+html body .stp-c dt{margin:0 0 6px;font-size:14px;font-weight:700;color:#4A5B6B}
+html body .stp-c dd{margin:0;font-size:15.5px;line-height:1.6;color:#0D2A3F}
+html body .stp-c ul{margin:0;padding:0;list-style:none}
+html body .stp-c li{position:relative;padding-left:20px;margin:3px 0}
+html body .stp-in li:before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid #12355B;border-bottom:2px solid #12355B;transform:rotate(-45deg)}
+html body .stp-out li{color:#4A5B6B}
+html body .stp-out li:before{content:"";position:absolute;left:3px;top:.75em;width:9px;height:2px;background:#8C99A6}
+html body .stp-fee dd{font-weight:700;color:#12355B}
+html body .stp-go{margin-top:18px;align-self:end;width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+html body .stp-common,html body .stp-fee-sec{margin-top:48px}
+html body .stp-common h2,html body .stp-fee-sec h2{font-size:24px;font-weight:700;margin:0 0 14px!important;color:#0D2A3F}
+html body .stp-common ul,html body .stp-note{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+html body .stp-common li{background:#F3F5F8;border-radius:12px;padding:16px 20px;font-size:16px;line-height:1.65;color:#243746}
+html body .stp-common li b{display:block;color:#0D2A3F;margin-bottom:2px}
+html body .stp-lead{font-size:16.5px;line-height:1.7;color:#243746;margin:0 0 18px!important;max-width:46em}
+html body .stp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+html body .stp-two>div{border:1px solid #DDE2E8;border-radius:14px;padding:22px 24px;background:#fff}
+html body .stp-two>div:last-child{border:2px solid #12355B;padding:21px 23px}
+html body .stp-two .k{margin:0 0 4px!important;width:28px;height:28px;border-radius:50%;background:#12355B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+html body .stp-two h3{font-size:19px;font-weight:700;margin:6px 0 6px!important;color:#0D2A3F}
+html body .stp-two p{margin:0;font-size:15.5px;line-height:1.65;color:#243746}
+html body .stp-why{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #DDE2E8;border-radius:14px;overflow:hidden}
+html body .stp-why li{padding:16px 20px;border-left:1px solid #DDE2E8;display:flex;flex-direction:column;gap:4px}
+html body .stp-why li:first-child{border-left:0}
+html body .stp-why b{font-size:16px;color:#12355B}
+html body .stp-why span{font-size:15px;line-height:1.6;color:#243746}
+html body .stp-key{font-size:21px;font-weight:700;line-height:1.5;color:#12355B;margin:0 0 12px!important;max-width:36em}
+html body .stp-ex{margin-top:22px;border:1px solid #DDE2E8;border-radius:16px;padding:24px 26px;background:#fff}
+html body .stp-ex-h{font-size:19px;font-weight:700;color:#0D2A3F;margin:0 0 16px!important;line-height:1.45}
+html body .stp-ex-g{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+html body .stp-ex h3{font-size:16px;font-weight:700;color:#4A5B6B;margin:0 0 8px!important}
+html body .stp-ex ul,html body .stp-q ul{margin:0;padding:0;list-style:none}
+html body .stp-ex li,html body .stp-q .pl li{position:relative;padding-left:20px;margin:4px 0;font-size:15.5px;line-height:1.6;color:#243746}
+html body .stp-ex li:before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid #12355B;border-bottom:2px solid #12355B;transform:rotate(-45deg)}
+html body .stp-ex-f{margin:16px 0 0!important;padding-top:14px;border-top:1px solid #E6EAEF;font-size:16px;font-weight:600;color:#12355B}
+html body .stp-h3{font-size:20px;font-weight:700;color:#0D2A3F;margin:36px 0 12px!important}
+html body .stp-cmp{border:1px solid #DDE2E8;border-radius:14px;overflow:hidden}
+html body .stp-cmp .r{display:grid;grid-template-columns:150px 1fr 1.3fr;border-top:1px solid #E6EAEF}
+html body .stp-cmp .r:first-child{border-top:0}
+html body .stp-cmp .r>*{padding:13px 18px;font-size:15.5px;line-height:1.55;color:#243746}
+html body .stp-cmp .r>b{color:#0D2A3F}
+html body .stp-cmp .r>span:last-child{color:#0D2A3F;font-weight:500;background:#F3F5F8}
+html body .stp-cmp .chd>*{font-size:14px;font-weight:700;color:#4A5B6B;background:#fff!important}
+html body .stp-cmp .chd>span:last-child{color:#12355B}
+html body .stp-cmp-n{margin:10px 0 0!important;font-size:15px;color:#4A5B6B}
+html body .stp-q{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px}
+html body .stp-q>div{border:1px solid #DDE2E8;border-radius:14px;padding:22px 22px;background:#fff}
+html body .stp-q>div.main{border:2px solid #12355B;padding:21px}
+html body .stp-q .k{margin:0 0 4px!important;width:28px;height:28px;border-radius:50%;background:#12355B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+html body .stp-q h4{font-size:18px;font-weight:700;margin:8px 0 8px!important;color:#0D2A3F}
+html body .stp-q p{margin:0;font-size:15.5px;line-height:1.65;color:#243746}
+html body .stp-q .main li{padding:8px 0;border-top:1px solid #E6EAEF;font-size:15.5px;line-height:1.55;color:#243746}
+html body .stp-q .main li:first-child{border-top:0;padding-top:0}
+html body .stp-q .main li b{display:block;font-size:14px;color:#12355B}
+html body .stp-q .pl li:before{content:"";position:absolute;left:4px;top:.7em;width:6px;height:6px;border-radius:50%;background:#12355B}
+html body .stp-note{margin-top:18px}
+html body .stp-note li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.65;color:#243746}
+html body .stp-note li:before{content:"";position:absolute;left:4px;top:.7em;width:6px;height:6px;border-radius:50%;background:#12355B}
+html body .stp-more{margin-top:40px}
+html body .stp-cta{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:1100px){html body .stp-g{grid-template-columns:1fr;max-width:640px}html body .stp-c{grid-row:auto;grid-template-rows:none}html body .stp-d{min-height:0}}
+@media (max-width:760px){
+ html body .stp{padding-top:28px}
+ html body .stp-c{padding:22px 18px 20px}html body .stp-c.rec{padding:21px 17px 19px}
+ html body .stp-c h2{font-size:23px}
+ html body .stp-ex{padding:18px}html body .stp-ex-g,html body .stp-q{grid-template-columns:1fr}html body .stp-key{font-size:19px}
+ html body .stp-cmp .chd{display:none}
+ html body .stp-cmp .r{grid-template-columns:1fr}
+ html body .stp-cmp .r>*{padding:4px 16px}
+ html body .stp-cmp .r>b{padding-top:14px}
+ html body .stp-cmp .r>span:last-child{background:none;padding-bottom:14px}
+ html body .stp-cmp .r>span:before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:#4A5B6B}
+ html body .stp-cmp .r>span:last-child:before{color:#12355B}
+ html body .stp-common h2,html body .stp-fee-sec h2{font-size:21px}
+ html body .stp-cta .btn{flex:1 1 100%;justify-content:center}
+}
 </style>
 </body>
 </html>
