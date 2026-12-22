@@ -9861,5 +9861,106 @@ html body .ea-carcard .ea-ph{cursor:default}
 html body .ea-carcard .ea-ck,html body .ea-carcard .ea-ph.on .ea-ck{display:none}
 @media (max-width:860px){html body .ea-oc{grid-template-columns:1fr}html body .ea-oc .ea-chip{height:48px}}
 </style>
+<style id="polish-v147">/* v147 전체 검수 다듬기 (12-22) — 이 블록만 빼면 이전 모습 */
+html:root body{margin:0!important}
+/* ── 메인 ── */
+/* '모든 프로그램 한눈에 보기' 칸을 옆 카드 높이에 맞춤 */
+html:root body .nm-grid>.nm-more.on{align-self:stretch!important;height:auto!important}
+/* 크루즈 제목 노란 형광펜 삭제(연필 표시 금지 규칙) */
+html:root body mark.nm-hl{background:none!important;padding:0!important}
+/* 특별 기획 아래 빈 공간 축소 */
+html:root body .nm-ad{padding-bottom:0!important}
+/* 자주 묻는 질문: 남색 덩어리 두 개 연속 → 흰 바탕 + 가는 선 */
+html:root body .nm-faqs{background:#fff!important}
+html:root body .nm-faqs h2{color:#0D2A3F!important}
+html:root body .nm-faqs .nm-fq-l>p,html:root body .nm-faqs .nm-fq-tel,html:root body .nm-faqs .nm-fq-tel a{color:#4A5B6B!important}
+html:root body .nm-faqs .nm-fq-cta{background:#12355B!important;color:#fff!important;border-color:#12355B!important}
+html:root body .nm-faqs .nm-faq{border-top:1px solid #D6DCE3!important}
+html:root body .nm-faqs .nm-faq details{border-bottom:1px solid #E3E7EC!important}
+html:root body .nm-faqs .nm-faq summary{color:#0D2A3F!important}
+html:root body .nm-faqs .nm-faq details p{color:#243746!important}
+html:root body .nm-faqs .nm-faq summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312355B' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E")!important}
+html:root body .nm-faqs .nm-faq details[open] summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312355B' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E")!important}
+/* 현장 영상: 영상 수만큼 칸을 나눠 오른쪽 빈칸 없앰 */
+@media (min-width:1024px){html:root body .vd-rail{grid-template-columns:repeat(var(--vdn,4),minmax(0,1fr))!important}}
+/* 고객센터: 카카오 채널 '입력 후 표시' 자리표시 숨김(주소 생기면 다시 보임) */
+html:root body .hcs-kk.off{display:none!important}
+html:root body .hcs-bot>*{height:100%}
+/* 바닥글 폭을 본문(1360)과 같게 */
+html:root body footer>.wrap{max-width:1360px!important;padding-left:32px!important;padding-right:32px!important}
+@media (max-width:640px){
+ html:root body footer>.wrap{padding-left:20px!important;padding-right:20px!important}
+ html:root body footer>.wrap>div:first-child{grid-column:1/-1}
+}
+/* ── 상품 상세: 사진 없는 코스 = 빈 회색 틀 대신 아이콘 코스 줄 ── */
+html:root body .td2-cards:not(:has(img)){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;counter-reset:pc}
+html:root body .td2-cards li.tc:has(.tc-empty){display:grid!important;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-items:center;align-content:center;padding:12px 16px 12px 12px;border-radius:14px;background:#F6F8FA;min-height:76px;box-sizing:border-box}
+html:root body .td2-cards li.tc:has(.tc-empty) figure{grid-row:1/3;width:48px!important;height:48px!important;aspect-ratio:auto!important;margin:0!important;background:none!important;border:0!important;position:relative}
+html:root body .td2-cards li.tc .tc-empty{width:48px!important;height:48px!important;background:#E2ECF5!important;color:#12355B!important}
+html:root body .td2-cards li.tc-meal .tc-empty{background:#FFFFFF!important;box-shadow:inset 0 0 0 1.5px #C9D6E3}
+html:root body .td2-cards li.tc-hand .tc-empty{background:#DDF1EC!important}
+html:root body .td2-cards li.tc .tc-empty svg{width:22px!important;height:22px!important}
+html:root body .td2-cards li.tc:has(.tc-empty) .tc-k{font-size:12.5px!important;font-weight:700!important;color:#4A5B6B!important;letter-spacing:.02em;line-height:1.3;align-self:end}
+html:root body .td2-cards li.tc:has(.tc-empty) .tc-n{font-size:15px!important;font-weight:600;color:#0D2A3F;line-height:1.4!important;align-self:start}
+@media (max-width:640px){html:root body .td2-cards:not(:has(img)){grid-template-columns:1fr!important}}
+/* 일차 바로가기 → '여정 한눈에' 카드 */
+html:root body .sld-nav.rs{display:grid!important;grid-template-columns:repeat(var(--rsn,3),minmax(0,1fr));gap:12px;margin:4px 0 22px!important;overflow:visible;flex-wrap:initial}
+html:root body .sld-nav.rs>a{display:flex!important;flex-direction:column;gap:4px;padding:14px 16px!important;border-radius:16px!important;background:#F6F8FA!important;border:1px solid transparent!important;font-weight:400!important;font-size:1rem!important;color:#0D2A3F!important;position:relative;min-width:0}
+html:root body .sld-nav.rs>a:hover,html:root body .sld-nav.rs>a:focus-visible{border-color:#12355B!important;background:#fff!important}
+html:root body .sld-nav.rs>a:not(:last-child)::after{content:"";position:absolute;right:-12px;top:30px;width:12px;border-top:2px dotted #A9C7D8}
+.rs-d{font-size:12.5px;font-weight:700;color:#12355B;letter-spacing:.02em}
+.rs-t{font-size:16px;font-weight:700;line-height:1.35;color:#0D2A3F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-ic{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:13px;color:#4A5B6B}
+.rs-ic span{display:inline-flex;align-items:center;gap:4px}
+.rs-ic svg{width:15px;height:15px;color:#12355B}
+@media (max-width:640px){html:root body .sld-nav.rs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}html:root body .sld-nav.rs>a{scroll-snap-align:start}}
+/* 숙소와 차량: 빈 사진 틀 대신 아이콘 머리 + 체크 목록 */
+html:root body .fl-c:has(.fl-empty){display:block!important;background:#F6F8FA!important;border:0!important;border-radius:16px!important;overflow:hidden}
+html:root body .fl-c:has(.fl-empty)>figure.fl-empty{display:none!important}
+html:root body .fl-c:has(.fl-empty)>div{padding:18px 20px 20px!important}
+html:root body .fl-c:has(.fl-empty) .fl-k{background:none!important;padding:0!important;display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;color:#12355B}
+html:root body .fl-c:has(.fl-empty) .fl-k svg{width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:50%;background:#E2ECF5;color:#12355B}
+html:root body .fl-c:has(.fl-empty) h4{font-size:18px!important;margin:0 0 10px!important;color:#0D2A3F}
+html:root body .fl-c:has(.fl-empty) ul{list-style:none;padding:0!important;display:grid;gap:6px}
+html:root body .fl-c:has(.fl-empty) li{position:relative;padding-left:24px}
+html:root body .fl-c:has(.fl-empty) li::before{content:"";position:absolute;left:0;top:.28em;width:16px;height:16px;border-radius:50%;background:#DDF1EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2312355B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 8.2 2.2 2.2 4.8-4.8'/%3E%3C/svg%3E") center/16px no-repeat}
+/* 일차 카드를 본문 폭에 맞춤(오른쪽 빈 공간 없앰) */
+html:root body .sldays{max-width:none!important}
+html:root body .fl-cards:has(.fl-empty){grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
+/* 상세 오른쪽 상자 '서비스 단계' 줄: 휴대폰에서 세 칸으로 찌그러지던 것 → 위아래로 */
+html:root body .ta-tier{display:block!important}
+html:root body .ta-tier>b,html:root body .ta-tier>a{display:block!important;margin:0 0 4px}
+html:root body .ta-tier>a{margin-top:6px}
+/* 상품 조건 아이콘 6개: 휴대폰 4+2 → 3+3 */
+@media (max-width:640px){html:root body .tm-cond ul{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:18px!important}}
+/* '예시 금액' 요금은 확정 전까지 숨김(값은 데이터에 그대로, 이 줄만 빼면 다시 보임) */
+html:root body .tr-price.demo{display:none!important}
+</style>
+<script id="polish-v147-js">/* v147 '여정 한눈에': 일차 바로가기 칩을 일차 카드로(제목·관광/식사/체험 수). 내용은 그날 일정에서 그대로 읽음 */
+(function(){
+ var I={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ meal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7h3"/></svg>',
+ hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>'};
+ function run(){
+  document.querySelectorAll('.sld-nav:not(.rs)').forEach(function(nav){
+   var as=nav.querySelectorAll('a[data-sldjump]');if(!as.length)return;
+   as.forEach(function(a){
+    var d=document.getElementById(a.getAttribute('data-sldjump'));if(!d)return;
+    var t=d.querySelector('summary b'),day=a.textContent.trim();
+    var c={pin:d.querySelectorAll('li.tc-pin').length,meal:d.querySelectorAll('li.tc-meal').length,hand:d.querySelectorAll('li.tc-hand').length};
+    var h='<span class="rs-d">'+day+'</span><span class="rs-t">'+(t?t.textContent:'').replace(/[<>&]/g,'')+'</span><span class="rs-ic">';
+    if(c.pin)h+='<span>'+I.pin+'관광 '+c.pin+'</span>';
+    if(c.hand)h+='<span>'+I.hand+'체험 '+c.hand+'</span>';
+    if(c.meal)h+='<span>'+I.meal+'식사 '+c.meal+'</span>';
+    a.innerHTML=h+'</span>';
+   });
+   nav.style.setProperty('--rsn',Math.min(as.length,4));nav.classList.add('rs');nav.setAttribute('aria-label','여정 한눈에 · 일차 바로가기');
+  });
+  document.querySelectorAll('.vd-rail').forEach(function(r){r.style.setProperty('--vdn',Math.max(1,Math.min(5,r.children.length)))});
+ }
+ var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',run);run();
+})();
+</script>
 </body>
 </html>
