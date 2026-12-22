@@ -4774,7 +4774,7 @@ function nmAdsData(){const ev=(typeof CMS!=='undefined'&&CMS.events)||{};const n
 function adRich(t){return esc(t||'').replace(/==([^=]{1,30})==/g,'<mark class="nm-hl">$1</mark>').replace(/\*\*([^*]{1,30})\*\*/g,'<strong class="nm-em">$1</strong>');}
 function nmAds(){const A=nmAdsData();if(!A.length)return '';const n=A.length;
  return `<section class="nm-ad" aria-roledescription="광고 슬라이드" aria-label="특별 기획·이벤트">${A.map((a,i)=>`<div class="nm-ad-s${i?'':' on'}" role="group" aria-roledescription="슬라이드" aria-label="${i+1} / ${n}"${i?' hidden':''}>
-  <img src="${IMG(a.img||'cruise-lounge')}" alt="">
+  <img src="${IMG(a.img||'cruise-lounge')}" alt="">${/cruise/.test(a.href||'')?`<div class="nm-ad-th" aria-hidden="true">${['cruise-bf-room','cruise-bf-shower','cruise-osiris-theater','cruise-argentieri-dining'].map(x=>`<img src="${IMG(x)}" alt="" loading="lazy">`).join('')}</div>`:''}
   <div class="nm-ad-tx">${a.badge?`<p class="nm-ad-b">${esc(a.badge)}</p>`:''}<p class="nm-ad-k">${esc(a.kicker||'특별 기획')}</p><h2 class="nm-ad-t">${adRich(a.title)}</h2>${a.sub?`<p class="nm-ad-sub">${adRich(a.sub)}</p>`:''}
   ${(a.pts||[]).length?`<ul class="nm-ad-pts">${a.pts.map(x=>`<li>${adRich(x)}</li>`).join('')}</ul>`:''}
   <p class="nm-ad-act"><a class="nm-ad-go" href="${esc(/^#[\w\-?|]+$/.test(a.href||'')?a.href:'#events')}">자세히 보기 <span aria-hidden="true">→</span></a>${a.price?`<span class="nm-ad-pr">${esc(a.price)}</span>`:''}</p></div></div>`).join('')}
@@ -8491,6 +8491,14 @@ html body .vd-sec .vd-pl{width:44px!important;height:44px!important}
 @media (max-width:760px){.cr .cr-top{margin-top:8px;gap:18px}.cr .cr-gal{grid-template-rows:210px 84px;gap:6px}.cr .cr-gal figcaption{display:none}.cr .cr-gal figure:first-child figcaption{display:block}.cr .cr-gal .all{font-size:14px;padding:6px 12px;top:10px;right:10px}
  .cr .cr-sub{font-size:17px}.cr .cr-pr b{font-size:24px}.cr .cr-bt .btn{flex:1;justify-content:center}
  .cr .cr-facts{grid-template-columns:1fr;margin-top:20px}.cr .cr-facts>div{border-left:0!important;padding:12px 0!important;border-top:1px solid #E6E2DA}.cr .cr-facts>div:first-child{border-top:0}}
+/* v137e 대표님 "겹쳐지니깐 별로야"(메인 특별 기획) + 상세 첫 화면 "이게 좋아" → 같은 배치: 왼쪽 글(상자·그림자 없음) + 오른쪽 큰 배 사진과 작은 사진 4장 */
+html:root body .nm-ad-s{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;gap:8px 56px;align-items:center!important}
+html:root body .nm-ad-s[hidden]{display:none!important}
+html:root body .nm-ad-s>img{grid-column:2!important;grid-row:1!important;height:300px!important;border-radius:6px!important;object-position:50% 58%}
+html:root body .nm-ad-th{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html:root body .nm-ad-s .nm-ad-th img{position:static!important;inset:auto!important;width:100%!important;height:120px!important;aspect-ratio:auto!important;object-fit:cover;border-radius:6px!important;display:block;grid-column:auto!important;grid-row:auto!important;margin:0!important}
+html:root body .nm-ad-tx{grid-column:1!important;grid-row:1/span 2!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+@media (max-width:760px){html:root body .nm-ad-s{display:block!important}html:root body .nm-ad-s>img{height:210px!important}html:root body .nm-ad-th{margin-top:6px;gap:6px}html:root body .nm-ad-s .nm-ad-th img{height:70px!important}html:root body .nm-ad-tx{margin:0!important;padding:18px 0 0!important}}
 </style>
 </body>
 </html>
