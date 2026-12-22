@@ -3384,16 +3384,17 @@ const NAV = [
 /* 오른쪽 위 작은 메뉴 */
 const UTIL_NAV=[
  {id:'about',name:'회사소개',groups:[['회사소개',[['about','브랜드 스토리'],['about-record','팀 경력·회사 정보'],['about-location','오시는 길']]]]},
- {id:'ask',name:'고객센터',groups:[['고객센터',[['ask','고객센터 안내'],['quote','견적 요청'],['for','맞춤설계 안내'],['faq','자주 묻는 질문'],['docs','기관 담당자 준비 자료'],['qa','접근성 바로 묻기'],['book','개별 여행 신청·상담']]]]},
+ {id:'ask',name:'고객센터',groups:[['고객센터',[['ask','고객센터 안내'],['quote','견적 요청'],['for','맞춤설계 안내'],['service-tiers','서비스 단계 안내'],['faq','자주 묻는 질문'],['docs','기관 담당자 준비 자료'],['qa','접근성 바로 묻기'],['book','개별 여행 신청·상담']]]]},
 ];
 /* 무장애여행 이야기 게시판: 분류와 글(기존 설명 페이지를 글 한 편씩으로) */
 const BOARD_CAT=[['guide','무장애여행 가이드'],['field','현장 이야기'],['case','기관 여행 사례'],['service','서비스 안내']]; /* v96 대표님 "블로그처럼": 6분류→4분류(이해·여행 준비·자료실 → 가이드) */
-const BOARD_IMG={concept:'field-powerchair',trend:'herb-garden-pinkmuhly',standard:'okinawa-bf-cruise',guide:'chungju-hwalok-cave','tip-air':'jeju-airport-helpers','tip-car':'lift-access','tip-room':'access-path-evening',access:'gangneung-ojukheon-ramp','access-map':'sangumburi-stone-path',process:'japan-park-path',helper:'helper-guide-walk',communication:'maisan-braille-sign',b2b:'wando-pebble-deck'};
+const BOARD_IMG={'service-tiers':'group-wheelchairs',concept:'field-powerchair',trend:'herb-garden-pinkmuhly',standard:'okinawa-bf-cruise',guide:'chungju-hwalok-cave','tip-air':'jeju-airport-helpers','tip-car':'lift-access','tip-room':'access-path-evening',access:'gangneung-ojukheon-ramp','access-map':'sangumburi-stone-path',process:'japan-park-path',helper:'helper-guide-walk',communication:'maisan-braille-sign',b2b:'wando-pebble-deck'};
 const BOARD_POSTS=[
  ['understand','concept','무장애여행이란?','시설 접근성에서 서비스 접근성까지. 무장애여행이 무엇을 다르게 준비하는지 정리했습니다.'],
  ['understand','trend','무장애여행 트렌드','2012년과 지금, 여행자가 묻는 질문이 어떻게 달라졌는지 현장 자료로 살펴봅니다.'],
  ['understand','standard','서비스 전문성 기준','같은 여행지라도 준비가 다릅니다. 서비스마다 지키는 기준을 표로 봅니다.'],
  ['understand','levels','서비스 수준 기준','상품과 사례에 붙는 다섯 가지 서비스 수준 표시의 뜻입니다.'],
+ ['service','service-tiers','서비스 단계 안내','기본 수배형·표준 지원형·전담 케어형이 각각 무엇을 맡는지, 서비스 운영비가 왜 달라지는지 정리했습니다.'],
  ['service','process','서비스 방식 7단계','상담에서 결과보고까지, 기관 여행이 진행되는 순서입니다.'],
  ['service','helper','트래블헬퍼','참가자가 돌봄 노동자가 되지 않는 여행. 동행 인력이 하는 일과 하지 않는 일.'],
  ['service','communication','소통 지원','수어통역, 문자 안내, 점자·음성 일정표, 사진 일정표, 쉬운 정보.'],
@@ -3714,19 +3715,22 @@ const FFLOW=[["접수 확인", "담당자가 기관 유형과 인원을 확인�
 /* v54 서비스 단계 3단계(대표님 2026-12-16 승인): 가격 비노출·'상담 후 안내', 가장 낮은 단계에도 사전 접근성 확인 포함.
    글자는 편집 모드에서 수정 가능(data-k svc.*). 포함 여부 칸도 글자라 '포함/선택/—'로 바꿔 쓰면 됨 */
 const SVC_TIER=[
- {id:'basic',name:'기본 수배형',sub:'예약과 사전 접근성 확인',fit:'기관 인솔 인력이 충분하고, 참가자 대부분이 스스로 이동할 수 있는 팀'},
+ {id:'basic',name:'기본 수배형',sub:'예약과 사전 접근성 확인',fit:'기관 인솔 인력이 충분하고, 현장 지원을 기관이 직접 맡는 팀'},
  {id:'standard',name:'표준 지원형',sub:'예약부터 출발 전 준비까지',fit:'휠체어 이용자가 함께하고, 현장 인솔은 기관이 맡는 팀'},
- {id:'care',name:'전담 케어형',sub:'여행 전 과정을 현장 인력과 함께',fit:'중증·중복장애 참가자나 전동휠체어 이용자가 여러 명인 팀'}];
+ {id:'care',name:'전담 케어형',sub:'준비부터 현장·결과보고까지',fit:'이동·식사·화장실 등 현장 지원이 많이 필요한 참가자가 여러 명이거나, 기관 인력만으로 현장 운영이 어려운 팀'}];
 const SVC_ROWS=[
- ['항공·숙소·차량 예약','포함','포함','포함'],
- ['사전 접근성 확인 (장애인 객실·리프트 차량·화장실 실측 정보)','포함','포함','포함'],
+ ['상담·참가자 조건 파악','포함','포함','포함'],
+ ['항공·숙소·차량·관광지 예약','포함','포함','포함'],
+ ['사전 접근성 확인 (장애인 객실·리프트 차량·화장실)','포함','포함','포함'],
  ['항공 좌석·객실 배정 조율','—','포함','포함'],
  ['이동 동선·화장실·휴식 지점 설계','—','포함','포함'],
- ['편의용품·보조기기 대여 (해변 휠체어 등)','—','포함','포함'],
- ['출발 전 안내 (사진 일정표·준비물·집합 안내)','—','포함','포함'],
- ['트래블헬퍼 동행','—','—','포함'],
- ['현장 변수 대응 (대체 동선·일정 조정)','—','—','포함'],
- ['결과보고서·현장 사진 자료','—','—','포함']];
+ ['편의용품 수배·대여 (이동식 경사로·목욕의자·샤워 휠체어 등)','선택','포함','포함'],
+ ['출발 전 안내 (사진 일정표·쉬운 글·집합 안내)','—','포함','포함'],
+ ['사전 답사 (국내·제주)','—','선택','포함'],
+ ['트래블헬퍼 동행','—','선택','포함'],
+ ['현장 인솔·변수 대응 (대체 동선·일정 조정)','—','—','포함'],
+ ['결과보고서·현장 사진','—','선택','포함'],
+ ['수어·문자통역, 음성·묘사해설 연계','선택','선택','선택']];
 /* v57 '필요한 지원만 고르는' 맞춤형(대표님 2026-12-16 "시안을 보게"): 기본 포함 2개(뺄 수 없음) + 선택 11개, 참가자 조건 → 권장 항목 자동 체크, 가장 가까운 단계 표시. 가격 비노출. */
 const PICK_BASE=[['book','포함한 구성의 예약 대행'],['check','사전 접근성 확인 (장애인 객실·리프트 차량·화장실)']];
 const PICK_OPT=[['lift','리프트 특장차량 배차','휠체어 이용자 수에 맞춰 카니발·버스 배정','standard'],['seat','항공 좌석·객실 배정 조율','통로·앞좌석, 같은 층 장애인 객실','standard'],['route','이동 동선·화장실·휴식 지점 설계','경사·노면을 보고 대체 동선까지','standard'],['equip','편의용품·보조기기 대여','해변 휠체어, 샤워 의자 등','standard'],['brief','출발 전 안내','준비물·집합·항공 수속 안내','standard'],
@@ -3752,7 +3756,7 @@ const pickSection=()=>`<div class="pick" id="pick"><div class="pick-hd"><p class
 const svcTierSection=()=>`<section class="sec svct" id="svc-tier"><div class="wrap">
   <div class="sh"><div><p class="eyebrow" data-k="svc.eb">서비스 단계</p><h2 data-k="svc.h">우리 기관에 필요한 만큼, 세 단계로 고릅니다</h2><p data-k="svc.lead">어느 단계든 장애인 객실과 리프트 차량, 화장실 정보를 먼저 확인한 뒤 예약합니다. 단계가 올라갈수록 무장애여행이 맡는 일이 늘어납니다.</p></div></div>
   <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">포함 항목</th>${SVC_TIER.map((t,i)=>`<th scope="col" class="${t.id}"><b data-k="svc.t${i}.n">${t.name}</b><span data-k="svc.t${i}.s">${t.sub}</span></th>`).join('')}</tr></thead>
-   <tbody>${SVC_ROWS.map((r,j)=>`<tr><th scope="row" data-k="svc.r${j}">${r[0]}</th>${r.slice(1).map((c,i)=>`<td data-k="svc.r${j}.${i}" class="${c==='포함'?'on':'off'}">${c}</td>`).join('')}</tr>`).join('')}
+   <tbody>${SVC_ROWS.map((r,j)=>`<tr><th scope="row" data-k="svc.r${j}">${r[0]}</th>${r.slice(1).map((c,i)=>`<td data-k="svc.r${j}.${i}" class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}
    <tr class="fit"><th scope="row">이런 팀에 맞습니다</th>${SVC_TIER.map((t,i)=>`<td data-k="svc.t${i}.f">${t.fit}</td>`).join('')}</tr>
    <tr class="pr"><th scope="row">비용</th>${SVC_TIER.map((t,i)=>`<td data-k="svc.t${i}.p">상담 후 안내</td>`).join('')}</tr></tbody></table></div>
   <p class="svct-rec" data-k="svc.rec"><b>권장 단계</b> 휠체어 이용자가 있으면 표준 지원형 이상을, 중증·중복장애 참가자가 있거나 전동휠체어 이용자가 여러 명이면 전담 케어형을 권합니다. 최종 단계는 사전 상담에서 참가자 조건을 보고 함께 정합니다.</p>
@@ -3767,12 +3771,12 @@ V.for = ()=>{
   const steps=[['기관 유형','어떤 기관·단체인가요?',`${rad('w-org',orgs.map(a=>a.name).concat(purp.map(a=>a.name),['기타']))}`],
    ['인원과 필요 서비스','몇 명이, 어떤 서비스가 필요한가요?',`<div class="wgrid"><div class="fld"><label for="w-pax">총 인원</label><input id="w-pax" type="number" min="1" inputmode="numeric" placeholder="예: 25"></div><div class="fld"><label for="w-wc">휠체어 이용 인원</label><input id="w-wc" type="number" min="0" inputmode="numeric" placeholder="수동·전동 합계"></div></div>
      <p class="wl">장애유형별 인원 <small>(대략적인 숫자면 충분합니다)</small></p><div class="wgrid">${Object.entries(D.STD).map(([k,v])=>`<div class="fld"><label for="w-std-${k}">${v.name}</label><input id="w-std-${k}" type="number" min="0" inputmode="numeric" placeholder="0"></div>`).join('')}</div>
-     <p class="wl">희망 서비스 단계 <small>(<a href="#for" data-jump="svc-tier">단계별 포함 항목 보기</a>)</small></p>${rad('w-tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name),['직접 고르기']))}<input type="hidden" id="w-custom"><input type="hidden" id="w-excl"><p class="wnote" id="w-custom-v" hidden></p><p class="wl">필요한 지원</p>${chk('w-sup',WSUP)}<p class="wnote">참가자 건강정보는 받지 않습니다. 인원과 필요한 서비스만 알려 주세요.</p>`],
+     <p class="wl">희망 서비스 단계 <small>(<a href="#service-tiers" target="_blank" rel="noopener">단계 설명 보기, 새 창</a>)</small></p>${rad('w-tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name),['직접 고르기']))}<input type="hidden" id="w-custom"><input type="hidden" id="w-excl"><p class="wnote" id="w-custom-v" hidden></p><p class="wl">필요한 지원</p>${chk('w-sup',WSUP)}<p class="wnote">참가자 건강정보는 받지 않습니다. 인원과 필요한 서비스만 알려 주세요.</p>`],
    ['지역·일정·예산','언제, 어디로, 어느 정도 예산인가요?',`<p class="wl">지역</p>${rad('w-reg',['제주','전국·내륙','해외','아직 미정'])}<div class="wgrid" style="margin-top:12px"><div class="fld"><label for="w-month">출발 희망 시기</label><input id="w-month" type="month"></div><div class="fld"><label for="w-days">기간</label><select id="w-days"><option>당일</option><option>1박2일</option><option selected>2박3일</option><option>3박4일 이상</option></select></div><div class="fld"><label for="w-budget">예산(원)</label><input id="w-budget" type="number" inputmode="numeric" placeholder="1인당 또는 총액"></div><div class="fld"><label for="w-btype">예산 기준</label><select id="w-btype"><option>1인당</option><option>총액</option><option>미정</option></select></div></div>`],
    ['증빙 서류','기관 제출용 서류가 필요한가요?',`${chk('w-doc',DOCS)}<div class="wgrid" style="margin-top:14px"><div class="fld"><label for="w-name">기관명 (필수)</label><input id="w-name" required placeholder="예: ○○장애인복지관"></div><div class="fld"><label for="w-mgr">담당자 (필수)</label><input id="w-mgr" required></div><div class="fld"><label for="w-phone">연락처 (필수)</label><input id="w-phone" type="tel" inputmode="tel" required placeholder="010-0000-0000"></div><div class="fld"><label for="w-email">이메일</label><input id="w-email" type="email"></div></div>`]];
   /* v98 대표님 "텍스트가 너무 많아": 견적 양식 + 바로 상담 + 진행 5단계 아이콘 + 서비스 3단계 사진 카드. 비교표·직접 고르기는 접어 두고, 개념 비교표·기관 유형 타일·하단 띠는 뺌 */
   const TIER_IMG={basic:'lowfloor-bus',standard:'access-path-evening',care:'helper-guide-stairs'};
-  const TIER_PT={basic:['항공·숙소·차량 예약','장애인 객실·리프트 차량·화장실 사전 확인'],standard:['기본 수배형 전부','좌석·객실 배정 조율','동선·휴식 지점 설계','출발 전 안내'],care:['표준 지원형 전부','트래블헬퍼 동행','현장 변수 대응','결과보고서·현장 사진']};
+  const TIER_PT={basic:['항공·숙소·차량·관광지 예약','사전 접근성 확인 (장애인 객실·리프트 차량·화장실)','현장 인솔은 기관'],standard:['기본 수배형의 모든 일','좌석·객실 배정 조율','동선·휴식 지점 설계','편의용품 대여·출발 전 안내'],care:['표준 지원형의 모든 일','사전 답사·트래블헬퍼 동행','현장 인솔·변수 대응','결과보고서·현장 사진']};
   const FLOW_IC=['chat','org','cal','ruler','shield'];
   const GET=[['cal','일정표 초안'],['lift','리프트 차량 배치'],['bed','장애인 객실 구성'],['helper','트래블헬퍼 배치'],['toilet','식당·화장실 동선'],['book','항목별 견적']];
   const c0=cases[0];
@@ -3789,13 +3793,13 @@ V.for = ()=>{
   <section class="sec ff5-sec"><div class="wrap"><h2 class="ff5-h">견적 요청 후 진행</h2>
    <ol class="ff5">${FFLOW.map((x,i)=>`<li title="${esc(x[1])}">${psvg(FLOW_IC[i]||'chat')}<em class="cms-skip">${i+1}</em><b data-k="for.flow.${i}.t">${x[0]}</b></li>`).join('')}</ol></div></section>
   <section class="sec tint svc3" id="svc-tier"><div class="wrap">
-   <div class="sh"><div><h2 data-k="svc.h">필요한 만큼, 세 단계로 고릅니다</h2><p data-k="svc.lead2">어느 단계든 장애인 객실·리프트 차량·화장실을 먼저 확인합니다. 비용은 상담 후 안내합니다.</p></div></div>
+   <div class="sh"><div><h2 data-k="svc.h">필요한 만큼, 세 단계로 고릅니다</h2><p data-k="svc.lead2">어느 단계든 장애인 객실·리프트 차량·화장실을 먼저 확인합니다. 서비스 운영비는 단계에 따라 달라지며 견적서로 안내합니다.</p><p class="svc3-def"><a href="#service-tiers">단계별 정의와 서비스 운영비 기준 자세히 보기 →</a></p></div></div>
    <div class="svc3-g">${SVC_TIER.map((t,i)=>`<article class="svc3-c${t.id==='standard'?' rec':''}"><div class="ph">${img(TIER_IMG[t.id])}${t.id==='standard'?'<span class="svc3-b">휠체어 이용자가 있으면</span>':t.id==='care'?'<span class="svc3-b">중증·중복·전동 여러 명이면</span>':''}</div>
      <div class="bd"><p class="n">${i+1}단계</p><h3 data-k="svc.t${i}.n">${t.name}</h3><ul>${TIER_PT[t.id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
      <a class="btn ${t.id==='standard'?'btn-p':'btn-o'}" href="#for" data-tier="${esc(t.name)}">이 단계로 견적 요청</a></div></article>`).join('')}</div>
    <details class="svc3-more"><summary>단계별 포함 항목 전체 비교</summary>
     <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">포함 항목</th>${SVC_TIER.map((t,i)=>`<th scope="col" class="${t.id}"><b>${t.name}</b><span data-k="svc.t${i}.s">${t.sub}</span></th>`).join('')}</tr></thead>
-    <tbody>${SVC_ROWS.map((r,j)=>`<tr><th scope="row" data-k="svc.r${j}">${r[0]}</th>${r.slice(1).map((c,i)=>`<td data-k="svc.r${j}.${i}" class="${c==='포함'?'on':'off'}">${c}</td>`).join('')}</tr>`).join('')}
+    <tbody>${SVC_ROWS.map((r,j)=>`<tr><th scope="row" data-k="svc.r${j}">${r[0]}</th>${r.slice(1).map((c,i)=>`<td data-k="svc.r${j}.${i}" class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}
     <tr class="fit"><th scope="row">이런 팀에 맞습니다</th>${SVC_TIER.map((t,i)=>`<td data-k="svc.t${i}.f">${t.fit}</td>`).join('')}</tr></tbody></table></div></details>
    <details class="svc3-more"><summary>필요한 지원만 직접 골라 견적 받기</summary>${pickSection()}</details>
   </div></section>`;
@@ -3935,7 +3939,7 @@ V.trip = t=>{
      <p class="sub" style="margin-top:10px">트래블헬퍼를 더하면 헬퍼도 차량 1석을 쓰므로 가족은 최대 3인입니다.</p></div>`
    :q?`<div class="aside ta"><p class="ta-k">기관·단체 맞춤 · 견적형</p>${priceLine(t,true)}<p class="sub ta-note">${tripPrice(t)?'표시 요금은 최소 인원·기준 단계의 1인 시작 요금입니다. 인원·일정·서비스 구성에 따라 견적에서 달라집니다.':'인원·기간·서비스 단계에 맞춰 견적으로 안내합니다.'}</p>
      <ul class="ta-inc">${(t.inc||[]).slice(0,3).map(x=>`<li>${psvg('shield')}${esc(x[0])}</li>`).join('')}</ul>
-     <div class="ta-tier"><b>서비스 단계</b><p>${SVC_TIER.map(x=>esc(x.name)).join(' · ')} 중 기관 조건에 맞춰 고릅니다.</p><a href="#for">단계 비교 · 필요한 지원만 직접 고르기 →</a></div>
+     <div class="ta-tier"><b>서비스 단계</b><p>${SVC_TIER.map(x=>esc(x.name)).join(' · ')} 중 기관 조건에 맞춰 고릅니다.</p><a href="#service-tiers">단계별로 무엇을 맡는지 보기 →</a></div>
      <a class="btn btn-p btn-lg" style="width:100%" href="#quote?${ctxAud(t)}|${t.id}">상담 및 견적 문의</a>
      <a class="btn btn-o" style="width:100%;margin-top:8px" href="#planner">우리 팀 조건으로 일정 바꿔 보기</a>
      <p class="ta-tel">${telA('','전화 상담 ')}</p><p class="ta-docs"><a href="#docs">견적서·증빙 서류 미리 보기 →</a></p>
@@ -4545,7 +4549,7 @@ V.quote = (arg)=>{
      <div class="fld"><label for="q-budget">예산(원)</label><div style="display:flex;gap:6px"><input id="q-budget" name="budget" type="number" inputmode="numeric" value="${v('budget')}">${seg('budgetType',['총액','1인당'])}</div></div>
      <div class="fld"><label for="q-rooms">필요한 객실</label><input id="q-rooms" name="rooms" value="${v('rooms')}" placeholder="예: 장애인 객실 4 · 일반 6"></div>
      <div class="fld full"><label>소통 지원</label>${seg('communication',['수어통역','문자통역','점자·음성 자료','사진 일정표','필요 없음'])}</div>
-     <div class="fld full"><label>희망 서비스 단계 <a href="#for" data-jump="svc-tier" style="font-weight:500">단계 비교</a></label>${seg('tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name)))}</div>
+     <div class="fld full"><label>희망 서비스 단계 <a href="#service-tiers" target="_blank" rel="noopener" style="font-weight:500">단계 설명 보기(새 창)</a></label>${seg('tier',['상담 후 결정'].concat(SVC_TIER.map(t=>t.name)))}</div>
      <div class="fld full"><label for="q-notes">그 밖에 알려 주실 것</label><textarea id="q-notes" name="notes" rows="3" placeholder="예: 전동휠체어 3명, 다짐식 식사 2명, 결과보고서 필요">${v('notes')}</textarea></div>
     </div></details>
    <label class="qs-agree"><input type="checkbox" id="q-agree" required> <span>개인정보 수집·이용에 동의합니다 <em class="req">필수</em><small>기관명·담당자·연락처를 상담에만 쓰고, 상담이 끝나면 지체 없이 파기합니다.</small></span></label>
@@ -4661,6 +4665,51 @@ V.sitemap = ()=>{
   `<section class="sec"><div class="wrap"><div class="tree">${[TRIPS_ALL].concat(NAV.filter(n=>!/^trips-/.test(n.id)),UTIL_NAV).map(col).join('')}</div></div></section>`;
 };
 
+
+/* v140 서비스 단계 안내(#service-tiers) — 대표님 12-22. 요금표 문서와 같은 기준. 금액 비노출 */
+const SVC_DEF={
+ basic:{def:'예약과 사전 접근성 확인은 무장애여행이 맡고, 현장 인솔은 기관이 맡습니다.',
+  inc:['상담과 참가자 조건 파악','항공·숙소·차량·관광지 예약','사전 접근성 확인: 장애인 객실, 리프트 차량, 화장실'],
+  exc:['좌석·객실 배정 조율, 동선 설계','출발 전 안내 자료','현장 동행·인솔'],opt:'편의용품 대여, 통역·해설 연계',
+  staff:'없음 (현장은 기관 인솔)',fee:'단체 기본료'},
+ standard:{def:'예약에 더해 좌석·객실·동선·편의용품까지 여행 설계를 맡습니다. 현장 인솔은 기관이 맡습니다.',
+  inc:['기본 수배형의 모든 일','항공 좌석·객실 배정 조율','이동 동선·화장실·휴식 지점 설계','편의용품 수배·대여: 이동식 경사로, 목욕의자, 샤워 휠체어 등','출발 전 안내: 사진 일정표, 쉬운 글, 집합 안내'],
+  exc:['현장 인솔과 일정 변수 대응'],opt:'사전 답사, 트래블헬퍼, 결과보고서, 통역·해설 연계',
+  staff:'트래블헬퍼를 고르신 경우에만',fee:'단체 기본료 + 1인 운영비'},
+ care:{def:'준비부터 현장, 결과보고까지 여행 전 과정을 무장애여행 현장 인력이 함께합니다.',
+  inc:['표준 지원형의 모든 일','사전 답사 (국내·제주)','트래블헬퍼 동행: 승하차, 식사, 화장실, 숙소','현장 인솔과 변수 대응: 대체 동선, 일정 조정','결과보고서·현장 사진'],
+  exc:['투약·처치 등 의료행위'],opt:'통역·해설 연계',
+  staff:'인솔자 + 트래블헬퍼 (참가자 조건에 맞춰 인원 배치)',fee:'단체 기본료 + 1인 운영비 + 트래블헬퍼(1명·1일 기준)'}};
+V['service-tiers']=()=>head('서비스 안내','서비스 단계 안내','무장애여행은 세 단계로 일합니다. 단계는 참가자의 장애 정도가 아니라, 무장애여행 팀이 여행의 어디까지를 함께 맡는지에 따라 나뉩니다.','group-wheelchairs')+
+ `<section class="sec stp"><div class="wrap">
+  <div class="stp-g">${SVC_TIER.map((t,i)=>{const d=SVC_DEF[t.id];return `<article class="stp-c${t.id==='standard'?' rec':''}" aria-labelledby="stp-${t.id}">
+   <p class="stp-n">${i+1}단계</p><h2 id="stp-${t.id}">${esc(t.name)}</h2><p class="stp-d">${esc(d.def)}</p>
+   <dl>
+    <div><dt>이런 팀에 맞습니다</dt><dd>${esc(t.fit)}</dd></div>
+    <div><dt>무장애여행이 맡는 일</dt><dd><ul class="stp-in">${d.inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd></div>
+    <div><dt>포함되지 않는 일</dt><dd><ul class="stp-out">${d.exc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd></div>
+    <div><dt>더할 수 있는 일</dt><dd>${esc(d.opt)}</dd></div>
+    <div><dt>현장 인력</dt><dd>${esc(d.staff)}</dd></div>
+    <div class="stp-fee"><dt>서비스 운영비</dt><dd>${esc(d.fee)}</dd></div>
+   </dl>
+   <a class="btn ${t.id==='standard'?'btn-p':'btn-o'} stp-go" href="#quote?|" data-tier="${esc(t.name)}">이 단계로 견적 요청</a></article>`;}).join('')}</div>
+  <div class="stp-common"><h2>모든 단계에 공통으로</h2><ul>
+   <li><b>사전 접근성 확인은 빠지지 않습니다.</b> 가장 기본 단계에도 장애인 객실, 리프트 차량, 화장실을 먼저 확인한 뒤 예약합니다. 확인 없이 예약만 대행하지 않습니다.</li>
+   <li><b>통역·해설은 어느 단계에서든 더할 수 있습니다.</b> 수어·문자통역, 음성·묘사해설처럼 외부 전문 인력이 필요한 서비스는 실비로 연계합니다.</li>
+   <li><b>단계는 상담에서 함께 정합니다.</b> 휠체어 이용자가 함께하면 표준 지원형 이상을 권합니다. 견적을 받아 보신 뒤에도 단계를 바꿀 수 있습니다.</li></ul></div>
+  <div class="stp-fee-sec"><h2>서비스 운영비가 단계마다 다른 이유</h2>
+   <p class="stp-lead">무장애여행의 견적서는 두 부분으로 나뉩니다. 단계가 올라갈수록 무장애여행 팀이 맡는 일이 늘어나, 서비스 운영비가 달라집니다.</p>
+   <div class="stp-two"><div><p class="k">1</p><h3>여행 실비</h3><p>항공, 숙박, 차량, 관광지, 식사처럼 여행에 실제로 드는 비용입니다. 단계와 관계없이 같은 기준으로 계산합니다.</p></div>
+    <div><p class="k">2</p><h3>무장애 서비스 운영비</h3><p>접근성 확인, 동선 설계, 장비 준비, 현장 인력처럼 전문 인력이 여행을 설계하고 운영하는 일에 대한 비용입니다.</p></div></div>
+   <ol class="stp-why"><li><b>기본 수배형</b><span>사전 접근성 확인과 예약에 드는 시간</span></li><li><b>표준 지원형</b><span>여기에 좌석·객실 조율, 동선 설계, 편의용품 준비가 더해집니다</span></li><li><b>전담 케어형</b><span>여기에 답사와 현장 인력(인솔자·트래블헬퍼)이 더해집니다</span></li></ol>
+   <ul class="stp-note"><li>운영비는 장애 여부로 정하지 않습니다. 고르신 단계와 서비스 범위로 정하며, 같은 단계라면 참가자 모두에게 같은 기준을 적용합니다.</li>
+    <li>견적서에 운영비를 따로 적어 드려, 기관 예산의 기획·운영비 항목으로 결재를 올리실 수 있습니다.</li>
+    <li>금액은 인원·일정·서비스 구성에 따라 견적서로 안내합니다. 상품 카드의 1인 요금은 여행 실비와 기준 단계 운영비를 합친 시작 금액입니다.</li></ul></div>
+  <details class="svc3-more stp-more"><summary>항목별 전체 비교표</summary>
+   <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">항목</th>${SVC_TIER.map(t=>`<th scope="col" class="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)}</span></th>`).join('')}</tr></thead>
+   <tbody>${SVC_ROWS.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
+  <div class="stp-cta"><a class="btn btn-p btn-lg" href="#quote?|">견적 요청하기</a><a class="btn btn-o btn-lg" href="#for">필요한 서비스만 직접 고르기</a><a class="btn btn-o btn-lg" href="#helper">트래블헬퍼가 하는 일</a></div>
+ </div></section>`;
 /* ---------- 라우터 ---------- */
 /* v121 nomira home */
 (function(){
@@ -8594,6 +8643,61 @@ html body .nm-more span{font-size:15px;line-height:1.6;color:#4A5B6B;max-width:3
 html body .nm-more i{font-style:normal;font-size:15px;font-weight:600;color:#12355B;margin-top:6px}
 html body .nm-more:hover{background:#E9EEF4}
 html body .nm-more:hover i{text-decoration:underline;text-underline-offset:3px}
+</style>
+<style id="tiers-css">
+html body .svc3-def{margin:8px 0 0!important;font-size:15px}
+html body .svc3-def a,html body .ta-tier a[href="#service-tiers"]{color:#12355B;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html body .svct-t td.opt{color:#12355B;font-weight:500}
+html body .stp{padding-top:48px}
+html body .stp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+html body .stp-c{display:grid;grid-row:span 10;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1px solid #DDE2E8;border-radius:16px;padding:28px 26px 26px;color:#0D2A3F}
+html body .stp-c.rec{border:2px solid #12355B;padding:27px 25px 25px}
+html body .stp-n{margin:0 0 6px!important;font-size:14px;font-weight:600;color:#4A5B6B;letter-spacing:.02em}
+html body .stp-c h2{margin:0 0 12px!important;font-size:26px;font-weight:700;line-height:1.3;color:#0D2A3F}
+html body .stp-d{margin:0 0 20px!important;font-size:16px;line-height:1.65;font-weight:500;color:#12355B}
+html body .stp-c dl{display:contents}
+html body .stp-c dl>div{padding:14px 0;border-top:1px solid #E6EAEF}
+html body .stp-c dt{margin:0 0 6px;font-size:14px;font-weight:700;color:#4A5B6B}
+html body .stp-c dd{margin:0;font-size:15.5px;line-height:1.6;color:#0D2A3F}
+html body .stp-c ul{margin:0;padding:0;list-style:none}
+html body .stp-c li{position:relative;padding-left:20px;margin:3px 0}
+html body .stp-in li:before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid #12355B;border-bottom:2px solid #12355B;transform:rotate(-45deg)}
+html body .stp-out li{color:#4A5B6B}
+html body .stp-out li:before{content:"";position:absolute;left:3px;top:.75em;width:9px;height:2px;background:#8C99A6}
+html body .stp-fee dd{font-weight:700;color:#12355B}
+html body .stp-go{margin-top:18px;align-self:end;width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+html body .stp-common,html body .stp-fee-sec{margin-top:48px}
+html body .stp-common h2,html body .stp-fee-sec h2{font-size:24px;font-weight:700;margin:0 0 14px!important;color:#0D2A3F}
+html body .stp-common ul,html body .stp-note{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+html body .stp-common li{background:#F3F5F8;border-radius:12px;padding:16px 20px;font-size:16px;line-height:1.65;color:#243746}
+html body .stp-common li b{display:block;color:#0D2A3F;margin-bottom:2px}
+html body .stp-lead{font-size:16.5px;line-height:1.7;color:#243746;margin:0 0 18px!important;max-width:46em}
+html body .stp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+html body .stp-two>div{border:1px solid #DDE2E8;border-radius:14px;padding:22px 24px;background:#fff}
+html body .stp-two>div:last-child{border:2px solid #12355B;padding:21px 23px}
+html body .stp-two .k{margin:0 0 4px!important;width:28px;height:28px;border-radius:50%;background:#12355B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+html body .stp-two h3{font-size:19px;font-weight:700;margin:6px 0 6px!important;color:#0D2A3F}
+html body .stp-two p{margin:0;font-size:15.5px;line-height:1.65;color:#243746}
+html body .stp-why{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #DDE2E8;border-radius:14px;overflow:hidden}
+html body .stp-why li{padding:16px 20px;border-left:1px solid #DDE2E8;display:flex;flex-direction:column;gap:4px}
+html body .stp-why li:first-child{border-left:0}
+html body .stp-why b{font-size:16px;color:#12355B}
+html body .stp-why span{font-size:15px;line-height:1.6;color:#243746}
+html body .stp-note{margin-top:18px}
+html body .stp-note li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.65;color:#243746}
+html body .stp-note li:before{content:"";position:absolute;left:4px;top:.7em;width:6px;height:6px;border-radius:50%;background:#12355B}
+html body .stp-more{margin-top:40px}
+html body .stp-cta{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:1100px){html body .stp-g{grid-template-columns:1fr;max-width:640px}html body .stp-c{grid-row:auto;grid-template-rows:none}html body .stp-d{min-height:0}}
+@media (max-width:760px){
+ html body .stp{padding-top:28px}
+ html body .stp-c{padding:22px 18px 20px}html body .stp-c.rec{padding:21px 17px 19px}
+ html body .stp-c h2{font-size:23px}
+ html body .stp-two,html body .stp-why{grid-template-columns:1fr}
+ html body .stp-why li{border-left:0;border-top:1px solid #DDE2E8}html body .stp-why li:first-child{border-top:0}
+ html body .stp-common h2,html body .stp-fee-sec h2{font-size:21px}
+ html body .stp-cta .btn{flex:1 1 100%;justify-content:center}
+}
 </style>
 <script id="five-js">
 (function(){
