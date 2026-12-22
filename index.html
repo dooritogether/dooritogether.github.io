@@ -4931,6 +4931,212 @@ function bindEst(){const f=document.getElementById('a-est');if(!f)return;
     if(!est.air.length||!est.stay.length){toast('출발 공항과 숙소 유형을 한 줄 이상 남겨 주세요');return;}
     CMS.settings={...(CMS.settings||{}),est};if(CMS.db)await cmsWrite(CMS.db.doc('settings/site'),CMS.settings).catch(()=>{});toast('견적 기본값을 저장했습니다');rerender();};}
 
+/* v143 기초예산 A안(등급 고르기형) — 대표님 12-22 "A안 보여줘"
+   기획 보고: 지금 화면 입력 48칸·휴대폰 8,204px → 4단계(우리 팀 / 구성 고르기 / 기초예산 / 정식 견적 요청), 단계마다 화면 한 장.
+   계산 엔진(estCalc·estFare·estAuto)은 v142 그대로, 화면만 바꿈.
+   대표님 지시: 출발 공항 넣기, 복지카드 인원(심한 장애·동반 1:1·심하지 않은 장애)은 항공을 고르면 바로 묻기, 숙소 3등급, 금액은 범위,
+   '기초예산이며 상담 후 확정' 문구, 세금계산서 선택.
+   대표님 12-22 "정보를 먼저 오픈하면 안 되잖아, 가격만 비교하고 나갈 수 있잖아" → 금액은 기관명·담당자·연락처·동의를 남긴 뒤에만.
+   순서 = 우리 팀 → 구성 고르기 → 연락처(이때 고른 구성·계산 내역이 tour@bftour.kr로 감) → 기초예산. 그 전에는 PC 오른쪽·휴대폰 막대에도 금액 없음.
+   (서버가 없어 화면 코드에는 기준값이 들어 있음 → 판매 기준값만, 거래처 원가 금지) */
+if(EST_DEMO.stay.length<3)EST_DEMO.stay=[{name:'실속',sub:'콘도 3인실',acc:110000,gen:100000,cap:3},{name:'표준',sub:'호텔 2인실',acc:160000,gen:140000,cap:2},{name:'고급',sub:'특급 2인실',acc:260000,gen:220000,cap:2}];
+if(QE.stayIx===0&&!QE.touched.stayIx)QE.stayIx=1;
+/* 보조기기·차량 (대표님 12-22 "1번에서 보조기기 여부 → 일반차량이 아닌 특장버스로, 전동·수동·스쿠터 구분, 전동 5대 이상이면 33명까지 타는 버스")
+   규칙은 코드에 굳히지 않고 관리자 '차량 기준표'(E.cars)로: 차종·1일 요금·탑승 인원·휠체어 자리·적용 조건(전동·스쿠터 ○대 이상).
+   아래 EST_DEMO.cars는 **임시 기준**(대표님 12-22 확정: 전동 1~5대 특장버스 1대, 넘으면 2대 · 한 대 33명까지 / 스쿠터 1대 = 전동 1.5대 자리(E.scooterW) / 가정: 수동은 탄 채로 타는 분만 자리, 옮겨 앉는 분은 일반 좌석, 33명 넘는 인원은 일반 버스 추가). */
+if(EST_DEMO.scooterW==null)EST_DEMO.scooterW=1.5;
+if(!EST_DEMO.cars)EST_DEMO.cars=[
+ {name:'리프트 특장버스 33인승',price:700000,pax:33,wc:5,min:1},
+ {name:'대형버스 45인승',price:550000,pax:44,wc:0},
+ {name:'중형버스 25인승',price:450000,pax:24,wc:0}];
+Object.assign(QE,{aid:QE.aid||(estN(QE.wc)?'yes':'no'),manual:QE.manual??Math.max(0,estN(QE.wc)-estN(QE.power)),fold:QE.fold??0,scooter:QE.scooter??0});
+/* 보조기기 그림(글을 읽지 않아도 고를 수 있게) */
+const EA_ICO={power:'<circle cx="17" cy="31" r="9"/><circle cx="36" cy="38" r="3"/><path d="M12 8v14h16l4 9"/><path d="M12 22h-3"/><rect x="22" y="24" width="9" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M27 12h6v8"/>',
+ manual:'<circle cx="18" cy="30" r="10"/><circle cx="18" cy="30" r="6"/><circle cx="36" cy="38" r="3"/><path d="M12 8v13h14l7 15"/><path d="M26 21l3-8h5"/>',
+ fold:'<path d="M14 8v16h14"/><path d="M14 24v14"/><path d="M28 24v14"/><path d="M10 16h8"/><path d="M33 12l4 4-4 4"/><rect x="31" y="27" width="10" height="13" rx="2"/>',
+ scooter:'<circle cx="11" cy="37" r="4"/><circle cx="37" cy="37" r="4"/><path d="M11 33h22l4 4"/><path d="M14 33v-8h12v8"/><path d="M33 33V12h-4"/><path d="M17 25v-9h6"/>'};
+function eaIco(k){return `<svg class="ea-ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${EA_ICO[k]}</svg>`;}
+function eaSyncWc(){QE.wc=QE.aid==='yes'?estN(QE.power)+estN(QE.manual)+estN(QE.fold)+estN(QE.scooter):0;}
+/* 차량 고르기: 자리가 필요한 보조기기 수 → 조건(min)에 맞는 특장버스 중 가장 높은 조건 → 대수 = 기기 ÷ 휠체어 자리, 탑승 인원 한도 안에서 나머지는 일반 버스 */
+function eaCars(pax){const E=estData()||EST_DEMO;const cars=E.cars||[{name:(E.lift||{}).name||'리프트 특장버스',price:(E.lift||{}).price,pax:((E.lift||{}).seats||21)+((E.lift||{}).wc||4),wc:(E.lift||{}).wc||4,min:1},{name:(E.big||{}).name,price:(E.big||{}).price,pax:(E.big||{}).seats||44,wc:0},{name:(E.mid||{}).name,price:(E.mid||{}).price,pax:(E.mid||{}).seats||24,wc:0}];
+  const q=QE,sw=+(E.scooterW==null?1.5:E.scooterW)||1,big=estN(q.power)+estN(q.scooter),dev=estN(q.power)+estN(q.manual)+estN(q.scooter)*sw;const out=[];
+  const lifts=cars.filter(c=>+c.wc>0).sort((a,b)=>(+a.min||1)-(+b.min||1));let rem=pax;
+  if(dev>0&&lifts.length){let L=lifts.filter(c=>big>=(+c.min||1)||(+c.min||1)<=1);L=L[L.length-1]||lifts[0];const n=eaPack(+L.wc||5,sw);out.push({c:L,n});rem=Math.max(0,pax-n*(+L.pax||0));}
+  const gens=cars.filter(c=>!(+c.wc>0)).sort((a,b)=>(+b.pax||0)-(+a.pax||0));
+  const pp=eaProd(),pref=pp&&pp.car!=null&&pp.car!==''?cars[+pp.car]:null;if(pref&&!(+pref.wc>0)){gens.splice(gens.indexOf(pref),1);gens.unshift(pref);}
+  if(rem>0&&gens.length){const B=gens[0],M=gens[gens.length-1];let nb=Math.floor(rem/(+B.pax||44)),r=rem-nb*(+B.pax||44),nm=0;if(r>0){if(gens.length>1&&r<=(+M.pax||24))nm=1;else nb++;}if(nb)out.push({c:B,n:nb});if(nm)out.push({c:M,n:nm});}
+  return out;}
+/* 자리는 나눠 쓸 수 없으니 버스별로 실제 실리는지 확인: 큰 기기(스쿠터)부터 빈 버스에 채우는 방식 */
+function eaPack(cap,sw){const items=[...Array(estN(QE.scooter)).fill(sw),...Array(estN(QE.power)+estN(QE.manual)).fill(1)];const bins=[];items.forEach(x=>{const b=bins.find(v=>v+x<=cap+1e-9);if(b!==undefined)bins[bins.indexOf(b)]+=x;else bins.push(x);});return bins.length;}
+function eaCarText(){return eaCars(estAuto().pax).map(x=>x.c.name.replace(/\s*\(.*\)$/,m=>m)+' '+x.n+'대').join(' + ')||'차량';}
+{const _calc=estCalc;estCalc=function(){const R=_calc();if(!R)return R;
+  /* 차량 줄을 기준표 결과로 바꿔 다시 합산 */
+  const a=R.a;R.G.com=R.G.com.filter(x=>!/버스|특장/.test(x.label));
+  if(QE.bus)eaCars(a.pax).forEach(({c,n})=>{const amt=(+c.price||0)*n*a.days;if(n>0)R.G.com.unshift({label:c.name,unit:+c.price||0,qty:n,times:a.days,amt,note:'대 × 일'});});
+  const pp=eaProd();if(pp&&+pp.ticket&&QE.ticket){R.G.per=R.G.per.filter(x=>!/^입장/.test(x.label));R.G.per.push({label:'입장·체험 (이 상품 1인 합계)',unit:+pp.ticket,qty:R.P,times:1,amt:+pp.ticket*R.P,note:'명'});}
+  const sum=g=>R.G[g].reduce((s,x)=>s+x.amt,0);R.S.per=sum('per');R.S.com=sum('com');R.net=R.S.per+R.S.com+R.S.fee+R.S.opt;R.vat=R.E.vat?Math.round(R.net*.1):0;R.tot=R.net+R.vat;R.per=R.tot/R.P;return R;};}
+QE.step=1;try{QE.unlocked=sessionStorage.getItem('ea-unlock')==='1';}catch(e){QE.unlocked=false;}
+const EA_STEPS=['우리 팀','구성 고르기','연락처','기초예산'];
+function eaProd(){const E=estData();return E&&E.prod&&QE.ref?E.prod[QE.ref]||null:null;}
+function eaRange(R){const lo=R.per*(1-(+R.E.lo||0)/100),hi=R.per*(1+(+R.E.hi||0)/100);const m=n=>Math.round(n/10000).toLocaleString('ko-KR');return (+R.E.lo||+R.E.hi)?`${m(lo)}만~${m(hi)}만원`:esMan(R.per);}
+function eaStep(k,label,val,sub,ico){return `<div class="ea-row">${ico?eaIco(ico):''}<span class="ea-rl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="ea-st"><button type="button" class="ea-b" data-st="${k}" data-d="-1" aria-label="${label.replace(/<[^>]+>/g,'')} 줄이기">−</button><input type="number" inputmode="numeric" min="0" data-e="${k}" value="${val}" aria-label="${label.replace(/<[^>]+>/g,'')}"><button type="button" class="ea-b" data-st="${k}" data-d="1" aria-label="${label.replace(/<[^>]+>/g,'')} 늘리기">+</button></span></div>`;}
+function eaChips(k,list,cur,name){return `<div class="ea-chips" role="radiogroup" aria-label="${name}">${list.map(([v,t,s])=>`<label class="ea-chip${String(cur)===String(v)?' on':''}"><input type="radio" name="ea-${k}" data-e="${k}" value="${v}"${String(cur)===String(v)?' checked':''}><span>${t}</span>${s?`<small>${s}</small>`:''}</label>`).join('')}</div>`;}
+function eaPhoto(k,title,sub,img){const on=QE[k];return `<label class="ea-ph${on?' on':''}"><input type="checkbox" data-e="${k}"${on?' checked':''}><span class="ea-im" style="background-image:url(img/${img})"></span><span class="ea-pt"><b>${title}</b><small>${sub}</small></span><i class="ea-ck" aria-hidden="true"></i></label>`;}
+function eaSum(full){const R=estCalc(),q=QE;
+  if(!R)return `<div class="ea-sum"><p class="ea-k">기초예산</p><p class="ea-big ea-none">금액은 견적서로 안내합니다</p><p class="ea-must">고르신 구성 그대로 담당자가 항목별 견적서를 보내 드립니다.</p></div>`;
+  const P=R.P,seg=[['per','1인 비용','#12355B'],['com','공통 비용 ÷ '+P+'명','#5C86AE'],['fee','전문 기획·운영비','#7FC4BF'],['opt','선택 서비스','#C9D6E2']].filter(x=>R.S[x[0]]>0);const net=R.net||1;
+  return `<div class="ea-sum" aria-live="polite"><p class="ea-k">${P}명 · ${esc(q.days)} · 1인 기준${R.E.demo?' <em class="pdemo">예시 값</em>':''}</p>
+   <p class="ea-big">${eaRange(R)}</p>
+   <p class="ea-must">지금 금액은 <b>기초예산</b>입니다. 정확한 상세 요금은 상담 후 확정됩니다.</p>
+   <div class="ea-bar" aria-hidden="true">${seg.map(x=>`<i style="width:${(R.S[x[0]]/net*100).toFixed(1)}%;background:${x[2]}"></i>`).join('')}</div>
+   <ul class="ea-lg">${seg.map(x=>`<li><i style="background:${x[2]}"></i><span>${x[1]}</span><b>${esMan(R.S[x[0]]*(R.E.vat?1.1:1)/P)}</b></li>`).join('')}</ul>
+   <p class="ea-all">총 ${esWon(R.tot)} <small>${R.E.vat?'부가세 포함':'부가세 별도'}</small></p>
+   ${full?`<details class="ea-dt"><summary>항목별 내역 보기</summary>${estSumHTML().replace(/^[\s\S]*?<div class="es-bd">/,'<div class="es-bd">').replace(/<p class="es-note">[\s\S]*$/,'')}</details>`:''}</div>`;}
+function eaNav(){const s=QE.step;
+  if(s===4)return `<button type="button" class="ea-next ea-alt" data-go="2">구성 바꿔서 다시 보기</button>`;
+  if(s===3)return `<button type="button" class="ea-prev" data-go="2">이전</button><button type="submit" form="eform" class="ea-next">${!eaPriced()?(QE.unlocked?'바뀐 구성 다시 보내기':'보내기'):QE.unlocked?'바뀐 구성 보내고 보기':'기초예산 보기'}</button>`;
+  return `${s>1?`<button type="button" class="ea-prev" data-go="${s-1}">이전</button>`:''}<button type="button" class="ea-next" data-go="${s+1}">${s===1?'다음 · 구성 고르기':'다음 · 연락처 남기기'}</button>`;}
+function eaCfg(){const E=estData()||EST_DEMO,q=QE,a=estAuto();return `<ul class="ea-cfg">${[`${a.pax}명 · ${esc(q.days)}`,q.aid==='yes'?`보조기기 전동 ${estN(q.power)} · 수동 ${estN(q.manual)+estN(q.fold)} · 스쿠터 ${estN(q.scooter)}`:'보조기기 이용 없음',q.air?`항공 · ${esc((E.air[q.airIx]||{}).name||'')} · 할인 ${estFare().sev}쌍`:'',q.stay&&a.nights?`숙소 ${esc((E.stay[q.stayIx]||{}).name||'').replace(/\s*\(.*\)$/,'')} · 장애인 객실 ${q.acc==null?a.acc:q.acc}실`:'',q.bus?esc(eaCarText()):'',[q.guide&&'가이드',q.coord&&'전문 코디',q.helper&&'트래블헬퍼 '+(q.helpers==null?a.helpers:q.helpers)+'명'].filter(Boolean).join(' · '),`${(EST_TIER.find(x=>x[0]===q.tier)||[])[1]}`].filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`;}
+/* 판매가(관리자 견적 기본값)가 없거나 해외면 금액 약속을 하지 않음: '기초예산안을 만들어 연락드립니다' (대표님이 저장·반영하면 자동으로 금액 문구로) */
+function eaPriced(){return !!estData()&&QE.region!=='abroad';}
+function eaLock(){if(!eaPriced())return `<div class="ea-lock"><p class="ea-k">연락처를 남기시면 이렇게 진행합니다</p><ul><li><b>기초예산안</b><span>고르신 구성으로 만들어 연락</span></li><li><b>항목별 내역</b><span>결재·예산 편성용</span></li><li><b>담당자 상담</b><span>정확한 견적서로 확정</span></li></ul></div>`;return `<div class="ea-lock"><p class="ea-k">연락처를 남기시면 바로 보여 드립니다</p><ul><li><b>1인 기초예산</b><span>금액 범위</span></li><li><b>항목별 내역</b><span>결재·예산 편성용</span></li><li><b>담당자 상담</b><span>정확한 견적서로 확정</span></li></ul></div>`;}
+function eaBar(){if(!eaPriced())return '<span class="ea-bt"><small>기초예산</small><b class="ea-lk">고르신 구성으로 기초예산안을 보내 드립니다</b></span>';if(!QE.unlocked)return '<span class="ea-bt"><small>기초예산</small><b class="ea-lk">연락처를 남기면 바로 보여 드립니다</b></span>';const R=estCalc();return R?`<span class="ea-bt"><small>1인 기초예산</small><b>${eaRange(R)}</b></span>`:'<span class="ea-bt"><small>기초예산</small><b>견적서로 안내</b></span>';}
+V.estimate=(arg)=>{
+  if(arg!==undefined&&!INTERNAL){const t=TRIP[arg];if(t&&QE.ref!==t.id){estPreset(t);QE.step=1;QE.stayIx=1;QE.touched={};const pp=eaProd();if(pp){if(EST_DAYS.includes(pp.days))QE.days=pp.days;if(pp.stay!=null&&pp.stay!=='')QE.stayIx=+pp.stay;if(+pp.meals)QE.meals=+pp.meals;}}else if(!t&&!arg){QE.ref='';QE.step=1;if(Q.pax)QE.pax=estN(Q.pax)||QE.pax;if(Q.wheelchairs!=null&&Q.wheelchairs!=='')QE.wc=estN(Q.wheelchairs);}}
+  const E=estData()||EST_DEMO,q=QE,a=estAuto(),rec=estRec(),t=q.ref&&TRIP[q.ref],s=q.step;
+  if(!q.touched.sev)q.sev=Math.min(a.wc,a.pax);
+  const f=estFare();
+  eaSyncWc();const types=estN(q.dev)+estN(q.vis)+estN(q.deaf);
+  const pic=t&&t.img&&t.img[0]?IMG(t.img[0]):'';
+  const st1=`<section class="ea-pane" data-pane="1"${s===1?'':' hidden'}><h2 class="ea-h"><em>1</em>우리 팀</h2>
+    ${t?`<div class="ea-hero"><span class="ea-him" style="background-image:url('${esc(pic||'img/stonepark-group-pose.jpg')}')"></span><span class="ea-hx"><small>이 프로그램 구성으로 시작합니다</small><b>${esc(t.title)}</b><a href="#estimate?" data-eclear>단독 맞춤으로 바꾸기</a></span></div>`
+       :`<div class="ea-hero"><span class="ea-him" style="background-image:url('img/stonepark-group-pose.jpg')"></span><span class="ea-hx"><small>단독 맞춤</small><b>여행지와 구성을 처음부터 고릅니다</b><a href="#trips">상품에서 고르기</a></span></div>`}
+    ${t?'':`<p class="ea-lb">여행지</p>${eaChips('region',[['jeju','제주'],['korea','국내 내륙'],['abroad','해외']],q.region,'여행지')}`}
+    <p class="ea-lb">기간</p>${eaChips('days',EST_DAYS.slice(1).map(d=>[d,d]),q.days,'기간')}
+    <div class="ea-rows">${eaStep('pax','총인원',a.pax,'직원·보호자 포함')}${eaStep('staff','기관 직원·보호자',estN(q.staff),'')}</div>
+    <p class="ea-lb">보조기기 이용 <small>차량이 자동으로 정해집니다</small></p>${eaChips('aid',[['no','이용하지 않음'],['yes','이용함']],q.aid,'보조기기 이용')}
+    ${q.aid==='yes'?`<div class="ea-air ea-aid"><div class="ea-rows">${eaStep('power','전동휠체어',estN(q.power),'',  'power')}${eaStep('manual','수동휠체어',estN(q.manual),'탄 채로 타기','manual')}${eaStep('fold','수동휠체어',estN(q.fold),'좌석에 옮겨 앉기','fold')}${eaStep('scooter','전동스쿠터',estN(q.scooter),'1대 = 1.5자리','scooter')}</div><p class="ea-fare">차량 <b>${esc(eaCarText())}</b> <small class="ea-tmp">휠체어 자리 5개마다 1대 (스쿠터 1대 = 1.5자리), 한 대 33명까지</small></p></div>`:''}
+    <p class="ea-lb">항공</p>${eaChips('air',[['1','항공 포함'],['0','항공 없음']],q.air?'1':'0','항공')}
+    ${q.air?`<div class="ea-air ea-airbox"><p class="ea-lb">출발 공항</p><select class="ea-sel" data-e="airIx" aria-label="출발 공항">${E.air.map((x,i)=>`<option value="${i}"${i===q.airIx?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
+      <p class="ea-lb">복지카드 인원 <small>항공 할인 운임 기준</small></p>
+      <div class="ea-rows">${eaStep('sev','심한 장애',f.sev,'복지카드 기준')}${eaStep('comp','동반 보호자',f.comp,'심한 장애인 1명당 1명')}${eaStep('mild','심하지 않은 장애',f.mild,'복지카드 기준')}</div>
+      <p class="ea-fare">할인 <b>${f.sev}쌍</b> · 심하지 않은 장애 <b>${f.mild}</b> · 일반 운임 <b>${f.gen}</b> = 총 ${f.P}명</p>${f.msg.filter(m=>!/모두 일반 운임/.test(m)).map(m=>`<p class="ea-warn">${esc(m)}</p>`).join('')}</div>`:''}
+    <details class="ea-more"${types?' open':''}><summary>발달·시각·청각 참가자 <small>${types?'입력함':'선택'}</small></summary><div class="ea-rows">${eaStep('dev','발달장애인',estN(q.dev),'')}${eaStep('vis','시각장애인',estN(q.vis),'')}${eaStep('deaf','농인·청각장애인',estN(q.deaf),'')}</div></details>
+    <p class="ea-priv">인원수만 받습니다. 이름·진단명 같은 건강정보는 적지 않으셔도 됩니다.</p></section>`;
+  const st2=`<section class="ea-pane" data-pane="2"${s===2?'':' hidden'}><h2 class="ea-h"><em>2</em>구성 고르기</h2>
+    ${q.region==='abroad'?`<p class="ea-abroad">해외 일정은 항공·환율·현지 차량에 따라 차이가 커서 기초예산 대신 <b>상담 후 견적서</b>로 안내합니다. 구성만 골라 보내 주세요.</p>`:''}
+    <p class="ea-lb">차량 <small>보조기기 인원으로 자동</small></p><div class="ea-phs ea-ph1">${eaPhoto('bus','전용 차량',esc(eaCarText())+(a.wc?' · 보조기기 인원으로 자동':''),a.wc?'lift-bus-onboard.jpg':'group-wheelchairs.jpg')}</div>
+    ${a.nights?`<p class="ea-lb">숙소 등급 <small>${a.nights}박 · 객실 수는 인원에 맞춰 자동</small></p><div class="ea-grades">${E.stay.slice(0,3).map((x,i)=>`<label class="ea-gr${q.stay&&q.stayIx===i?' on':''}"><input type="radio" name="ea-stayIx" data-e="stayIx" value="${i}"${q.stay&&q.stayIx===i?' checked':''}><b>${esc(x.name.replace(/\s*\(.*\)$/,''))}</b><small>${esc(x.sub||(x.name.match(/\((.*)\)/)||[,''])[1])}</small></label>`).join('')}</div>`:''}
+    <p class="ea-lb">식사</p>${eaChips('special',[[0,'기본 식사'],[1,'특식 1회'],[2,'특식 2회']],Math.min(estN(q.special),2),'식사')}
+    <p class="ea-lb">현장 인력 <small>팀 전체 비용을 인원으로 나눕니다</small></p>
+    <div class="ea-tg">${[['guide','가이드','1명'],['coord','전문 코디','동선 확인'],['helper','트래블헬퍼',`추천 ${a.helpers}명`]].map(([k,n,sub])=>`<label class="ea-t${q[k]?' on':''}"><input type="checkbox" data-e="${k}"${q[k]?' checked':''}><b>${n}</b><small>${sub}</small></label>`).join('')}</div>
+    <p class="ea-lb">서비스 단계 <a href="#service-tiers" target="_blank" rel="noopener">단계 설명</a></p>
+    ${eaChips('tier',EST_TIER.map(x=>[x[0],x[1].replace(/\s?(수배|지원|케어)형$/,''),x[0]===rec[0]?'추천':'']),q.tier,'서비스 단계')}
+    <p class="ea-rec">${esc(rec[1])}</p>
+    <details class="ea-more"><summary>수어통역·답사 등 선택 서비스 <small>${Object.values(q.opt).filter(Boolean).length?'고름':'선택'}</small></summary><div class="ea-tg ea-tg3">
+     ${EST_OPT.map(([k,n,u])=>{const inc=estIncl(k),lock=estLock(k);return `<label class="ea-t${q.opt[k]||inc?' on':''}${lock?' off':''}"><input type="checkbox" data-opt="${k}"${q.opt[k]||inc?' checked':''}${inc||lock?' disabled':''}><b>${({rent:'편의용품',report:'결과보고서',desc:'묘사해설'})[k]||n}</b><small>${inc?'단계에 포함':lock?'표준부터':esc(({rent:'경사로·목욕의자',report:'현장 사진 포함',desc:'1명·1일'})[k]||u)}</small></label>`;}).join('')}</div></details></section>`;
+  const st3=`<section class="ea-pane" data-pane="3"${s===3?'':' hidden'}><h2 class="ea-h"><em>3</em>연락처 남기기</h2><p class="ea-lead">${eaPriced()?'세 칸만 남기시면 바로 기초예산을 보여 드리고, 고르신 구성을 담당자가 확인해 연락드립니다.':'세 칸만 남기시면 고르신 구성으로 담당자가 기초예산안을 만들어 연락드립니다.'}</p><div class="ea-m3">${eaLock()}<details class="ea-more"><summary>고르신 구성 확인 <small>${estAuto().pax}명 · ${esc(q.days)}</small></summary>${eaCfg()}</details></div>
+    <div class="ea-fl"><label for="e-name">기관명 <em class="req">필수</em></label><input id="e-name" name="name" required autocomplete="organization" placeholder="예: ○○복지관" value="${esc(Q.name||'')}"></div>
+    <div class="ea-fl"><label for="e-manager">담당자 <em class="req">필수</em></label><input id="e-manager" name="manager" required autocomplete="name" value="${esc(Q.manager||'')}"></div>
+    <div class="ea-fl"><label for="e-phone">연락처 <em class="req">필수</em></label><input id="e-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="010-0000-0000" value="${esc(Q.phone||'')}"></div>
+    <p class="ea-lb">세금계산서 발행</p>${eaChips('bill',[['발행 필요','발행 필요'],['발행 필요 없음 (카드·현금영수증)','필요 없음'],['상담 때 정하기','상담 때']],q.bill||'상담 때 정하기','세금계산서 발행')}
+    <details class="ea-more"><summary>이메일·희망 시기·요청사항 <small>선택</small></summary>
+     <div class="ea-fl"><label for="e-email">이메일</label><input id="e-email" name="email" type="email" autocomplete="email" value="${esc(Q.email||'')}"></div>
+     <div class="ea-fl"><label for="e-when">희망 시기</label><select id="e-when" name="when"><option value="">아직 미정</option>${qMonths().map(m=>`<option${Q.when===m?' selected':''}>${m}</option>`).join('')}</select></div>
+     <div class="ea-fl"><label for="e-notes">요청사항</label><textarea id="e-notes" name="notes" rows="3" placeholder="예: 전동휠체어 배터리 규격 확인, 다짐식 식사 2명">${esc(Q.notes||'')}</textarea></div></details>
+    <label class="ea-agree"><input type="checkbox" id="e-agree" required><span>개인정보 수집·이용에 동의합니다 <em class="req">필수</em><small>기관명·담당자·연락처를 상담에만 쓰고, 상담이 끝나면 지체 없이 파기합니다.</small></span></label>
+    <p id="e-err" role="alert" class="qs-err"></p></section>`;
+  const st4=`<section class="ea-pane" data-pane="4"${s===4?'':' hidden'}><h2 class="ea-h"><em>4</em>${eaPriced()?'기초예산':'접수 완료'}</h2>${eaPriced()?`<div class="ea-s3">${QE.unlocked?eaSum(true):eaLock()}</div>`:`<div class="ea-sideinfo ea-recv"><p class="ea-k">접수한 구성</p>${eaCfg()}</div>`}
+    ${QE.unlocked?`<p class="ea-done">${psvg('check')}<span><b>담당자에게 전달했습니다.</b> ${eaPriced()?'고르신 구성을 확인한 뒤 연락드리고, 정확한 상세 요금은 항목별 견적서로 확정해 드립니다.':'고르신 구성으로 기초예산안을 만들어 연락드립니다. 정확한 상세 요금은 상담 후 항목별 견적서로 확정해 드립니다.'}</span></p>`:''}</section>`;
+  return `<section class="sec ea"><div class="wrap"><div class="ea-top"><p class="ea-eye">견적·상담</p><h1>기초예산 알아보기</h1>
+    <ol class="ea-prog">${EA_STEPS.map((x,i)=>`<li class="${i+1===s?'on':i+1<s?'done':''}"><button type="button" data-go="${i+1}"${i+1===s?' aria-current="step"':''}${i===3&&!QE.unlocked?' disabled':''}><em>${i+1}</em><span>${x}</span></button></li>`).join('')}</ol></div>
+   <div class="ea-wrap"><form id="eform" class="ea-main" novalidate>${st1}${st2}${st3}${st4}<div class="ea-nav ea-nav-in">${eaNav()}</div></form>
+   <aside class="ea-side" aria-label="고르신 구성">${QE.unlocked&&s<3?eaSum(false):`<div class="ea-sideinfo"><p class="ea-k">고르신 구성</p>${eaCfg()}</div>${s<3?eaLock():''}`}<div class="ea-nav">${eaNav()}</div></aside></div>
+   <div class="ea-mbar">${s>=3?'':eaBar()}<div class="ea-mnav">${eaNav()}</div></div></div></section>`;
+};
+function eaPaint(){const y=window.scrollY;rerender();window.scrollTo(0,y);}
+bindEstimate=function(){const f=$('#eform');if(!f)return;const root=f.closest('.ea');
+  const go=n=>{n=Math.max(1,Math.min(4,n));if(n===4&&!QE.unlocked)n=3;QE.step=n;rerender();const top=document.querySelector('.ea-top');if(top)window.scrollTo(0,top.getBoundingClientRect().top+scrollY-70);};
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){const k=b.dataset.st;const cur=k==='comp'?estFare().comp:k==='pax'?estAuto().pax:estN(QE[k]);QE[k]=Math.max(k==='pax'?1:0,cur+ +b.dataset.d);QE.touched[k]=1;eaSyncWc();eaPaint();return;}
+    const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(+g.dataset.go);}});
+  f.addEventListener('change',e=>{const el=e.target;
+    if(el.dataset.opt){QE.opt[el.dataset.opt]=el.checked;eaPaint();return;}
+    const k=el.dataset.e;if(!k)return;
+    if(el.type==='checkbox')QE[k]=el.checked;
+    else if(k==='stayIx'||k==='airIx'){QE[k]=+el.value;if(k==='stayIx')QE.stay=true;QE.acc=QE.gen=null;}
+    else if(k==='special')QE.special=+el.value;
+    else if(k==='air')QE.air=el.value==='1';
+    else if(el.type==='number')QE[k]=el.value===''?0:estN(el.value);
+    else QE[k]=el.value;
+    QE.touched[k]=1;eaSyncWc();
+    if(k==='tier'&&QE.tier==='care'){QE.coord=true;QE.helper=true;}
+    if(k==='region'&&QE.region==='korea')QE.air=false;
+    if(el.type==='number'){const id=el.dataset.e;eaPaint();const n=document.querySelector(`.ea input[data-e="${id}"]`);if(n)n.focus({preventScroll:true});return;}
+    eaPaint();});
+  f.querySelectorAll('[data-eclear]').forEach(b=>b.onclick=()=>{QE.ref='';QE.region='jeju';QE.step=1;});
+  f.onsubmit=e=>{e.preventDefault();const err=$('#e-err');const miss=[...f.querySelectorAll('[required]')].filter(el=>el.type==='checkbox'?!el.checked:!el.value.trim());
+    if(miss.length){err.textContent='꼭 필요한 칸을 채워 주세요: '+miss.map(el=>el.id==='e-agree'?'개인정보 동의':(f.querySelector(`label[for="${el.id}"]`)?.firstChild?.textContent||'').trim()).join(', ');miss[0].focus();return;}
+    err.textContent='';const g=id=>(($('#'+id)||{}).value||'').trim();const a=estAuto(),R=estCalc(),t=QE.ref&&TRIP[QE.ref];
+    QE.bill=QE.bill||'상담 때 정하기';
+    Object.assign(Q,{type:'기관',name:g('e-name'),manager:g('e-manager'),phone:g('e-phone'),email:g('e-email'),when:g('e-when'),pax:a.pax,wheelchairs:a.wc,ref:QE.ref||'',title:(t?t.title:(g('e-name')+' 맞춤 여행'))+(R?' · 기초예산 1인 '+eaRange(R):''),tier:(EST_TIER.find(x=>x[0]===QE.tier)||[])[1]||'',
+      rooms:QE.stay&&a.nights?`${((estData()||EST_DEMO).stay[QE.stayIx]||{}).name||''} · 장애인 객실 ${a.acc} · 일반 ${a.gen}`:'',transport:QE.bus?eaCarText()+' (보조기기 전동 '+estN(QE.power)+'·수동 탄 채로 '+estN(QE.manual)+'·옮겨 앉음 '+estN(QE.fold)+'·스쿠터 '+estN(QE.scooter)+')':'',custom:estText()});
+    Q.docs='세금계산서: '+QE.bill;const nt=g('e-notes');Q.notes=(Q.when?'희망 시기: '+Q.when+(nt?'\n':''):'')+nt;cmsSendInquiry(QE.unlocked?'기초예산 → 구성 변경':'기초예산 → 연락처 남김');Q.notes=nt;QE.unlocked=true;try{sessionStorage.setItem('ea-unlock','1');}catch(e){}go(4);};};
+/* 메일 내용: 고른 항목을 한글로, 출발 공항·숙소 등급·식사·차량·보조기기까지 */
+{const _t=estText;estText=function(){const K={air:'항공',stay:'숙박',meal:'식사',ticket:'입장·체험',ins:'여행자보험',bus:'전용 차량',guide:'가이드',coord:'전문 코디',helper:'트래블헬퍼'};
+  const E=estData()||EST_DEMO,q=QE,a=estAuto();let t=_t().replace(/고른 항목: (.*)/,(m,l)=>'고른 항목: '+l.split(', ').map(k=>K[k]||k).join(', '));
+  const add=[q.aid==='yes'?`보조기기: 전동휠체어 ${estN(q.power)} · 수동(탄 채로) ${estN(q.manual)} · 수동(옮겨 앉음) ${estN(q.fold)} · 전동스쿠터 ${estN(q.scooter)}`:'보조기기: 이용 없음',
+   q.air?'출발 공항: '+((E.air[q.airIx]||{}).name||''):'항공: 없음',q.stay&&a.nights?'숙소 등급: '+(((E.stay||[])[q.stayIx]||{}).name||''):'',
+   '식사: '+(estN(q.special)?'특식 '+estN(q.special)+'회':'기본 식사'),q.bus?'차량: '+eaCarText():'',
+   '현장 인력: '+([q.guide&&'가이드',q.coord&&'전문 코디',q.helper&&'트래블헬퍼 '+(q.helpers==null?a.helpers:q.helpers)+'명'].filter(Boolean).join(', ')||'없음')];
+  const R=estCalc();if(R)add.push('1인 기초예산 범위: '+eaRange(R));else add.push('기초예산: 판매 기준값 입력 전 → 담당자가 기초예산안을 만들어 연락');
+  return t+'\n'+add.filter(Boolean).join('\n');};}
+window.__ea={QE,sync:eaSyncWc,car:eaCarText};
+
+/* ---- 관리자 > 견적 기본값 (v143: 차량 기준표·숙소 3등급·상품별 5칸) ----
+   대표님 "ㅇㅇ": 한 번만 정하는 기준표(공항·숙소 등급·식사·보험·차량·인력·단계) + 상품마다(기간·기본 숙소 등급·식사 횟수·입장 체험 1인·기본 차량) */
+aEst=function(){const real=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.est;const E=Object.assign({},EST_DEMO,real||{});
+  const cars=E.cars||EST_DEMO.cars;const stays=(E.stay||[]).length>=3?E.stay:EST_DEMO.stay;const prod=E.prod||{};
+  const n=(k,v,l,w)=>`<label class="ae-f"${w?` style="max-width:${w}px"`:''}><span>${l}</span><input type="number" min="0" step="1000" name="${k}" value="${v==null?'':v}"></label>`;
+  const TR=(typeof D!=='undefined'&&D.TRIPS?D.TRIPS:Object.values(TRIP)).filter(t=>t.kind==='quote'&&t.region!=='abroad'&&!(CMS.products&&CMS.products[t.id]&&CMS.products[t.id].deleted));
+  const carRow=c=>`<tr><td><input name="name" value="${esc(c.name||'')}" placeholder="예: 리프트 특장버스 33인승"></td><td><input type="number" name="price" value="${c.price||''}"></td><td><input type="number" name="pax" value="${c.pax||''}"></td><td><input type="number" name="wc" step="0.5" value="${c.wc||0}"></td><td><input type="number" name="min" step="0.5" value="${c.min||''}" placeholder="—"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>`;
+  return `<h1 class="adm-h">견적 기본값</h1><p class="adm-sub">판매 기준값을 넣어 두면, 고객이 <a href="#estimate" target="_blank" rel="noopener">기초예산 알아보기</a>에서 연락처를 남긴 뒤 금액을 바로 봅니다. 값이 없으면 금액 대신 '기초예산안을 만들어 연락드립니다'로 안내합니다.</p>
+   <p class="wnote"><b>홈페이지 방문자도 이 값을 볼 수 있습니다.</b> 서버가 없는 홈페이지라 계산에 쓰는 값이 화면 코드에 함께 실립니다. 원가·거래처 단가·업체명은 적지 말고, 견적서에 그대로 적어도 되는 판매 기준값만 넣어 주세요.${real?'':' <b>지금 보이는 값은 시안 예시입니다.</b> 저장하기 전까지 bftour.kr에는 금액이 나오지 않습니다.'}</p>
+   <form class="abox ae" id="a-est">
+    <label class="ae-on"><input type="checkbox" name="on"${E.on!==false?' checked':''}> 홈페이지에 금액 계산 보이기</label><label class="ae-on"><input type="checkbox" name="vat"${E.vat?' checked':''}> 부가세 10% 더해 보이기</label>
+    <div class="ae-row">${n('lo',E.lo,'범위 아래 (%)',140)}${n('hi',E.hi,'범위 위 (%)',140)}</div>
+    <h2>한 번만 정하기 <small>모든 상품에 적용</small></h2>
+    <h3>항공 (1인 왕복) <small>출발 공항마다 한 줄. 항공사마다 다르면 '포항경주 출발 · 진에어'처럼 나눠 적으세요</small></h3><div class="tbl"><table class="t" id="ae-air"><thead><tr><th>출발 공항·항공사</th><th>심한 장애인 본인</th><th>동반 보호자 (1:1)</th><th>심하지 않은 장애인</th><th>일반 운임</th><th></th></tr></thead><tbody>${E.air.map(x=>`<tr><td><input name="name" value="${esc(x.name)}"></td><td><input type="number" name="sev" value="${x.sev}"></td><td><input type="number" name="comp" value="${x.comp==null?x.sev:x.comp}"></td><td><input type="number" name="mild" value="${x.mild}"></td><td><input type="number" name="gen" value="${x.gen}"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="adm-tools"><button type="button" class="btn btn-o" data-aeadd="air">+ 출발 공항 추가</button></div>
+    <div class="ae-row">${n('seat',E.seat,'사전 좌석 배정 (1인 편도)')}</div>
+    <h3>숙소 등급 (1실 1박) <small>고객 화면에는 위에서부터 3줄이 실속·표준·고급으로 보입니다</small></h3><div class="tbl"><table class="t" id="ae-stay"><thead><tr><th>등급 이름</th><th>설명</th><th>장애인 객실</th><th>일반 객실</th><th>일반 객실 1실 인원</th></tr></thead><tbody>${stays.slice(0,3).map(x=>`<tr><td><input name="name" value="${esc(x.name.replace(/\s*\(.*\)$/,''))}"></td><td><input name="sub" value="${esc(x.sub||'')}" placeholder="예: 호텔 2인실"></td><td><input type="number" name="acc" value="${x.acc}"></td><td><input type="number" name="gen" value="${x.gen}"></td><td><input type="number" name="cap" min="1" value="${x.cap}"></td></tr>`).join('')}</tbody></table></div>
+    <div class="ae-row">${n('meal',E.meal,'식사 1회 (1인)')}${n('special',E.special,'특식 1회 (1인)')}${n('bf',E.bf,'조식 1회 (1인)')}${n('ticket',E.ticket,'입장·체험 1일 평균 (1인, 상품 값이 없을 때)')}${n('ins',E.ins,'여행자보험 (1인)')}</div>
+    <h3>차량 기준표 <small>1대 1일 요금 · 팀 전체 비용을 인원으로 나눔</small></h3>
+    <div class="tbl"><table class="t" id="ae-cars"><thead><tr><th>차종</th><th>1대 1일</th><th>탑승 인원</th><th>휠체어 자리<br><small>0 = 일반 버스</small></th><th>적용 조건<br><small>자리 ○ 이상일 때</small></th><th></th></tr></thead><tbody>${cars.map(carRow).join('')}</tbody></table></div>
+    <div class="adm-tools"><button type="button" class="btn btn-o" data-aeadd="cars">+ 차종 추가</button></div>
+    <div class="ae-row"><label class="ae-f" style="max-width:220px"><span>전동스쿠터 1대 = 휠체어 자리</span><input type="number" min="1" step="0.5" name="scooterW" value="${E.scooterW==null?1.5:E.scooterW}"></label></div>
+    <p class="wnote">대수는 자동입니다. 전동휠체어·탄 채로 타는 수동휠체어는 1자리, 스쿠터는 위 값만큼 자리를 씁니다(자리는 나눠 쓰지 않게 버스마다 실제로 실리는지 계산). 리프트 특장버스 대수만큼 탑승 인원을 빼고, 남은 인원은 일반 버스(휠체어 자리 0)로 배정합니다. 좌석에 옮겨 앉는 수동휠체어 이용인은 일반 좌석으로 계산합니다.</p>
+    <div class="ae-row">${n('guide',E.guide,'가이드 1명·1일')}${n('coord',E.coord,'전문 코디네이터 1명·1일')}${n('helper',E.helper,'트래블헬퍼 1명·1일')}</div>
+    <h3>무장애여행 전문 기획·운영비</h3>
+    <div class="tbl"><table class="t" id="ae-tier"><thead><tr><th>서비스 단계</th><th>단체 기본료</th><th>1인당</th></tr></thead><tbody>${EST_TIER.map(([k,l])=>{const t=(E.tier||{})[k]||{};return `<tr data-k="${k}"><th scope="row">${l}</th><td><input type="number" name="base" value="${t.base||0}"></td><td><input type="number" name="per" value="${t.per||0}"></td></tr>`;}).join('')}</tbody></table></div>
+    <h3>선택형 서비스</h3><div class="ae-row">${EST_OPT.map(([k,l,u])=>n('o-'+k,(E.opt||{})[k],l+' ('+({rent:'여행 기간',survey:'1회',report:'1회'}[k]||u)+')')).join('')}</div>
+    <h2>상품마다 정하기 <small>고객이 상품에서 '예산 알아보기'를 누르면 이 값으로 시작합니다. 비워 두면 위 기준값으로 계산</small></h2>
+    <div class="tbl"><table class="t" id="ae-prod"><thead><tr><th>상품</th><th>기간</th><th>기본 숙소 등급</th><th>중식·석식 횟수</th><th>입장·체험 1인 합계</th><th>기본 차량 (보조기기 없을 때)</th></tr></thead><tbody>${TR.map(t=>{const p=prod[t.id]||{};return `<tr data-id="${esc(t.id)}"><th scope="row">${esc(t.title)}</th><td><select name="days"><option value="">상품 그대로 (${esc(t.days||'')})</option>${EST_DAYS.slice(1).map(d=>`<option${p.days===d?' selected':''}>${d}</option>`).join('')}</select></td><td><select name="stay">${stays.slice(0,3).map((x,i)=>`<option value="${i}"${String(p.stay==null?1:p.stay)===String(i)?' selected':''}>${esc(x.name.replace(/\s*\(.*\)$/,''))}</option>`).join('')}</select></td><td><input type="number" name="meals" min="0" step="1" value="${p.meals||''}" placeholder="자동"></td><td><input type="number" name="ticket" value="${p.ticket||''}" placeholder="기준값"></td><td><select name="car"><option value="">자동</option>${cars.map((c,i)=>+c.wc>0?'':`<option value="${i}"${String(p.car)===String(i)?' selected':''}>${esc(c.name)}</option>`).join('')}</select></td></tr>`;}).join('')}</tbody></table></div>
+    <div class="adm-tools"><button type="submit" class="btn btn-p">견적 기본값 저장</button><a class="btn btn-o" href="#estimate" target="_blank" rel="noopener">고객 화면 미리 보기</a></div></form>`;};
+bindEst=function(){const f=document.getElementById('a-est');if(!f)return;
+  const rows={air:'<tr><td><input name="name" placeholder="예: 포항경주 출발"></td><td><input type="number" name="sev"></td><td><input type="number" name="comp"></td><td><input type="number" name="mild"></td><td><input type="number" name="gen"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>',
+   cars:'<tr><td><input name="name" placeholder="예: 리프트 특장버스 25인승"></td><td><input type="number" name="price"></td><td><input type="number" name="pax"></td><td><input type="number" name="wc" step="0.5" value="0"></td><td><input type="number" name="min" step="0.5" placeholder="—"></td><td><button type="button" class="btn btn-o" data-aedel>삭제</button></td></tr>'};
+  f.addEventListener('click',e=>{const a=e.target.closest('[data-aeadd]');if(a){f.querySelector('#ae-'+a.dataset.aeadd+' tbody').insertAdjacentHTML('beforeend',rows[a.dataset.aeadd]);return;}if(e.target.closest('[data-aedel]'))e.target.closest('tr').remove();});
+  f.onsubmit=async e=>{e.preventDefault();const v=n=>{const x=f.querySelector(`[name="${n}"]`);return x?(x.type==='checkbox'?x.checked:+x.value||0):0;};const c=(tr,n)=>{const x=tr.querySelector(`[name="${n}"]`);return x?(x.type==='number'?+x.value||0:x.value.trim()):'';};
+    const est={on:v('on'),vat:v('vat'),lo:v('lo'),hi:v('hi'),air:[...f.querySelectorAll('#ae-air tbody tr')].map(tr=>({name:c(tr,'name'),sev:c(tr,'sev'),comp:c(tr,'comp'),mild:c(tr,'mild'),gen:c(tr,'gen')})).filter(x=>x.name),
+     seat:v('seat'),stay:[...f.querySelectorAll('#ae-stay tbody tr')].map(tr=>({name:c(tr,'name'),sub:c(tr,'sub'),acc:c(tr,'acc'),gen:c(tr,'gen'),cap:Math.max(1,c(tr,'cap')||1)})).filter(x=>x.name),
+     meal:v('meal'),special:v('special'),bf:v('bf'),ticket:v('ticket'),ins:v('ins'),guide:v('guide'),coord:v('coord'),helper:v('helper'),scooterW:Math.max(1,+(f.querySelector('[name="scooterW"]')||{}).value||1.5),
+     cars:[...f.querySelectorAll('#ae-cars tbody tr')].map(tr=>({name:c(tr,'name'),price:c(tr,'price'),pax:c(tr,'pax'),wc:c(tr,'wc'),min:c(tr,'min')||(c(tr,'wc')>0?1:0)})).filter(x=>x.name),tier:{},opt:{},prod:{}};
+    f.querySelectorAll('#ae-tier tr[data-k]').forEach(tr=>{est.tier[tr.dataset.k]={base:c(tr,'base'),per:c(tr,'per')};});
+    EST_OPT.forEach(([k])=>est.opt[k]=v('o-'+k));
+    f.querySelectorAll('#ae-prod tr[data-id]').forEach(tr=>{const o={days:c(tr,'days'),stay:c(tr,'stay'),meals:c(tr,'meals'),ticket:c(tr,'ticket'),car:c(tr,'car')};if(o.days||o.meals||o.ticket||o.car!==''||o.stay!=='1')est.prod[tr.dataset.id]=o;});
+    if(!est.air.length||est.stay.length<3||!est.cars.length){toast('출발 공항 한 줄, 숙소 등급 3줄, 차종 한 줄 이상이 필요합니다');return;}
+    CMS.settings={...(CMS.settings||{}),est};if(CMS.db)await cmsWrite(CMS.db.doc('settings/site'),CMS.settings).catch(()=>{});toast('견적 기본값을 저장했습니다');rerender();};};
+
 /* ---------- 라우터 ---------- */
 /* v121 nomira home */
 (function(){
@@ -9155,6 +9361,248 @@ html body .es-seg span{display:inline-flex;align-items:center;min-height:44px;pa
 html body .es-seg input:checked+span{border:2px solid #12355B;padding:0 15px;color:#12355B;font-weight:700;background:#F4FAF9}
 html body .es-seg input:focus-visible+span{outline:2px solid #12355B;outline-offset:2px}
 
+</style>
+<style id="est-a-css">/* v143 기초예산 A안 — 줄 높이 규칙: 이름표 한 줄 고정, 입력·버튼 48px, 같은 줄 카드 높이 고정, 버튼은 맨 아래 */
+html body .ea{padding:28px 0 64px;background:#fff}
+html body .ea-top{max-width:1120px;margin:0 auto 24px}
+html body .ea-eye{margin:0 0 4px;font-size:15px;font-weight:600;color:#12355B}
+html body .ea-top h1{margin:0 0 18px;font-size:32px;line-height:1.25;color:#0D2A3F;letter-spacing:-.02em}
+html body .ea-prog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html body .ea-prog button{width:100%;height:48px;display:flex;align-items:center;gap:10px;padding:0 4px;border:0;border-bottom:3px solid #E3E7EC;background:none;font:inherit;font-size:16px;color:#6B7A89;cursor:pointer;text-align:left;white-space:nowrap}
+html body .ea-prog em{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #B8C3CE;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+html body .ea-prog .on button{border-color:#12355B;color:#0D2A3F;font-weight:700}
+html body .ea-prog .on em{background:#12355B;border-color:#12355B;color:#fff}
+html body .ea-prog .done button{border-color:#7FC4BF;color:#243746}
+html body .ea-prog .done em{background:#EAF6F5;border-color:#7FC4BF;color:#0E5A57}
+html body .ea-wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+html body .ea-main{min-width:0}
+html body .ea-h{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:24px;line-height:1.3;color:#0D2A3F}
+html body .ea-h em{font-style:normal;width:32px;height:32px;border-radius:50%;background:#12355B;color:#fff;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+html body .ea-lb{margin:24px 0 10px;height:22px;line-height:22px;font-size:16px;font-weight:700;color:#0D2A3F;white-space:nowrap;display:flex;align-items:center;gap:8px}
+html body .ea-lb small{font-weight:500;font-size:14px;color:#6B7A89;overflow:hidden;text-overflow:ellipsis}
+html body .ea-lb a{font-weight:500;font-size:14px;color:#12355B;margin-left:auto}
+html body .ea-pick{display:flex;align-items:center;gap:14px;height:76px;padding:0 16px 0 10px;border-radius:14px;background:#F4FAF9;margin-bottom:6px}
+html body .ea-pim{flex:none;width:56px;height:56px;border-radius:10px;background:#D9E6EE center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center}
+html body .ea-pin svg{width:26px;height:26px;stroke:#12355B}
+html body .ea-pick>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body .ea-pick small{font-size:13px;color:#4A5B6B}
+html body .ea-pick b{font-size:16px;color:#0D2A3F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ea-pick a{flex:none;font-size:14px;color:#12355B;font-weight:600}
+html body .ea-chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+html body .ea-chip{position:relative;height:48px;border:1.5px solid #CFD6DE;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;color:#243746;cursor:pointer;white-space:nowrap;padding:0 8px;background:#fff}
+html body .ea-chip input,html body .ea-gr input,html body .ea-t input,html body .ea-ph input{position:absolute;opacity:0;width:1px;height:1px}
+html body .ea-chip small{font-size:11px;font-weight:700;color:#fff;background:#0E5A57;border-radius:10px;padding:1px 6px;line-height:16px}
+html body .ea-chip.on{border:2px solid #12355B;background:#F4FAF9;color:#12355B;font-weight:700}
+html body .ea-chip:has(input:focus-visible),html body .ea-gr:has(input:focus-visible),html body .ea-t:has(input:focus-visible),html body .ea-ph:has(input:focus-visible){outline:3px solid #7FC4BF;outline-offset:2px}
+html body .ea-rows{border-top:1px solid #E3E7EC}
+html body .ea-row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;border-bottom:1px solid #E3E7EC}
+html body .ea-rl{min-width:0;display:flex;flex-direction:column;gap:2px}
+html body .ea-rl b{font-size:16px;color:#0D2A3F;white-space:nowrap;line-height:22px}
+html body .ea-rl small{font-size:13px;color:#6B7A89;white-space:nowrap;line-height:18px}
+html body .ea-st{flex:none;display:flex;align-items:center;gap:4px}
+html body .ea-b{width:44px;height:44px;border-radius:50%;border:1.5px solid #12355B;background:#fff;color:#12355B;font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+html body .ea-b:active{background:#EAF6F5}
+html body .ea-st input{width:52px;height:44px;border:0;text-align:center;font:inherit;font-size:20px;font-weight:700;color:#0D2A3F;background:none;-moz-appearance:textfield;padding:0}
+html body .ea-st input::-webkit-inner-spin-button{display:none}
+html body .ea-more{margin-top:14px;border:1px dashed #B8C3CE;border-radius:12px;padding:0 14px}
+html body .ea-more summary{height:48px;display:flex;align-items:center;gap:8px;font-size:15px;color:#12355B;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap}
+html body .ea-more summary::-webkit-details-marker{display:none}
+html body .ea-more summary::before{content:'+';font-size:20px;width:20px}
+html body .ea-more[open] summary::before{content:'−'}
+html body .ea-more summary small{margin-left:auto;font-weight:500;color:#6B7A89;font-size:13px}
+html body .ea-more[open]{padding-bottom:14px}
+html body .ea-priv{margin:14px 0 0;font-size:14px;color:#6B7A89;line-height:1.5}
+html body .ea-phs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body .ea-ph{position:relative;height:196px;border:1.5px solid #CFD6DE;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;background:#fff}
+html body .ea-im{flex:none;height:120px;background:#D9E6EE center/cover no-repeat;filter:saturate(.6) opacity(.75);transition:filter .2s}
+html body .ea-pt{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+html body .ea-pt b{font-size:16px;color:#0D2A3F;white-space:nowrap;line-height:22px}
+html body .ea-pt small{font-size:13px;color:#4A5B6B;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ea-ck{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid #B8C3CE}
+html body .ea-ph.on{border:2px solid #12355B}
+html body .ea-ph.on .ea-im{filter:none}
+html body .ea-ph.on .ea-ck{background:#12355B;border-color:#12355B}
+html body .ea-ph.on .ea-ck::after{content:'';position:absolute;left:9px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+html body .ea-air{margin-top:4px;padding:2px 16px 14px;border-radius:14px;background:#F4FAF9}
+html body .ea-air .ea-rows{border-color:#D5E3E8}
+html body .ea-air .ea-row{border-color:#D5E3E8}
+html body .ea-air .ea-b{background:#fff}
+html body .ea-sel{width:100%;height:48px;border:1.5px solid #CFD6DE;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;color:#0D2A3F;background:#fff}
+html body .ea-fare{margin:12px 0 0;font-size:14px;color:#243746;line-height:1.5}
+html body .ea-fare b{color:#12355B}
+html body .ea-warn{margin:6px 0 0;font-size:14px;line-height:1.5;color:#8A3B12;padding-left:10px;border-left:3px solid #E2A07A}
+html body .ea-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html body .ea-gr{position:relative;height:72px;border:1.5px solid #CFD6DE;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;background:#fff;padding:0 6px}
+html body .ea-gr b{font-size:17px;color:#0D2A3F;line-height:22px}
+html body .ea-gr small{font-size:12.5px;color:#6B7A89;white-space:nowrap;line-height:18px}
+html body .ea-gr.on{border:2px solid #12355B;background:#F4FAF9}
+html body .ea-gr.on b{color:#12355B}
+html body .ea-tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html body .ea-t{position:relative;height:64px;border:1.5px solid #CFD6DE;border-radius:12px;display:flex;flex-direction:column;justify-content:center;padding:0 12px 0 34px;cursor:pointer;background:#fff}
+html body .ea-t::before{content:'';position:absolute;left:10px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:5px;border:1.5px solid #B8C3CE;background:#fff}
+html body .ea-t.on::before{background:#12355B;border-color:#12355B}
+html body .ea-t.on::after{content:'';position:absolute;left:16px;top:50%;margin-top:-7px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body .ea-t b{font-size:15px;color:#0D2A3F;white-space:nowrap;line-height:21px}
+html body .ea-t small{font-size:12.5px;color:#6B7A89;white-space:nowrap;line-height:17px;overflow:hidden;text-overflow:ellipsis}
+html body .ea-t.on{border:2px solid #12355B}
+html body .ea-t.off{opacity:.5}
+html body .ea-tg3{grid-template-columns:repeat(3,1fr);margin-top:2px}
+html body .ea-rec{margin:10px 0 0;font-size:14px;line-height:1.5;color:#0E5A57}
+html body .ea-abroad{margin:0 0 6px;padding:12px 14px;border-radius:12px;background:#F4FAF9;font-size:15px;line-height:1.55;color:#243746}
+/* 금액 */
+html body .ea-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+html body .ea-sum{border-radius:16px;background:#F4FAF9;padding:22px 22px 18px}
+html body .ea-k{margin:0 0 6px;font-size:14px;color:#4A5B6B;font-weight:600;white-space:nowrap}
+html body .ea-big{margin:0;font-size:36px;line-height:1.15;font-weight:800;color:#0D2A3F;letter-spacing:-.02em;white-space:nowrap}
+html body .ea-big.ea-none{font-size:22px;white-space:normal}
+html body .ea-must{margin:12px 0 0;padding:8px 10px;border-left:3px solid #12355B;background:#fff;font-size:14px;line-height:1.5;color:#243746;border-radius:0 8px 8px 0}
+html body .ea-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:16px 0 10px;background:#E3E7EC}
+html body .ea-bar i{display:block;height:100%}
+html body .ea-lg{list-style:none;margin:0;padding:0}
+html body .ea-lg li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;height:30px;font-size:14px;color:#243746}
+html body .ea-lg li i{width:10px;height:10px;border-radius:3px}
+html body .ea-lg li b{color:#0D2A3F}
+html body .ea-all{margin:8px 0 0;padding-top:10px;border-top:1px solid #D5E3E8;font-size:15px;font-weight:700;color:#0D2A3F;display:flex;justify-content:space-between;align-items:baseline}
+html body .ea-all small{font-weight:500;color:#6B7A89;font-size:13px}
+html body .ea-dt{margin-top:14px;border-top:1px solid #D5E3E8}
+html body .ea-dt summary{height:48px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#12355B;cursor:pointer;list-style:none}
+html body .ea-dt summary::-webkit-details-marker{display:none}
+html body .ea-dt summary::after{content:'⌄';margin-left:6px}
+html body .ea-dt[open] summary::after{content:'⌃'}
+html body .ea-dt .es-bd{margin:0}
+html body .ea-s3 .ea-sum{padding:26px 24px 20px}
+html body .ea-s3 .ea-big{font-size:42px}
+html body .ea-chg{display:flex;gap:16px;margin:14px 0 0}
+html body .ea-chg button{border:0;background:none;padding:0;height:44px;font:inherit;font-size:15px;color:#12355B;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body .ea-sideinfo{border-radius:16px;border:1.5px solid #E3E7EC;padding:18px 20px}
+html body .ea-cfg{list-style:none;margin:0;padding:0}
+html body .ea-cfg li{height:36px;display:flex;align-items:center;border-bottom:1px solid #EEF1F4;font-size:15px;color:#243746;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ea-cfg li:last-child{border:0}
+/* 요청 */
+html body .ea-lead{margin:-6px 0 4px;font-size:15px;line-height:1.55;color:#4A5B6B}
+html body .ea-fl{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+html body .ea-fl label{height:22px;line-height:22px;font-size:16px;font-weight:700;color:#0D2A3F;white-space:nowrap}
+html body .ea-fl input,html body .ea-fl select{height:48px;border:1.5px solid #CFD6DE;border-radius:10px;padding:0 14px;font:inherit;font-size:16px;color:#0D2A3F;background:#fff;box-sizing:border-box;width:100%}
+html body .ea-fl textarea{border:1.5px solid #CFD6DE;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;box-sizing:border-box;width:100%}
+html body .ea-agree{margin-top:20px;display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#243746;cursor:pointer}
+html body .ea-agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#12355B}
+html body .ea-agree span{display:flex;flex-direction:column;gap:2px;line-height:1.45}
+html body .ea-agree small{font-size:13px;color:#6B7A89}
+/* 이동 버튼 */
+html body .ea-nav{display:flex;gap:8px}
+html body .ea-prev{flex:none;width:96px;height:52px;border-radius:26px;border:1.5px solid #12355B;background:#fff;color:#12355B;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+html body .ea-next{flex:1;height:52px;border-radius:26px;border:0;background:#12355B;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+html body .ea-next:hover{background:#0D2A3F}
+html body .ea-nav-in,html body .ea-mbar{display:none}
+@media (max-width:860px){
+ html body .ea{padding:16px 0 120px}
+ html body .ea-top{margin-bottom:14px}
+ html body .ea-top h1{font-size:24px;margin-bottom:12px}
+ html body .ea-prog{gap:4px}
+ html body .ea-prog button{flex-direction:column;justify-content:center;gap:2px;height:56px;font-size:12.5px;padding:0;text-align:center;align-items:center}
+ html body .ea-prog em{width:24px;height:24px;font-size:12px}
+ html body .ea-wrap{grid-template-columns:1fr;gap:0}
+ html body .ea-side{display:none}
+ html body .ea-h{font-size:20px;margin-bottom:12px}
+ html body .ea-h em{width:28px;height:28px;font-size:14px}
+ html body .ea-lb{margin-top:20px}
+ html body .ea-phs{gap:8px}
+ html body .ea-ph{height:168px}
+ html body .ea-im{height:96px}
+ html body .ea-pt{padding:8px 10px}
+ html body .ea-pt b{font-size:15px}
+ html body .ea-pt small{font-size:12px}
+ html body .ea-chip{font-size:15px;padding:0 4px}
+ html body .ea-gr b{font-size:16px}
+ html body .ea-gr small{font-size:11.5px}
+ html body .ea-t{padding:0 6px 0 30px;height:60px}
+ html body .ea-t::before{left:8px}
+ html body .ea-t.on::after{left:14px}
+ html body .ea-t b{font-size:14px}
+ html body .ea-t small{font-size:11.5px}
+ html body .ea-tg3{grid-template-columns:1fr 1fr}
+ html body .ea-s3 .ea-big{font-size:36px}
+ html body .ea-mbar{display:flex;flex-direction:column;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #E3E7EC;box-shadow:0 -4px 16px rgba(13,42,63,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+ html body .ea-bt{display:flex;justify-content:space-between;align-items:baseline;height:24px}
+ html body .ea-bt small{font-size:13px;color:#4A5B6B}
+ html body .ea-bt b{font-size:18px;color:#0D2A3F}
+ html body .ea-mnav{display:flex;gap:8px}
+ html body .ea-mnav .ea-prev{width:84px;height:48px}
+ html body .ea-mnav .ea-next{height:48px}
+ html body:has(.ea-mbar) .mbar,html body:has(.ea-mbar) .fab{display:none!important}
+}
+@media (max-width:360px){html body .ea-grades small{display:none}html body .ea-tg{grid-template-columns:1fr 1fr}}
+/* 금액 잠금(연락처 먼저) */
+html body .ea-lock{border-radius:16px;background:#F4FAF9;padding:18px 20px}
+html body .ea-lock ul{list-style:none;margin:6px 0 0;padding:0}
+html body .ea-lock li{display:flex;align-items:center;gap:10px;height:40px;border-bottom:1px solid #D5E3E8;font-size:15px;white-space:nowrap}
+html body .ea-lock li:last-child{border:0}
+html body .ea-lock li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:#12355B}
+html body .ea-lock li b{color:#0D2A3F;width:112px;flex:none}
+html body .ea-lock li span{color:#4A5B6B;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+html body .ea-lock .ea-k{color:#12355B;font-size:15px}
+html body .ea-m3{display:flex;flex-direction:column;gap:0;margin:14px 0 6px}
+html body .ea-m3 .ea-more{margin-top:10px}
+html body .ea-m3 .ea-cfg{margin-top:-4px}
+html body .ea-done{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:15px;line-height:1.55;color:#243746}
+html body .ea-done svg{flex:none;width:24px;height:24px;stroke:#0E5A57;margin-top:1px}
+html body .ea-done b{color:#0E5A57}
+html body .ea-next.ea-alt{background:#fff;color:#12355B;border:1.5px solid #12355B}
+html body .ea-bt .ea-lk{font-size:14px;font-weight:600;color:#12355B}
+html body .ea-prog button:disabled{cursor:default;opacity:.55}
+/* 넘침 방지(390 실측 후) */
+html body .ea-phs{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .ea-grades,html body .ea-tg{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .ea-chips{grid-auto-columns:minmax(0,1fr)}
+html body .ea-pt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;height:36px}
+html body .ea-ph{height:210px}
+html body .ea-tmp{display:block;margin-top:2px;font-size:13px;color:#6B7A89}
+html body .ea-aid{margin-top:12px}
+@media (max-width:860px){html body .ea-ph{height:186px}html body .ea-tg3{grid-template-columns:repeat(2,minmax(0,1fr))}html body .ea-gr small{font-size:11px}html body .ea-rl b{font-size:15px}html body .ea-rl small{font-size:12px}}
+html body .ea-rl small,html body .ea-t small{overflow:hidden;text-overflow:ellipsis}
+html body .ea-rl{flex:1;overflow:hidden}
+@media (max-width:860px){html body .ea-t b{font-size:13.5px;letter-spacing:-.02em}}
+/* 작은 선택 칸: 체크 표시를 오른쪽 위로(글과 겹치지 않게) */
+html body .ea-t{padding:0 26px 0 12px}
+html body .ea-t::before{left:auto;right:8px;top:8px;margin-top:0;width:16px;height:16px;border-radius:50%}
+html body .ea-t.on::after{left:auto;right:13.5px;top:10.5px;margin-top:0;width:4px;height:8px}
+@media (max-width:860px){html body .ea-t{padding:0 22px 0 10px}html body .ea-t::before{left:auto;right:6px}html body .ea-t.on::after{left:auto;right:11.5px}}
+/* 12-22 코디 점검 반영: 큰 상품 사진, 보조기기 그림, 칩 아래 간격 */
+html body .ea-hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:4px}
+html body .ea-him{display:block;height:180px;border-radius:14px;background:#D9E6EE center/cover no-repeat}
+html body .ea-hx{display:flex;flex-direction:column;gap:6px;min-width:0}
+html body .ea-hx small{font-size:14px;color:#4A5B6B}
+html body .ea-hx b{font-size:20px;line-height:1.35;color:#0D2A3F}
+html body .ea-hx a{font-size:14px;color:#12355B;font-weight:600;margin-top:4px}
+html body .ea-chips+.ea-rows,html body .ea-chips+.ea-air{margin-top:16px}
+html body .ea-ico{flex:none;width:40px;height:40px;color:#12355B;margin-right:2px}
+html body .ea-row:has(.ea-ico) .ea-rl{flex:1}
+html body .ea-ph1{grid-template-columns:minmax(0,1fr)}
+html body .ea-ph1 .ea-ph{height:auto;flex-direction:row}
+html body .ea-ph1 .ea-im{width:46%;height:150px}
+html body .ea-ph1 .ea-pt{padding:14px 40px 14px 16px}
+html body .ea-ph1 .ea-pt small{height:auto;-webkit-line-clamp:3}
+@media (max-width:860px){
+ html body .ea-hero{grid-template-columns:1fr;gap:10px}
+ html body .ea-him{height:190px}
+ html body .ea-hx b{font-size:18px}
+ html body .ea-ico{width:34px;height:34px}
+ html body .ea-ph1 .ea-im{height:120px}
+}
+@media (max-width:860px){html body .ea-row:has(.ea-ico){gap:8px}html body .ea-row:has(.ea-ico) .ea-b{width:40px;height:40px}html body .ea-row:has(.ea-ico) .ea-st input{width:40px}}
+@media (max-width:860px){
+ html body .ea-pane .ea-tg:not(.ea-tg3){grid-template-columns:1fr;gap:6px}
+ html body .ea-pane .ea-tg:not(.ea-tg3) .ea-t{height:52px;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0 44px 0 14px}
+ html body .ea-pane .ea-tg:not(.ea-tg3) .ea-t b{font-size:15px;width:84px;flex:none}
+ html body .ea-pane .ea-tg:not(.ea-tg3) .ea-t small{font-size:13px}
+ html body .ea-pane .ea-tg:not(.ea-tg3) .ea-t::before{right:14px;top:50%;margin-top:-10px;width:20px;height:20px}
+ html body .ea-pane .ea-tg:not(.ea-tg3) .ea-t.on::after{right:21.5px;top:50%;margin-top:-6px;width:5px;height:10px}
+}
+/* 관리자 견적 기본값 표 */
+html body #a-est table.t td,html body #a-est table.t th{vertical-align:middle}
+html body #a-est select{height:40px;min-width:110px;border:1px solid #CFD6DE;border-radius:8px;padding:0 8px;font:inherit;font-size:14px;background:#fff;color:#0D2A3F}
+html body #a-est #ae-prod th[scope=row]{font-size:14px;line-height:1.4;min-width:200px}
+html body #a-est #ae-cars input[name=name]{min-width:220px}
 </style>
 </body>
 </html>
