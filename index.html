@@ -6101,8 +6101,9 @@ const short=n=>String(n).replace(/\s*[\(（].*?[\)）]\s*/g,'').replace(/(과|�
 /* 목록 자료에 이동·화장실·실내외·팀 키 덧붙이기 */
 const _all=spAll;
 window.spAll=spAll=function(){const L=_all();if(!L._pm){L.forEach(x=>{const i=info(x),k=[];const lv=lvOf(x);if(lv)k.push(lv);if(wcOf(x)&&!/ toilet /.test(x.k))k.push('toilet');const io=ioOf(x);if(/실외/.test(io))k.push('out');if(/실내/.test(io)&&!/ in /.test(x.k))k.push('in');
- const t=[];if(lv||wcOf(x))t.push('wheel');if(i)(i.tm||[]).forEach(z=>t.push(z));x.tm=' '+t.join(' ')+' ';if(k.length)x.k+=k.join(' ')+' ';x.pk=key(x);x.pos=window.SPG[x.pk]||null;});L._pm=1;L.byK={};L.forEach(x=>L.byK[x.pk]=x);}return L;};
+ const t=[];if(lv||wcOf(x))t.push('wheel');if(i)(i.tm||[]).forEach(z=>t.push(z));x.tm=' '+t.join(' ')+' ';if(k.length)x.k+=k.join(' ')+' ';x.pk=key(x);x.pos=window.SPG[x.pk]||null;});L._pm=1;}if(!L._open){const O=L.filter(x=>!x.st);O.byK={};O.forEach(x=>O.byK[x.pk]=x);window.SP_CLOSED=L.filter(x=>x.st);L._open=O;}return L._open;};
 const byK=k=>spAll().byK[k];
+try{spAllN=function(){return spAll().length;};}catch(e){}
 SP_F.length=0;[['all','전체'],['solo','휠체어 단독 접근 가능'],['sup','이동지원 필요'],['toilet','장애인 화장실'],['in','실내'],['out','실외'],['spm','무장애 지도 있는 곳'],['det','상세 정보 있는 곳']].forEach(f=>SP_F.push(f));
 const TEAM=[['wheel','휠체어 이용인'],['vis','시각장애인'],['deaf','농인·청각장애인'],['dev','발달장애인']];
 const pass=x=>(spS.r<0||x.r===spS.r)&&x.k.includes(' '+spS.f+' ')&&(!S.t||x.tm.includes(' '+S.t+' '))&&(()=>{const q=spS.q.replace(/\s/g,'');return !q||x.n.replace(/\s/g,'').includes(q)||(x.a||'').replace(/\s/g,'').includes(q)})();
@@ -6134,7 +6135,7 @@ window.spBlock=spBlock=function(){const L=spAll(),nPin=L.filter(x=>x.pos).length
   <div class="pm-bar"><span class="pm-zoom"><button type="button" data-pmz="out" aria-label="지도 작게">−</button><button type="button" data-pmz="in" aria-label="지도 크게">+</button><button type="button" data-pmz="all">제주 전체</button></span>
   <span class="pm-leg"><span><i class="pm-dot"></i>관광지</span><span><i class="pm-cl">5</i>가까운 곳 묶음</span><span><i class="pm-l d0"></i>1일차</span><span><i class="pm-l d1"></i>2일차</span><span><i class="pm-l d2"></i>3일차</span></span>
   ${Object.keys(ISL).some(k=>byK(k))?`<span class="pm-isl">지도 밖 섬 ${Object.keys(ISL).filter(k=>byK(k)).map(k=>`<button type="button" data-pmsel="${k}">${ISL[k]}</button>`).join('')}</span>`:''}</div>
-  <p class="pm-src">선은 담은 순서를 보여 줄 뿐 실제 길이 아닙니다 · 위치가 확인된 ${nPin}곳을 핀으로 표시${closed.length?` · 휴업·폐업 ${closed.length}곳(${closed.map(x=>esc(x.n)).join('·')})은 핀 없이 목록에만`:''} · 지도 사진 Copernicus Sentinel-2(2025)</p></details>
+  <p class="pm-src">선은 담은 순서를 보여 줄 뿐 실제 길이 아닙니다 · 위치가 확인된 ${nPin}곳을 핀으로 표시${nPin<L.length?` · 위치 확인 중 ${L.length-nPin}곳은 목록에만`:''} · 지도 사진 Copernicus Sentinel-2(2025)</p></details>
  </div><aside class="pm-plan" id="pm-plan" aria-label="내 일정"></aside></div>
  <div class="pm-mbar" id="pm-mbar"></div>
  <h3 class="pm-lh" id="pm-lh">목록으로 보기 <small>지도와 같은 관광지입니다. 화면 낭독기·키보드로도 담을 수 있습니다.</small></h3>
