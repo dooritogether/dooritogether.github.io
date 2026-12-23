@@ -89,6 +89,34 @@ html body .vd-ap{margin:0 0 6px;font-size:12px;color:#8A4B00}
 html body .vd-idx small{color:#5E6E7E;font-size:11px}
 html body .vd-mapd>summary{display:none}
 @media (max-width:760px){html body .vd-mapsec{padding:12px 0 0!important}html body .vd-mapd>summary{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #D5DCE4;border-radius:10px;font-size:14px;font-weight:600;color:#12355B;cursor:pointer;list-style:none}html body .vd-mapd>summary::after{content:'▾';margin-left:auto}html body .vd-mapd[open]>summary{margin-bottom:10px}html body .vd-mapd[open]>summary::after{content:'▴'}}
+</style><style id="v165-btn">
+html body .vd-du,html body .vd-sl li>div>span:not(.vd-gdur){display:none!important}
+html body .vd-act{margin-top:auto;display:flex;align-items:center;gap:8px;min-height:36px}
+html body .vd-sl .vd-act{margin-top:4px}
+html body .vd-act .vd-go{margin-top:0!important}
+html body .vd-gdur{margin-left:auto;font-size:12px;color:#5E6E7E;font-variant-numeric:tabular-nums}
+html body .vd-go:focus-visible{outline:2px solid #12355B!important;outline-offset:3px}
+/* 1 */
+html.vgo1 body .vd-go{height:auto!important;min-height:36px!important;padding:0!important;gap:8px!important;background:transparent!important;border:0!important;color:#12355B!important;font-size:14px!important;font-weight:600}
+html.vgo1 body .vd-go svg{width:26px!important;height:26px!important;padding:7px 6px 7px 8px!important;background:#DDF1EF!important;fill:#12355B!important}
+html.vgo1 body .vd-go:hover .vd-lbl{text-decoration:underline;text-underline-offset:3px}
+html.vgo1 body .vd-go:hover svg{background:#9FD6D3!important}
+/* 2 */
+html.vgo2 body .vd-go{height:32px!important;min-height:32px!important;padding:0 14px 0 8px!important;gap:5px!important;background:#EAF6F5!important;border:1px solid #CDE9E6!important;color:#12355B!important;font-size:13px!important;font-weight:600}
+html.vgo2 body .vd-go svg{width:16px!important;height:16px!important;padding:0!important;background:none!important;fill:#12355B!important}
+html.vgo2 body .vd-go:hover{background:#D6EFEC!important;border-color:#9FD6D3!important}
+/* 3 */
+html.vgo3 body .vd-c,html.vgo3 body .vd-sl li{position:relative}
+html.vgo3 body .vd-act{gap:6px;min-height:28px}
+html.vgo3 body .vd-go{position:static!important;height:auto!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;color:#12355B!important}
+html.vgo3 body .vd-go::before{content:"";position:absolute;inset:0!important;z-index:1;border-radius:6px}
+html.vgo3 body .vd-go svg{width:22px!important;height:22px!important;padding:6px 5px 6px 7px!important;background:#DDF1EF!important;fill:#12355B!important}
+html.vgo3 body .vd-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.vgo3 body .vd-gdur{margin-left:0;font-size:13px;color:#3F5163}
+html.vgo3 body .vd-c:hover .vd-t,html.vgo3 body .vd-sl li:hover p{text-decoration:underline;text-underline-offset:3px}
+html.vgo3 body .vd-c:hover .vd-go svg,html.vgo3 body .vd-sl li:hover .vd-go svg{background:#9FD6D3!important}
+html.vgo3 body .vd-go:focus-visible{outline:0!important}
+html.vgo3 body .vd-go:focus-visible::before{outline:2px solid #12355B;outline-offset:3px}
 </style></head>
 <body>
 <script>
@@ -8046,7 +8074,11 @@ document.addEventListener('submit',ev=>{
 }
 
 window.addEventListener('hashchange',()=>{const b=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];const same=b===window.__lastRoute;window.__lastRoute=b;render(same);});window.__lastRoute=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];
-render();
+/* v165 btn */(function(){const D=id=>{const v=(typeof vidData==='function'?vidData():[]).find(x=>x.id===id);return v&&v.dur?v.dur:''};
+const fx=s=>s.replace(/<button type="button" class="vd-go" data-vid="([^"]*)"([^>]*)>([\s\S]*?)<\/svg>영상 보기<\/button>/g,(m,id,a,sv)=>{const d=D(id);return `<div class="vd-act"><button type="button" class="vd-go" data-vid="${id}"${a.replace('영상 보기"',(d?'영상 보기, 길이 '+d:'영상 보기')+'"')}>${sv}</svg><span class="vd-lbl">영상 보기</span></button>${d?`<span class="vd-gdur" aria-hidden="true">${d}</span>`:''}</div>`});
+if(typeof vidCard==='function'){const o=vidCard;vidCard=function(v){return fx(o(v))}}
+if(typeof vdSide==='function'){const o=vdSide;vdSide=function(i){return fx(o(i))}}
+document.documentElement.classList.add('vgo1');})();render();
 })();
 
 </script>
