@@ -51,6 +51,13 @@ html body .vd-go svg{width:22px!important;height:22px!important;padding:6px 5px 
 html body .vd-go:hover,html body .vd-go:focus-visible{background:#0D2A3F!important;border-color:#0D2A3F!important}
 html body .vd-go::before{content:"";position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px}
 html body .vd-gh+#vd-wn{margin-bottom:24px}
+</style><style id="v162-plainhead">
+html body .ph-plain{padding:0!important;min-height:0!important}
+html body .ph-plain>.wrap{padding-top:18px!important;padding-bottom:16px!important}
+html body .ph-plain .eyebrow{margin:0 0 2px!important;font-size:13px!important;line-height:1.4!important}
+html body .ph-plain h1{margin:0!important;font-size:26px!important;line-height:1.3!important}
+html body .ph-plain p:not(.eyebrow){margin:4px 0 0!important;font-size:15px!important;line-height:1.5!important;max-width:none!important}
+@media (max-width:760px){html body .ph-plain>.wrap{padding-top:14px!important;padding-bottom:14px!important}html body .ph-plain h1{font-size:22px!important}html body .ph-plain p:not(.eyebrow){font-size:14px!important}}
 </style></head>
 <body>
 <script>
@@ -7293,7 +7300,7 @@ function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)retur
   <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
 V.videos=()=>{VD_AREA='all';const L=vidData();const W=L.filter(v=>v.set==='wn'),O=L.filter(v=>v.set!=='wn');
  const A=[['all','전체'],['e','동쪽'],['w','서쪽'],['s','서귀포·한라산']];
- return head('접근성 정보','현장 영상','휠체어 이용인이 직접 달려 본 제주의 길을 영상으로 보여 드립니다. 주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다. 영상은 누를 때만 재생됩니다.')+
+ return head('접근성 정보','현장 영상','휠체어 이용인이 직접 달려 본 제주의 길을 영상으로 보여 드립니다. 주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다.')+
  `<section class="sec"><div class="wrap">${W.length?`<div class="vd-gh"><h2>휠내비길 추천코스 <span>${W.length}</span></h2><p class="vd-note l">장소 자막 · 배경음악 · 영상 제공: 두리함께</p><div class="hint ac-chips vd-area" role="group" aria-label="지역으로 고르기">${A.map(([k,n])=>{const c=k==='all'?W.length:W.filter(v=>v.area===k).length;return `<button type="button" class="chip" data-vdarea="${k}" aria-pressed="${k==='all'}">${n} ${c}</button>`;}).join('')}</div></div>
  <ul class="vd-grid" id="vd-wn">${W.map((v,i)=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"${i>=VD_PER?' hidden':''}`)).join('')}</ul><nav class="vd-pg" id="vd-pg" aria-label="영상 목록 페이지">${vdPager(Math.ceil(W.length/VD_PER),1)}</nav>`:''}
  ${O.length?`<div class="vd-gh"><h2>차량 · 그 밖의 영상</h2></div><ul class="vd-grid">${O.map(vidCard).join('')}</ul>`:''}
