@@ -139,6 +139,11 @@ html body .vd-lm.k-area{font-size:15px;font-weight:700;color:#35557A;letter-spac
 @media (max-width:760px){html body .vd-lm.k-area{display:none}html body .vd-mapsrc{display:none}html body .vd-mapbox::after{content:'';}html body .vd-map::before{content:'위성 사진: Copernicus Sentinel-2 (2025)';order:2;margin:-14px 2px 0 auto;font-size:10px;color:#5E6E7E}html body .vd-map{display:flex!important;flex-direction:column}html body .vd-mapbox{order:1}html body .vd-side{order:3}html body .vd-pn,html body .vd-lm{font-size:10.5px}html body .vd-lm.k-air,html body .vd-lm.k-port{font-size:11px}html body .vd-lm.k-air{padding:2px 2px 2px 7px;transform:translate(calc(-100% + 10px),-50%)}html body .vd-lm.k-port{padding:2px 7px 2px 2px;transform:translate(-10px,-50%)}html body .vd-lm.k-air{transform:translate(calc(-100% + 13px),-50%);flex-direction:row-reverse;padding:3px 3px 3px 9px}html body .vd-lm.k-port{transform:translate(-13px,-50%)}
 html body .vd-idx small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html body .vd-idx button:has(small) b{background:#5E6E7E;outline:1.5px dashed #5E6E7E;outline-offset:1px}
 html body .vd-lm i{width:16px;height:16px}html body .vd-lm svg{width:11px;height:11px}html body .vd-lm.k-area{font-size:12px}}
+</style><style id="v167-date">
+html body .vd-date{margin:0 0 12px;font-size:13px;line-height:1.5;color:#5E6E7E}
+html body .vd-date::before{content:'';display:inline-block;width:14px;height:14px;margin:0 6px -2px 0;border-radius:50%;background:#EAF6F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 6v4M7 4h.01' stroke='%2312355B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+html body .vd-date.dl{margin:6px 0 0}
+html body .vd-sec .vd-note{line-height:1.6}
 </style></head>
 <body>
 <script>
@@ -7378,11 +7383,11 @@ function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" 
   <p class="vd-t">${esc(v.title)}</p><button type="button" class="vd-go" data-vid="${esc(v.id)}" aria-label="${esc(v.title)} 영상 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>영상 보기</button></li>`;}/* v160 vd-go */
 function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)return '';
  return `<section class="nm-sec vd-sec" aria-labelledby="vd-h"><div class="wrap wide"><div class="nm-hd"><h2 id="vd-h">현장 영상</h2><p>휠체어로 직접 달려 본 제주 길 30곳과 리프트 차량을 영상으로 확인해 보세요.</p></div>
-  <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
+  <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 2023년 기준 자료입니다. 관광지 사정에 따라 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요.<br>장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
 V.videos=()=>{VD_AREA='all';const L=vidData();const W=L.filter(v=>v.set==='wn'),O=L.filter(v=>v.set!=='wn');
  const A=[['all','전체'],['e','동쪽'],['w','서쪽'],['s','서귀포·한라산']];
  return head('접근성 정보','현장 영상','휠체어 이용인이 직접 달려 본 제주의 길을 영상으로 보여 드립니다. 주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다.')+
- `<section class="sec vd-mapsec"><div class="wrap">${W.length?vdMap(W):''}</div></section><section class="sec"><div class="wrap">${W.length?`<div class="vd-gh"><h2>휠내비길 추천코스 <span>${W.length}</span></h2><p class="vd-note l">장소 자막 · 배경음악 · 영상 제공: 두리함께</p><div class="hint ac-chips vd-area" role="group" aria-label="지역으로 고르기">${A.map(([k,n])=>{const c=k==='all'?W.length:W.filter(v=>v.area===k).length;return `<button type="button" class="chip" data-vdarea="${k}" aria-pressed="${k==='all'}">${n} ${c}</button>`;}).join('')}</div></div>
+ `<section class="sec vd-mapsec"><div class="wrap">${W.length?vdMap(W):''}</div></section><section class="sec"><div class="wrap">${W.length?`<p class="vd-date">휠내비길 영상은 2023년 기준 자료입니다. 관광지 사정에 따라 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요.</p><div class="vd-gh"><h2>휠내비길 추천코스 <span>${W.length}</span></h2><p class="vd-note l">장소 자막 · 배경음악 · 영상 제공: 두리함께</p><div class="hint ac-chips vd-area" role="group" aria-label="지역으로 고르기">${A.map(([k,n])=>{const c=k==='all'?W.length:W.filter(v=>v.area===k).length;return `<button type="button" class="chip" data-vdarea="${k}" aria-pressed="${k==='all'}">${n} ${c}</button>`;}).join('')}</div></div>
  <ul class="vd-grid" id="vd-wn">${W.map((v,i)=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"${i>=VD_PER?' hidden':''}`)).join('')}</ul><nav class="vd-pg" id="vd-pg" aria-label="영상 목록 페이지">${vdPager(Math.ceil(W.length/VD_PER),1)}</nav>`:''}
  ${O.length?`<div class="vd-gh"><h2>차량 · 그 밖의 영상</h2></div><ul class="vd-grid">${O.map(vidCard).join('')}</ul>`:''}
  ${!L.length?'<p>아직 올린 영상이 없습니다.</p>':''}
@@ -7428,7 +7433,7 @@ function vidOpen(id){const v=vidData().find(x=>x.id===id);if(!v)return;let d=doc
  d.dataset.from=id;const y=ytId(vidUrl(v)),g=drvId(vidUrl(v));
  d.innerHTML=`<div class="vd-in" role="document"><div class="vd-hd"><h2 id="vd-dt">${esc(v.title)}</h2><button type="button" class="vd-x" aria-label="영상 창 닫기">✕</button></div>
   <div class="vd-fr">${g&&!y?`<iframe src="https://drive.google.com/file/d/${g}/preview" title="${esc(v.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`:y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}?rel=0&cc_load_policy=1" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" poster="${esc(vidPoster(v))}"><source src="${esc(v.src)}" type="video/mp4">브라우저가 영상을 재생하지 못합니다.</video>`}</div>
-  <p class="vd-m"><span class="vd-cc${v.cc?' on':''}">${v.meta||(v.cc?'자막 있음':'자막 없음 · 소리 없는 영상')}</span><span>영상 제공: 두리함께</span></p></div>`;
+  <p class="vd-m"><span class="vd-cc${v.cc?' on':''}">${v.meta||(v.cc?'자막 있음':'자막 없음 · 소리 없는 영상')}</span><span>영상 제공: 두리함께</span></p>${v.set==='wn'?'<p class="vd-date dl">영상은 2023년 기준 자료입니다. 관광지 사정에 따라 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요.</p>':''}</div>`;
  d.setAttribute('aria-labelledby','vd-dt');d.querySelector('.vd-x').onclick=()=>d.close();d.showModal();d.querySelector('.vd-x').focus();}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vid]');if(b)vidOpen(b.dataset.vid);});
 /* 관리자 > 현장 영상 (대표님 "링크 어떻게 붙이는지 몰라" → 링크 칸 + 제목 칸만, 표지는 자동) */
