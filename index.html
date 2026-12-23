@@ -3034,6 +3034,7 @@ main#main .wh-hero h1{font-weight:700!important}
     <div class="hd-cta">
       <button type="button" class="hd-sch" id="hd-sch" aria-expanded="false" aria-controls="schp" aria-label="사이트 검색 열기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>검색</span></button>
       <a class="hd-fav" href="#my?fav" aria-label="찜한 프로그램·마이페이지"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><b data-favn>0</b></a>
+      <a class="hd-tel" href="tel:0647420078" aria-label="전화 상담 064-742-0078"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a12 12 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span data-telno>064-742-0078</span></a>
       <a class="btn btn-p" href="#quote?|">상담 및 견적 문의</a>
     </div>
     <button class="burger" id="burger" aria-label="전체 메뉴 열기" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -5364,7 +5365,7 @@ V.home=function(){
   <button type="button" class="nm-go" id="nm-go">어디로 떠나세요? <span aria-hidden="true">↓</span></button>
   <p class="nm-note"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p></section>
  <section class="nm-sec nm-first nm-pick" aria-labelledby="nm-pick"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-pick">어디로 떠나세요?</h2><p>먼저 지역을 고르시면, 기관 유형에 맞춰 더 좁혀 드립니다.</p></div>
-  <div class="nm-where" role="group" aria-label="지역 고르기">${[['dom','제주·국내','hallim-canola-path'],['ab','해외 연수·여행','japan-park-path']].map(([k,l,im],i)=>`<button type="button" class="nm-wh" data-wh="${k}" aria-pressed="${i===0}"><img src="${IMG(im)}" alt=""><span><b>${l}</b><small>프로그램 <em data-whn="${k}">0</em>개</small></span></button>`).join('')}${(()=>{const c=typeof csData==='function'?csData():{};const tel=(typeof CONTACT_DEFAULT!=='undefined'&&CONTACT_DEFAULT.tel)||'064-742-0078';const tn=(typeof telNo==='function'&&telNo())||tel;return `<div class="nm-call" role="group" aria-labelledby="nm-call-t"><p class="nm-call-t" id="nm-call-t">맞춤여행상담${c.hours?'<small> · '+esc(c.hours)+'</small>':''}</p><p class="nm-call-acts"><a class="nm-call-a nm-call-q" href="#quote?|"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>문의 남기기</a><a class="nm-call-a nm-call-tel" href="tel:${esc(tn.replace(/[^0-9]/g,''))}" aria-label="전화 상담 ${esc(tn)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a12 12 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span data-telno>${esc(tn)}</span></a></p></div>`;})()}</div>
+  <div class="nm-where" role="group" aria-label="지역 고르기">${[['dom','제주·국내','hallim-canola-path'],['ab','해외 연수·여행','japan-park-path']].map(([k,l,im],i)=>`<button type="button" class="nm-wh" data-wh="${k}" aria-pressed="${i===0}"><img src="${IMG(im)}" alt=""><span><b>${l}</b><small>프로그램 <em data-whn="${k}">0</em>개</small></span></button>`).join('')}</div>
   <div class="nm-chips nm-sub\" role="group" aria-label="종류 고르기"><button type="button" data-nmg="" aria-pressed="true">전체</button><button type="button" data-nmg="ws" aria-pressed="false">단체 워크숍</button></div>
   <div class="nm-audl"><span class="nm-audt" id="nm-audt">기관 유형으로 좁히기</span><div class="sand nm-audf">${audBar('link')}</div></div>
   <p class="nm-cnt" id="nm-cnt" aria-live="polite"></p>
@@ -10334,5 +10335,16 @@ html:root body .ea-meal label{display:block;white-space:normal;line-height:1.4}h
 /* v153 기초예산안 설명(예산 수립을 위한 참고 자료, 확정 금액 아님)은 줄을 바꿔 다 보이게 */html:root body .ea-lock li span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}html:root body .ea-lock li{align-items:center}
 html:root body .ea-lock li{height:auto!important;min-height:48px;padding-top:6px!important;padding-bottom:6px!important}
 </style>
+<style id="v154-hdtel">
+/* v154 헤더 전화 상담 단추 + 지역 두 칸 넓힘 */
+header.top .hd-tel{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:1px solid #12355B;border-radius:999px;background:#fff;color:#12355B;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+header.top .hd-tel:hover{background:#12355B;color:#fff}
+header.top .hd-tel:focus-visible{outline:2px solid #12355B;outline-offset:2px}
+@media (max-width:760px){header.top .hd-tel{display:none}}
+@media (min-width:761px){html body .nm-where .nm-wh{width:340px}}
+/* 휴대폰 메인 옆으로 4px 밀림: 가로 넘김 줄이 화면 여백(12px)보다 16px 바깥으로 나가던 것 */
+@media (max-width:760px){html body .nm-pick .nm-grid,html body .nm-pick .nm-chips.tm-seac{margin-left:-12px!important;margin-right:-12px!important;padding-left:12px!important;padding-right:12px!important;scroll-padding-left:12px}}
+</style>
+<script>(function(){function u(){var n=(typeof telNo==='function'&&telNo())||'064-742-0078';document.querySelectorAll('header .hd-tel').forEach(function(a){a.href='tel:'+n.replace(/[^0-9]/g,'');a.setAttribute('aria-label','전화 상담 '+n);});}document.addEventListener('DOMContentLoaded',u);window.addEventListener('load',u);window.addEventListener('hashchange',u);})();</script>
 </body>
 </html>
