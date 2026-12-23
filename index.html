@@ -3386,7 +3386,7 @@ const NAV = [
 /* 오른쪽 위 작은 메뉴 */
 const UTIL_NAV=[
  {id:'about',name:'회사소개',groups:[['회사소개',[['about','브랜드 스토리'],['about-record','팀 경력·회사 정보'],['about-location','오시는 길']]]]},
- {id:'ask',name:'고객센터',groups:[['고객센터',[['ask','고객센터 안내'],['quote','견적 요청'],['estimate','기초예산 알아보기'],['for','맞춤설계 안내'],['service-tiers','서비스 단계 안내'],['faq','자주 묻는 질문'],['docs','기관 담당자 준비 자료'],['qa','접근성 바로 묻기'],['book','개별 여행 신청·상담']]]]},
+ {id:'ask',name:'고객센터',groups:[['고객센터',[['ask','고객센터 안내'],['quote','견적 요청'],['estimate','기초예산 알아보기'],['services','필요한 서비스만 신청'],['for','맞춤설계 안내'],['service-tiers','서비스 단계 안내'],['faq','자주 묻는 질문'],['docs','기관 담당자 준비 자료'],['qa','접근성 바로 묻기'],['book','개별 여행 신청·상담']]]]},
 ];
 /* 무장애여행 이야기 게시판: 분류와 글(기존 설명 페이지를 글 한 편씩으로) */
 const BOARD_CAT=[['guide','무장애여행 가이드'],['field','현장 이야기'],['case','기관 여행 사례'],['service','서비스 안내']]; /* v96 대표님 "블로그처럼": 6분류→4분류(이해·여행 준비·자료실 → 가이드) */
@@ -4726,7 +4726,7 @@ V['service-tiers']=()=>head('서비스 안내','서비스 단계 안내','무장
   <details class="svc3-more stp-more"><summary>항목별 전체 비교표</summary>
    <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">항목</th>${SVC_TIER.map(t=>`<th scope="col" class="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)}</span></th>`).join('')}</tr></thead>
    <tbody>${SVC_ROWS.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
-  <div class="stp-cta"><a class="btn btn-p btn-lg" href="#quote?|">견적 요청하기</a><a class="btn btn-o btn-lg" href="#for">필요한 서비스만 직접 고르기</a><a class="btn btn-o btn-lg" href="#helper">트래블헬퍼가 하는 일</a></div>
+  <div class="stp-cta"><a class="btn btn-p btn-lg" href="#quote?|">견적 요청하기</a><a class="btn btn-o btn-lg" href="#services">필요한 서비스만 직접 고르기</a><a class="btn btn-o btn-lg" href="#helper">트래블헬퍼가 하는 일</a></div>
  </div></section>`;
 /* v142 기초예산 알아보기(#estimate) — 대표님 12-22
    "우리 기관에 맞는 맞춤여행 견적란, 항공 등 체크해서" + "관리자에서 기본값을 넣어 두면 인원만 넣어도 대략 금액" + "클릭하면 요금이 바로 산정"
@@ -7675,6 +7675,7 @@ V.quote=(arg)=>{
  return `<section class="ph-plain"><div class="wrap"><p class="eyebrow">맞춤여행상담</p><h1>우리 팀에 맞는 여행, 무엇이 필요한지부터 듣겠습니다</h1><p>별표 칸만 채우면 보낼 수 있습니다. 모르는 것은 비워 두세요.</p></div></section>
  <section class="sec"><div class="wrap q2-wrap"><form id="q2form" class="q2" novalidate>
  ${PREVIEW?'<p class="q2-pv">미리보기 화면입니다. 눌러 보셔도 메일은 나가지 않습니다.</p>':''}
+ <p class="q2-tip"><span>여행은 직접 준비하시나요? 리프트 버스·트래블헬퍼·수어통역만 따로 신청할 수 있습니다.</span><a href="#services">필요한 서비스만 신청 →</a></p>
  <p class="q2-tip">${typeof psvg==='function'?psvg('cal'):''}<span>금액부터 보고 싶으신가요? 상품을 고르면 <b>기초예산</b>이 바로 나옵니다.</span><a href="#estimate?${tr?E(Q.ref):''}">기초예산 알아보기 →</a></p>
  ${tr?`<p class="q2-tip"><span>선택한 프로그램 <b>${E(tr.title)}</b></span><a href="#quote?|">다른 프로그램으로</a></p>`:''}
  <div class="q2-blk"><h2><em>1</em>누가 가시나요</h2><div class="q2-grid">
@@ -7756,6 +7757,159 @@ function relabel(){document.body&&(document.body.dataset.q2=/^#quote(\?|$)/.test
 new MutationObserver(relabel).observe(document.documentElement,{childList:true,subtree:true});relabel();
 
 })();
+
+/* v157 필요한 서비스만 신청 (#services) — 대표님 12-23 A안(서비스 담기형 한 장). 이 블록만 빼면 이전 모습 */
+{
+const SV_PREVIEW=false;
+const X=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ bus:'<rect x="3" y="7" width="22" height="15" rx="2"/><path d="M25 12h3l1 4v6h-4"/><circle cx="9" cy="24" r="2.4"/><circle cx="22" cy="24" r="2.4"/><path d="M3 13h22M8 7v6M14 7v6"/>',
+ helper:'<circle cx="11" cy="6" r="2.6"/><circle cx="22" cy="7" r="2.4"/><path d="M11 9v8l-3 9M11 17l3 9M7 13h8M22 10v6l3 4M18 14l4-2"/>',
+ coord:'<rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5V3h8v2M11 13l2 2 4-4M11 21h10"/>',
+ sign:'<path d="M3 5h17v11H10l-4 4v-4H3z"/><path d="M22 11h7v10h-3v4l-4-4h-6v-3"/><path d="M8 10h7"/>',
+ room:'<path d="M3 24V8M3 18h26v6M29 18v-3a3 3 0 00-3-3H14v6"/><circle cx="8.5" cy="14" r="2.5"/>',
+ meal:'<path d="M8 4v9a3 3 0 006 0V4M11 4v24M22 28V4c-3 2-4 6-4 10h4"/>',
+ plan:'<circle cx="7" cy="7" r="3"/><circle cx="25" cy="25" r="3"/><path d="M10 7h9a4 4 0 010 8h-6a4 4 0 000 8h9"/><path d="M22 4l3 3-3 3"/>',
+ gear:'<circle cx="12" cy="22" r="6"/><circle cx="24" cy="26" r="2"/><path d="M12 4v12h8l4 10M9 9h7"/>'
+};
+const ico=(k,c)=>`<svg class="${c||'sv-ic'}" viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg>`;
+/* 이름·역할·설명은 기초예산 '인적 서비스'(EA_STAFF_TX)와 같은 말 */
+const tx=k=>{try{if(typeof eaTx==='function')return eaTx(k);}catch(e){}return null;};
+const SV=[
+ {k:'bus',n:'리프트 특장버스',r:'휠체어석 고정 차량 · 기사 포함',d:'휠체어 대수와 종류(전동·수동·스쿠터)에 맞춰 차량을 정하고, 승하차 동선을 확인합니다.',u:'1대·1일 기준'},
+ {k:'helper',n:'트래블헬퍼',r:'현장 이동·활동 동행',d:'휠체어 이동과 차량 승하차, 관광지 체험, 소통을 참가자 곁에서 함께합니다.',u:'1명·1일 기준',tx:'helper'},
+ {k:'coord',n:'무장애여행 코디',r:'무장애여행 전문가',d:'출발 전 동선·화장실·객실·차량을 확인하고, 현장 일정을 조율합니다.',u:'1명·1일 기준',tx:'coord'},
+ {k:'sign',n:'수어통역사',r:'농인·청각장애인 의사소통',d:'안내·해설·현장 대화를 수어로 통역합니다. 문자통역·묘사해설도 함께 신청됩니다.',u:'1명·1일 기준'},
+ {k:'room',n:'접근성 객실 확인·예약',r:'숙박비 별도',d:'문 폭·욕실 단차·침대 높이를 숙소에 직접 확인한 뒤, 조건에 맞는 객실을 예약합니다.',u:'숙소 1곳 기준'},
+ {k:'meal',n:'식당 확인·예약',r:'식사비 별도',d:'입구 단차, 단체 휠체어 좌석, 알레르기·연하식 조건을 확인하고 예약합니다.',u:'식당 1곳 기준'},
+ {k:'plan',n:'일정 접근성 점검',r:'기관이 만든 일정표 검토',d:'보내 주신 일정표의 동선·화장실·경사·이동 시간을 점검하고 대안을 표시해 드립니다.',u:'일정 1건 기준'},
+ {k:'gear',n:'보조기기 대여 연결',r:'휠체어·경사로·목욕의자',d:'여행지에서 쓸 보조기기를 대여 업체와 연결하고, 숙소로 받을 수 있게 맞춰 드립니다.',u:'여행 기간 기준'}
+];
+/* 보조기기 대여 연결: 의료기기 임대업 신고 대상인지 보건소 확인 전이라 숨김(대표님 12-23). 확인되면 아래 목록에서 'gear'를 빼기 */
+const SV_OFF=['gear'];
+for(let i=SV.length-1;i>=0;i--)if(SV_OFF.includes(SV[i].k))SV.splice(i,1);
+SV.forEach(s=>{const t=s.tx&&tx(s.tx);if(t){s.n=t.n||s.n;s.r=t.r||s.r;s.d=t.d||s.d;}});
+const SVK={};SV.forEach(s=>SVK[s.k]=s);
+const S=window.SVQ=window.SVQ||{sel:[],n:{pax:20,power:0,manual:0,scooter:0,helpers:0,signPax:1,roomWc:0,roomGen:0,meals:1,planDays:1},c:{},t:{},sent:false};
+const DAYS=['전 일정','고른 날만'];
+const OPT={
+ busDays:['전 일정','고른 날만','공항·항구 왕복만'],
+ helpDo:['휠체어 이동','차량 승하차','체험 활동','쉬운 말 안내','시각장애인 안내'],
+ coordWay:['현장 동행','출발 전 확인만'],
+ signWay:['수어통역','문자통역','음성·묘사해설'],
+ signWhen:['전 일정','행사·강의 시간만'],
+ roomNeed:['단차 없는 욕실','샤워 의자','낮은 침대','넓은 문','엘리베이터 가까운 방'],
+ roomState:['숙소 정해짐 (확인·예약)','숙소 추천 받기'],
+ mealNeed:['입구 단차 없음','단체 휠체어 좌석','다진 음식·연하식','채식·할랄'],
+ gearKind:['수동휠체어','전동휠체어','이동식 경사로','목욕의자·샤워휠체어'],
+ area:['제주','국내 내륙','해외']
+};
+const on=(g,v)=>(S.c[g]||[]).includes(v);
+const one=g=>({busDays:1,coordWay:1,signWhen:1,roomState:1,area:1,helpDays:1,coordDays:1})[g];
+const chips=(g,list)=>`<div class="sv-chips" role="group">${list.map(v=>`<button type="button" class="sv-chip${on(g,v)?' on':''}" data-sv-c="${g}" data-v="${X(v)}" aria-pressed="${on(g,v)}">${X(v)}</button>`).join('')}</div>`;
+const cnt=(k,label,min)=>`<div class="sv-cnt"><span>${label}</span><button type="button" data-sv-n="${k}" data-d="-1" aria-label="${X(label)} 줄이기">−</button><b aria-live="polite">${S.n[k]||0}</b><button type="button" data-sv-n="${k}" data-d="1" aria-label="${X(label)} 늘리기">+</button></div>`;
+const txt=(k,ph,cls)=>`<input class="sv-in${cls?' '+cls:''}" data-sv-t="${k}" value="${X(S.t[k]||'')}" placeholder="${X(ph)}" autocomplete="off">`;
+const has=k=>S.sel.includes(k);
+/* 차량: 대표님 기준(12-22) 휠체어 자리 5개마다 특장버스 1대, 스쿠터 1대 = 1.5자리, 33명마다 1대 */
+const busCount=()=>{const w=(S.n.power||0)+(S.n.manual||0)+1.5*(S.n.scooter||0);if(!w)return 0;return Math.max(Math.ceil(w/5),1);};
+const wcAll=()=>(S.n.power||0)+(S.n.manual||0)+(S.n.scooter||0);
+const helpRec=()=>Math.max(Math.ceil(wcAll()/2),0);
+const coordAuto=()=>has('helper')&&(S.n.helpers||0)>=3&&!has('coord');
+function block(k){
+ const s=SVK[k];const h=`<h4>${ico(k,'sv-ic2')}${X(s.n)}<button type="button" class="sv-x" data-sv-add="${k}" aria-label="${X(s.n)} 빼기">빼기</button></h4>`;
+ if(k==='bus'){const b=busCount();return `<div class="sv-blk">${h}<div class="sv-row">${cnt('power','전동')}${cnt('manual','수동 고정')}${cnt('scooter','스쿠터')}</div>${chips('busDays',OPT.busDays)}<p class="sv-note">${b?`예상 차량: 리프트 특장버스 <b>${b}대</b> · `:''}좌석에 옮겨 앉을 수 있는 수동휠체어 이용인은 일반 좌석으로 계산합니다.</p></div>`;}
+ if(k==='helper')return `<div class="sv-blk">${h}<div class="sv-row">${cnt('helpers','인원')}${chips('helpDays',DAYS)}</div>${chips('helpDo',OPT.helpDo)}<p class="sv-note">${wcAll()?`휠체어 ${wcAll()}대 기준 추천 ${helpRec()}명 · `:''}참가자에 맞는 추천 인원을 견적서에 함께 적어 드립니다.${(S.n.helpers||0)>=3?' <b>3명 이상이면 무장애여행 코디 1명이 함께합니다.</b>':''}</p></div>`;
+ if(k==='coord')return `<div class="sv-blk">${h}${chips('coordWay',OPT.coordWay)}${chips('coordDays',DAYS)}</div>`;
+ if(k==='sign')return `<div class="sv-blk">${h}<div class="sv-row">${cnt('signPax','농인·청각장애인')}${chips('signWhen',OPT.signWhen)}</div>${chips('signWay',OPT.signWay)}</div>`;
+ if(k==='room')return `<div class="sv-blk">${h}<div class="sv-row">${cnt('roomWc','휠체어 접근 객실')}${cnt('roomGen','일반 객실')}</div>${chips('roomState',OPT.roomState)}${chips('roomNeed',OPT.roomNeed)}${on('roomState',OPT.roomState[0])?txt('roomName','숙소 이름'):''}</div>`;
+ if(k==='meal')return `<div class="sv-blk">${h}<div class="sv-row">${cnt('meals','식당 수')}</div>${chips('mealNeed',OPT.mealNeed)}${txt('mealNote','알레르기·못 드시는 음식과 인원 (선택)')}</div>`;
+ if(k==='plan')return `<div class="sv-blk">${h}<div class="sv-row">${cnt('planDays','일정 일수')}</div>${txt('planLink','일정표 링크 (구글 드라이브 등, 선택)')}<p class="sv-note">파일은 접수 후 담당자 메일로 보내 주셔도 됩니다.</p></div>`;
+ if(k==='gear')return `<div class="sv-blk">${h}${chips('gearKind',OPT.gearKind)}${txt('gearNote','필요한 수량 (예: 수동휠체어 2대)')}<p class="sv-note">보조기기는 대여 업체와 연결해 드립니다. 대여료는 업체 기준입니다.</p></div>`;
+ return '';
+}
+function lineOf(k){
+ const n=S.n,g=x=>(S.c[x]||[]).join('·');
+ if(k==='bus'){const b=busCount();const w=[n.power&&`전동 ${n.power}`,n.manual&&`수동 ${n.manual}`,n.scooter&&`스쿠터 ${n.scooter}`].filter(Boolean).join(' · ');return [w?w+(b?` → ${b}대`:''):'휠체어 수 입력 전',g('busDays')].filter(Boolean).join(' · ');}
+ if(k==='helper')return [`${n.helpers||0}명`,g('helpDays'),g('helpDo')].filter(Boolean).join(' · ');
+ if(k==='coord')return [g('coordWay'),g('coordDays')].filter(Boolean).join(' · ')||'조건은 상담 때';
+ if(k==='sign')return [g('signWay'),`${n.signPax||0}명`,g('signWhen')].filter(Boolean).join(' · ');
+ if(k==='room')return [[n.roomWc&&`휠체어 접근 ${n.roomWc}실`,n.roomGen&&`일반 ${n.roomGen}실`].filter(Boolean).join(' · '),g('roomState'),g('roomNeed'),S.t.roomName].filter(Boolean).join(' · ');
+ if(k==='meal')return [`${n.meals||0}곳`,g('mealNeed'),S.t.mealNote].filter(Boolean).join(' · ');
+ if(k==='plan')return [`${n.planDays||0}일 일정`,S.t.planLink].filter(Boolean).join(' · ');
+ if(k==='gear')return [g('gearKind'),S.t.gearNote].filter(Boolean).join(' · ')||'종류는 상담 때';
+ return '';
+}
+function side(){
+ const L=S.sel.map(k=>`<li><span><b>${X(SVK[k].n)}</b><small>${X(lineOf(k))}</small></span><button type="button" data-sv-add="${k}">빼기</button></li>`).join('')+(coordAuto()?`<li class="auto"><span><b>무장애여행 코디</b><small>트래블헬퍼 3명 이상이라 함께합니다</small></span></li>`:'');
+ return `<h3>신청 목록 <small>${S.sel.length}개 담음</small></h3>${S.sel.length?`<ul>${L}</ul>`:'<p class="sv-empty">왼쪽에서 필요한 서비스를 담아 주세요.</p>'}
+ <p class="sv-msg">금액은 신청 후 견적서로 보내 드립니다. 숙박·식사·차량 실비와 서비스 비용을 나눠 적습니다.</p>
+ <a class="btn btn-p sv-go" href="#sv-contact">서비스 신청하기 (무료)</a>
+ <p class="sv-alt">여행 전체를 맡기시려면 <a href="#quote">맞춤여행상담</a><br>어디까지 맡길지 고민되시면 <a href="#service-tiers">서비스 단계 안내</a></p>`;
+}
+function done(){
+ return `<section class="sec sv"><div class="wrap sv-done"><p class="eyebrow">필요한 서비스만 신청</p><h1>신청을 받았습니다</h1><p>담당자가 날짜·지역에 맞는 차량과 인력을 확인한 뒤 연락드립니다. 견적서를 보시고 확정하시기 전까지는 비용이 생기지 않습니다.</p>
+ <ul>${S.sel.map(k=>`<li><b>${X(SVK[k].n)}</b> <span>${X(lineOf(k))}</span></li>`).join('')}</ul>
+ <div class="sv-done-a"><button type="button" class="btn btn-p" data-sv-new="1">다른 서비스 신청하기</button><a class="btn btn-o" href="#home">홈으로</a><a class="btn btn-o" href="#service-tiers">서비스 단계 안내</a></div></div></section>`;
+}
+V.services=(arg)=>{
+ if(arg){arg.split(',').forEach(k=>{if(SVK[k]&&!S.sel.includes(k))S.sel.push(k);});if(S.sel.includes('helper')&&!S.n.helpers)S.n.helpers=1;}
+ if(S.sent)return done();
+ const cards=SV.map(s=>{const o=has(s.k);return `<article class="sv-c${o?' on':''}">${s.k==='gear'?'<span class="sv-tag">확인 중</span>':''}${ico(s.k)}<h3>${X(s.n)} <span class="sv-r">${X(s.r)}</span></h3><p>${X(s.d)}</p><div class="sv-bt"><span class="sv-u">${X(s.u)}</span><button type="button" class="sv-add" data-sv-add="${s.k}" aria-pressed="${o}">${o?'담김 ✓':'담기 +'}</button></div></article>`;}).join('');
+ const more=`<article class="sv-c sv-more"><h3>찾는 서비스가 없나요?</h3><p>통역·해설, 체험 프로그램, 여행 전체 운영까지 필요한 것을 말씀해 주시면 함께 정리해 드립니다.</p><div class="sv-bt"><span class="sv-u">상담 후 안내</span><a class="sv-add" href="#quote">상담하기 →</a></div></article>`;
+ return `<section class="sv"><div class="wrap">
+ ${SV_PREVIEW?'<p class="sv-pv">미리보기 화면입니다. 눌러 보셔도 메일은 나가지 않습니다.</p>':''}
+ <div class="sv-top"><div><p class="eyebrow">고객센터</p><h1>필요한 서비스만 신청</h1><p>여행은 기관에서 준비하시고, 무장애여행 팀의 전문 서비스만 골라 신청하세요.</p></div>
+ <ol class="sv-steps"><li><i>1</i>서비스 담기</li><li><i>2</i>날짜·조건</li><li><i>3</i>연락처</li><li><i>4</i>견적서 보고 확정</li></ol></div>
+ <div class="sv-free"><span><b>신청은 무료</b> · 접수만으로 비용이 생기지 않습니다</span><span><b>가능 여부 먼저 확인</b> · 날짜·지역에 맞는 차량과 인력을 확인합니다</span><span><b>견적서 확인 후 확정</b> · 확정 전까지 언제든 바꿀 수 있습니다</span></div>
+ <div class="sv-grid"><div>
+ <div class="sv-cards">${cards}${SV.length%4?more:''}</div>
+ <form id="svform" class="sv-form" novalidate>
+ <h2>${S.sel.length?'담은 서비스에 필요한 것만 여쭙니다':'서비스를 담으면 필요한 칸만 열립니다'}</h2>
+ <div class="sv-blk"><h4>공통 · 언제, 어디서</h4><div class="sv-row"><label class="sv-f">출발 <input type="date" data-sv-t="start" value="${X(S.t.start||'')}"></label><label class="sv-f">도착 <input type="date" data-sv-t="end" value="${X(S.t.end||'')}"></label>${cnt('pax','총인원')}</div>${chips('area',OPT.area)}${txt('place','도시·지역, 도착 공항·항구 (예: 제주공항 도착)')}</div>
+ <div class="sv-two">${S.sel.map(block).join('')}</div>
+ <div class="sv-blk" id="sv-contact"><h4>연락처 · 이것만 필수</h4><div class="sv-row sv-ct">${txt('org','기관명 *')}${txt('mgr','담당자 *')}${txt('tel','연락처 *')}${txt('mail','이메일 (선택)')}</div>${txt('memo','더 알려 주실 내용 (선택)','sv-wide')}
+ <p class="sv-scope">여행 전체 운영은 기관이, 신청하신 서비스는 무장애여행 팀이 책임집니다. 참가자 이름과 장애 정보는 받지 않습니다.</p>
+ <label class="sv-agree"><input type="checkbox" data-sv-t="agree"${S.t.agree?' checked':''}> 개인정보 수집·이용에 동의합니다 (기관명·담당자·연락처, 상담 후 1년 보관) *</label>
+ <p class="sv-err" id="sv-err" role="alert"></p>
+ <button type="submit" class="btn btn-p btn-lg sv-submit">서비스 신청하기 (무료)</button></div>
+ </form></div>
+ <aside class="sv-side" id="sv-side">${side()}</aside></div>
+ </div></section>
+ <div class="sv-mbar"><span>${S.sel.length}개 담음<small>${X(S.sel.map(k=>SVK[k].n).join(' · ')||'서비스를 담아 주세요')}</small></span><a class="btn btn-p" href="#sv-contact">신청하기</a></div>`;
+};
+function rerender(){
+ const y=scrollY;const a=document.activeElement;const key=a&&a.dataset&&(a.dataset.svN?['n',a.dataset.svN,a.dataset.d]:a.dataset.svAdd?['a',a.dataset.svAdd,a.closest('.sv-side')?'s':'c']:a.dataset.svC?['c',a.dataset.svC,a.dataset.v]:null);
+ const m=document.getElementById('main');if(!m)return;m.innerHTML=V.services();scrollTo(0,y);
+ if(key){let el=key[0]==='n'?m.querySelector(`[data-sv-n="${key[1]}"][data-d="${key[2]}"]`):key[0]==='a'?m.querySelector((key[2]==='s'?'.sv-side ':'.sv-cards ')+`[data-sv-add="${key[1]}"]`):m.querySelector(`[data-sv-c="${key[1]}"][data-v="${CSS.escape(key[2])}"]`);if(el)el.focus({preventScroll:true});}
+}
+const isSv=()=>/^#services/.test(location.hash);
+document.addEventListener('click',ev=>{
+ if(!isSv())return;const t=ev.target.closest('[data-sv-add],[data-sv-n],[data-sv-c],[data-sv-new],a[href="#sv-contact"]');if(!t)return;
+ if(t.dataset.svNew){ev.preventDefault();S.sent=false;S.sel=[];rerender();return;}
+ if(t.matches('a[href="#sv-contact"]')){ev.preventDefault();const c=document.getElementById('sv-contact');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});const i=c.querySelector('input');if(i)setTimeout(()=>i.focus({preventScroll:true}),400);}return;}
+ ev.preventDefault();
+ if(t.dataset.svAdd){const k=t.dataset.svAdd,i=S.sel.indexOf(k);if(i>=0)S.sel.splice(i,1);else{S.sel.push(k);if(k==='helper'&&!S.n.helpers)S.n.helpers=Math.max(helpRec(),1);}}
+ else if(t.dataset.svN){const k=t.dataset.svN;S.n[k]=Math.max(0,(S.n[k]||0)+(+t.dataset.d));}
+ else if(t.dataset.svC){const g=t.dataset.svC,v=t.dataset.v,a=S.c[g]||[];if(one(g))S.c[g]=a[0]===v?[]:[v];else S.c[g]=a.includes(v)?a.filter(x=>x!==v):a.concat(v);}
+ rerender();
+},true);
+document.addEventListener('input',ev=>{if(!isSv())return;const t=ev.target;if(!t.dataset||!t.dataset.svT)return;S.t[t.dataset.svT]=t.type==='checkbox'?t.checked:t.value;
+ const sd=document.getElementById('sv-side');if(sd&&!/^(org|mgr|tel|mail|memo|agree)$/.test(t.dataset.svT))sd.innerHTML=side();});
+document.addEventListener('change',ev=>{if(!isSv())return;const t=ev.target;if(t.dataset&&t.dataset.svT&&t.type==='checkbox')S.t[t.dataset.svT]=t.checked;});
+document.addEventListener('submit',ev=>{
+ if(!ev.target||ev.target.id!=='svform')return;ev.preventDefault();
+ const e=document.getElementById('sv-err');const miss=[];
+ if(!S.sel.length)miss.push('서비스를 1개 이상 담아 주세요');
+ [['org','기관명'],['mgr','담당자'],['tel','연락처']].forEach(([k,n])=>{if(!String(S.t[k]||'').trim())miss.push(n+'을(를) 적어 주세요');});
+ if(!S.t.agree)miss.push('개인정보 수집·이용 동의가 필요합니다');
+ if(miss.length){e.textContent=miss.join(' · ');const f=document.querySelector(!S.sel.length?'.sv-cards .sv-add':'#sv-contact input');if(f)f.focus();return;}
+ const lines=S.sel.map(k=>SVK[k].n+': '+lineOf(k));if(coordAuto())lines.push('무장애여행 코디: 트래블헬퍼 3명 이상이라 함께');
+ const body={kind:'필요한 서비스만 신청',createdAt:Date.now(),customer:{name:S.t.org,manager:S.t.mgr,phone:S.t.tel,email:S.t.mail||''},
+  inquiry:{start:S.t.start||'',end:S.t.end||'',destination:[(S.c.area||[]).join(''),S.t.place].filter(Boolean).join(' · '),pax:S.n.pax||'',wheelchairs:wcAll()||'',custom:lines.join(' / '),notes:S.t.memo||''}};
+ try{if(window.__bfSend)window.__bfSend(body);}catch(_){}
+ S.sent=true;scrollTo(0,0);rerender();
+});
+}
 
 window.addEventListener('hashchange',()=>{const b=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];const same=b===window.__lastRoute;window.__lastRoute=b;render(same);});window.__lastRoute=(decodeURIComponent(location.hash.slice(1))||'home').split('?')[0];
 render();
@@ -10407,5 +10561,128 @@ html body #a-est #ae-staff input{width:100%;box-sizing:border-box}
 html:root body .ea-cb>a::before{display:none!important}
 </style>
 <script>(function(){function u(){var n=(typeof telNo==='function'&&telNo())||'064-742-0078';document.querySelectorAll('header .hd-tel').forEach(function(a){a.href='tel:'+n.replace(/[^0-9]/g,'');a.setAttribute('aria-label','전화 상담 '+n);});}document.addEventListener('DOMContentLoaded',u);window.addEventListener('load',u);window.addEventListener('hashchange',u);})();</script>
+<style id="svc-v157">/* v157 필요한 서비스만 신청 (#services) */
+html body .sv{padding:22px 0 40px;word-break:keep-all}
+html body .sv-pv{background:#FFF6DA;color:#5A4300;border-radius:8px;padding:8px 12px;font-size:14px!important;margin-bottom:10px}
+html body .sv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:14px}
+html body .sv-top h1{font-size:32px!important;line-height:1.2!important;color:#0D2A3F;margin:2px 0 0}
+html body .sv-top p{color:#4A5B6B;margin:6px 0 0;font-size:16px!important;line-height:1.4!important}
+html body .sv-top .eyebrow{margin:0;font-size:14px!important}
+html body .sv-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-shrink:0}
+html body .sv-steps li{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #DFE3E7;border-radius:18px;font-size:14px!important;color:#0D2A3F;white-space:nowrap}
+html body .sv-steps i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#12355B;color:#fff;font-size:12px!important;display:grid;place-items:center}
+html body .sv-free{display:flex;gap:18px;flex-wrap:wrap;font-size:14px!important;color:#0D2A3F;padding:10px 16px;background:#F4F5F7;border-radius:10px;margin-bottom:16px;line-height:1.4!important}
+html body .sv-free b{color:#12355B}
+html body .sv-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+html body .sv-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+html body .sv-c{border:1px solid #DFE3E7;border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;height:auto;position:relative;background:#fff;margin:0}
+html body .sv-c.on{border-color:#12355B;box-shadow:inset 0 0 0 1px #12355B}
+html body .sv-ic{width:34px;height:34px;stroke:#12355B;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+html body .sv-ic2{width:22px;height:22px;stroke:#12355B;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body .sv-c h3{font-size:17px!important;color:#0D2A3F;margin:8px 0 0;line-height:1.3!important;font-weight:700}
+html body .sv-r{display:block;font-size:13px!important;color:#4A5B6B;font-weight:500;margin-top:1px}
+html body .sv-c p{font-size:14px!important;margin:6px 0 0;color:#243746;line-height:1.4!important}
+html body .sv-bt{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #DFE3E7;padding-top:9px}
+html body .sv-u{font-size:13px!important;color:#4A5B6B}
+html body .sv-add{height:34px;min-width:76px;padding:0 14px;border-radius:17px;border:1px solid #12355B;color:#12355B;background:#fff;font-size:14px!important;font-weight:700;cursor:pointer;font-family:inherit}
+html body .sv-c.on .sv-add{background:#12355B;color:#fff}
+html body .sv-tag{position:absolute;top:12px;right:12px;font-size:12px!important;color:#4A5B6B;border:1px solid #DFE3E7;border-radius:10px;padding:1px 8px}
+html body .sv-form{margin-top:20px;border-top:2px solid #0D2A3F;padding-top:14px}
+html body .sv-form h2{font-size:20px!important;color:#0D2A3F;margin:0 0 10px;line-height:1.3!important}
+html body .sv-blk{border:1px solid #DFE3E7;border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#fff}
+html body .sv-blk h4{font-size:16px!important;color:#0D2A3F;display:flex;gap:8px;align-items:center;margin:0 0 8px;line-height:1.3!important}
+html body .sv-x{margin-left:auto;background:none;border:0;color:#4A5B6B;font-size:13px!important;text-decoration:underline;cursor:pointer;font-family:inherit;padding:4px}
+html body .sv-two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
+html body .sv-two .sv-blk{min-height:100%}
+html body .sv-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+html body .sv-cnt{display:flex;align-items:center;gap:6px;font-size:14px!important;color:#0D2A3F;height:40px;border:1px solid #DFE3E7;border-radius:8px;padding:0 4px 0 12px}
+html body .sv-cnt button{width:30px;height:30px;border-radius:6px;background:#F4F5F7;border:0;color:#12355B;font-weight:700;font-size:16px!important;cursor:pointer}
+html body .sv-cnt b{min-width:20px;text-align:center}
+html body .sv-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+html body .sv-chip{height:36px;padding:0 13px;border:1px solid #DFE3E7;border-radius:18px;font-size:14px!important;color:#0D2A3F;background:#fff;cursor:pointer;font-family:inherit}
+html body .sv-chip.on{border-color:#12355B;background:#EEF2F7;font-weight:700;color:#12355B}
+html body .sv-in{height:40px;border:1px solid #DFE3E7;border-radius:8px;padding:0 12px;font-size:14px!important;color:#0D2A3F;width:100%;font-family:inherit;background:#fff}
+html body .sv-f{display:flex;align-items:center;gap:6px;height:40px;border:1px solid #DFE3E7;border-radius:8px;padding:0 4px 0 12px;font-size:14px!important;color:#4A5B6B}
+html body .sv-f input{border:0;height:36px;font-size:14px!important;color:#0D2A3F;font-family:inherit;background:transparent}
+html body .sv-ct{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html body .sv-note{font-size:13px!important;color:#4A5B6B;margin:2px 0 0;line-height:1.45!important}
+html body .sv-note b{color:#0D2A3F}
+html body .sv-scope{font-size:13px!important;color:#0D2A3F;background:#F4F5F7;border-radius:8px;padding:8px 10px;margin:8px 0;line-height:1.45!important}
+html body .sv-agree{display:flex;gap:8px;align-items:center;font-size:14px!important;color:#243746;min-height:40px}
+html body .sv-agree input{width:20px;height:20px}
+html body .sv-err{color:#A33A2A;font-size:14px!important;margin:4px 0;min-height:0}
+html body .sv-err:empty{display:none}
+html body .sv-submit{width:100%;margin-top:6px;height:52px}
+html body .sv-side{border:1px solid #DFE3E7;border-radius:12px;padding:16px;position:sticky;top:90px;background:#fff}
+html body .sv-side h3{font-size:17px!important;color:#0D2A3F;display:flex;justify-content:space-between;align-items:baseline;margin:0}
+html body .sv-side h3 small{color:#4A5B6B;font-weight:500;font-size:14px!important}
+html body .sv-side ul{list-style:none;margin:10px 0 12px;padding:0}
+html body .sv-side li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #DFE3E7;font-size:15px!important}
+html body .sv-side li b{color:#0D2A3F;display:block}
+html body .sv-side li small{color:#4A5B6B;font-size:13px!important;display:block;line-height:1.4!important}
+html body .sv-side li button{background:none;border:0;color:#4A5B6B;font-size:13px!important;text-decoration:underline;cursor:pointer;flex-shrink:0;font-family:inherit}
+html body .sv-side li.auto b{color:#12355B}
+html body .sv-empty{font-size:14px!important;color:#4A5B6B;margin:12px 0}
+html body .sv-msg{font-size:13px!important;color:#4A5B6B;background:#F4F5F7;border-radius:8px;padding:9px 10px;line-height:1.45!important;margin:0}
+html body .sv-go{display:flex;width:100%;margin-top:12px;height:48px;align-items:center;justify-content:center}
+html body .sv-alt{margin:10px 0 0;font-size:13px!important;color:#4A5B6B;line-height:1.7!important}
+html body .sv-alt a{color:#12355B;text-decoration:underline}
+html body .sv-mbar{display:none}
+html body .sv-done{max-width:720px;padding-top:10px}
+html body .sv-done h1{font-size:30px!important;color:#0D2A3F;margin:4px 0 8px}
+html body .sv-done ul{list-style:none;padding:0;margin:16px 0;border-top:1px solid #DFE3E7}
+html body .sv-done li{padding:10px 0;border-bottom:1px solid #DFE3E7;font-size:15px!important}
+html body .sv-done li span{color:#4A5B6B;margin-left:6px}
+html body .sv-done-a{display:flex;gap:8px}
+@media (max-width:1180px){html body .sv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}html body .sv-steps{display:none}}
+@media (max-width:900px){
+ html body .sv-grid{display:block}
+ html body .sv-side{display:none}
+ html body .sv-top{display:block}
+ html body .sv-top h1{font-size:25px!important}
+ html body .sv-top p{font-size:14px!important}
+ html body .sv-steps{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:10px}
+ html body .sv-steps li{border:0;padding:0;height:auto;font-size:12px!important;gap:4px;letter-spacing:-.3px}
+ html body .sv-steps li:not(:last-child):after{content:'›';margin-left:3px;color:#9AA7B2}
+ html body .sv-steps i{width:16px;height:16px;font-size:10px!important}
+ html body .sv-free{flex-direction:column;gap:3px;font-size:13px!important;padding:8px 12px;margin-bottom:10px}
+ html body .sv-cards{grid-template-columns:1fr;gap:8px}
+ html body .sv-c{height:auto;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:10px 12px}
+ html body .sv-c .sv-ic{width:30px;height:30px;grid-row:span 2}
+ html body .sv-c h3{font-size:16px!important;margin:0}
+ html body .sv-r{display:block;font-size:12px!important;margin:0}
+ html body .sv-c p{font-size:13px!important;margin:2px 0 0;grid-column:2;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ html body .sv-c .sv-ic{grid-row:span 2}
+ html body .sv-f{min-width:0;overflow:hidden}
+ html body .sv-f input[type=date]{width:100%;min-width:0}
+ html body .sv-bt{grid-column:3;grid-row:1/3;border:0;padding:0;margin:0}
+ html body .sv-u,html body .sv-tag{display:none}
+ html body .sv-add{min-width:72px}
+ html body .sv-two{grid-template-columns:1fr}
+ html body .sv-row:not(.sv-ct){display:grid;grid-template-columns:1fr 1fr}
+ html body .sv-row .sv-chips{grid-column:span 2;margin:0}
+ html body .sv-cnt{justify-content:space-between;font-size:13px!important;padding:0 4px 0 10px}
+ html body .sv-f{padding:0 4px 0 10px;font-size:13px!important}
+ html body .sv-f input{width:100%;min-width:0}
+ html body .sv-ct{grid-template-columns:1fr 1fr}
+ html body .sv-blk{padding:10px 12px}
+ html body .sv-form h2{font-size:18px!important}
+ html body .sv-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:64px;background:#fff;border-top:1px solid #DFE3E7;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;box-shadow:0 -4px 14px rgba(13,42,63,.06)}
+ html body .sv-mbar span{font-size:14px!important;color:#0D2A3F;min-width:0}
+ html body .sv-mbar small{display:block;color:#4A5B6B;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .sv-mbar .btn{height:44px;padding:0 20px;display:flex;align-items:center;flex-shrink:0}
+ html body:has(.sv-mbar) .mbar,html body:has(.sv-mbar) .fab{display:none!important}
+ html body:has(.sv-mbar) footer{padding-bottom:80px}
+}
+html body .sv span:not(.sv-r):not(.sv-u):not(.sv-tag),html body .sv b,html body .sv-mbar>span{font-size:inherit!important;line-height:inherit!important}
+html body .sv-cnt span{white-space:nowrap}
+html body .sv-mbar>span{font-size:14px!important}
+html body #sv-contact{scroll-margin-top:96px}
+html body .sv-done{margin:0 auto}
+html body .sv-more{border-style:dashed;background:#F9FAFB}
+html body .sv-more h3{margin-top:0}
+html body a.sv-add{display:inline-flex;align-items:center;text-decoration:none}
+@media (max-width:900px){html body .sv-more{display:block}html body .sv-more .sv-bt{margin-top:8px}}
+</style>
 </body>
 </html>
