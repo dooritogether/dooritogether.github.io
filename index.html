@@ -6050,8 +6050,8 @@ function spHref(x){return typeof SPM!=='undefined'&&x.no&&SPM[x.no]?'#spot-map?'
 /* v180-acm */ /* v181-qa */
 window.PL_REDIR={'lift-bus':'access-move',marina:'access-move',haenyeo:'access-spot',eorimok:'access-spot',sangumburi:'jd-09a4e6b1',jeolmul:'jd-b8efd7ef',saryeoni:'jd-79d2599e',hueree:'jd-1ee80975',yongyeon:'jd-1a90d450',mokgwana:'jd-04292c78',noru:'spot-map?11'};
 if(typeof DA_MAPNO!=='undefined')DA_MAPNO['jd-09a4e6b1']=74;
-function accAirExtra(){return `<div class="dinfo ac-airx"><h2 style="margin-top:36px">항공 이용 정보</h2><p class="dlead">휠체어 사용자는 항공편을 예약할 때 보조기기 종류(수동·전동), 배터리 종류, 접었을 때의 크기를 미리 알려야 합니다. 기종에 따라 기내 장애인 화장실 유무와 화물칸에 실을 수 있는 휠체어 크기가 다릅니다.</p>${DOORI_SRC('원 출처: 델타항공 공개 자료')}
-    <details class="dair"><summary>기종별 기내 장애인 화장실 · 화물칸 휠체어 최대 크기 보기</summary><div class="tbl"><table class="t"><thead><tr><th>기종</th><th>기내 장애인 화장실</th><th>화물칸 휠체어 최대 크기(높이 × 너비, cm)</th></tr></thead><tbody>${DOORI_AIR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="muted">해외 항공사 기준의 참고 자료입니다. 국내 항공사와 실제 배정 기종은 예약 때 다시 확인합니다.</p></details>
+function accAirExtra(){return `<div class="dinfo ac-airx"><h2 style="margin-top:36px">항공 이용 정보</h2><p class="dlead">휠체어 사용자는 항공편을 예약할 때 보조기기 종류(수동·전동), 배터리 종류, 접었을 때의 크기를 미리 알려야 합니다. 기종에 따라 화물칸에 실을 수 있는 휠체어 크기가 다릅니다.</p>${DOORI_SRC('원 출처: 델타항공 공개 자료')}
+    <details class="dair"><summary>기종별 화물칸 휠체어 최대 크기 보기</summary><div class="tbl"><table class="t"><thead><tr><th>기종</th><th>화물칸 휠체어 최대 크기(높이 × 폭, cm)</th></tr></thead><tbody>${DOORI_AIR.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="muted">해외 항공사 기준의 참고 자료입니다. 국내 항공사와 실제 배정 기종은 예약 때 다시 확인합니다.</p></details>
     ${typeof daAir==='function'?daAir():''}</div>`;}
 (function(){const _air=V['access-air'];V['access-air']=function(sel){const x=_air(sel);const k=x.lastIndexOf('<aside class="ac-foot"');const add=accAirExtra();return k>0?x.slice(0,k)+add+x.slice(k):x.replace(/<\/div><\/section>\s*$/,add+'</div></section>');};
  V['access-map']=function(){if(typeof spS!=='undefined'){spS.f='spm';spS.p=0;}location.replace('#access-spot');return '';};
