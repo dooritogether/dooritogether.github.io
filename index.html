@@ -6168,7 +6168,7 @@ function pmDraw(){const box=document.getElementById('pm-map');pmPlan();pmMbar();
 /* 이름표 겹침: 담은 곳 이름은 늘 보이고, 겹치면 왼쪽으로 옮김 */
 function pmLay(box){const R=[],B=box.getBoundingClientRect();box.querySelectorAll('.pm-p.fx:not(.nn)').forEach(p=>{const e=p.querySelector('em');const out=r=>r.right>B.right-2||r.left<B.left+2;const hit=r=>out(r)||R.some(q=>!(r.right+2<q.left||r.left-2>q.right||r.bottom+2<q.top||r.top-2>q.bottom));let r=e.getBoundingClientRect();if(hit(r)){p.classList.add('lf');r=e.getBoundingClientRect();if(hit(r)){p.classList.remove('lf');p.classList.add('dn');r=e.getBoundingClientRect();}}R.push(r);R.push(p.querySelector('i').getBoundingClientRect());});}
 /* 내 일정 */
-function selBox(){const x=S.sel&&byK(S.sel);if(!x)return `<div class="pm-sel0">${IC.solo}<p>지도에서 핀을 누르거나 아래 목록에서 관광지를 고르세요. <b>하루 3곳</b>씩 담으면 동선이 지도에 그려집니다.</p></div>`;
+function selBox(){const x=S.sel&&byK(S.sel);if(!x)return `<div class="pm-sel0">${IC.solo}<p>지도에서 핀을 누르면 고른 날에 바로 담깁니다. <b>하루 3곳</b>씩 담으면 동선이 지도에 그려집니다.</p></div>`;
  const i=info(x),d=dayOf(x.pk),h=spHref(x);
  return `<div class="pm-sel">${x.ph?`<img src="${x.ph}" alt="" width="80" height="60">`:''}<div><b>${esc(x.n)}</b><div class="pm-mks">${mk(x)}</div>
  ${i&&i.rec?`<p class="pm-w"><b>추천 코스</b> ${esc(i.rec)}</p>`:''}${i&&i.lv==='sup'?`<p class="pm-w"><b>이동지원 필요 구간</b> ${esc(i.why)}</p><p class="pm-fee">이 구간은 동반 이동이 필요합니다(트래블헬퍼는 비용이 드는 필요 서비스).</p>`:i&&i.lv==='solo'?`<p class="pm-w">${esc(i.why)}</p>`:i&&i.km?`<p class="pm-w">무장애 여행코스 ${esc(i.km)}</p>`:''}
@@ -6192,7 +6192,7 @@ function refresh(list){save();pmDraw();if(list!==false){const b=document.getElem
 function add(k,d){S.d.forEach(a=>{const i=a.indexOf(k);if(i>=0)a.splice(i,1)});if(d>=0)S.d[d].push(k);}
 function toast(t){let e=document.getElementById('pm-toast');if(!e){e=document.createElement('p');e.id='pm-toast';e.setAttribute('role','status');document.body.appendChild(e);}e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#m189'))return;let b;
- if(b=t.closest('[data-pmsel]')){S.sel=b.dataset.pmsel;const x=byK(S.sel);if(x&&x.pos&&S.v.w<100&&(x.pos[0]<S.v.x||x.pos[0]>S.v.x+S.v.w||x.pos[1]<S.v.y||x.pos[1]>S.v.y+S.v.w))setView(x.pos[0],x.pos[1],S.v.w);refresh(false);const b2=document.getElementById('s189-body');if(b2)b2.innerHTML=spList();if(matchMedia('(max-width:760px)').matches)openSheet(true);return;}
+ if(b=t.closest('[data-pmsel]')){S.sel=b.dataset.pmsel;const x=byK(S.sel);let added=false;if(x&&!x.st&&dayOf(S.sel)<0&&(b.classList.contains('pm-p')||b.closest('.pm-isl'))){add(S.sel,S.a);added=true;}if(x&&x.pos&&S.v.w<100&&(x.pos[0]<S.v.x||x.pos[0]>S.v.x+S.v.w||x.pos[1]<S.v.y||x.pos[1]>S.v.y+S.v.w))setView(x.pos[0],x.pos[1],S.v.w);refresh(false);const b2=document.getElementById('s189-body');if(b2)b2.innerHTML=spList();if(added){refresh();toast(`${x.n} · ${DN[S.a]}에 담았어요`);}else if(x&&b.classList.contains('pm-p')){const dd=dayOf(S.sel);if(dd>=0)toast(`${x.n}은(는) 이미 ${DN[dd]}에 담겨 있어요`);else if(x.st)toast(`${x.n}은(는) ${x.st}이라 담을 수 없어요`);}if(matchMedia('(max-width:760px)').matches)openSheet(true);return;}
  if(b=t.closest('[data-pmadd]')){const k=b.dataset.pmadd;add(k,S.a);S.sel=k;refresh();toast(`${byK(k).n} · ${DN[S.a]}에 담았어요`);return;}
  if(b=t.closest('[data-pmday]')){const d=+b.dataset.pmday;const now=dayOf(S.sel);add(S.sel,now===d?-1:d);if(now!==d)S.a=d;refresh();return;}
  if(b=t.closest('[data-pmtab]')){S.a=+b.dataset.pmtab;refresh();return;}
@@ -11807,6 +11807,7 @@ html.a73-audall #main .pgrp .trows>.trow:nth-child(n+6){display:none!important}
 .pm-p.fx.nn em{display:none}.pm-p.fx.nn:hover em,.pm-p.fx.nn:focus-visible em{display:block}
 .pm-p:hover,.pm-p:focus-visible,.pm-p.on{z-index:4}
 .pm-p.fx{z-index:3}
+.pm-p em{pointer-events:none}
 .pm-p.fx i{white-space:nowrap;width:auto;min-width:28px;height:20px;padding:0 4px;border-radius:10px;border:2px solid #fff;display:grid;place-items:center;font:700 11px/1 Pretendard,sans-serif;color:#fff;background:#12355B}
 .pm-p.fx.d1 i{background:#fff;color:#12355B;border-color:#12355B}
 .pm-p.fx.d2 i{background:#5E6E7E}
