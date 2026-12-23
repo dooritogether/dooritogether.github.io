@@ -188,7 +188,38 @@ html:root body .nm-faqs .nm-fq{grid-template-columns:400px 1fr!important;gap:56p
 .cs7-fh{margin:0 0 4px;font-size:18px;font-weight:700;color:#0D2A3F}
 @media (max-width:1000px){html:root body .nm-faqs .nm-fq{grid-template-columns:1fr!important;gap:28px!important}}
 @media (max-width:760px){.cs7-mini a{font-size:14px}.cs7-btns .nm-btn{font-size:14px}}
-</style></head>
+</style><style id="cs-v172">
+html:root body .u-tel{display:none!important}
+html:root body .cs8 .nm-fq{display:grid;grid-template-columns:400px 1fr!important;gap:56px!important;align-items:start}
+.cs8 .cs7-l .cs7-call{margin-top:0}
+#cs-faq,.cs8-faq details{scroll-margin-top:110px}
+.cs8-faq{border-top:1px solid #E3E7EC}
+html:root body .cs8-faq details{margin:0!important;border:0!important;border-bottom:1px solid #E3E7EC!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+html:root body .cs8-faq details[hidden]{display:none!important}
+html:root body .cs8-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:4px 4px!important;font-size:16px;font-weight:500;color:#0D2A3F;cursor:pointer;background:none!important}
+.cs8-faq summary::-webkit-details-marker{display:none}
+html:root body .cs8-faq summary::after{content:'+';flex:0 0 auto;font-size:20px;font-weight:300;color:#5F6B78;background:none!important;border:0!important;width:auto;height:auto}
+html:root body .cs8-faq details[open] summary::after{content:'−'}
+html:root body .cs8-faq p{margin:0 4px 16px!important;color:#4A5B6B;font-size:15px;line-height:1.55}
+.cs8-more{margin:16px 0 0}.cs8-more .nm-btn{min-height:44px}
+.cs8-line{border-top:1px solid #E3E7EC;border-bottom:1px solid #E3E7EC;background:#fff;margin:8px 0 40px}
+.cs8-lin{display:flex;align-items:center;gap:28px;min-height:76px}
+.cs8-lt{margin:0!important;font-size:18px!important;font-family:inherit!important;font-weight:700!important;color:#0D2A3F!important;white-space:nowrap;letter-spacing:0!important;line-height:1.3!important}
+.cs8-line ul{flex:1;display:flex;gap:6px 24px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.cs8-line li a{display:inline-flex;align-items:center;min-height:44px;color:#243746;font-size:15px;text-decoration:none}
+.cs8-line li a::before{content:'Q';font-weight:700;color:#12355B;margin-right:6px}
+.cs8-line li a:hover{text-decoration:underline;text-underline-offset:3px}
+html:root body .cs8-line .cs8-go{align-self:center!important;display:inline-flex!important;align-items:center;min-height:44px;white-space:nowrap;margin:0!important}
+@media (max-width:1000px){html:root body .cs8 .nm-fq{grid-template-columns:1fr!important;gap:28px!important}}
+@media (max-width:760px){.cs8-lin{flex-direction:column;align-items:stretch;gap:4px;padding:16px 0}
+ .cs8-line ul{flex-direction:column;gap:0}.cs8-line li a{font-size:14px}
+ .cs8-go{justify-content:center;margin-top:8px!important}.cs8-line{margin:0 0 24px}}
+</style>
+<script id="cs-v172-js">
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cs8more]');if(!b)return;document.querySelectorAll('.cs8-faq details[hidden]').forEach(d=>d.hidden=false);b.parentElement.remove();});
+(function(){function go(){const x=location.hash;if(!/^#(faq|ask\?(faq|q\d+))/.test(x))return;setTimeout(()=>{const el=document.querySelector('.cs8-faq details[open]')||document.getElementById('cs-faq');if(el)el.scrollIntoView({block:'start'});},150);}
+window.addEventListener('hashchange',go);window.addEventListener('load',go);})();
+</script></head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -4691,13 +4722,19 @@ V['about-record'] = ()=> head('무장애여행 소개','팀 경력·회사 정�
 V['about-location'] = ()=> head('무장애여행 소개','오시는 길','제주특별자치도 제주시 연삼로 117, 나동 지하1층 (오라삼동)')+
  `<section class="sec"><div class="wrap grid2"><div class="result"><h3>연락처</h3><p style="margin-top:8px">견적·상담은 <a href="#quote">견적 요청서</a>로 접수합니다.<br>${telA('','상담 전화 ')}<br>메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p></div><div class="result"><h3>방문 안내</h3><p style="margin-top:8px">사무실은 나동 지하1층입니다. 엘리베이터·경사로 등 휠체어 진입 경로와 장애인 주차 위치는 방문 전에 연락 주시면 안내해 드립니다.<br>지도는 외부 지도 서비스 링크로 연결합니다.</p></div></div></section>`;
 
-V.ask = ()=> head('견적·상담','어떤 도움이 필요하신가요?','무장애여행은 기관·단체 여행 프로그램을 중심으로 운영합니다. 개인·가족은 개별 패키지로 따로 신청받습니다.','byeonsan-heart-park')+
- `<section class="sec"><div class="wrap grid3">
-  <a class="result" href="#quote?|" style="display:block"><p class="eyebrow">기관·단체</p><h3 style="font-size:1.2rem">견적 요청</h3><p style="color:var(--muted);margin-top:6px">기관명·담당자·연락처·인원만 적으면 됩니다. 1분이면 끝납니다.</p><span class="btn btn-p" style="margin-top:14px">상담 및 견적 문의</span></a>
-  <a class="result" href="#book" style="display:block"><p class="eyebrow">개인·가족</p><h3 style="font-size:1.2rem">개별 패키지·가족 여행 상담</h3><p style="color:var(--muted);margin-top:6px">크루즈 같은 개별 패키지와 우리 가족 단독여행을 신청하거나 상담합니다.</p><span class="btn btn-o" style="margin-top:14px">개별 신청·상담</span></a>
-  <div class="result"><p class="eyebrow">바로 연락</p><h3 style="font-size:1.2rem">전화 · 메일</h3><p style="margin-top:6px">${telA('','상담 전화 ')}<br>메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a><br>글로 남기시면 담당자가 연락드립니다. 농인·청각장애인은 문자와 메일로 상담합니다.</p></div>
- </div><div class="wrap" style="margin-top:20px"><div class="grid2"><a class="result" href="#planner"><b>먼저 일정 초안부터 보고 싶다면</b><p style="color:var(--muted)">맞춤 일정 바로 받기 →</p></a><a class="result" href="#faq"><b>자주 묻는 질문</b><p style="color:var(--muted)">취소·보험·결제·결과보고 →</p></a></div></div></section>`;
-V.faq = ()=> head('견적·상담','자주 묻는 질문','')+`<section class="sec"><div class="wrap"><div class="qa-list">${[['개인이나 가족도 여행을 신청할 수 있나요?','무장애여행은 기관·단체 여행 프로그램을 중심으로 운영합니다. 개인·가족은 출발일이 정해진 개별 패키지(크루즈 등)와 우리 가족 단독여행(ONLY YOU)으로 신청하실 수 있습니다. 그 밖의 개별 여행은 일정과 현장 인력 여건을 확인한 뒤 진행 가능 여부를 안내해 드립니다.'],['견적은 언제 받을 수 있나요?','접수 후 담당자가 확인하고 연락드립니다. 일정표 초안과 견적서는 상담에서 인원과 필요한 서비스을 확인한 뒤 보내 드립니다.'],['참가자 건강정보를 보내야 하나요?','아니요. 홈페이지에서는 인원과 필요한 서비스만 받습니다. 세부 사항은 확정 후 참가자 명단에서만 다룹니다.'],['기관 결과보고 서류를 주시나요?','네. 사진·일정·정산 자료를 기관 양식에 맞춰 드립니다.'],['단체는 몇 주 전에 문의해야 하나요?','리프트 차량과 장애인 객실은 수가 적어 일찍 마감됩니다. 날짜가 정해지면 되도록 빨리 문의해 주세요.'],['취소 규정은 어떻게 되나요?','국내여행·국외여행 표준약관을 기준으로 하며, 프로그램별 취소 규정은 견적서와 계약서에 함께 안내합니다.']].concat(HOME_FAQ.filter(f=>!/개인이나 가족|건강 정보/.test(f[0]))).map(f=>`<details class="qa"><summary><em aria-hidden="true">Q.</em><span>${esc(f[0])}</span></summary><div class="qa-a"><em aria-hidden="true">A.</em><p>${esc(f[1])}</p></div></details>`).join('')}</div><h2 style="margin-top:40px">무장애여행의 약속</h2>${promiseBox()}</div></section>`;
+function csFaqList(){const c=csData();return (c.faq||[]).filter(x=>x&&x.q).map(x=>[x.q,x.a||'']).concat([['개인이나 가족도 여행을 신청할 수 있나요?','무장애여행은 기관·단체 여행 프로그램을 중심으로 운영합니다. 개인·가족은 출발일이 정해진 개별 패키지(크루즈 등)와 우리 가족 단독여행(ONLY YOU)으로 신청하실 수 있습니다. 그 밖의 개별 여행은 일정과 현장 인력 여건을 확인한 뒤 진행 가능 여부를 안내해 드립니다.'],['견적은 언제 받을 수 있나요?','접수 후 담당자가 확인하고 연락드립니다. 일정표 초안과 견적서는 상담에서 인원과 필요한 서비스을 확인한 뒤 보내 드립니다.'],['참가자 건강정보를 보내야 하나요?','아니요. 홈페이지에서는 인원과 필요한 서비스만 받습니다. 세부 사항은 확정 후 참가자 명단에서만 다룹니다.'],['기관 결과보고 서류를 주시나요?','네. 사진·일정·정산 자료를 기관 양식에 맞춰 드립니다.'],['단체는 몇 주 전에 문의해야 하나요?','리프트 차량과 장애인 객실은 수가 적어 일찍 마감됩니다. 날짜가 정해지면 되도록 빨리 문의해 주세요.'],['취소 규정은 어떻게 되나요?','국내여행·국외여행 표준약관을 기준으로 하며, 프로그램별 취소 규정은 견적서와 계약서에 함께 안내합니다.']].concat(HOME_FAQ.filter(f=>!/개인이나 가족|건강 정보/.test(f[0]))));}
+V.ask = (arg)=>{const c=csData();const tel=(typeof telNo==='function'&&telNo())||'064-742-0078';const L=csFaqList();
+ const all=arg==='faq';const qi=/^q\d+$/.test(arg||'')?+String(arg).slice(1):-1;const N=8;
+ const mini=[['check','견적·예약 확인','#check'],['refund','취소·환불 규정','#refund'],['report','접근성 불편 신고','#qboard?report'],['docs','기관 준비 자료','#docs'],['story','개별·가족 여행 상담','#book'],['faq','맞춤 일정 바로 받기','#planner']];
+ return `<section class="ph-plain"><div class="wrap wide"><p class="eyebrow">고객센터</p><h1>무엇을 도와드릴까요?</h1><p>기관·단체 여행은 견적 요청으로, 개인·가족 여행은 개별 패키지 상담으로 받습니다.</p></div></section>`+
+ `<section class="sec"><div class="wrap wide cs8"><div class="nm-fq cs8-in"><div class="cs7-l">
+   <div class="cs7-call">${cs7Call(c,tel)}</div>
+   <div class="cs7-btns"><a class="nm-btn fill" href="#quote?|">상담 및 견적 문의</a><a class="nm-btn" href="#qboard">여행상담 글 남기기</a></div>
+   <p class="cs7-lock">${csIc('lock')}상담 글은 장애·건강 정보가 오가므로 모두 비밀글로 받아 담당자만 읽습니다.</p>
+   <nav class="cs7-mini" aria-label="고객센터 바로가기">${mini.map(g=>`<a href="${g[2]}"><span class="cs7-i">${csIc(g[0])}</span>${g[1]}</a>`).join('')}</nav></div>
+  <div class="cs8-r" id="cs-faq"><h2 class="cs7-fh">자주 묻는 질문</h2><div class="cs8-faq">${L.map((q,k)=>`<details${k===qi?' open':''}${!all&&k>=N&&k!==qi?' hidden':''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
+  ${!all&&L.length>N?`<p class="cs8-more"><button type="button" class="nm-btn" data-cs8more>질문 ${L.length-N}개 더 보기</button></p>`:''}</div></div></div></section>`;};
+V.faq = ()=> V.ask('faq'); /* v172 자주 묻는 질문은 고객센터 안으로 */
 
 /* ---------- 견적 요청 (ERP 접수 필드 매핑) ---------- */
 const Q = {step:1, type:'기관', channel:'홈페이지'};
@@ -5585,14 +5622,7 @@ V.home=function(){
    <label>${sv('ppl')}<span class="sr">총인원</span><input name="pax" type="number" min="1" inputmode="numeric" placeholder="총인원"></label>
    <label>${sv('wc')}<span class="sr">휠체어 이용 인원</span><input name="wc" type="number" min="0" inputmode="numeric" placeholder="휠체어 몇 명"></label>
    <button type="submit">단독 맞춤 예산 알아보기</button></form></div></section>
- <section class="nm-sec nm-dark nm-faqs" aria-labelledby="nm-faq"><div class="wrap wide nm-fq">
-  <div class="nm-fq-l cs7-l"><h2 id="nm-faq">고객센터</h2><p>견적 전에 기관 담당자들이 자주 물어보시는 내용과 상담 창구를 한곳에 모았습니다.</p>
-   <div class="cs7-call">${cs7Call(csData(),(typeof telNo==='function'&&telNo())||'064-742-0078')}</div>
-   <div class="cs7-btns"><a class="nm-btn fill" href="#quote?|">상담 및 견적 문의</a><a class="nm-btn" href="#qboard">여행상담 글 남기기</a></div>
-   <p class="cs7-lock">${csIc('lock')}상담 글은 장애·건강 정보가 오가므로 모두 비밀글로 받아 담당자만 읽습니다.</p>
-   <nav class="cs7-mini" aria-label="고객센터 바로가기">${[['check','견적·예약 확인','#check'],['refund','취소·환불 규정','#refund'],['report','접근성 불편 신고','#qboard?report'],['docs','기관 준비 자료','#docs']].map(g=>`<a href="${g[2]}"><span class="cs7-i">${csIc(g[0])}</span>${g[1]}</a>`).join('')}</nav></div>
-  <div class="nm-fq-r"><h3 class="cs7-fh">자주 묻는 질문</h3><div class="nm-faq">${[2,3,5,7,8,1,6,0].map(i=>HOME_FAQ[i]).filter(Boolean).map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
-  <p class="nm-more"><a href="#faq">질문 더 보기 <span aria-hidden="true">→</span></a></p></div></div></section>
+ <section class="cs8-line" aria-labelledby="cs8-lh"><div class="wrap wide cs8-lin"><h2 id="cs8-lh" class="cs8-lt">자주 묻는 질문</h2><ul>${(()=>{const L=csFaqList();return [2,3,5].map(k=>HOME_FAQ[k]).filter(Boolean).map(q=>{const n=L.findIndex(x=>x[0]===q[0]);return `<li><a href="#ask?q${n}">${esc(q[0])}</a></li>`;}).join('');})()}</ul><a class="nm-btn fill cs8-go" href="#ask">고객센터 바로가기 <span aria-hidden="true">→</span></a></div></section>
 ${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'}
  ${typeof albRow==='function'?albRow():''}
  ${typeof vidRow==='function'?vidRow():''}
