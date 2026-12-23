@@ -23,6 +23,14 @@ html body .vd-grid .vd-c,html body .vd-rail .vd-c{justify-content:flex-start}
 html body .vd-all a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #12355B;border-radius:999px;color:#12355B;font-size:15px;font-weight:600;text-decoration:none;background:#fff}
 html body .vd-all a:hover,html body .vd-all a:focus-visible{background:#12355B;color:#fff}
 @media (max-width:760px){html body .vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important}html body .vd-grid .vd-t{font-size:14px}html body .vd-grid .vd-m{font-size:12px}}
+</style><style id="v159-pg">
+html body .vd-gh+#vd-wn{margin-bottom:28px}
+html body .vd-pg{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 48px}
+html body .vd-pb{min-width:44px;height:44px;padding:0 10px;border:1px solid #D5DCE4;border-radius:999px;background:#fff;color:#243746;font-size:15px;font-weight:600;cursor:pointer}
+html body .vd-pb[aria-current="page"]{background:#12355B;border-color:#12355B;color:#fff}
+html body .vd-pb:disabled{opacity:.35;cursor:default}
+html body .vd-pb:not(:disabled):not([aria-current]):hover{border-color:#12355B;color:#12355B}
+@media (max-width:760px){html body .vd-pb{min-width:40px;height:40px;font-size:14px}html body .vd-pg{gap:4px}}
 </style></head>
 <body>
 <script>
@@ -7263,17 +7271,25 @@ function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" 
 function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)return '';
  return `<section class="nm-sec vd-sec" aria-labelledby="vd-h"><div class="wrap wide"><div class="nm-hd"><h2 id="vd-h">현장 영상</h2><p>휠체어로 직접 달려 본 제주 길 30곳과 리프트 차량을 영상으로 확인해 보세요.</p></div>
   <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
-V.videos=()=>{const L=vidData();const W=L.filter(v=>v.set==='wn'),O=L.filter(v=>v.set!=='wn');
+V.videos=()=>{VD_AREA='all';const L=vidData();const W=L.filter(v=>v.set==='wn'),O=L.filter(v=>v.set!=='wn');
  const A=[['all','전체'],['e','동쪽'],['w','서쪽'],['s','서귀포·한라산']];
  return head('접근성 정보','현장 영상','휠체어 이용인이 직접 달려 본 제주의 길을 영상으로 보여 드립니다. 주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다. 영상은 누를 때만 재생됩니다.')+
  `<section class="sec"><div class="wrap">${W.length?`<div class="vd-gh"><h2>휠내비길 추천코스 <span>${W.length}</span></h2><p class="vd-note l">장소 자막 · 배경음악 · 영상 제공: 두리함께</p><div class="hint ac-chips vd-area" role="group" aria-label="지역으로 고르기">${A.map(([k,n])=>{const c=k==='all'?W.length:W.filter(v=>v.area===k).length;return `<button type="button" class="chip" data-vdarea="${k}" aria-pressed="${k==='all'}">${n} ${c}</button>`;}).join('')}</div></div>
- <ul class="vd-grid" id="vd-wn">${W.map(v=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"`)).join('')}</ul>`:''}
+ <ul class="vd-grid" id="vd-wn">${W.map((v,i)=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"${i>=VD_PER?' hidden':''}`)).join('')}</ul><nav class="vd-pg" id="vd-pg" aria-label="영상 목록 페이지">${vdPager(Math.ceil(W.length/VD_PER),1)}</nav>`:''}
  ${O.length?`<div class="vd-gh"><h2>차량 · 그 밖의 영상</h2></div><ul class="vd-grid">${O.map(vidCard).join('')}</ul>`:''}
  ${!L.length?'<p>아직 올린 영상이 없습니다.</p>':''}
  <p class="vd-src">영상 제공: 두리함께 · 무장애여행은 두리함께에서 14년간 현장을 맡아 온 팀이 2026년에 새로 세운 회사입니다.</p>${typeof accFoot==='function'?accFoot('video'):''}</div></section>`;};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vdarea]');if(!b)return;const k=b.dataset.vdarea;
- document.querySelectorAll('[data-vdarea]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- document.querySelectorAll('#vd-wn > li').forEach(li=>{li.hidden=!(k==='all'||li.dataset.area===k);});});
+/* v159 vd-pg 한 페이지 6개 */const VD_PER=6;let VD_AREA='all';
+function vdPager(n,p){if(n<=1)return '';let s=`<button type="button" class="vd-pb" data-vdpg="${p-1}" ${p<=1?'disabled':''} aria-label="이전 페이지">‹</button>`;
+ for(let i=1;i<=n;i++)s+=`<button type="button" class="vd-pb" data-vdpg="${i}" ${i===p?'aria-current="page"':''} aria-label="${i}페이지">${i}</button>`;
+ return s+`<button type="button" class="vd-pb" data-vdpg="${p+1}" ${p>=n?'disabled':''} aria-label="다음 페이지">›</button>`;}
+function vdShow(p,scroll){const L=[...document.querySelectorAll('#vd-wn > li')].filter(li=>VD_AREA==='all'||li.dataset.area===VD_AREA);const n=Math.max(1,Math.ceil(L.length/VD_PER));p=Math.min(Math.max(1,p),n);
+ document.querySelectorAll('#vd-wn > li').forEach(li=>li.hidden=true);L.forEach((li,i)=>{li.hidden=!(i>=(p-1)*VD_PER&&i<p*VD_PER);});
+ const g=document.getElementById('vd-pg');if(g)g.innerHTML=vdPager(n,p);
+ if(scroll){const t=document.querySelector('.vd-gh');if(t){const y=t.getBoundingClientRect().top+scrollY-110;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}const f=document.querySelector('#vd-wn > li:not([hidden]) .vd-b');f&&f.focus({preventScroll:true});}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vdarea]');if(b){VD_AREA=b.dataset.vdarea;
+ document.querySelectorAll('[data-vdarea]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));vdShow(1,false);return;}
+ const q=e.target.closest&&e.target.closest('[data-vdpg]');if(q&&!q.disabled)vdShow(+q.dataset.vdpg,true);});
 function vidOpen(id){const v=vidData().find(x=>x.id===id);if(!v)return;let d=document.getElementById('vd-dlg');if(!d){d=document.createElement('dialog');d.id='vd-dlg';d.className='vd-dlg';document.body.appendChild(d);
   d.addEventListener('close',()=>{d.innerHTML='';const b=document.querySelector(`[data-vid="${d.dataset.from||''}"]`);b&&b.focus();});d.addEventListener('click',e=>{if(e.target===d)d.close();});}
  d.dataset.from=id;const y=ytId(vidUrl(v)),g=drvId(vidUrl(v));
