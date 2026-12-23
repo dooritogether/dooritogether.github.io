@@ -319,6 +319,33 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .s189-hd h2 small{font-size:15px;color:#5E6E7E;font-weight:500;margin-left:4px}
 .s189-f2{margin:0 0 12px}
 .s189-to{margin-top:0}
+</style><style id="v176-airhow">
+.air-how li{display:flex;flex-direction:column;gap:8px;padding:0 0 14px;overflow:hidden}
+.air-how li>p,.air-how .ah-dl,.air-how .ah-t{margin-left:16px;margin-right:16px}
+.ah-figs{display:grid;gap:2px;width:100%;align-self:stretch}.ah-figs.n2{grid-template-columns:1fr 1fr}
+.ah-fig{margin:0;width:100%;align-self:stretch;height:190px;background:#F6F8FA;display:flex;flex-direction:column}
+.ah-fig img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}
+.ah-fig figcaption{font-size:11px;line-height:1.3;padding:4px 8px;height:30px;box-sizing:border-box;overflow:hidden;color:#5E6E7E;background:#fff;border-bottom:1px solid #EEF1F4}
+.ah-fig figcaption a{color:#5E6E7E}
+.ah-sv{align-items:center;justify-content:center}
+.ah-sv svg{width:78%;height:auto;max-height:150px;fill:none;stroke:#12355B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ah-t{display:flex;align-items:center;gap:10px}
+.air-how li .ah-t b{display:inline}
+.ah-dl{margin-top:2px;margin-bottom:0;display:grid;gap:6px;padding-top:8px;border-top:1px solid #EEF1F4}
+.ah-dl div{display:grid;grid-template-columns:70px 1fr;gap:8px}
+.ah-dl dt{font-size:12.5px;font-weight:700;color:#12355B;line-height:1.5}
+.ah-dl dd{margin:0;font-size:13px;line-height:1.5;color:#243746}
+.ah-ask{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.air-how .ah-ask li{display:list-item;border:0;padding:0;height:auto;background:none;border-radius:0;overflow:visible}
+.air-how .ah-q li{display:block;padding-left:22px}
+.ah-ask>div{border:1px solid #DCE3EA;border-radius:10px;padding:14px 16px}
+.ah-ask h3{font-size:15px;line-height:1.35;margin:0 0 8px;color:#0D2A3F}
+.ah-ask ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#243746;display:grid;gap:5px}
+.ah-q{list-style:none;padding-left:0!important}
+.ah-q li{position:relative}
+.ah-q li:before{content:"?";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;border:1.5px solid #12355B;color:#12355B;font-size:11px;font-weight:700;line-height:16px;text-align:center}
+.air-how .ah-ask+.air-warn{margin-top:12px}
+@media(max-width:760px){.air-how ol,.ah-ask{grid-template-columns:1fr}.air-how ol>li{height:auto}.ah-fig{height:180px}.ah-sv svg{max-height:120px}}
 </style></head>
 <body>
 <script>
@@ -4461,6 +4488,16 @@ const AIR=[
    ['시각장애인','점자블록 없음, 시각 화재경보기 1대.'],
    ['청각장애인','수어통역 서비스 전용폰 1대, 히어링루프 1대.']]}
 ];
+/* v176-airhow */
+const AIR_HOW=[["b", "탑승교로 바로 탑승", "탑승구와 비행기 문을 잇는 통로(브릿지)로 걸어서 들어가듯 탑니다. 계단과 차량 이동이 없어 가장 편한 방법입니다.", "내 휠체어를 탄 채 비행기 문 앞까지 갑니다. 좌석까지는 기내용 휠체어로 옮겨 앉아 이동합니다.", "장애인 승객은 탑승교 우선 배정 대상이지만, 항공편과 주기장 사정으로 배정되지 않을 수 있습니다."], ["l", "리프트카로 탑승", "휠체어를 실은 칸이 비행기 문 높이까지 올라가는 탑승 전용 차량입니다. 탑승교가 없거나 배정되지 않을 때 씁니다.", "휠체어에 앉은 채 리프트카에 올라 비행기 문 높이에서 내립니다. 차량을 기다리는 시간이 있어 먼저 또는 마지막에 탑승하는 경우가 많습니다.", "공항이 직접 갖고 있지 않고 지상조업사 장비를 쓰는 공항이 많습니다. 예약할 때 리프트카 배정을 꼭 요청합니다."], ["s", "버스로 이동해 계단 탑승", "버스로 비행기 앞까지 간 뒤, 비행기 문에 붙인 계단으로 오릅니다. 리프트카가 없거나 배정되지 않는 지방공항에서 생깁니다.", "휠체어 이용인에게 가장 어려운 방법입니다. 계단을 누가 어떻게 도와 오르는지 미리 정하지 않으면 탑승이 늦어지거나 어려워집니다.", "무장애여행 팀은 원주공항에서 이 방법을 경험했습니다. 예약 단계에서 리프트카 배정을 먼저 요청하고, 안 되면 도움 방법을 항공사와 정해 둡니다."]];
+const AIR_HOW_SV={"b": "<svg viewBox=\"0 0 240 140\" aria-hidden=\"true\"><path d=\"M8 112h224\"/><path d=\"M14 48h46v64H14z\"/><path d=\"M60 62h86l14 6v18l-14 6H60\"/><path d=\"M76 92v20M128 92v20\"/><path d=\"M160 58c20-10 52-10 72-4v40c-20 6-52 6-72-4z\"/><path d=\"M172 64h8v22h-8z\"/><circle cx=\"104\" cy=\"76\" r=\"5\"/><path d=\"M98 84l-4 10h10l4-6\"/></svg>", "l": "<svg viewBox=\"0 0 240 140\" aria-hidden=\"true\"><path d=\"M8 118h224\"/><path d=\"M150 40c30-8 62-6 82 0v44c-20 6-52 8-82 0z\"/><path d=\"M160 46h9v24h-9z\"/><path d=\"M60 52h80v12H60z\"/><path d=\"M70 64l60 34M130 64l-60 34\"/><path d=\"M40 98h110v14H40z\"/><circle cx=\"58\" cy=\"118\" r=\"6\"/><circle cx=\"132\" cy=\"118\" r=\"6\"/><path d=\"M20 98V84h20v14\"/><circle cx=\"96\" cy=\"40\" r=\"5\"/><path d=\"M92 46l-4 6h10\"/></svg>", "s": "<svg viewBox=\"0 0 240 140\" aria-hidden=\"true\"><path d=\"M8 118h224\"/><path d=\"M14 66h78v42H14z\"/><path d=\"M14 80h78\"/><circle cx=\"30\" cy=\"112\" r=\"6\"/><circle cx=\"78\" cy=\"112\" r=\"6\"/><path d=\"M150 40c30-8 62-6 82 0v44c-20 6-52 8-82 0z\"/><path d=\"M160 46h9v24h-9z\"/><path d=\"M120 118l40-48M136 118l36-44\"/><path d=\"M128 108h12M136 98h12M144 88h12M152 78h12\"/></svg>"};
+const AIR_HOW_PH={
+ b:[['air-bridge','참고 사진 · 인천공항','https://commons.wikimedia.org/wiki/File:Incheon_Airport5.JPG','인천공항 탑승교. 탑승구에서 비행기 문까지 이어지는 통로']],
+ l:[['air-lift','참고 사진 · 해외 공항','https://commons.wikimedia.org/wiki/File:Ambulift-prm-boarding.jpg','휠체어 이용인이 직원 도움을 받아 리프트카 칸으로 오르는 모습']],
+ s:[['air-bus','버스 · 인도 벵갈루루공항','https://commons.wikimedia.org/wiki/File:Cobus_3000_at_Bengaluru_International_Airport.JPG','비행기 앞까지 승객을 태워 가는 공항 버스'],['air-stairs','계단 · 중국 상하이 푸둥공항','https://commons.wikimedia.org/wiki/File:Spring_Airlines_aircraft_with_passenger_boarding_stairs_@_PVG.jpg','버스에서 내린 승객이 비행기 문에 붙인 계단으로 오르는 모습']]};
+/* 사진: 위키미디어 커먼즈(CC BY-SA), 원본에서 잘라 씀. 외국 공항은 '참고 사진(○○공항)'으로 밝힘. */
+function airHowFig(t){const ps=AIR_HOW_PH[t];if(!ps)return `<figure class="ah-fig ah-sv">${AIR_HOW_SV[t]}</figure>`;
+ return `<div class="ah-figs n${ps.length}">${ps.map(p=>`<figure class="ah-fig"><img src="img/${p[0]}.jpg" alt="${esc(p[3])}" loading="lazy"><figcaption><a href="${p[2]}" target="_blank" rel="noopener">${esc(p[1])}</a></figcaption></figure>`).join('')}</div>`;}
 function airPanel(a){const B=AIR_BOARD[a.b];return `<div class="air-p" id="air-p" tabindex="-1" aria-live="polite"><div class="air-ph"><h2>${esc(a.n)}</h2><span class="air-tag ${a.intl?'i':'d'}">${a.intl?'국제공항':'국내공항'}</span></div>
  ${a.stop?`<p class="air-stop">${esc(a.stop)}</p>`:''}
  <div class="air-bd b-${a.b}"><b><i class="air-bi" aria-hidden="true"></i>비행기 타는 방법 · ${esc(B[0])}</b><p>${esc(a.board)}</p></div>
@@ -4471,10 +4508,10 @@ function airPin(a){const sh=a.intl?`<circle r="9"/>`:`<rect x="-8" y="-8" width=
  return `<g class="air-pin b-${a.b}${a.stop?' stop':''}" data-k="${a.k}" transform="translate(${a.x} ${a.y})" tabindex="0" role="button" aria-label="${esc(a.n)}, ${a.intl?'국제공항':'국내공항'}, ${a.stop?'운항 중단, ':''}${esc(AIR_BOARD[a.b][0])}">${sh}<text x="${dx}" y="${dy}" text-anchor="${anc}">${esc(a.s)}</text></g>`;}
 V['access-air']=function(sel){const cur=AIR.find(a=>a.k===sel)||AIR.find(a=>a.k==='cju');
  const chips=`<div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','이동·차량'],['access-air','공항'],['access-map','관광지 접근성 지도'],['videos','현장 영상']].map(([hh,nn])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-air'}">${nn}</a>`).join('')}</div>`;
- const steps=['b','l','s'].map((t,i)=>`<li class="b-${t}"><span class="air-n">${i+1}</span><div><b>${['탑승교로 바로 탑승','리프트카로 탑승','버스로 이동해 계단 탑승'][i]}</b><p>${['휠체어를 탄 채 탑승구에서 기내 문 앞까지 갑니다.','탑승교가 없거나 배정되지 않으면, 휠체어를 탄 채 리프트카로 기내 문 높이까지 올라갑니다.','리프트카가 없는 공항(예: 원주공항)은 버스로 비행기 앞까지 가서 계단으로 오릅니다. 예약 때 탑승 방법을 꼭 정해 둡니다.'][i]}</p></div></li>`).join('');
+ const steps=AIR_HOW.map(([t,ti,a,w,c],i)=>`<li class="b-${t}">${airHowFig(t)}<div class="ah-t"><span class="air-n">${i+1}</span><b>${ti}</b></div><p>${a}</p><dl class="ah-dl"><div><dt>휠체어는</dt><dd>${w}</dd></div><div><dt>확인할 점</dt><dd>${c}</dd></div></dl></li>`).join('');
  return head('접근성 정보','공항 접근성','전국 15개 공항의 탑승 방법과 휠체어 대여·장애인 화장실·주차·시각·청각장애인 안내를 한 곳에 모았습니다. 공항을 고르면 그 공항 정보만 보입니다.','jeju-airport-helpers')+
  `<section class="sec air-sec"><div class="wrap">${chips}
- <div class="air-how"><h2>휠체어 이용인이 비행기에 타는 방법</h2><ol>${steps}</ol><p class="air-warn">같은 공항이라도 항공편과 주기장(비행기가 서는 자리)에 따라 탑승 방법이 달라집니다. <b>예약할 때 항공사에 꼭 확인하세요.</b></p></div>
+ <div class="air-how"><h2>휠체어 이용인이 비행기에 타는 방법</h2><ol>${steps}</ol><p class="air-warn">같은 공항이라도 항공편과 주기장(비행기가 서는 자리)에 따라 탑승 방법이 달라집니다. <b>예약할 때 항공사에 꼭 확인하세요.</b></p><div class="ah-ask"><div><h3>언제까지, 어디에 신청하나요</h3><ul><li><b>항공권 예약할 때</b> 휠체어 이용과 탑승 방법을 함께 알립니다. 단체는 명단과 휠체어 종류(수동·전동·스쿠터)를 한 번에 전달합니다.</li><li><b>출발 48시간 전까지</b> 휠체어 도움·전동휠체어를 신청합니다(제주항공 기준, 고객센터 1599-1500). 대한항공은 공항에 나오기 전 누리집·서비스센터·여행사로 신청합니다.</li><li><b>출발 당일</b> 탑승 수속 때 신청 내용을 다시 확인합니다.</li></ul></div><div><h3>예약할 때 물어볼 말</h3><ul class="ah-q"><li>이 항공편은 탑승교가 배정되나요?</li><li>탑승교가 안 되면 리프트카를 배정해 주실 수 있나요?</li><li>계단으로만 탈 수 있다면 누가 어떻게 도와주나요?</li><li>기내용 휠체어와 옮겨 앉기 도움이 신청됐나요?</li><li>휠체어 이용 승객이 여러 명인데 한 항공편에 함께 탈 수 있나요?</li></ul></div></div><p class="air-warn"><b>단체 여행이라면</b> 한 항공편에 휠체어 이용 승객이 많으면 탑승이 제한될 수 있습니다(제주항공: 휠체어 승객 10명 이상, 직원 도움이 필요한 휠체어 승객 4명 이상). 인원이 많으면 항공편을 나누어 예약합니다. 무장애여행이 기관 여행에서 이 조율을 대신합니다.</p><p class="air-src">출처 <a href="https://www.jejuair.net/ko/linkService/help/main.do?index=2" target="_blank" rel="noopener">제주항공 도움이 필요한 승객</a> · <a href="https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/wheelchair?hl=ko" target="_blank" rel="noopener">대한항공 휠체어 서비스</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156266080" target="_blank" rel="noopener">국토교통부 보도자료(2018.4, 탑승교 우선 배정)</a> · 확인 2026-12-23<br>사진 위키미디어 커먼즈(일부 잘라 씀): Jnpet <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Silvassun, Prateek Karandikar, Whisper of the heart <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div>
  <div class="air-pick" role="group" aria-label="공항 고르기">${AIR.map(a=>`<button type="button" class="air-b${a.k===cur.k?' on':''}" data-k="${a.k}" aria-pressed="${a.k===cur.k}">${esc(a.s)}</button>`).join('')}</div>
  <div class="air-grid"><figure class="air-map"><svg viewBox="0 0 ${AIR_MAP.w} ${AIR_MAP.h}" role="group" aria-label="전국 공항 지도. 공항을 고르면 오른쪽에 접근성 정보가 열립니다.">${AIR_MAP.p.map(d=>`<path d="${d}"/>`).join('')}${AIR.map(airPin).join('')}</svg>
   <figcaption><span><i class="lg i"></i>국제공항</span><span><i class="lg d"></i>국내공항</span><span><i class="lg bb"></i>탑승교 있음</span><span><i class="lg bl"></i>탑승교 없음·리프트카</span><span><i class="lg bs"></i>버스·계단</span><span><i class="lg bq"></i>확인 중·운항 중단</span><small>지도: 통계청 행정구역 경계(2013)를 바탕으로 새로 그림</small></figcaption></figure>
