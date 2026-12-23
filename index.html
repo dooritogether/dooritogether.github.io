@@ -5055,7 +5055,7 @@ V.estimate=(arg)=>{
     <div class="ea-two${t?' ea-one':''}">${t?'':`<div><p class="ea-lb">여행지</p>${eaChips('region',[['jeju','제주'],['korea','국내 내륙'],['abroad','해외']],q.region,'여행지')}</div>`}<div class="ea-dd"><p class="ea-lb">기간</p>${eaChips('days',EST_DAYS.slice(1).map(d=>[d,d]),q.days,'기간')}</div>${t?'':`<div class="ea-dm">${eaDestMore(q)}</div>`}</div>
     <div class="ea-rows ea-rows2">${eaStep('pax','총인원',a.pax,'동반자 포함')}${eaStep('staff','동반자',estN(q.staff),'활동지원사·기관 직원·보호자')}${eaStep('sev','심한 장애 (중증)',f.sev,'복지카드 기준')}${eaStep('mild','심하지 않은 장애 (경증)',f.mild,'복지카드 기준')}</div>${eaPaxWarn(q,f,a)}
     <p class="ea-lb">보조기기 이용 <small>차량이 자동으로 정해집니다</small></p>${eaChips('aid',[['no','이용하지 않음'],['yes','이용함']],q.aid,'보조기기 이용')}
-    ${q.aid==='yes'?`<div class="ea-air ea-aid"><div class="ea-rows">${eaStep('power','전동휠체어',estN(q.power),'',  'power')}${eaStep('manual','수동휠체어',estN(q.manual),'탄 채로 타기','manual')}${eaStep('fold','수동휠체어',estN(q.fold),'좌석에 옮겨 앉기','fold')}${eaStep('scooter','전동스쿠터',estN(q.scooter),'1대 = 1.5자리','scooter')}</div><p class="ea-fare">차량 <b>${esc(eaCarText())}</b> <small class="ea-tmp">휠체어 자리 5개마다 1대 (스쿠터 1대 = 1.5자리), 한 대 33명까지</small></p></div>`:''}
+    ${q.aid==='yes'?`<div class="ea-air ea-aid"><div class="ea-rows">${eaStep('power','전동휠체어',estN(q.power),'',  'power')}${eaStep('manual','수동휠체어',estN(q.manual),'휠체어석 고정','manual')}${eaStep('fold','수동휠체어',estN(q.fold),'좌석에 옮겨 앉을 수 있음','fold')}${eaStep('scooter','전동스쿠터',estN(q.scooter),'1대 = 1.5자리','scooter')}</div><p class="ea-fare">차량 <b>${esc(eaCarText())}</b> <small class="ea-tmp">휠체어 자리 5개마다 1대 (스쿠터 1대 = 1.5자리), 한 대 33명까지</small></p></div>`:''}
     <p class="ea-lb">교통 <small>제주까지 어떻게 오시나요?</small></p>${eaChips('trans',[['air','항공'],['ship','배·기차'],['none','직접 이동']],q.trans,'교통')}
     ${q.trans==='ship'?`<div class="ea-air"><p class="ea-lb">출발 항구·기차</p>${eaChips('port',EA_PORTS.slice(0,3).map(x=>[x,x]),q.port,'출발 항구')}<div style="height:8px"></div>${eaChips('port',EA_PORTS.slice(3).map(x=>[x,x]),q.port,'출발 항구')}<p class="ea-fare">배·기차 운임은 노선·날짜·선실에 따라 달라 <b>상담 후 안내</b>합니다. 기초예산에는 넣지 않습니다.</p></div>`:''}
     ${q.air?`<div class="ea-air ea-airbox"><p class="ea-lb">출발 공항</p><select class="ea-sel" data-e="airIx" aria-label="출발 공항">${E.air.map((x,i)=>`<option value="${i}"${i===q.airIx?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
@@ -5126,12 +5126,12 @@ bindEstimate=function(){const f=$('#eform');if(!f)return;const root=f.closest('.
     err.textContent='';const g=id=>(($('#'+id)||{}).value||'').trim();const a=estAuto(),R=estCalc(),t=QE.ref&&TRIP[QE.ref];
     QE.bill=QE.bill||'상담 때 정하기';
     Object.assign(Q,{type:'기관',name:g('e-name'),manager:g('e-manager'),phone:g('e-phone'),email:g('e-email'),when:g('e-when'),pax:a.pax,wheelchairs:a.wc,ref:QE.ref||'',title:(t?t.title:(g('e-name')+' 맞춤 여행'))+(R?' · 기초예산 1인 '+eaRange(R):''),tier:(EST_TIER.find(x=>x[0]===QE.tier)||[])[1]||'',
-      rooms:QE.stay&&a.nights?`${((estData()||EST_DEMO).stay[QE.stayIx]||{}).name||''} · 장애인 객실 ${a.acc} · 일반 ${a.gen}`:'',transport:[QE.trans==='ship'?'배·기차 '+(QE.port||''):'',QE.carBy==='org'?'기관 차량'+(QE.car?' ('+QE.car+')':''):''].filter(Boolean).join(' · ')+(QE.carBy==='org'?'':(QE.trans==='ship'?' · ':'')+eaCarText()+' (보조기기 전동 '+estN(QE.power)+'·수동 탄 채로 '+estN(QE.manual)+'·옮겨 앉음 '+estN(QE.fold)+'·스쿠터 '+estN(QE.scooter)+')'),custom:estText()});
+      rooms:QE.stay&&a.nights?`${((estData()||EST_DEMO).stay[QE.stayIx]||{}).name||''} · 장애인 객실 ${a.acc} · 일반 ${a.gen}`:'',transport:[QE.trans==='ship'?'배·기차 '+(QE.port||''):'',QE.carBy==='org'?'기관 차량'+(QE.car?' ('+QE.car+')':''):''].filter(Boolean).join(' · ')+(QE.carBy==='org'?'':(QE.trans==='ship'?' · ':'')+eaCarText()+' (보조기기 전동 '+estN(QE.power)+'·수동 휠체어석 고정 '+estN(QE.manual)+'·좌석에 옮겨 앉을 수 있음 '+estN(QE.fold)+'·스쿠터 '+estN(QE.scooter)+')'),custom:estText()});
     if(!QE.ref)Q.destination=eaDestStr(EA_REG[QE.region]||'');Q.docs='세금계산서: '+QE.bill;const nt=g('e-notes');Q.notes=(Q.when?'희망 시기: '+Q.when+(nt?'\n':''):'')+nt;cmsSendInquiry(QE.unlocked?'기초예산 → 구성 변경':'기초예산 → 연락처 남김');Q.notes=nt;QE.unlocked=true;try{sessionStorage.setItem('ea-unlock','1');}catch(e){}go(4);};};
 /* 메일 내용: 고른 항목을 한글로, 출발 공항·숙소 등급·식사·차량·보조기기까지 */
 {const _t=estText;estText=function(){const K={air:'항공',stay:'숙박',meal:'식사',ticket:'입장·체험',ins:'여행자보험',bus:'전용 차량',guide:'가이드',coord:'전문 코디',helper:'트래블헬퍼'};
   const E=estData()||EST_DEMO,q=QE,a=estAuto();let t=_t().replace(/기관 인솔 (\d+)/,'동반자(활동지원사·기관 직원·보호자) $1').replace(/고른 항목: (.*)/,(m,l)=>'고른 항목: '+l.split(', ').map(k=>K[k]||k).join(', '));
-  const add=[q.aid==='yes'?`보조기기: 전동휠체어 ${estN(q.power)} · 수동(탄 채로) ${estN(q.manual)} · 수동(옮겨 앉음) ${estN(q.fold)} · 전동스쿠터 ${estN(q.scooter)}`:'보조기기: 이용 없음',
+  const add=[q.aid==='yes'?`보조기기: 전동휠체어 ${estN(q.power)} · 수동(휠체어석 고정) ${estN(q.manual)} · 수동(좌석에 옮겨 앉을 수 있음) ${estN(q.fold)} · 전동스쿠터 ${estN(q.scooter)}`:'보조기기: 이용 없음',
    q.air?'교통: 항공 · 출발 공항 '+((E.air[q.airIx]||{}).name||''):q.trans==='ship'?'교통: 배·기차 · '+(q.port||'항구 미정')+' (운임은 상담 후 안내)':'교통: 직접 이동','여행지: '+(QE.ref&&TRIP[QE.ref]?(TRIP[QE.ref].title||''):eaDestStr(EA_REG[q.region]||'')),q.stay&&a.nights?'숙소: '+(q.stype||'추천받기')+' · 가격대 '+(((E.stay||[])[q.stayIx]||{}).name||''):'',
    '식사: '+(estN(q.special)?'특식 '+estN(q.special)+'회':'기본 식사'),String(Q.mealNote||'').trim()?'식사 알레르기·못 드시는 음식: '+String(Q.mealNote).trim():'',q.carBy==='org'?'차량: 기관이 준비'+(q.car?' ('+q.car+')':'')+' → 차량 비용 제외':q.bus?'차량: '+eaCarText():'',
    '현장 인력: '+([q.guide&&'가이드',q.coord&&'전문 코디',q.helper&&'트래블헬퍼 '+(q.helpers==null?a.helpers:q.helpers)+'명'].filter(Boolean).join(', ')||'없음')];
@@ -5161,7 +5161,7 @@ aEst=function(){const real=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.
     <div class="tbl"><table class="t" id="ae-cars"><thead><tr><th>차종</th><th>1대 1일</th><th>탑승 인원</th><th>휠체어 자리<br><small>0 = 일반 버스</small></th><th>적용 조건<br><small>자리 ○ 이상일 때</small></th><th></th></tr></thead><tbody>${cars.map(carRow).join('')}</tbody></table></div>
     <div class="adm-tools"><button type="button" class="btn btn-o" data-aeadd="cars">+ 차종 추가</button></div>
     <div class="ae-row"><label class="ae-f" style="max-width:220px"><span>전동스쿠터 1대 = 휠체어 자리</span><input type="number" min="1" step="0.5" name="scooterW" value="${E.scooterW==null?1.5:E.scooterW}"></label></div>
-    <p class="wnote">대수는 자동입니다. 전동휠체어·탄 채로 타는 수동휠체어는 1자리, 스쿠터는 위 값만큼 자리를 씁니다(자리는 나눠 쓰지 않게 버스마다 실제로 실리는지 계산). 리프트 특장버스 대수만큼 탑승 인원을 빼고, 남은 인원은 일반 버스(휠체어 자리 0)로 배정합니다. 좌석에 옮겨 앉는 수동휠체어 이용인은 일반 좌석으로 계산합니다.</p>
+    <p class="wnote">대수는 자동입니다. 전동휠체어·휠체어석에 고정하는 수동휠체어는 1자리, 스쿠터는 위 값만큼 자리를 씁니다(자리는 나눠 쓰지 않게 버스마다 실제로 실리는지 계산). 리프트 특장버스 대수만큼 탑승 인원을 빼고, 남은 인원은 일반 버스(휠체어 자리 0)로 배정합니다. 좌석에 옮겨 앉을 수 있는 수동휠체어 이용인은 일반 좌석으로 계산합니다.</p>
     <div class="ae-row">${n('guide',E.guide,'가이드 1명·1일')}${n('coord',E.coord,'전문 코디네이터 1명·1일')}${n('helper',E.helper,'트래블헬퍼 1명·1일')}</div>
     <h3>무장애여행 전문 기획·운영비</h3>
     <div class="tbl"><table class="t" id="ae-tier"><thead><tr><th>서비스 단계</th><th>단체 기본료</th><th>1인당</th></tr></thead><tbody>${EST_TIER.map(([k,l])=>{const t=(E.tier||{})[k]||{};return `<tr data-k="${k}"><th scope="row">${l}</th><td><input type="number" name="base" value="${t.base||0}"></td><td><input type="number" name="per" value="${t.per||0}"></td></tr>`;}).join('')}</tbody></table></div>
@@ -7613,7 +7613,7 @@ function whenPanel(){
 }
 function tilePanels(){
  let h='';
- if(on('wc'))h+=`<div class="q2-open"><h3>휠체어·스쿠터 몇 대인가요?</h3><div class="q2-rows">${step('power','전동휠체어')}${step('manual','수동휠체어')}${step('scooter','전동스쿠터')}${step('room','휠체어 접근 객실')}</div><div class="q2-rows">${step('stay','버스 좌석으로 옮겨 앉기 어려운 수동휠체어')}</div><p class="q2-note">모르면 0으로 두세요. 차량과 객실은 이 숫자로 먼저 잡습니다.</p></div>`;
+ if(on('wc'))h+=`<div class="q2-open"><h3>휠체어·스쿠터 몇 대인가요?</h3><div class="q2-rows">${step('power','전동휠체어')}${step('manual','수동휠체어')}${step('scooter','전동스쿠터')}${step('room','휠체어 접근 객실')}</div><div class="q2-rows">${step('stay','그중 휠체어석 고정이 필요한 수동휠체어')}</div><p class="q2-note">모르면 0으로 두세요. 차량과 객실은 이 숫자로 먼저 잡습니다.</p></div>`;
  if(on('ship')||on('bus'))h+=`<div class="q2-open"><h3>${on('ship')?'배·기차':''}${on('ship')&&on('bus')?' · ':''}${on('bus')?'차량':''}</h3>${on('ship')?chips('port',['목포항','완도항','여수항','고흥 녹동항','부산항','기차'],S.port):''}${on('bus')?chips('car',['기관 차량을 배에 싣고 감','제주에서만 기관 차량','상담 후 결정'],S.car)+'<p class="q2-note">기관이 차량을 준비하면 견적에서 차량 비용을 뺍니다.</p>':''}</div>`;
  const t=[];
  if(on('walk'))t.push(['walk','걷는 거리','예: 한 번에 100m 정도, 계단 어려움']);
@@ -7714,7 +7714,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='q2form')return;e.preven
  const w=S.when==='date'?[Q.start,Q.end].filter(Boolean).join(' ~ ')+(S.flex?' (조정 가능)':''):S.when==='season'?(S.months.join(', ')||S.season||'')+(S.dow?' · '+S.dow:''):S.when==='none'?'미정 · 추천 기준: '+(S.crit.join(', ')||'없음'):'';
  Q.destination=destStr();if(Q.destination)L.push('여행지: '+Q.destination);
  if(w)L.push('희망 시기: '+w);if(S.len)L.push('기간: '+S.len);if(S.stype||S.sgrade)L.push('숙소: '+[S.stype||'추천받기',S.sgrade&&'가격대 '+S.sgrade].filter(Boolean).join(' · '));
- if(on('wc'))L.push(`휠체어·스쿠터: 전동 ${n.power} · 수동 ${n.manual}(옮겨 앉기 어려움 ${n.stay}) · 스쿠터 ${n.scooter} · 휠체어 접근 객실 ${n.room}`);
+ if(on('wc'))L.push(`휠체어·스쿠터: 전동 ${n.power} · 수동 ${n.manual}(휠체어석 고정 ${Math.min(n.stay,n.manual)} · 좌석에 옮겨 앉을 수 있음 ${Math.max(0,n.manual-n.stay)}) · 스쿠터 ${n.scooter} · 휠체어 접근 객실 ${n.room}`);
  if(on('ship'))L.push('배·기차: '+(S.port||'예'));if(on('bus'))L.push('차량: 기관 준비'+(S.car?' ('+S.car+')':''));
  const TL={walk:'걷는 거리',easy:'쉬운 안내',eye:'시각 안내',hand:'소통',bed:'객실'};Object.keys(TL).forEach(k=>{if(on(k))L.push(TL[k]+': '+(((S.tn||{})[k])||'필요'));});
  if((Q.mealNote||'').trim())L.push('식사 알레르기·못 드시는 음식: '+Q.mealNote.trim());
@@ -9913,6 +9913,149 @@ html:root body button.nm-chip[aria-pressed="true"]{color:#FFFFFF!important;borde
  .bx-sec{margin-top:28px}
 }
 </style>
+<script id="bench-v150-js">
+/* v150 벤치마킹 적용(2026-12-22) — 상품 상세에만 덧붙이는 층. 데이터는 #doori-data를 읽기만 함 */
+(function(){
+var D=null;try{D=JSON.parse(document.getElementById('doori-data').textContent)}catch(e){return}
+var TRIPS={};(D.TRIPS||[]).forEach(function(t){TRIPS[t.id]=t});
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var IC={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h12v17"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r=".8" fill="currentColor"/></svg>',
+ shower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V6a3 3 0 0 1 6 0"/><path d="M8 9h7"/><path d="M10 12v1M13 12v1M16 12v1M11.5 15v1M14.5 15v1"/><path d="M3 21h18"/></svg>',
+ rail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M6 9v4M18 9v4"/><path d="M8 21v-5h8v5"/><path d="M7 16h10"/></svg>',
+ bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7"/><path d="M3 15h18v4"/><path d="M3 11h7a3 3 0 0 1 3 3v1"/><path d="M13 11h6a2 2 0 0 1 2 2v2"/><path d="M17 15v-2"/></svg>'
+};
+var CAT=[
+ {k:'veh',name:'이동 차량',re:/bus|lift-bus|lowfloor/},
+ {k:'room',name:'객실·욕실',re:/cruise-bf-room|cruise-bf-shower|cruise-bf-basin/},
+ {k:'exp',name:'체험',re:/footbath|tea-class|haenyeo|strawberry|touch-flower|tactile|sound-recording|riding|kayak|yacht|boat|zipline|dance|show|market|sign-talk|postcard|care-touch|teu|gokart|railbike|tractor|paraglide|cablecar|sled|bubbles|safety-brief/},
+ {k:'tog',name:'함께한 순간',re:/group|pose|together/},
+ {k:'path',name:'길·관광지',re:/.*/}
+];
+var catOf=function(f){for(var i=0;i<CAT.length;i++)if(CAT[i].re.test(f))return CAT[i].k};
+var COMMON={
+ 'lift-bus-onboard':'리프트 특장버스에 휠체어로 오르는 모습',
+ 'jeju-airport-helpers':'제주공항 도착장에서 동행 인력이 여행자를 맞이하는 모습'
+};
+var VIDS={
+ lift:{src:'media/lift-bus-hero',t:'리프트 특장버스 승차',len:'0:14',d:'차량 옆문에서 리프트 발판이 펼쳐져 땅까지 내려옵니다. 휠체어 이용인이 발판에 올라 앉은 채로 차량 높이까지 올라갑니다. 계단을 오르거나 옮겨 앉을 필요가 없습니다.'},
+ sangumburi:{src:'media/doori-sangumburi',t:'산굼부리 구상나무길',len:'0:13',d:'돌담 사이로 넓은 판석 길이 이어집니다. 첫 구간은 동행 인력이 휠체어를 함께 밀고, 이후 휠체어 이용인이 스스로 이동합니다. 길 폭이 넓고 큰 턱이 없습니다.'}
+};
+/* 그 상품 지역 사진만: 제주 상품엔 다른 지역 사진, 해외 상품엔 그 나라가 아닌 사진을 넣지 않음 */
+var OFFJ=/^(maisan|namwon|gangneung|chungju|nami|songdo|wando|sacheon|pyeongchang|mudeung|byeonsan|metasequoia|lift-access|lowfloor|bangkok|chiangmai|thailand|pattaya|danang|japan|fukuoka|okinawa|shanghai|cruise)/;
+var ABR=[[/taiwan/,/^taiwan/],[/osaka|kyoto|nara/,/^(japan|osaka|kyoto|nara)/],[/kyushu|fukuoka/,/^(japan|fukuoka|kyushu)/],[/thai|bangkok|chiangmai|pattaya/,/^(thailand|bangkok|chiangmai|pattaya)/],[/danang|vietnam/,/^danang/],[/shanghai/,/^shanghai/],[/okinawa/,/^okinawa/]];
+function placeOK(f,t,isJeju){
+ if(isJeju)return !OFFJ.test(f);
+ if(t.region!=='abroad')return true;
+ for(var i=0;i<ABR.length;i++)if(ABR[i][0].test(t.id))return ABR[i][1].test(f);
+ return false;
+}
+function photoTour(t,jj,isJeju){
+ var groups={};CAT.forEach(function(c){groups[c.k]=[]});
+ var lift=/리프트/.test(jj);
+ if(lift&&isJeju)groups.veh.push({f:'lift-bus-onboard',a:COMMON['lift-bus-onboard'],c:1});
+ (t.img||[]).forEach(function(f,i){if(!placeOK(f,t,isJeju))return;var k=catOf(f);groups[k].push({f:f,a:(t.imgAlt||[])[i]||''})});
+ return groups;
+}
+function roomChecks(t){
+ var r=(t.acc&&t.acc.room)||'';
+ var L=[
+  {i:'door',n:'출입문과 문턱',ok:/문턱 없|넓은 출입/.test(r)},
+  {i:'shower',n:'욕실 샤워 형태',ok:/문턱 없/.test(r)&&/욕실/.test(r)},
+  {i:'rail',n:'손잡이·샤워 의자',ok:/손잡이/.test(r)},
+  {i:'bed',n:'침대 높이와 옆 공간',ok:false}
+ ];
+ return '<ul class="bx-checks">'+L.map(function(x){return '<li>'+IC[x.i]+'<span><b>'+x.n+'</b><small>'+(x.ok?'여정안내서에서 확인한 항목입니다.':'객실 조건을 확인해 안내해 드립니다.')+'</small></span></li>'}).join('')+'</ul>';
+}
+function hub(){
+ if(location.hash!=='#access')return;var h=document.querySelector('main h1');if(!h||h.textContent.trim()!=='접근성 정보')return;var p=h.nextElementSibling;if(!p||p.tagName!=='P'||document.querySelector('.bx-hubline'))return;
+ p.insertAdjacentHTML('afterend','<p class="bx-hubline">좋다·나쁘다는 여행자가 정합니다. 우리는 경사로와 화장실 위치를 사실 그대로 적습니다.</p>');
+}
+function enhance(){
+ hub();
+ var m=/^#trip-([^?&]+)/.exec(location.hash);if(!m)return;
+ var t=TRIPS[decodeURIComponent(m[1])];if(!t)return;
+ var dtp=document.querySelector('.dtp');var inc=document.getElementById('d-inc');
+ if(!dtp||!inc||dtp.getAttribute('data-bx')===t.id)return;
+ dtp.setAttribute('data-bx',t.id);
+ var jj=JSON.stringify(t);var isJeju=t.region==='jeju';
+ /* 1. 실제 운영 일정 기반 배지 */
+ var k=dtp.querySelector('.dtp-k');
+ if(t.gb&&k&&!dtp.querySelector('.bx-badge')){
+  k.insertAdjacentHTML('beforebegin','<span class="bx-badge">'+IC.check+'우리 팀이 운영해 본 일정</span><span class="bx-badge-note">지난 여행의 여정안내서를 바탕으로 만든 일정입니다.</span>');
+ }
+ /* 미리 보기 바로가기 */
+ var bt=dtp.querySelector('.dtp-bt');
+ if(bt&&!dtp.querySelector('.bx-peek')){
+  bt.insertAdjacentHTML('afterend','<a class="bx-peek" href="#trip-'+esc(t.id)+'" data-bx-peek="1">'+IC.cam+'차량·길·객실을 사진과 영상으로 미리 보기 →</a>');
+ }
+ if(inc.querySelector('.bx-sec'))return;
+ var acc6=inc.querySelector('.td2-acc6');var at=acc6||inc.querySelector('.td2-lede');if(!at)return;
+ var html='';
+ /* 2. 함께 하는 문장 */
+ if(/트래블헬퍼/.test(jj))html+='<p class="bx-together">트래블헬퍼는 대신 해 드리는 사람이 아니라, 같은 풍경을 같이 보는 사람입니다.</p>';
+ /* 3. 사진으로 미리 보기 (공간별) */
+ var g=photoTour(t,jj,isJeju);var tabs=[];
+ ['path','exp','tog','veh','room'].forEach(function(key){
+  var c=CAT.filter(function(x){return x.k===key})[0];
+  if(key==='room'||g[key].length)tabs.push({k:key,name:c.name,n:g[key].length});
+ });
+ var onlyRoom=tabs.length===1;
+ if(onlyRoom){var pk0=dtp.querySelector('.bx-peek');if(pk0)pk0.innerHTML=IC.cam+'객실 확인 항목 미리 보기 →'}
+ html+='<div class="bx-sec" id="bx-photos"><h3>'+(onlyRoom?'객실 미리 보기':'사진으로 미리 보기')+'</h3><p class="bx-lede">'+(onlyRoom?'이 지역 현장 사진은 준비 중입니다. 객실에서 확인해 드리는 항목을 먼저 보여 드립니다.':'결재 전에 확인하시는 곳을 공간별로 모았습니다. 모두 무장애여행 현장 사진입니다.')+'</p><div class="bx-tabs" role="tablist" aria-label="사진 공간">'+
+  tabs.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-bx-tab="'+x.k+'">'+x.name+(x.n?'<span>'+x.n+'</span>':'')+'</button>'}).join('')+
+  '</div><div class="bx-pane" role="tabpanel"></div></div>';
+ /* 4. 하루 동선 */
+ var steps=[];var used={};
+ var push=function(f,a,cap){if(!f||used[f])return;used[f]=1;steps.push({f:f,a:a,cap:cap})};
+ if(isJeju)push('jeju-airport-helpers',COMMON['jeju-airport-helpers'],'<b>공항 도착</b> · 동행 인력과 만나 휠체어 받기');
+ if(isJeju&&/리프트/.test(jj))push('lift-bus-onboard',COMMON['lift-bus-onboard'],'<b>리프트 특장버스</b> · 앉은 채로 승차');
+ ['path','exp','tog'].forEach(function(key){var p=g[key].filter(function(x){return !x.c})[0];if(p&&steps.length<4)push(p.f,p.a,'<b>'+(key==='path'?'방문지':key==='exp'?'체험':'함께한 시간')+'</b> · '+esc(p.a))});
+ if(steps.length>=3){
+  html+='<div class="bx-sec"><h3>하루 동선</h3><p class="bx-lede">도착부터 방문지까지 하루가 어떻게 이어지는지 순서대로 보여 드립니다.</p><ol class="bx-route" style="--n:'+steps.length+'">'+
+   steps.map(function(s){return '<li><img loading="lazy" src="img/'+esc(s.f)+'.jpg" alt="'+esc(s.a)+'"><p>'+s.cap+'</p></li>'}).join('')+'</ol></div>';
+ }
+ /* 5. 현장 영상 */
+ var vids=[];if(isJeju&&/리프트/.test(jj))vids.push(VIDS.lift);if(/산굼부리/.test(jj))vids.push(VIDS.sangumburi);
+ if(vids.length){
+  html+='<div class="bx-sec"><h3>현장 영상</h3><p class="bx-lede">누르면 재생됩니다. 소리 없이도 알 수 있게 찍었고, 같은 내용을 글로도 적었습니다.</p><div class="bx-vids">'+
+   vids.map(function(v,i){return '<div class="bx-vid"><div class="bx-th"><img loading="lazy" src="'+v.src+'.jpg" alt=""><button type="button" class="bx-play" data-bx-vid="'+v.src+'" aria-label="'+esc(v.t)+' 영상 재생, '+v.len+'"><i></i><em class="bx-len">'+v.len+'</em></button></div><h4>'+esc(v.t)+'</h4><div class="bx-chips"><span>소리 없는 영상</span></div><details><summary>글로 보기</summary><p>'+esc(v.d)+'</p></details><div class="bx-meta">영상 제공 두리함께</div></div>'}).join('')+
+   '</div></div>';
+ }
+ at.insertAdjacentHTML('afterend',html);
+ /* 사진 탭 동작 */
+ var sec=inc.querySelector('#bx-photos');var pane=sec.querySelector('.bx-pane');
+ var show=function(key){
+  sec.querySelectorAll('[data-bx-tab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-bx-tab')===key)});
+  if(key==='room'){
+   var fact=(t.acc&&t.acc.room)||'';
+   var pics=g.room.map(function(p){return '<figure><img loading="lazy" src="img/'+esc(p.f)+'.jpg" alt="'+esc(p.a)+'"><figcaption>'+esc(p.a)+'</figcaption></figure>'}).join('');
+   pane.innerHTML=pics+'<div class="bx-room"><div class="bx-room-fact"><b>이 프로그램의 객실</b>'+(fact?esc(fact):'숙소는 인원과 장애유형에 맞춰 견적 때 정합니다.')+'</div>'+roomChecks(t)+'</div>';
+   return;
+  }
+  pane.innerHTML=g[key].map(function(p){return '<figure><img loading="lazy" src="img/'+esc(p.f)+'.jpg" alt="'+esc(p.a)+'"><figcaption>'+esc(p.a)+(p.c?'<span class="bx-common">공통</span>':'')+'</figcaption></figure>'}).join('');
+ };
+ sec.querySelector('.bx-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-bx-tab]');if(b)show(b.getAttribute('data-bx-tab'))});
+ sec.querySelector('.bx-tabs').addEventListener('keydown',function(e){var bs=[].slice.call(this.querySelectorAll('button'));var i=bs.indexOf(document.activeElement);if(i<0)return;var n=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i-1+bs.length)%bs.length:-1;if(n<0)return;e.preventDefault();bs[n].focus();show(bs[n].getAttribute('data-bx-tab'))});
+ show(tabs[0].k);
+}
+document.addEventListener('click',function(e){
+ var p=e.target.closest('[data-bx-vid]');
+ if(p){var th=p.parentNode;var src=p.getAttribute('data-bx-vid');
+  th.innerHTML='<video controls playsinline preload="metadata" poster="'+src+'.jpg"><source src="'+src+'.mp4" type="video/mp4"></video>';
+  var v=th.querySelector('video');try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(_){} v.focus();return}
+ var pk=e.target.closest('[data-bx-peek]');
+ if(pk){e.preventDefault();var tb=document.getElementById('tab-d-inc');if(tb)tb.click();
+  setTimeout(function(){var s=document.getElementById('bx-photos');if(s)s.scrollIntoView({block:'start'})},60)}
+});
+var q=0;var run=function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{enhance()}catch(e){}})};
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('hashchange',run);run();
+})();
+</script>
+<style id="q2-dest-css">html body .q2-meal{margin-top:14px}html:root body .q2-meal label{white-space:normal;flex-wrap:wrap;line-height:1.4}html:root body .q2-meal label small{white-space:nowrap}html body .q2-area .q2-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}html body .q2-area .q2-chip{white-space:normal;line-height:1.25;text-align:center;padding:0 6px;min-height:44px}html body .q2-dmemo{margin-top:10px}html body #q2-destp:not(:empty){margin:6px 0 14px}@media (max-width:760px){html body .q2-area .q2-chips{grid-template-columns:repeat(3,minmax(0,1fr))}html body .q2-area .q2-chip{font-size:14px;padding:0 4px}}</style>
 <style id="est-a-css">/* v143 기초예산 A안 — 줄 높이 규칙: 이름표 한 줄 고정, 입력·버튼 48px, 같은 줄 카드 높이 고정, 버튼은 맨 아래 */
 html body .ea{padding:28px 0 64px;background:#fff}
 html body .ea-top{max-width:1120px;margin:0 auto 24px}
@@ -10186,149 +10329,8 @@ html:root body .ea-h{margin-bottom:10px}
 html body .ea-meal{margin-top:10px;gap:6px}html body .ea-meal label{font-size:15px;font-weight:700;color:#0D2A3F}html body .ea-meal label small{font-weight:400;color:#5B6B7A;font-size:13px;margin-left:4px}html body .ea-meal .ea-mh{font-size:13px;line-height:1.4;color:#5B6B7A}
 html:root body .ea-meal label{display:block;white-space:normal;line-height:1.4}html:root body .ea-meal label small{white-space:nowrap}
 /* 진행 막대에 단계 이름이 있어 같은 제목은 화면에서 숨김(읽기 프로그램에는 남김) */html:root body .ea-h{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+/* v152 수동휠체어 설명 두 줄까지(좌석에 옮겨 앉을 수 있음) */html:root body .ea-aid .ea-rl small{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;line-height:1.3}
+@media (max-width:760px){html:root body .ea-aid .ea-rl small{font-size:13px!important;letter-spacing:-0.4px}html:root body .ea-aid .ea-row{gap:6px}html:root body .ea-aid .ea-b{width:38px;height:38px}html:root body .ea-aid .ea-st input{width:34px}}
 </style>
-<script id="bench-v150-js">
-/* v150 벤치마킹 적용(2026-12-22) — 상품 상세에만 덧붙이는 층. 데이터는 #doori-data를 읽기만 함 */
-(function(){
-var D=null;try{D=JSON.parse(document.getElementById('doori-data').textContent)}catch(e){return}
-var TRIPS={};(D.TRIPS||[]).forEach(function(t){TRIPS[t.id]=t});
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var IC={
- check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
- cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
- door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h12v17"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r=".8" fill="currentColor"/></svg>',
- shower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V6a3 3 0 0 1 6 0"/><path d="M8 9h7"/><path d="M10 12v1M13 12v1M16 12v1M11.5 15v1M14.5 15v1"/><path d="M3 21h18"/></svg>',
- rail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M6 9v4M18 9v4"/><path d="M8 21v-5h8v5"/><path d="M7 16h10"/></svg>',
- bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7"/><path d="M3 15h18v4"/><path d="M3 11h7a3 3 0 0 1 3 3v1"/><path d="M13 11h6a2 2 0 0 1 2 2v2"/><path d="M17 15v-2"/></svg>'
-};
-var CAT=[
- {k:'veh',name:'이동 차량',re:/bus|lift-bus|lowfloor/},
- {k:'room',name:'객실·욕실',re:/cruise-bf-room|cruise-bf-shower|cruise-bf-basin/},
- {k:'exp',name:'체험',re:/footbath|tea-class|haenyeo|strawberry|touch-flower|tactile|sound-recording|riding|kayak|yacht|boat|zipline|dance|show|market|sign-talk|postcard|care-touch|teu|gokart|railbike|tractor|paraglide|cablecar|sled|bubbles|safety-brief/},
- {k:'tog',name:'함께한 순간',re:/group|pose|together/},
- {k:'path',name:'길·관광지',re:/.*/}
-];
-var catOf=function(f){for(var i=0;i<CAT.length;i++)if(CAT[i].re.test(f))return CAT[i].k};
-var COMMON={
- 'lift-bus-onboard':'리프트 특장버스에 휠체어로 오르는 모습',
- 'jeju-airport-helpers':'제주공항 도착장에서 동행 인력이 여행자를 맞이하는 모습'
-};
-var VIDS={
- lift:{src:'media/lift-bus-hero',t:'리프트 특장버스 승차',len:'0:14',d:'차량 옆문에서 리프트 발판이 펼쳐져 땅까지 내려옵니다. 휠체어 이용인이 발판에 올라 앉은 채로 차량 높이까지 올라갑니다. 계단을 오르거나 옮겨 앉을 필요가 없습니다.'},
- sangumburi:{src:'media/doori-sangumburi',t:'산굼부리 구상나무길',len:'0:13',d:'돌담 사이로 넓은 판석 길이 이어집니다. 첫 구간은 동행 인력이 휠체어를 함께 밀고, 이후 휠체어 이용인이 스스로 이동합니다. 길 폭이 넓고 큰 턱이 없습니다.'}
-};
-/* 그 상품 지역 사진만: 제주 상품엔 다른 지역 사진, 해외 상품엔 그 나라가 아닌 사진을 넣지 않음 */
-var OFFJ=/^(maisan|namwon|gangneung|chungju|nami|songdo|wando|sacheon|pyeongchang|mudeung|byeonsan|metasequoia|lift-access|lowfloor|bangkok|chiangmai|thailand|pattaya|danang|japan|fukuoka|okinawa|shanghai|cruise)/;
-var ABR=[[/taiwan/,/^taiwan/],[/osaka|kyoto|nara/,/^(japan|osaka|kyoto|nara)/],[/kyushu|fukuoka/,/^(japan|fukuoka|kyushu)/],[/thai|bangkok|chiangmai|pattaya/,/^(thailand|bangkok|chiangmai|pattaya)/],[/danang|vietnam/,/^danang/],[/shanghai/,/^shanghai/],[/okinawa/,/^okinawa/]];
-function placeOK(f,t,isJeju){
- if(isJeju)return !OFFJ.test(f);
- if(t.region!=='abroad')return true;
- for(var i=0;i<ABR.length;i++)if(ABR[i][0].test(t.id))return ABR[i][1].test(f);
- return false;
-}
-function photoTour(t,jj,isJeju){
- var groups={};CAT.forEach(function(c){groups[c.k]=[]});
- var lift=/리프트/.test(jj);
- if(lift&&isJeju)groups.veh.push({f:'lift-bus-onboard',a:COMMON['lift-bus-onboard'],c:1});
- (t.img||[]).forEach(function(f,i){if(!placeOK(f,t,isJeju))return;var k=catOf(f);groups[k].push({f:f,a:(t.imgAlt||[])[i]||''})});
- return groups;
-}
-function roomChecks(t){
- var r=(t.acc&&t.acc.room)||'';
- var L=[
-  {i:'door',n:'출입문과 문턱',ok:/문턱 없|넓은 출입/.test(r)},
-  {i:'shower',n:'욕실 샤워 형태',ok:/문턱 없/.test(r)&&/욕실/.test(r)},
-  {i:'rail',n:'손잡이·샤워 의자',ok:/손잡이/.test(r)},
-  {i:'bed',n:'침대 높이와 옆 공간',ok:false}
- ];
- return '<ul class="bx-checks">'+L.map(function(x){return '<li>'+IC[x.i]+'<span><b>'+x.n+'</b><small>'+(x.ok?'여정안내서에서 확인한 항목입니다.':'객실 조건을 확인해 안내해 드립니다.')+'</small></span></li>'}).join('')+'</ul>';
-}
-function hub(){
- if(location.hash!=='#access')return;var h=document.querySelector('main h1');if(!h||h.textContent.trim()!=='접근성 정보')return;var p=h.nextElementSibling;if(!p||p.tagName!=='P'||document.querySelector('.bx-hubline'))return;
- p.insertAdjacentHTML('afterend','<p class="bx-hubline">좋다·나쁘다는 여행자가 정합니다. 우리는 경사로와 화장실 위치를 사실 그대로 적습니다.</p>');
-}
-function enhance(){
- hub();
- var m=/^#trip-([^?&]+)/.exec(location.hash);if(!m)return;
- var t=TRIPS[decodeURIComponent(m[1])];if(!t)return;
- var dtp=document.querySelector('.dtp');var inc=document.getElementById('d-inc');
- if(!dtp||!inc||dtp.getAttribute('data-bx')===t.id)return;
- dtp.setAttribute('data-bx',t.id);
- var jj=JSON.stringify(t);var isJeju=t.region==='jeju';
- /* 1. 실제 운영 일정 기반 배지 */
- var k=dtp.querySelector('.dtp-k');
- if(t.gb&&k&&!dtp.querySelector('.bx-badge')){
-  k.insertAdjacentHTML('beforebegin','<span class="bx-badge">'+IC.check+'우리 팀이 운영해 본 일정</span><span class="bx-badge-note">지난 여행의 여정안내서를 바탕으로 만든 일정입니다.</span>');
- }
- /* 미리 보기 바로가기 */
- var bt=dtp.querySelector('.dtp-bt');
- if(bt&&!dtp.querySelector('.bx-peek')){
-  bt.insertAdjacentHTML('afterend','<a class="bx-peek" href="#trip-'+esc(t.id)+'" data-bx-peek="1">'+IC.cam+'차량·길·객실을 사진과 영상으로 미리 보기 →</a>');
- }
- if(inc.querySelector('.bx-sec'))return;
- var acc6=inc.querySelector('.td2-acc6');var at=acc6||inc.querySelector('.td2-lede');if(!at)return;
- var html='';
- /* 2. 함께 하는 문장 */
- if(/트래블헬퍼/.test(jj))html+='<p class="bx-together">트래블헬퍼는 대신 해 드리는 사람이 아니라, 같은 풍경을 같이 보는 사람입니다.</p>';
- /* 3. 사진으로 미리 보기 (공간별) */
- var g=photoTour(t,jj,isJeju);var tabs=[];
- ['path','exp','tog','veh','room'].forEach(function(key){
-  var c=CAT.filter(function(x){return x.k===key})[0];
-  if(key==='room'||g[key].length)tabs.push({k:key,name:c.name,n:g[key].length});
- });
- var onlyRoom=tabs.length===1;
- if(onlyRoom){var pk0=dtp.querySelector('.bx-peek');if(pk0)pk0.innerHTML=IC.cam+'객실 확인 항목 미리 보기 →'}
- html+='<div class="bx-sec" id="bx-photos"><h3>'+(onlyRoom?'객실 미리 보기':'사진으로 미리 보기')+'</h3><p class="bx-lede">'+(onlyRoom?'이 지역 현장 사진은 준비 중입니다. 객실에서 확인해 드리는 항목을 먼저 보여 드립니다.':'결재 전에 확인하시는 곳을 공간별로 모았습니다. 모두 무장애여행 현장 사진입니다.')+'</p><div class="bx-tabs" role="tablist" aria-label="사진 공간">'+
-  tabs.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-bx-tab="'+x.k+'">'+x.name+(x.n?'<span>'+x.n+'</span>':'')+'</button>'}).join('')+
-  '</div><div class="bx-pane" role="tabpanel"></div></div>';
- /* 4. 하루 동선 */
- var steps=[];var used={};
- var push=function(f,a,cap){if(!f||used[f])return;used[f]=1;steps.push({f:f,a:a,cap:cap})};
- if(isJeju)push('jeju-airport-helpers',COMMON['jeju-airport-helpers'],'<b>공항 도착</b> · 동행 인력과 만나 휠체어 받기');
- if(isJeju&&/리프트/.test(jj))push('lift-bus-onboard',COMMON['lift-bus-onboard'],'<b>리프트 특장버스</b> · 앉은 채로 승차');
- ['path','exp','tog'].forEach(function(key){var p=g[key].filter(function(x){return !x.c})[0];if(p&&steps.length<4)push(p.f,p.a,'<b>'+(key==='path'?'방문지':key==='exp'?'체험':'함께한 시간')+'</b> · '+esc(p.a))});
- if(steps.length>=3){
-  html+='<div class="bx-sec"><h3>하루 동선</h3><p class="bx-lede">도착부터 방문지까지 하루가 어떻게 이어지는지 순서대로 보여 드립니다.</p><ol class="bx-route" style="--n:'+steps.length+'">'+
-   steps.map(function(s){return '<li><img loading="lazy" src="img/'+esc(s.f)+'.jpg" alt="'+esc(s.a)+'"><p>'+s.cap+'</p></li>'}).join('')+'</ol></div>';
- }
- /* 5. 현장 영상 */
- var vids=[];if(isJeju&&/리프트/.test(jj))vids.push(VIDS.lift);if(/산굼부리/.test(jj))vids.push(VIDS.sangumburi);
- if(vids.length){
-  html+='<div class="bx-sec"><h3>현장 영상</h3><p class="bx-lede">누르면 재생됩니다. 소리 없이도 알 수 있게 찍었고, 같은 내용을 글로도 적었습니다.</p><div class="bx-vids">'+
-   vids.map(function(v,i){return '<div class="bx-vid"><div class="bx-th"><img loading="lazy" src="'+v.src+'.jpg" alt=""><button type="button" class="bx-play" data-bx-vid="'+v.src+'" aria-label="'+esc(v.t)+' 영상 재생, '+v.len+'"><i></i><em class="bx-len">'+v.len+'</em></button></div><h4>'+esc(v.t)+'</h4><div class="bx-chips"><span>소리 없는 영상</span></div><details><summary>글로 보기</summary><p>'+esc(v.d)+'</p></details><div class="bx-meta">영상 제공 두리함께</div></div>'}).join('')+
-   '</div></div>';
- }
- at.insertAdjacentHTML('afterend',html);
- /* 사진 탭 동작 */
- var sec=inc.querySelector('#bx-photos');var pane=sec.querySelector('.bx-pane');
- var show=function(key){
-  sec.querySelectorAll('[data-bx-tab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-bx-tab')===key)});
-  if(key==='room'){
-   var fact=(t.acc&&t.acc.room)||'';
-   var pics=g.room.map(function(p){return '<figure><img loading="lazy" src="img/'+esc(p.f)+'.jpg" alt="'+esc(p.a)+'"><figcaption>'+esc(p.a)+'</figcaption></figure>'}).join('');
-   pane.innerHTML=pics+'<div class="bx-room"><div class="bx-room-fact"><b>이 프로그램의 객실</b>'+(fact?esc(fact):'숙소는 인원과 장애유형에 맞춰 견적 때 정합니다.')+'</div>'+roomChecks(t)+'</div>';
-   return;
-  }
-  pane.innerHTML=g[key].map(function(p){return '<figure><img loading="lazy" src="img/'+esc(p.f)+'.jpg" alt="'+esc(p.a)+'"><figcaption>'+esc(p.a)+(p.c?'<span class="bx-common">공통</span>':'')+'</figcaption></figure>'}).join('');
- };
- sec.querySelector('.bx-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-bx-tab]');if(b)show(b.getAttribute('data-bx-tab'))});
- sec.querySelector('.bx-tabs').addEventListener('keydown',function(e){var bs=[].slice.call(this.querySelectorAll('button'));var i=bs.indexOf(document.activeElement);if(i<0)return;var n=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i-1+bs.length)%bs.length:-1;if(n<0)return;e.preventDefault();bs[n].focus();show(bs[n].getAttribute('data-bx-tab'))});
- show(tabs[0].k);
-}
-document.addEventListener('click',function(e){
- var p=e.target.closest('[data-bx-vid]');
- if(p){var th=p.parentNode;var src=p.getAttribute('data-bx-vid');
-  th.innerHTML='<video controls playsinline preload="metadata" poster="'+src+'.jpg"><source src="'+src+'.mp4" type="video/mp4"></video>';
-  var v=th.querySelector('video');try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(_){} v.focus();return}
- var pk=e.target.closest('[data-bx-peek]');
- if(pk){e.preventDefault();var tb=document.getElementById('tab-d-inc');if(tb)tb.click();
-  setTimeout(function(){var s=document.getElementById('bx-photos');if(s)s.scrollIntoView({block:'start'})},60)}
-});
-var q=0;var run=function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{enhance()}catch(e){}})};
-new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
-addEventListener('hashchange',run);run();
-})();
-</script>
-<style id="q2-dest-css">html body .q2-meal{margin-top:14px}html:root body .q2-meal label{white-space:normal;flex-wrap:wrap;line-height:1.4}html:root body .q2-meal label small{white-space:nowrap}html body .q2-area .q2-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}html body .q2-area .q2-chip{white-space:normal;line-height:1.25;text-align:center;padding:0 6px;min-height:44px}html body .q2-dmemo{margin-top:10px}html body #q2-destp:not(:empty){margin:6px 0 14px}@media (max-width:760px){html body .q2-area .q2-chips{grid-template-columns:repeat(3,minmax(0,1fr))}html body .q2-area .q2-chip{font-size:14px;padding:0 4px}}</style>
 </body>
 </html>
