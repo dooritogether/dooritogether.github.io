@@ -8,7 +8,22 @@
 <meta property="og:title" content="무장애여행 | 기관·단체 무장애 여행상품·여행 프로그램">
 <meta property="og:description" content="장애유형과 인원에 맞춘 기관·단체 무장애 여행상품. 제주에서 국내·해외까지.">
 <meta name="robots" content="noindex,nofollow">
-</head>
+<style id="v158-wn">
+html body .vd-gh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 14px}
+html body .vd-gh+.vd-grid{margin-bottom:40px}
+html body .vd-gh h2{font-size:20px;line-height:1.3;margin:0}
+html body .vd-gh h2 span{color:#5E6E7E;font-weight:500;margin-left:4px}
+html body .vd-area{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+html body .vd-area .chip{min-height:36px;padding:4px 14px;font-size:14px;cursor:pointer}
+html body .vd-grid>li[hidden]{display:none!important}
+html body .vd-all{display:flex;justify-content:center;margin:16px 0 0}
+html body .vd-note{margin:16px 0 0;text-align:center;font-size:13px;color:#5E6E7E}
+html body .vd-gh .vd-note.l{margin:0;text-align:left;flex:1 1 auto}
+html body .vd-grid .vd-c,html body .vd-rail .vd-c{justify-content:flex-start}
+html body .vd-all a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #12355B;border-radius:999px;color:#12355B;font-size:15px;font-weight:600;text-decoration:none;background:#fff}
+html body .vd-all a:hover,html body .vd-all a:focus-visible{background:#12355B;color:#fff}
+@media (max-width:760px){html body .vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important}html body .vd-grid .vd-t{font-size:14px}html body .vd-grid .vd-m{font-size:12px}}
+</style></head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -7204,32 +7219,67 @@ V.field=()=>V.board('field');
    - 긴 영상은 유튜브(일부 공개)에 올리고 주소만 넣기: 누를 때만 youtube-nocookie 불러옴(페이지 무게 0)
    - 짧은 클립(15초 안팎, 5MB 이하)만 홈페이지에 직접(media/)
    - 자동재생 없음, 큰 창(dialog)은 Esc로 닫힘, 자막 여부 표시. 표기 '영상 제공: 두리함께' */
-const VID_DEMO=[
- {id:'v-seaside',title:'바닷가 돌길을 휠체어로 · 세기알포구',dur:'0:13',src:'media/doori-seaside-path.mp4',poster:'media/doori-seaside-path.jpg',cc:false,home:true,note:'휠내비길 원본 4분 46초 중 일부'},
- {id:'v-sangumburi',title:'산굼부리 구상나무길 · 동행 지원',dur:'0:13',src:'media/doori-sangumburi.mp4',poster:'media/doori-sangumburi.jpg',cc:false,home:true,note:'휠내비길 원본 2분 59초 중 일부'},
- {id:'v-gimnyeong',title:'김녕 세기알해변 방파제 길 · 휠체어 직접 주행',dur:'0:13',src:'media/doori-gimnyeong-pier.mp4',poster:'media/doori-gimnyeong-pier.jpg',cc:false,home:true,note:'휠내비길 원본 2분 25초 중 일부'},
- {id:'v-liftbus',title:'리프트 특장버스 승차',dur:'0:14',src:'media/lift-bus-hero.mp4',poster:'media/lift-bus-hero.jpg',cc:false,home:true,note:'특장차량 홍보 영상 37초 중 일부'}];
-function vidData(){const v=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.videos;if(Array.isArray(v))return v;return VID_DEMO;} /* 대표님 '예시 영상 3개와 함께 올리기': 저장된 영상이 없으면 예시 3개를 실사이트에도 보여 줌 */
+/* v158 휠내비길 30 */const VID_DEMO=[
+ {id:'wn01',title:'김녕 성세기해변 산책로 1코스',dur:'2:26',url:'https://drive.google.com/file/d/14Z4Qo_xAqJg2LHT8SZPhu7eSthfNGGvm/view',poster:'media/wn/wn01.jpg',cc:false,home:true,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn10',title:'산굼부리 1코스',dur:'3:57',url:'https://drive.google.com/file/d/1MVzctbqELF8V693c-gdQfxrmEjb0YNwk/view',poster:'media/wn/wn10.jpg',cc:false,home:true,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn07',title:'제주돌문화공원',dur:'5:15',url:'https://drive.google.com/file/d/17AwevsJDEsKp7beA_qiRsDVZK-ibJ2Wg/view',poster:'media/wn/wn07.jpg',cc:false,home:true,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'v-liftbus',title:'리프트 특장버스 승차',dur:'0:14',src:'media/lift-bus-hero.mp4',poster:'media/lift-bus-hero.jpg',cc:false,home:true,set:'car',note:'특장차량 홍보 영상 37초 중 일부'},
+ {id:'wn02',title:'김녕 성세기해변 산책로 2코스',dur:'2:35',url:'https://drive.google.com/file/d/1NR8V12h5tebj91dhweSbGRPRmmFWp4WK/view',poster:'media/wn/wn02.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn03',title:'용수포구 추천코스 1',dur:'2:17',url:'https://drive.google.com/file/d/1UNPX0lCnIqXoEZcw9uJOBmxFS8PnzEd5/view',poster:'media/wn/wn03.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn04',title:'용수포구 추천코스 2',dur:'2:20',url:'https://drive.google.com/file/d/1t7WRiNWqiUP5i_UT6uVx7clj5FBjtlm8/view',poster:'media/wn/wn04.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn05',title:'김녕 금속공예벽화마을',dur:'4:46',url:'https://drive.google.com/file/d/1Zac5zt1Eh2hMewamcQ3jsrap30Rw2V1i/view',poster:'media/wn/wn05.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn06',title:'신양 해녀의 길',dur:'2:38',url:'https://drive.google.com/file/d/1zKHTCBUlyD0CE4QHwSBmiQP4Ee5Ytr2U/view',poster:'media/wn/wn06.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn08',title:'렛츠런파크 제주',dur:'4:55',url:'https://drive.google.com/file/d/1l-0JijrGZN1pS0rKxIA7T_SPnNzOX488/view',poster:'media/wn/wn08.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn09',title:'북촌마을 해안길',dur:'7:29',url:'https://drive.google.com/file/d/1mf0slXitHTxKNQSlJyK5GWyyzeuNq6cJ/view',poster:'media/wn/wn09.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn11',title:'산굼부리 2코스 · 억새길',dur:'2:30',url:'https://drive.google.com/file/d/1p5WWRTsFh-FWAzBQMEMNmwZLfVbusLfe/view',poster:'media/wn/wn11.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn12',title:'산굼부리 3코스 · 구상나무길',dur:'2:59',url:'https://drive.google.com/file/d/14LVwj8hTW-fBdqlLFnVMjo5SirORpNBH/view',poster:'media/wn/wn12.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn13',title:'새별오름',dur:'6:29',url:'https://drive.google.com/file/d/1QwFkbidn1QFgsrbRcbmI0DsFMFdUkoKG/view',poster:'media/wn/wn13.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn14',title:'새연교와 새섬',dur:'3:11',url:'https://drive.google.com/file/d/1e4ALNLCztmMoyaU4UCMHHiT3lXypziRG/view',poster:'media/wn/wn14.jpg',cc:false,home:false,area:'s',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn15',title:'섭지코지',dur:'4:36',url:'https://drive.google.com/file/d/1WJ0OQA_IwnpAd17MA7uJ3tG4ErWspubR/view',poster:'media/wn/wn15.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn16',title:'성읍민속마을 (도착 → 출발)',dur:'2:44',url:'https://drive.google.com/file/d/1KV5cMU7IyKLXivyfI3i11-RX3YUAzBX9/view',poster:'media/wn/wn16.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn17',title:'성읍민속마을 (출발 → 도착)',dur:'3:02',url:'https://drive.google.com/file/d/1M5VlJe6qqNALe-C8RNvUKEBW2TPff029/view',poster:'media/wn/wn17.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn18',title:'송당 당오름 산책길',dur:'8:13',url:'https://drive.google.com/file/d/1XC89sji_xZN51QrEURScJG_oGUEGUagM/view',poster:'media/wn/wn18.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn19',title:'송악산 전망대',dur:'5:00',url:'https://drive.google.com/file/d/1D52zYtJS8sbm5YveLiKAeem7sISVPUuw/view',poster:'media/wn/wn19.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn20',title:'신도포구 · 돌고래 소공원',dur:'3:00',url:'https://drive.google.com/file/d/1YVYlj5K1JHMKCwVyBBW3Lo_GuJ86GCP-/view',poster:'media/wn/wn20.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn21',title:'신양 섭지코지 산책로',dur:'1:45',url:'https://drive.google.com/file/d/1X9FIVqr6yt2z-a4g_J8iam-HqoePx67O/view',poster:'media/wn/wn21.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn22',title:'싱계물공원',dur:'3:03',url:'https://drive.google.com/file/d/1JDG9n4XDgTt1oS0Q3zb4NYKuEqI40KXz/view',poster:'media/wn/wn22.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn23',title:'어리목',dur:'4:53',url:'https://drive.google.com/file/d/1qZc62j-X-wFPUYvQltxWh_9g-8p9WfVQ/view',poster:'media/wn/wn23.jpg',cc:false,home:false,area:'s',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn24',title:'열리 해안길',dur:'6:16',url:'https://drive.google.com/file/d/1bhyQi0AQ5QEhWX1ZTaIdnGq6RSYq-tks/view',poster:'media/wn/wn24.jpg',cc:false,home:false,area:'s',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn25',title:'오조포구 마을길',dur:'4:27',url:'https://drive.google.com/file/d/1KVrVRf8GMwzEyE2Y7nOyQSY5VTerPpwV/view',poster:'media/wn/wn25.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn26',title:'귀덕1리 1코스',dur:'2:16',url:'https://drive.google.com/file/d/1fedQyU3jgzhsCx_pdyurIZzDQ_yhxX4a/view',poster:'media/wn/wn26.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn27',title:'월령리 선인장마을',dur:'9:37',url:'https://drive.google.com/file/d/12gU7IOH8E4y8VGpk6US3eVkeK9fkbH64/view',poster:'media/wn/wn27.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn28',title:'이생진 시비 거리',dur:'4:30',url:'https://drive.google.com/file/d/14uNt2E6wF6B2KvL47UKbJyL_cpfPgJqL/view',poster:'media/wn/wn28.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn29',title:'엉알 해안산책길',dur:'2:22',url:'https://drive.google.com/file/d/1UFfbbmVrQ_eQdgrJG9iyd3RZwJy7CSHI/view',poster:'media/wn/wn29.jpg',cc:false,home:false,area:'w',set:'wn',meta:'장소 자막 · 배경음악'},
+ {id:'wn30',title:'하도해변',dur:'11:16',url:'https://drive.google.com/file/d/1Pt72eldzm-ihWZ-6FQzDQPQTyppifEB8/view',poster:'media/wn/wn30.jpg',cc:false,home:false,area:'e',set:'wn',meta:'장소 자막 · 배경음악'}];
+function vidData(){const v=typeof CMS!=='undefined'&&CMS.settings&&CMS.settings.videos;if(Array.isArray(v)&&v.length)return v.map(x=>{const b=VID_DEMO.find(y=>y.id===x.id);return b?{...b,...x,area:b.area,set:b.set,meta:b.meta,poster:x.poster||b.poster,dur:x.dur||b.dur}:x;});return VID_DEMO;} /* 대표님 '예시 영상 3개와 함께 올리기': 저장된 영상이 없으면 예시 3개를 실사이트에도 보여 줌 */
 function drvId(u){const m=String(u||'').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/);return m?m[1]:'';}
 function vidUrl(v){return v.url||v.yt||'';}
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:'';}
 function vidPoster(v){if(v.poster)return /^(https?:|media\/|img\/|data:)/.test(v.poster)?v.poster:IMG(v.poster);const y=ytId(vidUrl(v));if(y)return `https://i.ytimg.com/vi/${y}/hqdefault.jpg`;const d=drvId(vidUrl(v));return d?`https://drive.google.com/thumbnail?id=${d}&sz=w1280`:'';}
 const VID_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" data-vid="${esc(v.id)}" aria-label="${esc(v.title)} 영상 재생, 길이 ${esc(v.dur||'')}${v.cc?', 자막 있음':', 자막 없음'}">
+function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" data-vid="${esc(v.id)}" aria-label="${esc(v.title)} 영상 재생, 길이 ${esc(v.dur||'')}, ${esc(v.meta||(v.cc?'자막 있음':'자막 없음'))}">
   <span class="vd-ph"><img src="${esc(vidPoster(v))}" alt="" loading="lazy"><span class="vd-pl">${VID_PLAY}</span>${v.dur?`<span class="vd-du">${esc(v.dur)}</span>`:''}</span></button>
-  <p class="vd-t">${esc(v.title)}</p><p class="vd-m"><span class="vd-cc${v.cc?' on':''}">${v.cc?'자막 있음':'자막 없음'}</span><span>영상 제공: 두리함께</span></p></li>`;}
+  <p class="vd-t">${esc(v.title)}</p></li>`;}
 function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)return '';
- return `<section class="nm-sec vd-sec" aria-labelledby="vd-h"><div class="wrap wide"><div class="nm-hd"><h2 id="vd-h">현장 영상</h2><p>휠체어로 직접 다녀 본 길과 차량을 영상으로 확인해 보세요.</p></div>
-  <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="nm-more"><a class="nm-btn" href="#videos">영상 모두 보기</a></p></div></section>`;}
-V.videos=()=>head('접근성 정보','현장 영상','휠체어로 직접 다녀 본 길, 리프트 차량, 숙소를 영상으로 보여 드립니다. 영상은 누를 때만 재생되고, 소리가 없는 영상은 자막이 없어도 내용을 알 수 있도록 제목에 장소를 적었습니다.')+
- `<section class="sec"><div class="wrap"><ul class="vd-grid">${vidData().map(vidCard).join('')||'<li>아직 올린 영상이 없습니다.</li>'}</ul>
- <p class="vd-src">영상 제공: 두리함께 · 무장애여행은 두리함께에서 14년간 현장을 맡아 온 팀이 2026년에 새로 세운 회사입니다.</p>${typeof accFoot==='function'?accFoot('video'):''}</div></section>`;
+ return `<section class="nm-sec vd-sec" aria-labelledby="vd-h"><div class="wrap wide"><div class="nm-hd"><h2 id="vd-h">현장 영상</h2><p>휠체어로 직접 달려 본 제주 길 30곳과 리프트 차량을 영상으로 확인해 보세요.</p></div>
+  <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
+V.videos=()=>{const L=vidData();const W=L.filter(v=>v.set==='wn'),O=L.filter(v=>v.set!=='wn');
+ const A=[['all','전체'],['e','동쪽'],['w','서쪽'],['s','서귀포·한라산']];
+ return head('접근성 정보','현장 영상','휠체어 이용인이 직접 달려 본 제주의 길을 영상으로 보여 드립니다. 주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다. 영상은 누를 때만 재생됩니다.')+
+ `<section class="sec"><div class="wrap">${W.length?`<div class="vd-gh"><h2>휠내비길 추천코스 <span>${W.length}</span></h2><p class="vd-note l">장소 자막 · 배경음악 · 영상 제공: 두리함께</p><div class="hint ac-chips vd-area" role="group" aria-label="지역으로 고르기">${A.map(([k,n])=>{const c=k==='all'?W.length:W.filter(v=>v.area===k).length;return `<button type="button" class="chip" data-vdarea="${k}" aria-pressed="${k==='all'}">${n} ${c}</button>`;}).join('')}</div></div>
+ <ul class="vd-grid" id="vd-wn">${W.map(v=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"`)).join('')}</ul>`:''}
+ ${O.length?`<div class="vd-gh"><h2>차량 · 그 밖의 영상</h2></div><ul class="vd-grid">${O.map(vidCard).join('')}</ul>`:''}
+ ${!L.length?'<p>아직 올린 영상이 없습니다.</p>':''}
+ <p class="vd-src">영상 제공: 두리함께 · 무장애여행은 두리함께에서 14년간 현장을 맡아 온 팀이 2026년에 새로 세운 회사입니다.</p>${typeof accFoot==='function'?accFoot('video'):''}</div></section>`;};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vdarea]');if(!b)return;const k=b.dataset.vdarea;
+ document.querySelectorAll('[data-vdarea]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelectorAll('#vd-wn > li').forEach(li=>{li.hidden=!(k==='all'||li.dataset.area===k);});});
 function vidOpen(id){const v=vidData().find(x=>x.id===id);if(!v)return;let d=document.getElementById('vd-dlg');if(!d){d=document.createElement('dialog');d.id='vd-dlg';d.className='vd-dlg';document.body.appendChild(d);
   d.addEventListener('close',()=>{d.innerHTML='';const b=document.querySelector(`[data-vid="${d.dataset.from||''}"]`);b&&b.focus();});d.addEventListener('click',e=>{if(e.target===d)d.close();});}
  d.dataset.from=id;const y=ytId(vidUrl(v)),g=drvId(vidUrl(v));
  d.innerHTML=`<div class="vd-in" role="document"><div class="vd-hd"><h2 id="vd-dt">${esc(v.title)}</h2><button type="button" class="vd-x" aria-label="영상 창 닫기">✕</button></div>
   <div class="vd-fr">${g&&!y?`<iframe src="https://drive.google.com/file/d/${g}/preview" title="${esc(v.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`:y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}?rel=0&cc_load_policy=1" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" poster="${esc(vidPoster(v))}"><source src="${esc(v.src)}" type="video/mp4">브라우저가 영상을 재생하지 못합니다.</video>`}</div>
-  <p class="vd-m"><span class="vd-cc${v.cc?' on':''}">${v.cc?'자막 있음':'자막 없음 · 소리 없는 영상'}</span><span>영상 제공: 두리함께</span></p></div>`;
+  <p class="vd-m"><span class="vd-cc${v.cc?' on':''}">${v.meta||(v.cc?'자막 있음':'자막 없음 · 소리 없는 영상')}</span><span>영상 제공: 두리함께</span></p></div>`;
  d.setAttribute('aria-labelledby','vd-dt');d.querySelector('.vd-x').onclick=()=>d.close();d.showModal();d.querySelector('.vd-x').focus();}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vid]');if(b)vidOpen(b.dataset.vid);});
 /* 관리자 > 현장 영상 (대표님 "링크 어떻게 붙이는지 몰라" → 링크 칸 + 제목 칸만, 표지는 자동) */
