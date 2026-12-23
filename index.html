@@ -144,7 +144,7 @@ html body .vd-date{margin:0 0 12px;font-size:13px;line-height:1.5;color:#5E6E7E}
 html body .vd-date::before{content:'';display:inline-block;width:14px;height:14px;margin:0 6px -2px 0;border-radius:50%;background:#EAF6F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 6v4M7 4h.01' stroke='%2312355B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 html body .vd-date.dl{margin:6px 0 0}
 html body .vd-sec .vd-note{line-height:1.6}
-</style><style id="v168-title">html body .nb{white-space:nowrap;font:inherit!important;color:inherit!important;margin:0!important;letter-spacing:inherit!important}html body #vd-h{max-width:none!important}html body .vd-sec .nm-hd{max-width:980px!important}html body .ph-plain h1,html body #vd-h{word-break:keep-all}</style><style id="v169-foot">html body .ac-foot.vd-foot{padding-top:16px!important;padding-bottom:16px!important;min-height:0!important}html body .vd-foot .ac-src p{margin:0!important}</style></head>
+</style><style id="v168-title">html body .nb{white-space:nowrap;font:inherit!important;color:inherit!important;margin:0!important;letter-spacing:inherit!important}html body #vd-h{max-width:none!important}html body .vd-sec .nm-hd{max-width:980px!important}html body .ph-plain h1,html body #vd-h{word-break:keep-all}</style><style id="v170-foot"></style><style id="v169-foot">html body .ac-foot.vd-foot{padding-top:16px!important;padding-bottom:16px!important;min-height:0!important}html body .vd-foot .ac-src p{margin:0!important}</style></head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -7386,12 +7386,12 @@ function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)retur
   <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 2023년 기준 자료입니다. 관광지 사정에 따라 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요.<br>장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
 V.videos=()=>{return vdT168(vdV168())};const vdT168=s=>s.replace('<h1>휠체어로 미리 가 보는 제주 관광지 현장 영상</h1>','<h1><span class="nb">휠체어로 미리 가 보는</span> <span class="nb">제주 관광지 현장 영상</span></h1>');const vdV168=()=>{VD_AREA='all';const L=vidData();const W=L.filter(v=>v.set==='wn'),O=L.filter(v=>v.set!=='wn');
  const A=[['all','전체'],['e','동쪽'],['w','서쪽'],['s','서귀포·한라산']];
- return head('접근성 정보','휠체어로 미리 가 보는 제주 관광지 현장 영상','휠체어 이용인이 주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다.')+
+ return head('접근성 정보','휠체어로 미리 가 보는 제주 관광지 현장 영상','주차장에서 출발해 길의 폭·경사·노면, 쉬어 갈 곳, 장애인 화장실까지 실제 동선 그대로 담았습니다. · 자료 제공 두리함께')+
  `<section class="sec vd-mapsec"><div class="wrap">${W.length?vdMap(W):''}</div></section><section class="sec"><div class="wrap">${W.length?`<p class="vd-date">휠내비길 영상은 2023년 기준 자료입니다. 관광지 사정에 따라 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요.</p><div class="vd-gh"><h2>휠내비길 추천코스 <span>${W.length}</span></h2><p class="vd-note l">장소 자막 · 배경음악 · 영상 제공: 두리함께</p><div class="hint ac-chips vd-area" role="group" aria-label="지역으로 고르기">${A.map(([k,n])=>{const c=k==='all'?W.length:W.filter(v=>v.area===k).length;return `<button type="button" class="chip" data-vdarea="${k}" aria-pressed="${k==='all'}">${n} ${c}</button>`;}).join('')}</div></div>
  <ul class="vd-grid" id="vd-wn">${W.map((v,i)=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"${i>=VD_PER?' hidden':''}`)).join('')}</ul><nav class="vd-pg" id="vd-pg" aria-label="영상 목록 페이지">${vdPager(Math.ceil(W.length/VD_PER),1)}</nav>`:''}
  ${O.length?`<div class="vd-gh"><h2>차량 · 그 밖의 영상</h2></div><ul class="vd-grid">${O.map(vidCard).join('')}</ul>`:''}
  ${!L.length?'<p>아직 올린 영상이 없습니다.</p>':''}
- <aside class="ac-foot vd-foot" aria-label="자료 안내"><div class="ac-src"><p><b>자료 제공</b> 두리함께 <span aria-hidden="true">·</span> 2023년 기준 접근 가능한 관광지 현장 영상 <span aria-hidden="true">·</span> 현장 상황은 공사·계절에 따라 바뀔 수 있습니다.</p></div></aside></div></section>`;};
+ </div></section>`;};
 /* v159 vd-pg 한 페이지 6개 */const VD_PER=10;let VD_AREA='all';
 function vdPager(n,p){if(n<=1)return '';let s=`<button type="button" class="vd-pb" data-vdpg="${p-1}" ${p<=1?'disabled':''} aria-label="이전 페이지">‹</button>`;
  for(let i=1;i<=n;i++)s+=`<button type="button" class="vd-pb" data-vdpg="${i}" ${i===p?'aria-current="page"':''} aria-label="${i}페이지">${i}</button>`;
