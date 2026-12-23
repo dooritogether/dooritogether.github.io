@@ -31,6 +31,16 @@ html body .vd-pb[aria-current="page"]{background:#12355B;border-color:#12355B;co
 html body .vd-pb:disabled{opacity:.35;cursor:default}
 html body .vd-pb:not(:disabled):not([aria-current]):hover{border-color:#12355B;color:#12355B}
 @media (max-width:760px){html body .vd-pb{min-width:40px;height:40px;font-size:14px}html body .vd-pg{gap:4px}}
+</style><style id="v160-go">
+html body .vd-c .vd-pl{display:none!important}
+html body .vd-c{display:flex!important;flex-direction:column}
+html body .vd-c .vd-t{margin-bottom:10px!important}
+html body .vd-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid #12355B;border-radius:999px;background:#fff;color:#12355B;font-size:14px;font-weight:600;cursor:pointer;line-height:1}
+html body .vd-go svg{width:12px;height:12px;fill:currentColor}
+html body .vd-go:hover,html body .vd-go:focus-visible{background:#12355B;color:#fff}
+html body .vd-b:hover img{opacity:.9}
+html body .vd-sec .vd-note{margin-top:28px}
+@media (max-width:760px){html body .vd-go{min-height:40px;padding:0 12px;font-size:13px}}
 </style></head>
 <body>
 <script>
@@ -7265,9 +7275,9 @@ function vidUrl(v){return v.url||v.yt||'';}
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:'';}
 function vidPoster(v){if(v.poster)return /^(https?:|media\/|img\/|data:)/.test(v.poster)?v.poster:IMG(v.poster);const y=ytId(vidUrl(v));if(y)return `https://i.ytimg.com/vi/${y}/hqdefault.jpg`;const d=drvId(vidUrl(v));return d?`https://drive.google.com/thumbnail?id=${d}&sz=w1280`:'';}
 const VID_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" data-vid="${esc(v.id)}" aria-label="${esc(v.title)} 영상 재생, 길이 ${esc(v.dur||'')}, ${esc(v.meta||(v.cc?'자막 있음':'자막 없음'))}">
+function vidCard(v){return `<li class="vd-c"><button type="button" class="vd-b" tabindex="-1" aria-hidden="true" data-vid="${esc(v.id)}" aria-label="${esc(v.title)} 영상 재생, 길이 ${esc(v.dur||'')}, ${esc(v.meta||(v.cc?'자막 있음':'자막 없음'))}">
   <span class="vd-ph"><img src="${esc(vidPoster(v))}" alt="" loading="lazy"><span class="vd-pl">${VID_PLAY}</span>${v.dur?`<span class="vd-du">${esc(v.dur)}</span>`:''}</span></button>
-  <p class="vd-t">${esc(v.title)}</p></li>`;}
+  <p class="vd-t">${esc(v.title)}</p><button type="button" class="vd-go" data-vid="${esc(v.id)}" aria-label="${esc(v.title)} 영상 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>영상 보기</button></li>`;}/* v160 vd-go */
 function vidRow(){const L=vidData().filter(v=>v.home!==false);if(!L.length)return '';
  return `<section class="nm-sec vd-sec" aria-labelledby="vd-h"><div class="wrap wide"><div class="nm-hd"><h2 id="vd-h">현장 영상</h2><p>휠체어로 직접 달려 본 제주 길 30곳과 리프트 차량을 영상으로 확인해 보세요.</p></div>
   <ul class="vd-rail">${L.slice(0,5).map(vidCard).join('')}</ul><p class="vd-note">휠내비길 영상은 장소 자막과 배경음악이 함께 나옵니다 · 영상 제공: 두리함께</p><p class="vd-all"><a href="#videos">휠내비길 영상 30개 모두 보기<span aria-hidden="true"> →</span></a></p></div></section>`;}
