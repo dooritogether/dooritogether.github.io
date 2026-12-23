@@ -408,6 +408,8 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .spz-help{margin:0;padding:6px 12px;background:#12355B;color:#DDF1EF;font-size:12.5px;text-align:center}
 @media(max-width:900px){.spm-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.spm-hd h1{font-size:23px}.spm-lead{font-size:14.5px}.spm-kv li{grid-template-columns:1fr;gap:0}.spz-t{display:none}.spz-bar{justify-content:center}.spz-btns button[data-z="fit"]{font-size:13px;padding:0 8px}}
+.da-map .spm-open img{border-radius:0}.da-map figure .spm-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;font-size:12.5px;color:#5E6E7E}
+
 .sp-mb{font-size:11.5px;color:#12355B;border:1px solid #12355B;border-radius:999px;padding:0 7px;white-space:nowrap;flex:none}
 </style></head>
 <body>
@@ -5919,7 +5921,7 @@ let spS={r:-1,f:'all',q:'',p:0};const SP_N=12;
 function spAll(){if(spAll.c&&spAll.d===!!DA)return spAll.c;const byId={};((typeof DA!=='undefined'&&DA&&DA.places)||[]).forEach(p=>byId[p.id]=p);
  const L=M189.map(x=>({no:x[0],n:x[1],a:x[2],r:x[3],y:x[4],st:x[5],id:x[6],src:'map',p:byId[x[6]]||null}));
  Object.keys(M189X).forEach(id=>{const p=byId[id];if(p)L.push({n:p.name,a:(p.addr&&!/^https?:/.test(p.addr)?p.addr.replace(/^제주(특별자치도)?\s*/,''):(p.reg||'')),r:M189X[id],y:'',asof:p.asof,st:'',id,src:'doori',p});});
- L.forEach(x=>{x.k=' all '+(x.p?'det '+daKeys(x.p)+' ':'')+(typeof SPM!=='undefined'&&SPM[x.no]?' spm ':'');});
+ L.forEach(x=>{x.k=' all '+(x.p?'det '+daKeys(x.p)+' ':'')+(typeof SPM!=='undefined'&&(SPM[x.no]||DA_MAPNO[x.id]||(x.p&&daHasMap(x.p)))?' spm ':'');});
  L.sort((a,b)=>a.r-b.r);spAll.c=L;spAll.d=!!DA;return L;}
 function spAllN(){return M189.length+Object.keys(M189X).length;}
 function spList(){const q=spS.q.replace(/\s/g,'');const L=spAll().filter(x=>(spS.r<0||x.r===spS.r)&&x.k.includes(' '+spS.f+' ')&&(!q||x.n.replace(/\s/g,'').includes(q)||x.a.replace(/\s/g,'').includes(q)));
@@ -5940,11 +5942,11 @@ const SP_PH=new Set(["jd-c775a56b", "jd-264305df", "jd-0d4a01d1", "jd-c24965e4",
 function spAll(){if(spAll.c&&spAll.d===!!DA)return spAll.c;const byId={};((typeof DA!=='undefined'&&DA&&DA.places)||[]).forEach(p=>byId[p.id]=p);
  const L=M189.map(x=>({no:x[0],n:x[1],a:x[2],r:x[3],y:x[4],st:x[5],id:x[6],src:'map',p:byId[x[6]]||null}));
  Object.keys(M189X).forEach(id=>{const p=byId[id];if(p)L.push({n:p.name,a:(p.addr&&!/^https?:/.test(p.addr)?p.addr.replace(/^제주(특별자치도)?\s*/,''):(p.reg||'')),r:M189X[id],y:'',asof:p.asof,st:'',id,src:'doori',p});});
- L.forEach((x,i)=>{x.k=' all '+(x.p?'det '+daKeys(x.p)+' ':'')+(typeof SPM!=='undefined'&&SPM[x.no]?' spm ':'');x.ph=x.id&&SP_PH.has(x.id)?'media/da/cov/'+x.id+'.jpg':'';x.o=i;});
+ L.forEach((x,i)=>{x.k=' all '+(x.p?'det '+daKeys(x.p)+' ':'')+(typeof SPM!=='undefined'&&(SPM[x.no]||DA_MAPNO[x.id]||(x.p&&daHasMap(x.p)))?' spm ':'');x.ph=x.id&&SP_PH.has(x.id)?'media/da/cov/'+x.id+'.jpg':'';x.o=i;});
  L.sort((a,b)=>(!!b.ph-!!a.ph)||(a.r-b.r)||(a.o-b.o));spAll.c=L;spAll.d=!!DA;return L;}
 function spList(){const N=matchMedia('(max-width:760px)').matches?10:20;const q=spS.q.replace(/\s/g,'');const L=spAll().filter(x=>(spS.r<0||x.r===spS.r)&&x.k.includes(' '+spS.f+' ')&&(!q||x.n.replace(/\s/g,'').includes(q)||x.a.replace(/\s/g,'').includes(q)));
  const np=Math.ceil(L.length/N),pg=Math.max(0,Math.min(spS.p,np-1));spS.p=pg;const S=L.slice(pg*N,pg*N+N);
- const items=S.map(x=>`<li class="sp-c${x.st?' off':''}${x.ph?'':' np'}">${x.ph?`<span class="sp-ph"><img src="${x.ph}" alt="" loading="lazy" width="480" height="360"></span>`:''}<div class="sp-bd"><b class="sp-t" title="${esc(x.n)}">${spHref(x)?`<a href="${spHref(x)}">${esc(x.n)}</a>`:esc(x.n)}${x.st?` <span class="s189-st">${esc(x.st)}</span>`:''}</b><span class="sp-a" title="${esc(x.a||'')}">${esc(M189R[x.r])}${spAd(x.a)?' · '+esc(spAd(x.a)):''}</span><div class="sp-f">${spBadge(x)}${typeof SPM!=='undefined'&&SPM[x.no]?'<span class="sp-mb">무장애 지도</span>':''}</div></div></li>`).join('');
+ const items=S.map(x=>`<li class="sp-c${x.st?' off':''}${x.ph?'':' np'}">${x.ph?`<span class="sp-ph"><img src="${x.ph}" alt="" loading="lazy" width="480" height="360"></span>`:''}<div class="sp-bd"><b class="sp-t" title="${esc(x.n)}">${spHref(x)?`<a href="${spHref(x)}">${esc(x.n)}</a>`:esc(x.n)}${x.st?` <span class="s189-st">${esc(x.st)}</span>`:''}</b><span class="sp-a" title="${esc(x.a||'')}">${esc(M189R[x.r])}${spAd(x.a)?' · '+esc(spAd(x.a)):''}</span><div class="sp-f">${spBadge(x)}${typeof SPM!=='undefined'&&(SPM[x.no]||DA_MAPNO[x.id]||(x.p&&daHasMap(x.p)))?'<span class="sp-mb">무장애 지도</span>':''}</div></div></li>`).join('');
  const pages=np>1?`<nav class="s189-pg" aria-label="목록 쪽">${Array.from({length:np},(_,i)=>`<button type="button" data-p="${i}"${i===pg?' aria-current="page" class="on"':''}>${i+1}</button>`).join('')}</nav>`:'';
  return `<p class="s189-n" aria-live="polite">${L.length}곳${L.length>N?` 중 ${pg*N+1}~${Math.min(L.length,pg*N+N)}`:''}</p>${S.length?`<ul class="sp-l">${items}</ul>`:'<p class="s189-none">조건에 맞는 관광지가 없습니다. 다른 이름이나 조건으로 찾아보세요.</p>'}${pages}`;}
 function spAd(a){return String(a||'').replace(/^제주특별자치도\s*/,'').replace(/^(제주시|서귀포시)\s*/,'').replace(/^제주\s+(?=(제주시|서귀포시))/,'').replace(/^(제주시|서귀포시)\s*/,'').trim();}
@@ -5972,12 +5974,6 @@ const SPM={
   care:[['주차장 → 매표소','약 20m(5도) 내리막 뒤 차도를 건넙니다. 횡단보도에 신호등이 없습니다. 건넌 뒤 약 8m(5도) 오르막이 있습니다.'],['안내소 주변','지도 표기: 오르막 5도 8m · 내리막 10도 2m · 내리막 5도 17m'],['야외 산책로','넓은 판석과 잔디가 번갈아 있는 구간은 바퀴가 걸리지 않게 주의하세요.']],
   wc:[['주차장','점자 표시 · 출입문 폭 91cm · 출입문↔벽 256cm · 대변기↔벽 140cm'],['제주삼양동유적 전시관 안','점형블록 · 출입문 폭 81cm · 출입문↔대변기 143cm · 대변기↔벽 25cm · 대변기↔안전바 17cm']],
   more:['수동휠체어 2대(실내 전시관)·전동휠체어 급속충전기(외부 전시관), 2019년 조사 기준','관람료 없음, 연중무휴(2019년 조사 기준)']},
- 8:{n:'용연구름다리 산책길',a:'제주시 용담이동 455-4',y:'2019',mapAsof:'2021년 10월',len:'800m',da:'jd-1a90d450',
-  lead:'바다와 계곡이 만나는 구름다리를 건너 한천 산책로를 따라 용담공원까지 걷는 길입니다. 전용 주차장이 없어 용두암 공영주차장을 이용합니다.',
-  course:['용연구름다리 입구','용연구름다리','정자(쉼터)','산책로(한천)','용담공원 안내도','용담공원','비췻빛 벼랑에 새겨진 옛 시','용연구름다리','주차장'],
-  care:[['용두암 공영주차장 → 입구','230m. 차량 통행에 주의하세요.'],['다리 입구','내리막 10도 50m'],['정자 주변','경사 5~15도 35m'],['용담공원 쪽','경사 8도 12m · 10도 6m · 18도 9m · 10도 5m, 야자매트길']],
-  wc:[['용담공원 안','출입문 폭 83cm · 대변기↔출입문 140cm · 대변기↔벽 38cm/150cm']],
-  more:['장애인 주차구역: 용두암 공영주차장']},
  28:{n:'두맹이골목',a:'제주시 동문로14길 13-10',y:'2021',mapAsof:'2021년 12월',len:'800m',
   lead:'공공 미술로 그린 벽화와 조형물을 따라 한 바퀴 도는 골목길입니다. 오르막과 내리막이 짧게 여러 번 이어지고 차가 다니는 골목이라 동행인이 있으면 좋습니다.',
   course:['주차장','벽화-들녘','두맹이 이발관','벽화 골목','고래와 안내도','벽화-유성상회','입술 조형물','벽화-하르방 하트','두맹이골목 종합안내도','주차장'],
@@ -5992,7 +5988,7 @@ const SPM={
   more:['장애인 주차구역: 출발 주차장 2대, 이중섭 미술관 주차장 1대(2021년 조사)']}
 };
 R['spot-map']=['관광지 상세','access-spot',3,'access'];
-V['spot-map']=function(no){const s=SPM[no];if(!s)return V.access('spot');
+V['spot-map']=function(no){if(+no===8){location.replace('#jd-1a90d450');return '';}const s=SPM[no];if(!s)return V.access('spot');
  const li=a=>a.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('');
  return `<section class="sec spm"><div class="wrap">
  <nav class="spm-bc" aria-label="위치"><a href="#access-spot">← 관광지 목록</a></nav>
@@ -6016,7 +6012,7 @@ V['spot-map']=function(no){const s=SPM[no];if(!s)return V.access('spot');
  function apply(){img.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.s})`;dlg.querySelector('.spz-lv').textContent=Math.round(st.s*100)+'%';}
  function fit(){const v=dlg.querySelector('.spz-view').getBoundingClientRect();const r=Math.min(v.width/img.naturalWidth,v.height/img.naturalHeight);st={s:r,x:(v.width-img.naturalWidth*r)/2,y:(v.height-img.naturalHeight*r)/2};st.min=r;apply();}
  function zoom(f,cx,cy){const v=dlg.querySelector('.spz-view').getBoundingClientRect();cx=cx==null?v.width/2:cx;cy=cy==null?v.height/2:cy;const ns=Math.max(st.min,Math.min(st.min*8,st.s*f));const k=ns/st.s;st.x=cx-(cx-st.x)*k;st.y=cy-(cy-st.y)*k;st.s=ns;apply();}
- function open(no,btn){const s=SPM[no];opener=btn;if(!dlg){dlg=document.createElement('div');dlg.className='spz';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
+ function open(no,btn,src,title){const s=SPM[no]||{n:title||''};opener=btn;if(!dlg){dlg=document.createElement('div');dlg.className='spz';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
   dlg.innerHTML=`<div class="spz-bar"><b class="spz-t"></b><div class="spz-btns"><button type="button" data-z="out" aria-label="축소">−</button><span class="spz-lv" aria-live="polite"></span><button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="fit">화면 맞춤</button><button type="button" data-z="close" class="spz-x" aria-label="닫기">닫기 ✕</button></div></div><div class="spz-view" tabindex="0" aria-label="지도. 화살표 키로 옮기고 + − 키로 확대·축소합니다."><img alt="" draggable="false"></div><p class="spz-help">두 손가락이나 마우스 휠로 확대하고, 끌어서 옮길 수 있습니다.</p>`;
   document.body.appendChild(dlg);img=dlg.querySelector('img');const view=dlg.querySelector('.spz-view');
   dlg.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;if(z==='in')zoom(1.5);else if(z==='out')zoom(1/1.5);else if(z==='fit')fit();else close();});
@@ -6030,12 +6026,25 @@ V['spot-map']=function(no){const s=SPM[no];if(!s)return V.access('spot');
    else if(k.startsWith('Arrow')){const d=60;if(k==='ArrowLeft')st.x+=d;if(k==='ArrowRight')st.x-=d;if(k==='ArrowUp')st.y+=d;if(k==='ArrowDown')st.y-=d;apply();}else if(k==='Tab'){const f=[...dlg.querySelectorAll('button,.spz-view')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}return;}else return;e.preventDefault();});
   window.addEventListener('resize',()=>{if(dlg.classList.contains('on'))fit();});}
   dlg.querySelector('.spz-t').textContent=s.n+' 무장애 지도';dlg.setAttribute('aria-label',s.n+' 무장애 지도 크게 보기');img.alt=s.n+' 무장애 지도';
-  dlg.classList.add('on');document.documentElement.classList.add('spz-lock');img.onload=fit;img.src='media/spm/'+no+'.jpg';if(img.complete&&img.naturalWidth)fit();dlg.querySelector('.spz-x').focus();}
+  dlg.classList.add('on');document.documentElement.classList.add('spz-lock');img.onload=fit;img.src=src||('media/spm/'+no+'.jpg');if(img.complete&&img.naturalWidth)fit();dlg.querySelector('.spz-x').focus();}
  function close(){dlg.classList.remove('on');document.documentElement.classList.remove('spz-lock');if(opener)opener.focus();}
- document.addEventListener('click',e=>{const b=e.target.closest('.spm-open,.spm-zoom');if(b){e.preventDefault();open(b.dataset.spm,b);}});
+ document.addEventListener('click',e=>{const b=e.target.closest('.spm-open,.spm-zoom');if(b){e.preventDefault();if(b.dataset.src)open(0,b,b.dataset.src,b.dataset.t);else open(b.dataset.spm,b);}});
  window.spmOpen=open;})();
 /* 관광지 화면에서 온 상담: 장소 이름을 '남기실 말'에 미리 넣기 */
 document.addEventListener('click',e=>{const a=e.target.closest('.spm-go a');if(!a||typeof Q==='undefined')return;const line='가 보고 싶은 관광지: '+a.dataset.spot;if(!(Q.notes||'').includes(line))Q.notes=(Q.notes?Q.notes+'\n':'')+line;},true);
+
+/* 예전 상세(#jd-…) 지도: 두리함께 원본 지도로 바꾸고 화면 가득 확대 (같은 장소 화면 하나) */
+const DA_MAPNO={'jd-796175c1':37,'jd-14d58893':55,'jd-1ee80975':167,'jd-f58cb3a7':112,'jd-3d0bbb1f':158,'jd-0d2b3586':99,'jd-6df67430':76,'jd-b8efd7ef':6,'jd-58be919f':12,'jd-e9f35c05':162,'jd-2c4230a7':78,'jd-71c29cf4':84,'jd-c6b9a943':110,'jd-28d95291':163,'jd-29eea113':16,'jd-867bb6d3':139,'jd-ca91cf4f':180,'jd-1a90d450':8,'jd-04292c78':7,'jd-a6ce6a76':133,'jd-92cd113d':22};
+const DA_MAPASOF='2021년 10월';
+function spmDaDecorate(){const pg=document.querySelector('.da-pg');if(!pg)return;const id=(location.hash.match(/^#(jd-[0-9a-f]+)/)||[])[1];if(!id)return;const no=DA_MAPNO[id];
+ const name=(pg.querySelector('h1')||{}).textContent||'';let first=true;
+ pg.querySelectorAll('.da-map figure').forEach(fg=>{if(fg.dataset.spz)return;fg.dataset.spz='1';const im=fg.querySelector('img');if(!im)return;
+  const big=no&&first?'media/spm/'+no+'.jpg':im.getAttribute('src');if(no&&first){im.src='media/spm/'+no+'-s.jpg';im.removeAttribute('width');im.removeAttribute('height');}
+  const btn=document.createElement('button');btn.type='button';btn.className='spm-open';btn.dataset.src=big;btn.dataset.t=name;btn.setAttribute('aria-label',name+' 무장애 지도 크게 보기');im.replaceWith(btn);btn.appendChild(im);
+  const cap=document.createElement('div');cap.className='spm-cap';cap.innerHTML='<span></span><button type="button" class="spm-zoom"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l4.5 4.5M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>지도 크게 보기</button>';
+  cap.querySelector('span').textContent=no&&first?'무장애 지도 · 자료 제공 두리함께 · 지도 '+DA_MAPASOF+' 기준':'무장애 지도 · 자료 제공 두리함께';
+  const z=cap.querySelector('.spm-zoom');z.dataset.src=big;z.dataset.t=name;fg.appendChild(cap);first=false;});}
+new MutationObserver(()=>spmDaDecorate()).observe(document.documentElement,{childList:true,subtree:true});
 
 function spHref(x){return typeof SPM!=='undefined'&&x.no&&SPM[x.no]?'#spot-map?'+x.no:(x.id?'#'+x.id:'');}
 
