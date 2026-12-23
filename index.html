@@ -144,7 +144,7 @@ html body .vd-date{margin:0 0 12px;font-size:13px;line-height:1.5;color:#5E6E7E}
 html body .vd-date::before{content:'';display:inline-block;width:14px;height:14px;margin:0 6px -2px 0;border-radius:50%;background:#EAF6F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 6v4M7 4h.01' stroke='%2312355B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 html body .vd-date.dl{margin:6px 0 0}
 html body .vd-sec .vd-note{line-height:1.6}
-</style><style id="v168-title">html body .nb{white-space:nowrap;font:inherit!important;color:inherit!important;margin:0!important;letter-spacing:inherit!important}html body #vd-h{max-width:none!important}html body .vd-sec .nm-hd{max-width:980px!important}html body .ph-plain h1,html body #vd-h{word-break:keep-all}</style></head>
+</style><style id="v168-title">html body .nb{white-space:nowrap;font:inherit!important;color:inherit!important;margin:0!important;letter-spacing:inherit!important}html body #vd-h{max-width:none!important}html body .vd-sec .nm-hd{max-width:980px!important}html body .ph-plain h1,html body #vd-h{word-break:keep-all}</style><style id="v169-foot">html body .ac-foot.vd-foot{padding-top:16px!important;padding-bottom:16px!important;min-height:0!important}html body .vd-foot .ac-src p{margin:0!important}</style></head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -7391,7 +7391,7 @@ V.videos=()=>{return vdT168(vdV168())};const vdT168=s=>s.replace('<h1>휠체어�
  <ul class="vd-grid" id="vd-wn">${W.map((v,i)=>vidCard(v).replace('<li class="vd-c"',`<li class="vd-c" data-area="${esc(v.area||'')}"${i>=VD_PER?' hidden':''}`)).join('')}</ul><nav class="vd-pg" id="vd-pg" aria-label="영상 목록 페이지">${vdPager(Math.ceil(W.length/VD_PER),1)}</nav>`:''}
  ${O.length?`<div class="vd-gh"><h2>차량 · 그 밖의 영상</h2></div><ul class="vd-grid">${O.map(vidCard).join('')}</ul>`:''}
  ${!L.length?'<p>아직 올린 영상이 없습니다.</p>':''}
- <p class="vd-src">영상 제공: 두리함께 · 무장애여행은 두리함께에서 14년간 현장을 맡아 온 팀이 2026년에 새로 세운 회사입니다.</p>${typeof accFoot==='function'?accFoot('video'):''}</div></section>`;};
+ <aside class="ac-foot vd-foot" aria-label="자료 안내"><div class="ac-src"><p><b>자료 제공</b> 두리함께 <span aria-hidden="true">·</span> 2023년 기준 접근 가능한 관광지 현장 영상 <span aria-hidden="true">·</span> 현장 상황은 공사·계절에 따라 바뀔 수 있습니다.</p></div></aside></div></section>`;};
 /* v159 vd-pg 한 페이지 6개 */const VD_PER=10;let VD_AREA='all';
 function vdPager(n,p){if(n<=1)return '';let s=`<button type="button" class="vd-pb" data-vdpg="${p-1}" ${p<=1?'disabled':''} aria-label="이전 페이지">‹</button>`;
  for(let i=1;i<=n;i++)s+=`<button type="button" class="vd-pb" data-vdpg="${i}" ${i===p?'aria-current="page"':''} aria-label="${i}페이지">${i}</button>`;
