@@ -346,6 +346,27 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .ah-q li:before{content:"?";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;border:1.5px solid #12355B;color:#12355B;font-size:11px;font-weight:700;line-height:16px;text-align:center}
 .air-how .ah-ask+.air-warn{margin-top:12px}
 @media(max-width:760px){.air-how ol,.ah-ask{grid-template-columns:1fr}.air-how ol>li{height:auto}.ah-fig{height:180px}.ah-sv svg{max-height:120px}}
+</style><style id="v177-sp">.sp-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sp-c{position:relative;border:1px solid #DCE3EA;border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.sp-c.off{background:#F6F7F8}
+.sp-c .sp-ph{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/3;background:#EEF1F4;margin:0!important;border-radius:0!important}
+.sp-ph img{display:block;width:100%!important;max-width:none!important;height:100%!important;object-fit:cover}
+.sp-bd{display:flex;flex-direction:column;gap:3px;padding:9px 11px 10px;flex:1}
+.sp-t{font-size:14.5px;line-height:1.35;color:#0D2A3F;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-t a{color:inherit;text-decoration:none}
+.sp-t a::after{content:"";position:absolute;inset:0}
+.sp-c:has(a):hover{border-color:#12355B}
+.sp-c:has(a):hover .sp-t a{text-decoration:underline}
+.sp-t a:focus-visible{outline:none}.sp-c:has(a:focus-visible){outline:3px solid #12355B;outline-offset:2px}
+.sp-a{font-size:12.5px;line-height:1.4;color:#5E6E7E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-f{margin-top:auto;padding-top:5px;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.sp-f .s189-y{display:inline-block;padding:1px 7px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sp-go{color:#12355B;font-weight:700;white-space:nowrap;flex:none;font-size:14px}
+.sp-c.np .sp-bd{padding-top:11px}
+@media(max-width:1100px){.sp-l{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.sp-l{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.sp-l{grid-template-columns:repeat(2,1fr);gap:8px}.sp-t{font-size:14px}.sp-bd{padding:7px 9px 8px}.sp-f{font-size:11.5px}}
+.sp-c .sp-f{min-height:20px}
 </style></head>
 <body>
 <script>
@@ -5871,6 +5892,29 @@ function spBlock(){const L=spAll(),nd=L.filter(x=>x.id).length,nm=M189.length,nx
  <div class="s189-chips s189-f2" role="group" aria-label="조건">${SP_F.map(f=>`<button type="button" class="chip" data-sf="${f[0]}" aria-pressed="${spS.f===f[0]}">${f[1]}</button>`).join('')}</div>
  <div id="s189-body">${spList()}</div>
  <p class="s189-note">조사·정리 시점 기준 자료입니다. 휴업·폐업이나 공사로 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요. 일정에 넣을 때는 무장애여행 팀이 다시 확인해 드립니다. 자료 제공 두리함께.</p></section>`;}
+/* v177-sp */
+const SP_PH=new Set(["jd-c775a56b", "jd-264305df", "jd-0d4a01d1", "jd-c24965e4", "jd-96cf49cf", "jd-796175c1", "jd-14d58893", "jd-ce543ec5", "jd-3a3fd514", "jd-acc26604", "jd-09a4e6b1", "jd-1ee80975", "jd-79d2599e", "jd-f58cb3a7", "jd-1abc4954", "jd-304e3042", "jd-3d0bbb1f", "jd-909b0463", "jd-787717c7", "jd-cfe63814", "jd-0d2b3586", "jd-471383bf", "jd-189486b0", "jd-665cc5ce", "jd-2995e138", "jd-6df67430", "jd-b8efd7ef", "jd-58be919f", "jd-ef68f0f5", "jd-e9f35c05", "jd-c2d6f8d0", "jd-2c4230a7", "jd-71c29cf4", "jd-a67d6bb6", "jd-2c83c48d", "jd-c6b9a943", "jd-28d95291", "jd-6ff71aa9", "jd-cd34c035", "jd-29eea113", "jd-9e317bc2", "jd-867bb6d3", "jd-ca91cf4f", "jd-1a90d450", "jd-04292c78", "jd-a6ce6a76", "jd-0e2598bb", "jd-92cd113d", "jd-51dfb297", "jd-1d9b6706"]);
+/* v177: 관광지 카드에 jejudoori 대표 사진(대표님 12-23 "관광지 사진 메인 옮겨가도 좋아"). 사진 있는 곳 먼저, PC 한 줄 5개. 빛의벙커(외부 저작권 표시)·오늘은 녹차한잔(장소와 다른 사진)은 뺌 */
+function spAll(){if(spAll.c&&spAll.d===!!DA)return spAll.c;const byId={};((typeof DA!=='undefined'&&DA&&DA.places)||[]).forEach(p=>byId[p.id]=p);
+ const L=M189.map(x=>({n:x[1],a:x[2],r:x[3],y:x[4],st:x[5],id:x[6],src:'map',p:byId[x[6]]||null}));
+ Object.keys(M189X).forEach(id=>{const p=byId[id];if(p)L.push({n:p.name,a:(p.addr&&!/^https?:/.test(p.addr)?p.addr.replace(/^제주(특별자치도)?\s*/,''):(p.reg||'')),r:M189X[id],y:'',asof:p.asof,st:'',id,src:'doori',p});});
+ L.forEach((x,i)=>{x.k=' all '+(x.p?'det '+daKeys(x.p)+' ':'');x.ph=x.id&&SP_PH.has(x.id)?'media/da/cov/'+x.id+'.jpg':'';x.o=i;});
+ L.sort((a,b)=>(!!b.ph-!!a.ph)||(a.r-b.r)||(a.o-b.o));spAll.c=L;spAll.d=!!DA;return L;}
+function spList(){const N=matchMedia('(max-width:760px)').matches?10:20;const q=spS.q.replace(/\s/g,'');const L=spAll().filter(x=>(spS.r<0||x.r===spS.r)&&x.k.includes(' '+spS.f+' ')&&(!q||x.n.replace(/\s/g,'').includes(q)||x.a.replace(/\s/g,'').includes(q)));
+ const np=Math.ceil(L.length/N),pg=Math.max(0,Math.min(spS.p,np-1));spS.p=pg;const S=L.slice(pg*N,pg*N+N);
+ const items=S.map(x=>`<li class="sp-c${x.st?' off':''}${x.ph?'':' np'}">${x.ph?`<span class="sp-ph"><img src="${x.ph}" alt="" loading="lazy" width="480" height="360"></span>`:''}<div class="sp-bd"><b class="sp-t" title="${esc(x.n)}">${x.id?`<a href="#${x.id}">${esc(x.n)}</a>`:esc(x.n)}${x.st?` <span class="s189-st">${esc(x.st)}</span>`:''}</b><span class="sp-a" title="${esc(x.a||'')}">${esc(M189R[x.r])}${spAd(x.a)?' · '+esc(spAd(x.a)):''}</span><div class="sp-f">${spBadge(x)}</div></div></li>`).join('');
+ const pages=np>1?`<nav class="s189-pg" aria-label="목록 쪽">${Array.from({length:np},(_,i)=>`<button type="button" data-p="${i}"${i===pg?' aria-current="page" class="on"':''}>${i+1}</button>`).join('')}</nav>`:'';
+ return `<p class="s189-n" aria-live="polite">${L.length}곳${L.length>N?` 중 ${pg*N+1}~${Math.min(L.length,pg*N+N)}`:''}</p>${S.length?`<ul class="sp-l">${items}</ul>`:'<p class="s189-none">조건에 맞는 관광지가 없습니다. 다른 이름이나 조건으로 찾아보세요.</p>'}${pages}`;}
+function spAd(a){return String(a||'').replace(/^제주특별자치도\s*/,'').replace(/^(제주시|서귀포시)\s*/,'').replace(/^제주\s+(?=(제주시|서귀포시))/,'').replace(/^(제주시|서귀포시)\s*/,'').trim();}
+function spBadge(x){if(x.src==='map')return x.y?`<span class="s189-y">${x.y}년 지도 조사</span>`:'';return `<span class="s189-y d">현장 자료 ${esc(x.asof||'')}</span>`;}
+function spBlock(){const L=spAll(),nd=L.filter(x=>x.id).length;
+ return `<section class="s189" id="m189" aria-labelledby="s189h"><div class="s189-hd"><h2 id="s189h">제주 관광지 접근성 <small>${L.length}곳</small></h2><p>두리함께 팀이 2018년부터 현장을 다니며 조사한 제주 관광지입니다. 상세 정보가 있는 ${nd}곳은 누르면 주차·출입구·동선·장애인 화장실을 볼 수 있습니다.</p></div>
+ <div class="s189-ctl"><div class="s189-chips" role="group" aria-label="지역">${['전체'].concat(M189R).map((n,i)=>`<button type="button" class="chip" data-r="${i-1}" aria-pressed="${spS.r===i-1}">${n} <small>${i?L.filter(x=>x.r===i-1).length:L.length}</small></button>`).join('')}</div>
+ <label class="s189-q"><span class="sr">관광지 이름이나 주소로 찾기</span><input type="search" id="s189q" placeholder="이름·주소로 찾기 (예: 올레, 포구)" value="${esc(spS.q)}"></label></div>
+ <div class="s189-chips s189-f2" role="group" aria-label="조건">${SP_F.map(f=>`<button type="button" class="chip" data-sf="${f[0]}" aria-pressed="${spS.f===f[0]}">${f[1]}</button>`).join('')}</div>
+ <div id="s189-body">${spList()}</div>
+ <p class="s189-note">조사·정리 시점 기준 자료입니다. 휴업·폐업이나 공사로 현재 모습과 다를 수 있으니, 방문 전 확인해 주세요. 일정에 넣을 때는 무장애여행 팀이 다시 확인해 드립니다. 자료 제공 두리함께.</p></section>`;}
+
 const _spOrig=daSpotList;daSpotList=function(){daLoad();if(!DA)return _spOrig();return spBlock();};
 const _m189M=V['access-map'];V['access-map']=function(){let x=_m189M();x=x.replace(/<aside class="mapadd">[\s\S]*?<\/aside>/,`<aside class="mapadd s189-to"><h3>관광지별 무장애 지도</h3><p>두리함께 팀이 무장애 지도를 만든 제주 관광지 ${M189.length}곳은 관광지 목록에서 지역·이름으로 찾을 수 있습니다. 지도 그림은 차례로 싣습니다.</p><p><a class="s189-d" href="#access-spot">관광지 목록에서 찾기 →</a></p></aside>`);return x;};
 document.addEventListener('click',e=>{const r=e.target.closest('#m189 [data-r]'),f=e.target.closest('#m189 [data-sf]'),p=e.target.closest('#m189 [data-p]');if(!r&&!f&&!p)return;
