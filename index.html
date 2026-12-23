@@ -6132,7 +6132,7 @@ window.spBlock=spBlock=function(){const L=spAll(),nPin=L.filter(x=>x.pos).length
  <div class="s189-chips pm-team" role="group" aria-label="우리 팀"><span class="pm-fl">우리 팀</span>${TEAM.map(t=>`<button type="button" class="chip" data-st="${t[0]}" aria-pressed="${S.t===t[0]}">${t[1]} <small>${tcnt(t[0])}</small></button>`).join('')}${(()=>{const sc=s=>L.filter(x=>x.se.includes(' '+s+' ')).length;const ss=SEAS.filter(s=>sc(s));return ss.length?`<span class="pm-fl pm-fl2">계절</span>`+ss.map(s=>`<button type="button" class="chip" data-sse="${s}" aria-pressed="${S.se===s}">${s} <small>${sc(s)}</small></button>`).join(''):''})()}</div></div>
  <div class="pm-main"><div class="pm-mc">
   <details class="pm-md"${matchMedia('(max-width:760px)').matches?'':' open'}><summary>지도에서 찾기</summary>
-  <div class="pm-map" id="pm-map" role="group" aria-label="제주 관광지 지도. 핀을 누르면 고른 날 일정에 담기고 정보가 오른쪽에 나옵니다."><img src="${MAPSRC}" alt="" width="${IMW}" height="${IMH}" draggable="false"><svg class="pm-ln" aria-hidden="true"></svg><div class="pm-lm" aria-hidden="true"></div><div class="pm-pins"></div></div>
+  <div class="pm-map" id="pm-map" role="group" aria-label="제주 관광지 지도. 핀을 누르면 기초 자료를 미리 보고 고른 날 일정에 담을 수 있습니다."><img src="${MAPSRC}" alt="" width="${IMW}" height="${IMH}" draggable="false"><svg class="pm-ln" aria-hidden="true"></svg><div class="pm-lm" aria-hidden="true"></div><div class="pm-pins"></div></div>
   <div class="pm-bar"><span class="pm-zoom"><button type="button" data-pmz="out" aria-label="지도 작게">−</button><button type="button" data-pmz="in" aria-label="지도 크게">+</button><button type="button" data-pmz="day" class="pm-zd">동선 보기</button><button type="button" data-pmz="all">제주 전체</button></span>
   <span class="pm-leg"><span><i class="pm-dot"></i>관광지</span><span><i class="pm-cl">5</i><span class="pm-lx">가까운 곳 </span>묶음</span><span><i class="pm-l d0"></i>1일차</span><span><i class="pm-l d1"></i>2일차</span><span><i class="pm-l d2"></i>3일차</span></span>
   ${Object.keys(ISL).some(k=>byK(k))?`<span class="pm-isl">지도 밖 섬 ${Object.keys(ISL).filter(k=>byK(k)).map(k=>`<button type="button" data-pmsel="${k}">${ISL[k]}</button>`).join('')}</span>`:''}</div>
@@ -6172,11 +6172,30 @@ function pmDraw(){const box=document.getElementById('pm-map');pmPlan();pmMbar();
  fixed.forEach(x=>{const q=P(x.pos);if(!inb(q))return;const d=dayOf(x.pk),i=d>=0?S.d[d].indexOf(x.pk):-1;
   const nm=d===S.a||x.pk===S.sel||d<0;const dim=d>=0&&d!==S.a&&x.pk!==S.sel;
   h+=`<button type="button" class="pm-p fx${d>=0?' d'+d:''}${x.pk===S.sel?' on':''}${nm?'':' nn'}${dim?' dim':''}" data-pmsel="${x.pk}" style="left:${q[0]}px;top:${q[1]}px" aria-label="${esc(x.n)}${d>=0?`, ${DN[d]} ${i+1}번째`:''}${mkLabel(x)?', '+mkLabel(x):''}" aria-pressed="${x.pk===S.sel}"><i>${d>=0?(d+1)+'-'+(i+1):''}</i><em>${esc(short(x.n))}</em></button>`;});
- box.querySelector('.pm-pins').innerHTML=h;pmNudge(box);pmLay(box);
+ box.querySelector('.pm-pins').innerHTML=h;pmNudge(box);pmLay(box);pmPop(box,P,W,H);
  box.querySelectorAll('.pm-lm span').forEach(s=>{const r=s.getBoundingClientRect();if([...box.querySelectorAll('.pm-p.fx:not(.nn) em')].some(e=>{const q=e.getBoundingClientRect();return !(r.right<q.left||r.left>q.right||r.bottom<q.top||r.top>q.bottom)}))s.classList.add('hid');});}
 /* 이름표 겹침: 담은 곳 이름은 늘 보이고, 겹치면 왼쪽으로 옮김 */
 function pmNudge(box){const ps=[...box.querySelectorAll('.pm-p.fx:not(.dim) i')];const done=[];const hit=(r,q)=>!(r.right<=q.left||r.left>=q.right||r.bottom<=q.top||r.top>=q.bottom);
  ps.forEach(i=>{let r=i.getBoundingClientRect();if(!done.some(q=>hit(r,q))){done.push(r);return;}for(const [dx,dy] of [[0,-16],[0,16],[22,0],[-22,0],[16,-16],[-16,16]]){i.style.transform=`translate(${dx}px,${dy}px)`;r=i.getBoundingClientRect();if(!done.some(q=>hit(r,q))){done.push(r);return;}}i.style.transform='';done.push(i.getBoundingClientRect());});}
+
+function popLead(p){let t=p.lead||'';if(!t){const q=(p.blocks||[]).find(b=>b[0]==='q'||b[0]==='p');t=q?q[1]:'';}t=String(t).replace(/\s+/g,' ').trim();const m=t.match(/^.{12,}?(니다|습니다|입니다|이다|있다|다)\./);return (m?m[0]:t).slice(0,120);}
+function popBack(k){setTimeout(()=>{const p=document.querySelector(`#pm-map .pm-p[data-pmsel="${k}"]`);if(p)p.focus();},40);}
+function pmPop(box,P,W,H){let el=document.getElementById('pm-pop');const x=S.pop&&byK(S.pop);if(!x){if(el)el.remove();document.documentElement.classList.remove('pm-poplock');return;}
+ const i=info(x),d=dayOf(x.pk),h=typeof spHref==='function'?spHref(x):'',io=ioOf(x);
+ const line=i&&i.lv==='sup'&&i.why?`<b>이동지원 필요</b> ${esc(i.why)}`:i&&i.why?esc(i.why):i&&i.rec?`추천 코스 ${esc(i.rec)}`:i&&i.km?`무장애 여행코스 ${esc(i.km)}`:x.p?esc(popLead(x.p)):'';
+ const mks=mk(x);const full=S.d[S.a].length>=3;
+ const html=`<div class="pm-pop-in">${x.ph?`<img src="${x.ph}" alt="" width="120" height="90" loading="lazy">`:''}<div class="pm-pop-tx"><p class="pm-pop-h"><b id="pm-pop-t">${esc(x.n)}</b>${io&&!/실내|실외/.test(mks)?`<span class="pm-pop-io">${esc(io)}</span>`:''}</p>${mks?`<div class="pm-mks">${mks}</div>`:''}${line?`<p class="pm-pop-l">${line}</p>`:''}${x.a?`<p class="pm-pop-a">${esc(x.a)}</p>`:''}</div></div>
+ <div class="pm-pop-b">${x.st?`<span class="pm-fee">${esc(x.st)}인 곳은 담을 수 없습니다</span>`:d>=0?`<span class="pm-pop-on">${DN[d]} ${S.d[d].indexOf(x.pk)+1}번째에 담겨 있어요</span><button type="button" class="pm-out" data-pmrm="${x.pk}">일정에서 빼기</button>`:`<button type="button" class="pm-pop-add" data-pmpadd="${x.pk}">${DN[S.a]}에 담기${full?' (4번째)':''}</button>`}${h?`<a href="${h}" class="pm-pop-more">상세 보기 →</a>`:''}</div>
+ <button type="button" class="pm-px" data-pmpx aria-label="미리보기 닫기">×</button>`;
+ if(!el){el=document.createElement('div');el.id='pm-pop';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-labelledby','pm-pop-t');}
+ const mob=matchMedia('(max-width:760px)').matches;
+ if(mob){if(el.parentNode!==document.body)document.body.appendChild(el);el.className='pm-pop sh';el.style.cssText='';el.innerHTML=html;return;}
+ if(el.parentNode!==box)box.appendChild(el);el.className='pm-pop';el.innerHTML=html;
+ if(!x.pos){el.style.cssText='left:12px;top:12px';return;}
+ const q=P(x.pos),pw=el.offsetWidth||300,ph=el.offsetHeight||170;let lx=q[0]+18,ty=q[1]-ph/2;if(lx+pw>W-8)lx=q[0]-18-pw;if(lx<8)lx=Math.max(8,Math.min(W-pw-8,q[0]-pw/2));ty=Math.max(8,Math.min(H-ph-8,ty));
+ el.style.cssText=`left:${lx}px;top:${ty}px`;}
+if(!window.__pmPopK){window.__pmPopK=1;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pop){const k=S.pop;S.pop='';pmDraw();popBack(k);}});
+ document.addEventListener('pointerdown',e=>{if(!S.pop)return;if(e.target.closest&&(e.target.closest('#pm-pop')||e.target.closest('.pm-p')))return;if(e.target.closest&&e.target.closest('#pm-map')){S.pop='';pmDraw();}});}
 function pmLay(box){const B=box.getBoundingClientRect();const ps=[...box.querySelectorAll('.pm-p.fx:not(.nn)')];const R=[...box.querySelectorAll('.pm-p.fx i')].map(i=>i.getBoundingClientRect());const out=r=>r.right>B.right-2||r.left<B.left+2||r.top<B.top+2||r.bottom>B.bottom-2;const hit=r=>out(r)||R.some(q=>!(r.right+2<q.left||r.left-2>q.right||r.bottom+1<q.top||r.top-1>q.bottom));
  ps.sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))).forEach(p=>{const e=p.querySelector('em');let ok=false;for(const c of ['','lf','dn','up']){p.classList.remove('lf','dn','up','hl');if(c)p.classList.add(c);const r=e.getBoundingClientRect();if(!hit(r)){R.push(r);ok=true;break;}}if(!ok){p.classList.remove('lf','dn','up');p.classList.add('hl');}});}
 
@@ -6210,7 +6229,7 @@ const BRD=[5,10];/* 대표님 12-23: 휠체어 승하차 한 곳당 평균 5~10�
 const rng=(m,n)=>`${hm(m+n*BRD[0])}~${hm(m+n*BRD[1])}`;
 const hm=m=>m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`;
 /* 내 일정 */
-function selBox(){const x=S.sel&&byK(S.sel);if(!x)return `<div class="pm-sel0">${IC.solo}<p>지도에서 핀을 누르면 고른 날에 바로 담깁니다. <b>하루 3곳</b>씩 담으면 동선이 지도에 그려집니다.</p></div>`;
+function selBox(){const x=S.sel&&byK(S.sel);if(x)return '';if(!x)return `<div class="pm-sel0">${IC.solo}<p>지도에서 핀을 누르면 기초 자료를 먼저 보고 담을 수 있습니다. <b>하루 3곳</b>씩 담으면 동선이 지도에 그려집니다.</p></div>`;
  const i=info(x),d=dayOf(x.pk),h=spHref(x);
  return `<div class="pm-sel">${x.ph?`<img src="${x.ph}" alt="" width="80" height="60">`:''}<div><b>${esc(x.n)}</b><div class="pm-mks">${mk(x)}</div>
  ${i&&i.rec?`<p class="pm-w"><b>추천 코스</b> ${esc(i.rec)}</p>`:''}${i&&i.lv==='sup'?`<p class="pm-w"><b>이동지원 필요 구간</b> ${esc(i.why)}</p><p class="pm-fee">이 구간은 동반 이동이 필요합니다(트래블헬퍼는 비용이 드는 필요 서비스).</p>`:i&&i.lv==='solo'?`<p class="pm-w">${esc(i.why)}</p>`:i&&i.km?`<p class="pm-w">무장애 여행코스 ${esc(i.km)}</p>`:''}
@@ -6238,8 +6257,12 @@ function add(k,d){S.d.forEach(a=>{const i=a.indexOf(k);if(i>=0)a.splice(i,1)});i
 if(!window.__pmU){window.__pmU=1;document.addEventListener('click',ev=>{const u=ev.target.closest&&ev.target.closest('[data-pmundo]');if(!u||!S.undo)return;try{S.d=JSON.parse(S.undo);}catch(e){return;}S.undo='';const e=document.getElementById('pm-toast');if(e)e.classList.remove('on','u');refresh();toast('되돌렸어요');});}
 function toastU(t){let e=document.getElementById('pm-toast');if(!e){toast('');e=document.getElementById('pm-toast');}e.innerHTML='';e.append(t+' ');const b=document.createElement('button');b.type='button';b.textContent='되돌리기';b.setAttribute('data-pmundo','');e.appendChild(b);e.classList.add('on','u');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on','u'),6000);}
 function toast(t){let e=document.getElementById('pm-toast');if(!e){e=document.createElement('p');e.id='pm-toast';e.setAttribute('role','status');document.body.appendChild(e);}e.textContent=t;e.classList.remove('u');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#m189'))return;let b;
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!(t.closest('#m189')||t.closest('#pm-pop')))return;let b;
+ if((b=t.closest('.pm-p[data-pmsel],.pm-isl [data-pmsel]'))&&!t.closest('#pm-pop')){S.sel=b.dataset.pmsel;S.pop=S.sel;S.popFrom=b.dataset.pmsel;refresh(false);const b2=document.getElementById('s189-body');if(b2)b2.innerHTML=spList();const kb=e.detail===0;setTimeout(()=>{const f=kb?document.querySelector('#pm-pop [data-pmpadd],#pm-pop .pm-out,#pm-pop .pm-px'):document.getElementById('pm-pop');if(f)f.focus({preventScroll:true});},30);return;}
  if(b=t.closest('[data-pmsel]')){S.sel=b.dataset.pmsel;const x=byK(S.sel);let added=false;if(x&&!x.st&&dayOf(S.sel)<0&&(b.classList.contains('pm-p')||b.closest('.pm-isl'))){add(S.sel,S.a);added=true;}if(x&&x.pos&&S.v.w<100&&(x.pos[0]<S.v.x||x.pos[0]>S.v.x+S.v.w||x.pos[1]<S.v.y||x.pos[1]>S.v.y+S.v.w))setView(x.pos[0],x.pos[1],S.v.w);refresh(false);const b2=document.getElementById('s189-body');if(b2)b2.innerHTML=spList();if(added){autoFit();refresh();toast(`${x.n} · ${DN[S.a]}에 담았어요`);}else if(x&&b.classList.contains('pm-p')){const dd=dayOf(S.sel);if(dd>=0)toast(`${x.n} · ${DN[dd]}에 담긴 곳이에요. 오른쪽에서 일정에서 빼기를 누를 수 있어요`);else if(x.st)toast(`${x.n}은(는) ${x.st}이라 담을 수 없어요`);}if(matchMedia('(max-width:760px)').matches)openSheet(true);return;}
+ if(b=t.closest('[data-pmpadd]')){const k=b.dataset.pmpadd;add(k,S.a);S.sel=k;S.pop='';autoFit();refresh();const n=S.d[S.a].indexOf(k)+1;toast(`${byK(k).n} · ${DN[S.a]} ${n}번째로 담았어요${S.d[S.a].length>=3?'':' · 다음 핀을 눌러 이어서 담으세요'}`);popBack(k);return;}
+ if(b=t.closest('[data-pmpx]')){const k=S.pop;S.pop='';pmDraw();popBack(k);return;}
+ if(b=t.closest('#pm-pop [data-pmrm]')){const k=b.dataset.pmrm;add(k,-1);S.pop='';refresh();toast(`${byK(k).n} · 일정에서 뺐어요`);popBack(k);return;}
  if(b=t.closest('[data-pmadd]')){const k=b.dataset.pmadd;add(k,S.a);S.sel=k;refresh();toast(`${byK(k).n} · ${DN[S.a]}에 담았어요`);return;}
  if(b=t.closest('[data-pmday]')){const d=+b.dataset.pmday;const now=dayOf(S.sel);add(S.sel,now===d?-1:d);if(now!==d)S.a=d;refresh();return;}
  if(b=t.closest('[data-pmtab]')){S.a=+b.dataset.pmtab;S.man=false;if(S.d[S.a].length>=2)fitDay(S.a);else S.v={x:0,y:0,w:100};refresh();return;}
@@ -12006,6 +12029,27 @@ html.a73-audall #main .pgrp .trows>.trow:nth-child(n+6){display:none!important}
 @media (max-width:760px){.pm-sl{display:none}.pm-ss{display:inline}.pm-src{font-size:11px;line-height:1.4}.pm-lg{font-size:12px;gap:4px 10px}}
 @media (max-width:760px){.pm-bar>.pm-leg{gap:2px 9px;font-size:12px}.pm-bar>.pm-leg .pm-l{width:16px}.pm-bar>.pm-leg>span{gap:3px}}
 @media (max-width:760px){.pm-lx{display:none}}
+
+.pm-pop{position:absolute;z-index:20;width:300px;background:#fff;border:1px solid #D5DCE3;border-radius:12px;box-shadow:0 8px 24px rgba(13,42,63,.18);padding:12px 12px 10px;font-size:13px;color:#243746}
+.pm-pop-in{display:flex;gap:10px;align-items:flex-start}
+.pm-pop-in img{width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none}
+.pm-pop-tx{min-width:0;flex:1;padding-right:18px}
+.pm-pop-h{margin:0 0 4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.pm-pop-h b{font-size:15px;color:#0D2A3F;line-height:1.3}
+.pm-pop-io{font-size:11.5px;color:#5E6E7E;border:1px solid #D5DCE3;border-radius:999px;padding:1px 7px}
+.pm-pop .pm-mks{margin:2px 0 4px}
+.pm-pop-l{margin:0 0 3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-pop-a{margin:0;font-size:12px;color:#8A96A3;line-height:1.4;word-break:keep-all}
+.pm-pop-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid #EEF1F4}
+.pm-pop-add{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#12355B;color:#fff;font:700 13.5px/1 Pretendard,sans-serif;cursor:pointer}
+.pm-pop-add:hover{background:#0D2A3F}
+.pm-pop-on{font-size:12.5px;font-weight:700;color:#12355B;background:#EAF6F5;border-radius:999px;padding:6px 10px}
+.pm-pop .pm-out{min-height:36px}
+.pm-pop-more{margin-left:auto;font-size:13px;font-weight:700;color:#12355B;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.pm-pop-more:hover{text-decoration:underline}
+.pm-px{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;font-size:20px;line-height:1;color:#5E6E7E;cursor:pointer;border-radius:50%}.pm-px:hover{background:#F2F4F6}
+.pm-pop.sh{position:fixed;left:0;right:0;bottom:0;width:auto;z-index:95;border-radius:16px 16px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.pm-pop.sh .pm-pop-add{flex:1;min-height:46px}
+.pm-pop.sh .pm-pop-b{width:100%;box-sizing:border-box}.pm-pop.sh .pm-pop-add{flex:1 1 auto!important}.pm-pop.sh .pm-pop-more{margin-left:8px}
+#pm-pop:focus{outline:none}.pm-pop-add:focus:not(:focus-visible){outline:none;box-shadow:none}
 </style>
 </body>
 </html>
