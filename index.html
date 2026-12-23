@@ -6185,7 +6185,7 @@ function pmPop(box,P,W,H){let el=document.getElementById('pm-pop');const x=S.pop
  const line=i&&i.lv==='sup'&&i.why?`<b>이동지원 필요</b> ${esc(i.why)}`:i&&i.why?esc(i.why):i&&i.rec?`추천 코스 ${esc(i.rec)}`:i&&i.km?`무장애 여행코스 ${esc(i.km)}`:x.p?esc(popLead(x.p)):'';
  const mks=mk(x);const full=S.d[S.a].length>=3;
  const html=`<div class="pm-pop-in">${x.ph?`<img src="${x.ph}" alt="" width="120" height="90" loading="lazy">`:''}<div class="pm-pop-tx"><p class="pm-pop-h"><b id="pm-pop-t">${esc(x.n)}</b>${io&&!/실내|실외/.test(mks)?`<span class="pm-pop-io">${esc(io)}</span>`:''}</p>${mks?`<div class="pm-mks">${mks}</div>`:''}${line?`<p class="pm-pop-l">${line}</p>`:''}${x.a?`<p class="pm-pop-a">${esc(x.a)}</p>`:''}</div></div>
- <div class="pm-pop-b">${x.st?`<span class="pm-fee">${esc(x.st)}인 곳은 담을 수 없습니다</span>`:d>=0?`<span class="pm-pop-on">${DN[d]} ${S.d[d].indexOf(x.pk)+1}번째에 담겨 있어요</span><button type="button" class="pm-out" data-pmrm="${x.pk}">일정에서 빼기</button>`:`<button type="button" class="pm-pop-add" data-pmpadd="${x.pk}">${DN[S.a]}에 담기${full?' (4번째)':''}</button>`}${h?`<a href="${h}" class="pm-pop-more">상세 보기 →</a>`:''}</div>
+ <div class="pm-pop-b">${x.st?`<span class="pm-fee">${esc(x.st)}인 곳은 담을 수 없습니다</span>`:d>=0?`<span class="pm-pop-on">내 일정에 담겨 있어요</span><button type="button" class="pm-out" data-pmrm="${x.pk}">일정에서 빼기</button>`:`<button type="button" class="pm-pop-add" data-pmpadd="${x.pk}">+ 일정에 담기</button>`}${h?`<a href="${h}" class="pm-pop-more">상세 보기 →</a>`:''}</div>
  <button type="button" class="pm-px" data-pmpx aria-label="미리보기 닫기">×</button>`;
  if(!el){el=document.createElement('div');el.id='pm-pop';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-labelledby','pm-pop-t');}
  const mob=matchMedia('(max-width:760px)').matches;
@@ -12030,25 +12030,25 @@ html.a73-audall #main .pgrp .trows>.trow:nth-child(n+6){display:none!important}
 @media (max-width:760px){.pm-bar>.pm-leg{gap:2px 9px;font-size:12px}.pm-bar>.pm-leg .pm-l{width:16px}.pm-bar>.pm-leg>span{gap:3px}}
 @media (max-width:760px){.pm-lx{display:none}}
 
-.pm-pop{position:absolute;z-index:20;width:300px;background:#fff;border:1px solid #D5DCE3;border-radius:12px;box-shadow:0 8px 24px rgba(13,42,63,.18);padding:12px 12px 10px;font-size:13px;color:#243746}
+.pm-pop{position:absolute;z-index:20;width:340px;background:#fff;border:1px solid #D5DCE3;border-radius:12px;box-shadow:0 8px 24px rgba(13,42,63,.18);padding:12px 12px 10px;font-size:13px;color:#243746}
 .pm-pop-in{display:flex;gap:10px;align-items:flex-start}
 .pm-pop-in img{width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none}
 .pm-pop-tx{min-width:0;flex:1;padding-right:18px}
 .pm-pop-h{margin:0 0 4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.pm-pop-h b{font-size:15px;color:#0D2A3F;line-height:1.3}
 .pm-pop-io{font-size:11.5px;color:#5E6E7E;border:1px solid #D5DCE3;border-radius:999px;padding:1px 7px}
 .pm-pop .pm-mks{margin:2px 0 4px}
-.pm-pop-l{margin:0 0 3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-pop-l{margin:0 0 3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pm-pop-a{margin:0;font-size:12px;color:#8A96A3;line-height:1.4;word-break:keep-all}
 .pm-pop-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid #EEF1F4}
-.pm-pop-add{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#12355B;color:#fff;font:700 13.5px/1 Pretendard,sans-serif;cursor:pointer}
-.pm-pop-add:hover{background:#0D2A3F}
+.pm-pop-add{min-height:32px;padding:0 12px;border:1px solid #12355B;border-radius:999px;background:#fff;color:#12355B;font:700 12.5px/1 Pretendard,sans-serif;cursor:pointer}
+.pm-pop-add:hover{background:#EAF6F5}
 .pm-pop-on{font-size:12.5px;font-weight:700;color:#12355B;background:#EAF6F5;border-radius:999px;padding:6px 10px}
-.pm-pop .pm-out{min-height:36px}
+.pm-pop .pm-out{min-height:32px}
 .pm-pop-more{margin-left:auto;font-size:13px;font-weight:700;color:#12355B;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.pm-pop-more:hover{text-decoration:underline}
 .pm-px{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;font-size:20px;line-height:1;color:#5E6E7E;cursor:pointer;border-radius:50%}.pm-px:hover{background:#F2F4F6}
 .pm-pop.sh{position:fixed;left:0;right:0;bottom:0;width:auto;z-index:95;border-radius:16px 16px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
-.pm-pop.sh .pm-pop-add{flex:1;min-height:46px}
-.pm-pop.sh .pm-pop-b{width:100%;box-sizing:border-box}.pm-pop.sh .pm-pop-add{flex:1 1 auto!important}.pm-pop.sh .pm-pop-more{margin-left:8px}
+.pm-pop.sh .pm-pop-add{min-height:40px}
+.pm-pop.sh .pm-pop-b{width:100%;box-sizing:border-box}.pm-pop.sh .pm-pop-more{margin-left:8px}
 #pm-pop:focus{outline:none}.pm-pop-add:focus:not(:focus-visible){outline:none;box-shadow:none}
 </style>
 </body>
