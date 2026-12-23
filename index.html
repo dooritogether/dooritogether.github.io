@@ -8095,7 +8095,7 @@ const busCount=()=>{const w=(S.n.power||0)+(S.n.manual||0)+1.5*(S.n.scooter||0);
 const wcAll=()=>(S.n.power||0)+(S.n.manual||0)+(S.n.scooter||0);
 const helpRec=()=>Math.max(Math.ceil(wcAll()/2),0);
 const coordAuto=()=>has('helper')&&(S.n.helpers||0)>=3&&!has('coord');
-function block(k){
+function svBlock(k){
  const s=SVK[k];const h=`<h4>${ico(k,'sv-ic2')}${X(s.n)}<button type="button" class="sv-x" data-sv-add="${k}" aria-label="${X(s.n)} 빼기">빼기</button></h4>`;
  if(k==='bus'){const b=busCount();return `<div class="sv-blk">${h}<div class="sv-row">${cnt('power','전동')}${cnt('manual','수동 고정')}${cnt('scooter','스쿠터')}</div>${chips('busDays',OPT.busDays)}<p class="sv-note">${b?`예상 차량: 리프트 특장버스 <b>${b}대</b> · `:''}좌석에 옮겨 앉을 수 있는 수동휠체어 이용인은 일반 좌석으로 계산합니다.</p></div>`;}
  if(k==='helper')return `<div class="sv-blk">${h}<div class="sv-row">${cnt('helpers','인원')}${chips('helpDays',DAYS)}</div>${chips('helpDo',OPT.helpDo)}<p class="sv-note">${wcAll()?`휠체어 ${wcAll()}대 기준 추천 ${helpRec()}명 · `:''}참가자에 맞는 추천 인원을 견적서에 함께 적어 드립니다.${(S.n.helpers||0)>=3?' <b>3명 이상이면 무장애여행 코디 1명이 함께합니다.</b>':''}</p></div>`;
@@ -8107,7 +8107,7 @@ function block(k){
  if(k==='gear')return `<div class="sv-blk">${h}${chips('gearKind',OPT.gearKind)}${txt('gearNote','필요한 수량 (예: 수동휠체어 2대)')}<p class="sv-note">보조기기는 대여 업체와 연결해 드립니다. 대여료는 업체 기준입니다.</p></div>`;
  return '';
 }
-function lineOf(k){
+function svLineOf(k){
  const n=S.n,g=x=>(S.c[x]||[]).join('·');
  if(k==='bus'){const b=busCount();const w=[n.power&&`전동 ${n.power}`,n.manual&&`수동 ${n.manual}`,n.scooter&&`스쿠터 ${n.scooter}`].filter(Boolean).join(' · ');return [w?w+(b?` → ${b}대`:''):'휠체어 수 입력 전',g('busDays')].filter(Boolean).join(' · ');}
  if(k==='helper')return [`${n.helpers||0}명`,g('helpDays'),g('helpDo')].filter(Boolean).join(' · ');
@@ -8119,21 +8119,21 @@ function lineOf(k){
  if(k==='gear')return [g('gearKind'),S.t.gearNote].filter(Boolean).join(' · ')||'종류는 상담 때';
  return '';
 }
-function side(){
- const L=S.sel.map(k=>`<li><span><b>${X(SVK[k].n)}</b><small>${X(lineOf(k))}</small></span><button type="button" data-sv-add="${k}">빼기</button></li>`).join('')+(coordAuto()?`<li class="auto"><span><b>무장애여행 코디</b><small>트래블헬퍼 3명 이상이라 함께합니다</small></span></li>`:'');
+function svSide(){
+ const L=S.sel.map(k=>`<li><span><b>${X(SVK[k].n)}</b><small>${X(svLineOf(k))}</small></span><button type="button" data-sv-add="${k}">빼기</button></li>`).join('')+(coordAuto()?`<li class="auto"><span><b>무장애여행 코디</b><small>트래블헬퍼 3명 이상이라 함께합니다</small></span></li>`:'');
  return `<h3>신청 목록 <small>${S.sel.length}개 담음</small></h3>${S.sel.length?`<ul>${L}</ul>`:'<p class="sv-empty">왼쪽에서 필요한 서비스를 담아 주세요.</p>'}
  <p class="sv-msg">금액은 신청 후 견적서로 보내 드립니다. 숙박·식사·차량 실비와 서비스 비용을 나눠 적습니다.</p>
  <a class="btn btn-p sv-go" href="#sv-contact">서비스 신청하기 (무료)</a>
  <p class="sv-alt">여행 전체를 맡기시려면 <a href="#quote">맞춤여행상담</a><br>어디까지 맡길지 고민되시면 <a href="#service-tiers">서비스 단계 안내</a></p>`;
 }
-function done(){
+function svDone(){
  return `<section class="sec sv"><div class="wrap sv-done"><p class="eyebrow">필요한 서비스만 신청</p><h1>신청을 받았습니다</h1><p>담당자가 날짜·지역에 맞는 차량과 인력을 확인한 뒤 연락드립니다. 견적서를 보시고 확정하시기 전까지는 비용이 생기지 않습니다.</p>
- <ul>${S.sel.map(k=>`<li><b>${X(SVK[k].n)}</b> <span>${X(lineOf(k))}</span></li>`).join('')}</ul>
+ <ul>${S.sel.map(k=>`<li><b>${X(SVK[k].n)}</b> <span>${X(svLineOf(k))}</span></li>`).join('')}</ul>
  <div class="sv-done-a"><button type="button" class="btn btn-p" data-sv-new="1">다른 서비스 신청하기</button><a class="btn btn-o" href="#home">홈으로</a><a class="btn btn-o" href="#service-tiers">서비스 단계 안내</a></div></div></section>`;
 }
 V.services=(arg)=>{
  if(arg){arg.split(',').forEach(k=>{if(SVK[k]&&!S.sel.includes(k))S.sel.push(k);});if(S.sel.includes('helper')&&!S.n.helpers)S.n.helpers=1;}
- if(S.sent)return done();
+ if(S.sent)return svDone();
  const cards=SV.map(s=>{const o=has(s.k);return `<article class="sv-c${o?' on':''}">${s.k==='gear'?'<span class="sv-tag">확인 중</span>':''}${ico(s.k)}<h3>${X(s.n)} <span class="sv-r">${X(s.r)}</span></h3><p>${X(s.d)}</p><div class="sv-bt"><span class="sv-u">${X(s.u)}</span><button type="button" class="sv-add" data-sv-add="${s.k}" aria-pressed="${o}">${o?'담김 ✓':'담기 +'}</button></div></article>`;}).join('');
  const more=`<article class="sv-c sv-more"><h3>찾는 서비스가 없나요?</h3><p>통역·해설, 체험 프로그램, 여행 전체 운영까지 필요한 것을 말씀해 주시면 함께 정리해 드립니다.</p><div class="sv-bt"><span class="sv-u">상담 후 안내</span><a class="sv-add" href="#quote">상담하기 →</a></div></article>`;
  return `<section class="sv"><div class="wrap">
@@ -8146,18 +8146,18 @@ V.services=(arg)=>{
  <form id="svform" class="sv-form" novalidate>
  <h2>${S.sel.length?'담은 서비스에 필요한 것만 여쭙니다':'서비스를 담으면 필요한 칸만 열립니다'}</h2>
  <div class="sv-blk"><h4>공통 · 언제, 어디서</h4><div class="sv-row"><label class="sv-f">출발 <input type="date" data-sv-t="start" value="${X(S.t.start||'')}"></label><label class="sv-f">도착 <input type="date" data-sv-t="end" value="${X(S.t.end||'')}"></label>${cnt('pax','총인원')}</div>${chips('area',OPT.area)}${txt('place','도시·지역, 도착 공항·항구 (예: 제주공항 도착)')}</div>
- <div class="sv-two">${S.sel.map(block).join('')}</div>
+ <div class="sv-two">${S.sel.map(svBlock).join('')}</div>
  <div class="sv-blk" id="sv-contact"><h4>연락처 · 이것만 필수</h4><div class="sv-row sv-ct">${txt('org','기관명 *')}${txt('mgr','담당자 *')}${txt('tel','연락처 *')}${txt('mail','이메일 (선택)')}</div>${txt('memo','더 알려 주실 내용 (선택)','sv-wide')}
  <p class="sv-scope">여행 전체 운영은 기관이, 신청하신 서비스는 무장애여행 팀이 책임집니다. 참가자 이름과 장애 정보는 받지 않습니다.</p>
  <label class="sv-agree"><input type="checkbox" data-sv-t="agree"${S.t.agree?' checked':''}> 개인정보 수집·이용에 동의합니다 (기관명·담당자·연락처, 상담 후 1년 보관) *</label>
  <p class="sv-err" id="sv-err" role="alert"></p>
  <button type="submit" class="btn btn-p btn-lg sv-submit">서비스 신청하기 (무료)</button></div>
  </form></div>
- <aside class="sv-side" id="sv-side">${side()}</aside></div>
+ <aside class="sv-side" id="sv-side">${svSide()}</aside></div>
  </div></section>
  <div class="sv-mbar"><span>${S.sel.length}개 담음<small>${X(S.sel.map(k=>SVK[k].n).join(' · ')||'서비스를 담아 주세요')}</small></span><a class="btn btn-p" href="#sv-contact">신청하기</a></div>`;
 };
-function rerender(){
+function svRerender(){
  const y=scrollY;const a=document.activeElement;const key=a&&a.dataset&&(a.dataset.svN?['n',a.dataset.svN,a.dataset.d]:a.dataset.svAdd?['a',a.dataset.svAdd,a.closest('.sv-side')?'s':'c']:a.dataset.svC?['c',a.dataset.svC,a.dataset.v]:null);
  const m=document.getElementById('main');if(!m)return;m.innerHTML=V.services();scrollTo(0,y);
  if(key){let el=key[0]==='n'?m.querySelector(`[data-sv-n="${key[1]}"][data-d="${key[2]}"]`):key[0]==='a'?m.querySelector((key[2]==='s'?'.sv-side ':'.sv-cards ')+`[data-sv-add="${key[1]}"]`):m.querySelector(`[data-sv-c="${key[1]}"][data-v="${CSS.escape(key[2])}"]`);if(el)el.focus({preventScroll:true});}
@@ -8165,16 +8165,16 @@ function rerender(){
 const isSv=()=>/^#services/.test(location.hash);
 document.addEventListener('click',ev=>{
  if(!isSv())return;const t=ev.target.closest('[data-sv-add],[data-sv-n],[data-sv-c],[data-sv-new],a[href="#sv-contact"]');if(!t)return;
- if(t.dataset.svNew){ev.preventDefault();S.sent=false;S.sel=[];rerender();return;}
+ if(t.dataset.svNew){ev.preventDefault();S.sent=false;S.sel=[];svRerender();return;}
  if(t.matches('a[href="#sv-contact"]')){ev.preventDefault();const c=document.getElementById('sv-contact');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});const i=c.querySelector('input');if(i)setTimeout(()=>i.focus({preventScroll:true}),400);}return;}
  ev.preventDefault();
  if(t.dataset.svAdd){const k=t.dataset.svAdd,i=S.sel.indexOf(k);if(i>=0)S.sel.splice(i,1);else{S.sel.push(k);if(k==='helper'&&!S.n.helpers)S.n.helpers=Math.max(helpRec(),1);}}
  else if(t.dataset.svN){const k=t.dataset.svN;S.n[k]=Math.max(0,(S.n[k]||0)+(+t.dataset.d));}
  else if(t.dataset.svC){const g=t.dataset.svC,v=t.dataset.v,a=S.c[g]||[];if(one(g))S.c[g]=a[0]===v?[]:[v];else S.c[g]=a.includes(v)?a.filter(x=>x!==v):a.concat(v);}
- rerender();
+ svRerender();
 },true);
 document.addEventListener('input',ev=>{if(!isSv())return;const t=ev.target;if(!t.dataset||!t.dataset.svT)return;S.t[t.dataset.svT]=t.type==='checkbox'?t.checked:t.value;
- const sd=document.getElementById('sv-side');if(sd&&!/^(org|mgr|tel|mail|memo|agree)$/.test(t.dataset.svT))sd.innerHTML=side();});
+ const sd=document.getElementById('sv-side');if(sd&&!/^(org|mgr|tel|mail|memo|agree)$/.test(t.dataset.svT))sd.innerHTML=svSide();});
 document.addEventListener('change',ev=>{if(!isSv())return;const t=ev.target;if(t.dataset&&t.dataset.svT&&t.type==='checkbox')S.t[t.dataset.svT]=t.checked;});
 document.addEventListener('submit',ev=>{
  if(!ev.target||ev.target.id!=='svform')return;ev.preventDefault();
@@ -8183,11 +8183,11 @@ document.addEventListener('submit',ev=>{
  [['org','기관명'],['mgr','담당자'],['tel','연락처']].forEach(([k,n])=>{if(!String(S.t[k]||'').trim())miss.push(n+'을(를) 적어 주세요');});
  if(!S.t.agree)miss.push('개인정보 수집·이용 동의가 필요합니다');
  if(miss.length){e.textContent=miss.join(' · ');const f=document.querySelector(!S.sel.length?'.sv-cards .sv-add':'#sv-contact input');if(f)f.focus();return;}
- const lines=S.sel.map(k=>SVK[k].n+': '+lineOf(k));if(coordAuto())lines.push('무장애여행 코디: 트래블헬퍼 3명 이상이라 함께');
+ const lines=S.sel.map(k=>SVK[k].n+': '+svLineOf(k));if(coordAuto())lines.push('무장애여행 코디: 트래블헬퍼 3명 이상이라 함께');
  const body={kind:'필요한 서비스만 신청',createdAt:Date.now(),customer:{name:S.t.org,manager:S.t.mgr,phone:S.t.tel,email:S.t.mail||''},
   inquiry:{start:S.t.start||'',end:S.t.end||'',destination:[(S.c.area||[]).join(''),S.t.place].filter(Boolean).join(' · '),pax:S.n.pax||'',wheelchairs:wcAll()||'',custom:lines.join(' / '),notes:S.t.memo||''}};
  try{if(window.__bfSend)window.__bfSend(body);}catch(_){}
- S.sent=true;scrollTo(0,0);rerender();
+ S.sent=true;scrollTo(0,0);svRerender();
 });
 }
 
