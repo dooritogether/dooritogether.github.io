@@ -2697,6 +2697,7 @@ dialog.slc::backdrop{background:rgba(0,0,0,.6)}
 .td2-s>h2{font-size:1.5rem;margin:0 0 6px}
 .td2-lede{color:var(--muted);margin:0 0 18px}
 .td2-h3{font-size:1.12rem;margin:28px 0 12px}
+.td2-tbn{margin:6px 0 18px}.td2-tbn img{width:100%;aspect-ratio:1200/594;object-fit:cover;border-radius:14px;display:block}.td2-tbn figcaption{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.td2-tbn figcaption span{background:#9FD6D3;color:#0D2A3F;font-size:.82rem;font-weight:600;padding:3px 12px;border-radius:99px}.td2-tbn figcaption b{font-size:1.25rem;color:#0D2A3F;font-weight:700}
 .td2-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 4px}
 .td2-scenes figure{margin:0}.td2-scenes img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
 .td2-scenes figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.5}
@@ -8406,7 +8407,7 @@ function tripDetail(t,stops,aside){
     ${t.deps?''/* v118 출발일·요금 표는 오른쪽 상자의 출발일 칩·요금 탭과 겹쳐 뺌 */:(t.dates||[]).length?`<div class="td-deps"><b>출발일</b>${t.dates.map(d=>`<span>${psvg('cal')}${esc(d[1])}</span>`).join('')}</div>`:''}
     ${/* v116 쉬운 말 버전: 상단 '쉬운 말'을 켜면 이 칸이 보이고 자세한 탭·본문은 숨김 */typeof ezDetail==='function'?ezDetail(t,tic,ims):''}
     <nav class="td-tabs" aria-label="프로그램 정보 목차"><div>${tabs.map((x,i)=>`<a href="#trip-${t.id}" data-jump="${x[0]}"${i?'':' aria-current="true"'}>${psvg({'d-ov':'book','d-shore':'pin','d-itin':'cal','d-inc':'wheel','d-fare':'shield','d-book':'chat'}[x[0]]||'pin')}${x[1]}</a>`).join('')}</div></nav>
-    <section class="td-s td2-s" id="d-ov">${typeof d2Hl==='function'?d2Hl(t):''}<h2>여행 이야기</h2>
+    <section class="td-s td2-s" id="d-ov">${(function(b){if(!b)return '';const cap=(t.title||'').indexOf(b[2])<0;return `<figure class="td2-tbn"><img src="img/theme-${b[0]}.jpg" alt="${esc(b[1])}" loading="lazy">${cap?`<figcaption><span>${esc(b[3])}</span><b>${esc(b[2])}</b></figcaption>`:''}</figure>`;})(({'p40-family-respite-dev-large':['camp','쉼표 모양 안에 담은 제주 숲 사진과 잠시 쉬어 가도 괜찮은 여행이라는 글','우리 가족, 함께하는 쉼표','발달장애인 가족캠프'],'p40-parents-together-apart':['heal','햇살이 드는 제주 숲길','숲에서 쉬어 가는 우리 가족','치유형 가족캠프'],'p40-jeju-camellia-canola-wheel':['tam','떨어진 꽃잎이 깔린 동백나무와 유채꽃 옆 돌담길을 가는 전동휠체어 이용인 일행','탐나는 제주의 봄, 동백에서 유채까지','탐나는 제주'],'p40-staff-healing-spring':['care','아침 햇살이 비치는 넓은 잔디밭을 걷는 사람','꼭, 필요한 쉼표','돌보는 사람의 쉼'],'p40-busan-ulsan-sea':['busan','광안대교를 바라보는 휠체어 이용인과 일행의 뒷모습 그림','함께라서 더 따뜻한, 부산','함께 떠나는 부산']})[t.id])}${typeof d2Hl==='function'?d2Hl(t):''}<h2>여행 이야기</h2>
      ${scenes&&scenes.length&&!(typeof d2HlData==='function'&&d2HlData(t).list.length)?`<div class="td2-scenes n${Math.min(scenes.length,3)}">${scenes.map(m=>`<figure><img src="${IMG(m)}" alt="${esc(ALT[m]||'')}" loading="lazy"><figcaption>${esc(ALT[m]||'')}</figcaption></figure>`).join('')}</div>`:''}
      ${onlyBlog&&typeof BFStory!=='undefined'?BFStory.html(t.blog,t.layout):''}
      </section>
