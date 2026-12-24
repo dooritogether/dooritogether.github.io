@@ -674,7 +674,8 @@ html:root body .td2 dl.sld-f>div:has(dd[data-k="접근성 지원"]) dd{max-width
 html:root body ol.dx.dx-nt>li{grid-template-columns:28px minmax(0,1fr);column-gap:8px}html:root body ol.dx.dx-nt::before{left:13px}html:root body ol.dx.dx-nt .dx-tm{width:10px;height:10px;padding:0;margin:14px auto 0;border-radius:50%;background:#C9D6E3}html:root body ol.dx.dx-nt>li.dx-leg .dx-tm{background:none}
 html:root body p.dx-foot{margin:10px 0 0;font-size:13px;color:#5b6b77}
 @media (max-width:700px){html:root body ol.dx>li{grid-template-columns:50px minmax(0,1fr);column-gap:8px}html:root body ol.dx::before{left:24px}html:root body .dx-big .dx-bd{grid-template-columns:1fr;gap:10px;padding:10px}html:root body figure.dx-ph{aspect-ratio:16/10}html:root body dl.dx-ax>div{grid-template-columns:1fr;gap:0}html:root body .dx-tm{font-size:12.5px;white-space:nowrap;letter-spacing:-.02em}html:root body .dx-tm small{font-size:11px}html:root body h4.dx-n{font-size:16px}}
-</style><style id="dx-admin">.sx-dxr input{flex:1 1 140px!important;min-width:120px!important}.sx-axd{border:1px solid #E3E7E5;border-radius:10px;padding:4px 10px;background:#fff}.sx-axd summary{cursor:pointer;font-weight:700;font-size:13.5px;min-height:32px;display:flex;align-items:center}.sx-axl{display:grid!important;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0!important;font-size:13px;font-weight:700}</style></head>
+</style><style id="dx-admin">.sx-dxr input{flex:1 1 140px!important;min-width:120px!important}.sx-axd{border:1px solid #E3E7E5;border-radius:10px;padding:4px 10px;background:#fff}.sx-axd summary{cursor:pointer;font-weight:700;font-size:13.5px;min-height:32px;display:flex;align-items:center}.sx-axl{display:grid!important;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0!important;font-size:13px;font-weight:700}</style><style id="bf-sendfix-v220-css">@media (max-width:620px){html body button.nm-wh{height:auto!important;min-height:56px;align-items:center;padding-top:8px;padding-bottom:8px}html body button.nm-wh img{width:44px!important;height:44px!important;min-width:0!important;object-fit:cover;flex:none}html body button.nm-wh small{white-space:nowrap}}</style>
+</head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -685,10 +686,69 @@ window.__bfSend=function(b){
  /* ERP 접수 코드(BFINQ1): ERP '홈페이지 문의 등록' 버튼에 붙여넣으면 고객+접수 건 생성. 형식 = 'BFINQ1:' + base64(UTF-8 JSON) */
  try{var e={v:1,company:'무장애여행 유한회사',channel:'홈페이지',auto:true,kind:b.kind||'',createdAt:b.createdAt,customer:b.customer||{},inquiry:b.inquiry||{}};
   f['ERP 접수 코드']='BFINQ1:'+btoa(unescape(encodeURIComponent(JSON.stringify(e))));}catch(_){}
- fetch('https://formsubmit.co/ajax/tour@bftour.kr',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(f)})
-  .catch(function(){alert('전송 중 문제가 생겼습니다. 번거로우시겠지만 메일(tour@bftour.kr)로 보내 주세요.');});
+ window.__bfPost(f,b);
 };
 </script>
+<script id="bf-sendfix-v220">
+/* v220: 문의 메일 전송 결과 확인. 실패하면 적은 내용을 지키고 다시 보내기·전화·복사를 보여 준다 */
+(function(){
+var URL='https://formsubmit.co/ajax/tour@bftour.kr',KEY='bf-pending',TEL='064-742-0078';
+function tel(){try{return (typeof telNo==='function'&&telNo())||TEL;}catch(_){return TEL;}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(_){return [];}}
+function save(a){try{a.length?localStorage.setItem(KEY,JSON.stringify(a.slice(0,5))):localStorage.removeItem(KEY);}catch(_){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function text(f){var out=[];for(var k in f){if(k.charAt(0)==='_'||k==='ERP 접수 코드')continue;out.push(k+': '+f[k]);}return out.join('\n');}
+function post(f){
+  var ac=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(function(){if(ac)ac.abort();},20000);
+  return fetch(URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(f),signal:ac?ac.signal:undefined})
+   .then(function(r){clearTimeout(t);if(!r.ok)throw new Error('http '+r.status);return r.json().catch(function(){return {};});})
+   .then(function(j){if(j&&String(j.success)==='false')throw new Error('fs '+(j.message||''));return true;},function(e){clearTimeout(t);throw e;});
+}
+var cur=null;
+function css(){if(document.getElementById('bfsf-css'))return;var c=document.createElement('style');c.id='bfsf-css';c.textContent=
+'.bfsf-bg{position:fixed;inset:0;background:rgba(13,42,63,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}'+
+'.bfsf{background:#fff;color:#0D2A3F;border-radius:16px;max-width:460px;width:100%;padding:24px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:inherit;max-height:92vh;overflow:auto}'+
+'.bfsf h2{font-size:20px;line-height:1.35;margin:0 0 8px}.bfsf p{font-size:15.5px;line-height:1.6;margin:0 0 14px;color:#243746}'+
+'.bfsf .no{font-size:14px;color:#4a5d6e;margin:-6px 0 14px}.bfsf .bts{display:grid;gap:8px}'+
+'.bfsf button,.bfsf a.b{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid #12355B;background:#fff;color:#12355B;padding:0 16px}'+
+'.bfsf button.pri{background:#12355B;color:#fff}.bfsf button.x{border:0;min-height:40px;font-weight:500;font-size:15px;color:#4a5d6e}'+
+'.bfsf button:focus-visible,.bfsf a.b:focus-visible,.bfsf-bar button:focus-visible{outline:3px solid #7fc8b8;outline-offset:2px}'+
+'.bfsf .msg{font-size:14px;color:#b3261e;min-height:1em;margin:8px 0 0}'+
+'.bfsf-bar{position:fixed;left:0;right:0;top:0;z-index:2147482999;background:#b3261e;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:15px;white-space:normal}.bfsf-bar span{min-width:0}'+
+'.bfsf-bar button{min-height:36px;border-radius:999px;border:1px solid #fff;background:#fff;color:#b3261e;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}';
+document.head.appendChild(c);}
+function bar(){var a=load(),el=document.getElementById('bfsf-bar');if(!a.length){if(el)el.remove();return;}if(cur)return;css();
+  if(!el){el=document.createElement('div');el.id='bfsf-bar';el.className='bfsf-bar';el.setAttribute('role','status');document.body.appendChild(el);}
+  el.innerHTML='<span>전송되지 않은 문의 '+a.length+'건</span><button type="button">다시 보내기</button>';
+  el.querySelector('button').onclick=function(){show(a[0].f,a[0].no);};}
+function show(f,no){css();var old=document.getElementById('bfsf-bar');if(old)old.remove();if(cur)cur.remove();
+  var bg=document.createElement('div');bg.className='bfsf-bg';cur=bg;
+  bg.innerHTML='<div class="bfsf" role="alertdialog" aria-modal="true" aria-labelledby="bfsf-t" aria-describedby="bfsf-d">'+
+   '<h2 id="bfsf-t">문의가 아직 전송되지 않았습니다</h2>'+
+   '<p id="bfsf-d">인터넷 연결이나 회사 보안 프로그램 때문에 전송이 멈춘 것 같습니다. 적어 주신 내용은 이 기기에 그대로 남아 있으니 다시 보내 주세요.</p>'+
+   (no?'<p class="no">접수 번호 '+esc(no)+'</p>':'')+
+   '<div class="bts"><button type="button" class="pri" data-a="re">다시 보내기</button>'+
+   '<a class="b" href="tel:'+esc(tel().replace(/[^0-9]/g,''))+'">전화 상담 '+esc(tel())+'</a>'+
+   '<button type="button" data-a="cp">적은 내용 복사하기 (메일로 보낼 때)</button>'+
+   '<button type="button" class="x" data-a="cl">닫기</button></div><p class="msg" aria-live="polite"></p></div>';
+  document.body.appendChild(bg);var msg=bg.querySelector('.msg');
+  bg.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+    if(a==='cl'){bg.remove();cur=null;bar();return;}
+    if(a==='cp'){var t='받는 곳: tour@bftour.kr\n\n'+text(f);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg.style.color='#12355B';msg.textContent='복사했습니다. 메일(tour@bftour.kr)에 붙여 넣어 보내 주세요.';},function(){msg.textContent='복사가 막혀 있습니다. 전화 상담이나 메일(tour@bftour.kr)로 연락해 주세요.';});return;}
+    if(a==='re'){b.disabled=true;b.textContent='보내는 중…';msg.textContent='';
+      post(f).then(function(){drop(no);bg.querySelector('.bfsf').innerHTML='<h2 id="bfsf-t">전송되었습니다</h2><p>담당 무장애여행 코디가 확인하고 연락드립니다.'+(no?' 접수 번호 '+esc(no):'')+'</p><div class="bts"><button type="button" class="pri" data-a="cl">확인</button></div>';var k=bg.querySelector('[data-a=cl]');if(k)k.focus();},
+       function(){b.disabled=false;b.textContent='다시 보내기';msg.style.color='#b3261e';msg.textContent='이번에도 전송되지 않았습니다. 전화 상담('+tel()+')으로 연락해 주시면 바로 접수해 드립니다.';});}
+  });
+  bg.addEventListener('keydown',function(e){if(e.key==='Escape'){bg.remove();cur=null;bar();}});
+  setTimeout(function(){var r=bg.querySelector('[data-a=re]');if(r)r.focus();},30);}
+function drop(no){save(load().filter(function(x){return x.no!==no;}));}
+window.__bfPost=function(f,b){var no=f['접수 번호']||'';
+  post(f).then(function(){if(no)drop(no);},function(){var a=load().filter(function(x){return x.no!==no;});a.unshift({no:no,f:f,at:Date.now()});save(a);show(f,no);});};
+function boot(){bar();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+
 <title>무장애여행 BARRIERFREE TOUR</title><meta name="claude:search" content="제주를 중심으로 국내와 해외 기관·단체 무장애여행 프로그램을 운영하는 여행사입니다. 기관·단체 여행 프로그램, 맞춤설계, 현장 이야기, 실측 접근성 정보를 메뉴로 둘러볼 수 있습니다. 틸 색과 샌드·크림 카드, 장애유형 픽토그램을 쓴 사진 중심 디자인입니다. 배리어프리 여행, 장애인 여행사 사이트와 비슷한 형태입니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -6660,7 +6720,7 @@ V['spot-map']=function(no){if(+no===8){location.replace('#jd-1a90d450');return '
    ${s.more&&s.more.length?`<h2>그 밖에</h2><ul class="spm-more">${s.more.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
    ${s.da?`<p class="spm-da"><a href="#${s.da}">주차장·출입구·화장실 사진과 상세 정보 보기 →</a></p>`:''}
   </div></div>
- <p class="spm-note">${s.y}년 현장 조사와 ${esc(s.mapAsof)} 지도 기준 자료입니다. 관광지 사정으로 현재와 다를 수 있으니 방문 전 확인해 주세요. 일정에 넣을 때는 무장애여행 팀이 다시 확인해 드립니다. 자료 제공 두리함께.</p>
+ <p class="spm-note">${s.y?s.y+'년 현장 조사와 ':''}${esc(s.mapAsof)} 지도 기준 자료입니다. 관광지 사정으로 현재와 다를 수 있으니 방문 전 확인해 주세요. 일정에 넣을 때는 무장애여행 팀이 다시 확인해 드립니다. 자료 제공 두리함께.</p>
  <p class="spm-go"><a class="nm-btn" href="#quote?" data-spot="${esc(s.n)}">이 관광지로 일정 상담하기</a></p>
  </div></section>`;};
 /* 지도 크게 보기: + − 단추, 휠, 끌기, 두 손가락, 키보드(+ − 0 화살표 Esc) */
@@ -7565,7 +7625,7 @@ function tripTitle(t){let s=String(t.title||'');const o=s;
 function mergeData(){
   const pm=Object.fromEntries(CMS.products.map(p=>[p.id,p]));
   const live=p=>p.kind!=='package'||!p.close||(typeof dday==='function'?dday(p.close)>=0:true);
-  const trips=BASE_TRIPS.filter(t=>!pm[t.id]).concat(CMS.products.filter(p=>!p.hidden&&p.status!=='비공개'&&p.title&&live(p)&&p.kind!=='private'&&p.kind!=='dep'));
+  /* v221-keep-order */const okP=p=>!p.hidden&&p.status!=='비공개'&&p.title&&live(p)&&p.kind!=='private'&&p.kind!=='dep';const bIds=new Set(BASE_TRIPS.map(t=>t.id));const trips=BASE_TRIPS.map(t=>pm[t.id]?(okP(pm[t.id])?pm[t.id]:null):t).filter(Boolean).concat(CMS.products.filter(p=>!bIds.has(p.id)&&okP(p)));
   trips.forEach(t=>{t.title=tripTitle(t);});
   D.TRIPS=trips; Object.keys(TRIP).forEach(k=>delete TRIP[k]); trips.forEach(t=>TRIP[t.id]=t);
   BASE_TRIPS.forEach(t=>{if(pm[t.id]&&pm[t.id].hidden){}});
@@ -10034,9 +10094,8 @@ document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='q3form')retu
  Object.assign(Q,{type:S.org||'기관',region:[S.depReg,S.depCity].filter(Boolean).join(' '),purpose:S.purpose.join(', ')||Q.orgType||'',budgetType:S.bud?('1인 '+(S.bud==='직접 입력'?S.budIn+'만원':S.bud)):'',budget:S.bud==='직접 입력'?(+S.budIn||0)*10000:0,
   wheelchairs:wcTotal(),rooms:S.wcRooms?'휠체어 이용 가능 '+S.wcRooms+'실':'',housing:[S.stay,S.room.join(', ')].filter(Boolean).join(' · '),transport:[S.car,S.air&&S.air+(S.air==='항공 이용 없음'?'':'공항'),S.ticket.join(', ')].filter(Boolean).join(' · '),
   meals:[S.meal.join(', '),(Q.mealNote||'').trim()].filter(Boolean).join(' · '),communication:S.svc.filter(x=>/수어|쉬운|시각/.test(x)).join(', '),support:S.svc.join(', '),notes:R.join('\n')});
- if(!Q.title)Q.title=(Q.name||Q.manager||'고객')+' 맞춤여행상담';if(!Q.receipt)Q.receipt='Q'+Date.now().toString(36).toUpperCase().slice(-6);
- window.__q3done={rows:R.slice(),contact:S.contact.slice(),name:Q.name||'',manager:Q.manager||'',receipt:Q.receipt};
- cmsSendInquiry('맞춤여행상담');Q.notes=nt0;location.hash='quote-done';});
+ if(!Q.title)Q.title=(Q.name||Q.manager||'고객')+' 맞춤여행상담';window.__q3done={rows:R.slice(),contact:S.contact.slice(),name:Q.name||'',manager:Q.manager||'',receipt:''};
+ cmsSendInquiry('맞춤여행상담');window.__q3done.receipt=Q.receipt||'';Q.notes=nt0;location.hash='quote-done';});
 /* ---- 접수 완료 ('내 여행' 생기기 전): 되는 것만 약속 ---- */
 const done0=V['quote-done'];
 V['quote-done']=a=>{const d=window.__q3done;if(!d)return done0(a);const tel=(typeof telNo==='function'&&telNo())||'064-742-0078';
