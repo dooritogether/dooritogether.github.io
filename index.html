@@ -675,7 +675,10 @@ html:root body ol.dx.dx-nt>li{grid-template-columns:28px minmax(0,1fr);column-ga
 html:root body p.dx-foot{margin:10px 0 0;font-size:13px;color:#5b6b77}
 @media (max-width:700px){html:root body ol.dx>li{grid-template-columns:50px minmax(0,1fr);column-gap:8px}html:root body ol.dx::before{left:24px}html:root body .dx-big .dx-bd{grid-template-columns:1fr;gap:10px;padding:10px}html:root body figure.dx-ph{aspect-ratio:16/10}html:root body dl.dx-ax>div{grid-template-columns:1fr;gap:0}html:root body .dx-tm{font-size:12.5px;white-space:nowrap;letter-spacing:-.02em}html:root body .dx-tm small{font-size:11px}html:root body h4.dx-n{font-size:16px}}
 </style><style id="dx-admin">.sx-dxr input{flex:1 1 140px!important;min-width:120px!important}.sx-axd{border:1px solid #E3E7E5;border-radius:10px;padding:4px 10px;background:#fff}.sx-axd summary{cursor:pointer;font-weight:700;font-size:13.5px;min-height:32px;display:flex;align-items:center}.sx-axl{display:grid!important;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0!important;font-size:13px;font-weight:700}</style><style id="bf-sendfix-v220-css">@media (max-width:620px){html body button.nm-wh{height:auto!important;min-height:56px;align-items:center;padding-top:8px;padding-bottom:8px}html body button.nm-wh img{width:44px!important;height:44px!important;min-width:0!important;object-fit:cover;flex:none}html body button.nm-wh small{white-space:nowrap}}</style>
-</head>
+<style id="bf-consult-v224-css">
+@media (max-width:860px){html body .ea-mbar .ea-bt{height:auto;min-height:24px;flex-wrap:wrap;row-gap:2px;line-height:1.35}html body .ea-mbar .ea-bt small{font-size:12.5px}}
+@media (min-width:861px){html body .ea-recv{display:none}}
+</style></head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -6406,11 +6409,11 @@ V.estimate=(arg)=>{
      <div class="ea-fl"><label for="e-notes">요청사항</label><textarea id="e-notes" name="notes" rows="3" placeholder="예: 전동휠체어 배터리 규격 확인, 다짐식 식사 2명">${esc(Q.notes||'')}</textarea></div></details>
     <label class="ea-agree"><input type="checkbox" id="e-agree" required><span>개인정보 수집·이용에 동의합니다 <em class="req">필수</em><small>기관명·담당자·연락처를 상담에만 쓰고, 상담이 끝나면 지체 없이 파기합니다.</small></span></label>
     <p id="e-err" role="alert" class="qs-err"></p></section>`;
-  const st4=`<section class="ea-pane" data-pane="4"${s===4?'':' hidden'}><h2 class="ea-h"><em>4</em>${eaPriced()?'기초예산':'접수 완료'}</h2>${eaPriced()?`<div class="ea-s3">${QE.unlocked?eaSum(true):eaLock()}</div>`:`<div class="ea-sideinfo ea-recv"><p class="ea-k">접수한 구성</p>${eaCfg()}</div>`}
-    ${QE.unlocked?`<p class="ea-done">${psvg('check')}<span><b>담당자에게 전달했습니다.</b> ${eaPriced()?'고르신 구성을 확인한 뒤 연락드리고, 정확한 상세 요금은 항목별 견적서로 확정해 드립니다.':'예산 수립에 참고하실 기초예산안을 보내 드립니다. 확정 금액이 아니며, 정확한 상세 요금은 상담 후 항목별 견적서로 확정해 드립니다.'}</span></p>`:''}</section>`;
+  const st4=`<section class="ea-pane" data-pane="4"${s===4?'':' hidden'}><h2 class="ea-h"><em>4</em>${eaPriced()?'기초예산':'접수 완료'}</h2>${eaPriced()?`<div class="ea-s3">${QE.unlocked?eaSum(true):eaLock()}</div>`:`<div class="ea-sideinfo ea-recv"><p class="ea-k">접수한 구성</p>${eaCfg()}</div><!--bf-consult-v224-->`}
+    ${QE.unlocked?`<p class="ea-done">${psvg('check')}<span><b>담당자에게 전달했습니다.</b>${Q.receipt?` 접수 번호 <b>${esc(Q.receipt)}</b>.`:''} ${eaPriced()?'고르신 구성을 확인한 뒤 연락드리고, 정확한 상세 요금은 항목별 견적서로 확정해 드립니다.':'예산 수립에 참고하실 기초예산안을 보내 드립니다. 확정 금액이 아니며, 정확한 상세 요금은 상담 후 항목별 견적서로 확정해 드립니다.'}</span></p>`:''}</section>`;
   return `<section class="sec ea"><div class="wrap"><div class="ea-top"><p class="ea-eye">견적·상담</p><h1>기초예산 알아보기</h1>
     <ol class="ea-prog">${EA_STEPS.map((x,i)=>`<li class="${i+1===s?'on':i+1<s?'done':''}"><button type="button" data-go="${i+1}"${i+1===s?' aria-current="step"':''}${i===3&&!QE.unlocked?' disabled':''}><em>${i+1}</em><span>${x}</span></button></li>`).join('')}</ol></div>
-   <div class="ea-wrap"><form id="eform" class="ea-main" novalidate>${st1}${st2}${st3}${st4}<div class="ea-nav ea-nav-in">${eaNav()}</div><p class="ea-toq"><a href="#quote?|${esc(QE.ref||'')}">고른 내용 그대로 <b>맞춤여행상담</b>으로 넘어가기 →</a><small>기초예산 없이 담당자와 바로 상담하실 수 있습니다. 지금까지 고른 인원·보조기기·여행지·숙소가 함께 넘어갑니다.</small></p></form>
+   <div class="ea-wrap"><form id="eform" class="ea-main" novalidate>${st1}${st2}${st3}${st4}<div class="ea-nav ea-nav-in">${eaNav()}</div>${QE.unlocked?'':`<p class="ea-toq"><a href="#quote?|${esc(QE.ref||'')}">고른 내용 그대로 <b>맞춤여행상담</b>으로 넘어가기 →</a><small>기초예산 없이 담당자와 바로 상담하실 수 있습니다. 지금까지 고른 인원·보조기기·여행지·숙소가 함께 넘어갑니다.</small></p>`}</form>
    <aside class="ea-side" aria-label="고르신 구성">${QE.unlocked&&s<3?eaSum(false):`<div class="ea-sideinfo"><p class="ea-k">고르신 구성</p>${eaCfg()}</div>${s<3?eaLock():''}`}<div class="ea-nav">${eaNav()}</div></aside></div>
    <div class="ea-mbar">${s>=3?'':eaBar()}<div class="ea-mnav">${eaNav()}</div></div></div></section>`;
 };
@@ -6418,7 +6421,7 @@ function eaPaint(){const y=window.scrollY;rerender();window.scrollTo(0,y);}
 bindEstimate=function(){const f=$('#eform');if(!f)return;const root=f.closest('.ea');
   const go=n=>{n=Math.max(1,Math.min(4,n));if(n===4&&!QE.unlocked)n=3;QE.step=n;rerender();const top=document.querySelector('.ea-top');if(top)window.scrollTo(0,top.getBoundingClientRect().top+scrollY-70);};
   root.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){const k=b.dataset.st;const cur=k==='comp'?estFare().comp:k==='pax'?estAuto().pax:estN(QE[k]);QE[k]=Math.max(k==='pax'?1:0,cur+ +b.dataset.d);QE.touched[k]=1;eaSyncWc();eaToQ2();eaPaint();return;}
-    if(e.target.closest('.ea-toq a')){eaSyncWc();eaToQ2();if(window.Q2)window.Q2.dest=window.Q2.dest||EA_REG[QE.region];}
+    if(e.target.closest('.ea-toq a')){eaSyncWc();eaToQ2();try{const E=estData()||EST_DEMO,a=estAuto();window.__eaCarry={days:QE.days,air:QE.air?String((E.air[QE.airIx]||{}).name||'').replace(/\s*출발.*$/,'').replace(/\(.*\)/,''):'',ship:QE.trans==='ship',guard:estN(QE.staff),pax:a.pax,guide:!!QE.guide,helper:!!QE.helper,sign:!!(QE.opt&&QE.opt.sign),tier:(EST_TIER.find(x=>x[0]===QE.tier)||[])[1]||''};}catch(_){}if(window.Q2)window.Q2.dest=window.Q2.dest||EA_REG[QE.region];}
     const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(+g.dataset.go);}});
   f.addEventListener('input',e=>{const el=e.target;if(el.hasAttribute&&el.hasAttribute('data-ememo')){Q.destMemo=el.value;eaToQ2();}if(el.hasAttribute&&el.hasAttribute('data-emeal'))Q.mealNote=el.value;});
   f.addEventListener('change',e=>{const el=e.target;
@@ -9809,10 +9812,12 @@ document.addEventListener('submit',ev=>{
  const e=document.getElementById('sv-err');const miss=[];
  if(!S.sel.length)miss.push('서비스를 1개 이상 담아 주세요');
  [['org','기관명'],['mgr','담당자'],['tel','연락처']].forEach(([k,n])=>{if(!String(S.t[k]||'').trim())miss.push(n+'을(를) 적어 주세요');});
+ if(has('bus')&&!wcAll())miss.push('리프트 특장버스: 휠체어 수를 적어 주세요 (대략이어도 됩니다)');
+ if(S.t.mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(S.t.mail).trim()))miss.push('이메일 주소를 다시 확인해 주세요');
  if(!S.t.agree)miss.push('개인정보 수집·이용 동의가 필요합니다');
  if(miss.length){e.textContent=miss.join(' · ');const f=document.querySelector(!S.sel.length?'.sv-cards .sv-add':'#sv-contact input');if(f)f.focus();return;}
  const lines=S.sel.map(k=>SVK[k].n+': '+svLineOf(k));if(coordAuto())lines.push('무장애여행 코디: 트래블헬퍼 3명 이상이라 함께');
- const body={kind:'필요한 서비스만 신청',createdAt:Date.now(),customer:{name:S.t.org,manager:S.t.mgr,phone:S.t.tel,email:S.t.mail||''},
+ const body={kind:'필요한 서비스만 신청',createdAt:new Date().toISOString(),customer:{name:S.t.org,manager:S.t.mgr,phone:S.t.tel,email:S.t.mail||''},
   inquiry:{start:S.t.start||'',end:S.t.end||'',destination:[(S.c.area||[]).join(''),S.t.place].filter(Boolean).join(' · '),pax:S.n.pax||'',wheelchairs:wcAll()||'',custom:lines.join(' / '),notes:S.t.memo||''}};
  try{if(window.__bfSend)window.__bfSend(body);}catch(_){}
  S.sent=true;scrollTo(0,0);svRerender();
@@ -9900,6 +9905,15 @@ const pic=f=>`img/${f}.jpg`;
 /* ---- Q2(다른 화면과 주고받는 값) → 새 상태 ---- */
 function pull(){
  const n=S2.n||{},t=S2.tiles||[];
+ /* v224 기초예산에서 온 값(빈 칸만 채움) */
+ const C=window.__eaCarry;if(C){window.__eaCarry=null;const ln=String(C.days||'').replace(/박(\d)/,'박 $1');if(!S.len&&L.len.includes(ln))S.len=ln;
+  if(!S.air&&C.air&&(!Array.isArray(L.air)||L.air.includes(C.air)))S.air=C.air;
+  const tt=S.pax.part+S.pax.staff+S.pax.guard;if(!tt&&C.pax){S.pax.guard=Math.min(C.guard||0,C.pax);S.pax.part=C.pax-S.pax.guard;}
+  [[C.guide,'무장애여행 전문 가이드'],[C.helper,'트래블헬퍼 동행'],[C.sign,'농인·청각장애인 수어통역·문자 안내']].forEach(([on,v])=>{if(on&&!S.svc.includes(v))S.svc.push(v);});
+  if(C.tier&&!Q.tier)Q.tier=C.tier;}
+ /* v224 상품에서 온 값: 기간·휠체어(한 상품에 한 번) */
+ try{const T=Q.ref&&typeof D!=='undefined'&&D.TRIPS&&D.TRIPS.find(x=>x.id===Q.ref);if(T&&S._pf!==Q.ref){S._pf=Q.ref;const ln=String(T.days||'').replace(/박(\d)/,'박 $1');if(!S.len&&L.len.includes(ln))S.len=ln;
+  if((T.std||[]).includes('wheel')&&!has(S.move,'휠체어를 이용해요'))S.move.push('휠체어를 이용해요');}}catch(_){}
  if(t.includes('wc')&&!has(S.move,'휠체어를 이용해요'))S.move.push('휠체어를 이용해요');
  const wcSum=S.wc.manual+S.wc.power+S.wc.scooter+S.wc.tilt+S.wc.bed;
  if(t.includes('wc')&&!wcSum){S.wc.power=+n.power||0;S.wc.manual=+n.manual||0;S.wc.scooter=+n.scooter||0;const st=Math.min(+n.stay||0,S.wc.manual);S.board.stay=S.wc.power+S.wc.scooter+st;S.board.self=Math.max(0,S.wc.manual-st);}
@@ -9940,7 +9954,7 @@ function sumRows(){
  r.push(['경비',[S.bud==='직접 입력'?(S.budIn?'1인 '+S.budIn+'만원':''):S.bud&&'1인 '+S.bud,S.budAir].filter(Boolean).join(' · ')]);
  const wc=wcTotal();r.push(['이동',[wc?`휠체어 ${wc}명`+(S.board.stay?` (탄 채로 ${S.board.stay})`:''):'',S.car].filter(Boolean).join(' · ')]);
  r.push(['숙박',[S.stay,S.wcRooms?`휠체어 객실 ${S.wcRooms}실`:''].filter(Boolean).join(' · ')]);
- r.push(['바라는 것',S.imp.join(', ')]);
+ r.push(['서비스 단계',Q.tier||'']);r.push(['바라는 것',S.imp.join(', ')]);if((Q.notes||'').trim())r.push(['담아 온 내용',/관광지 일정/.test(Q.notes)?'관광지 일정':'다른 화면에서 고른 내용']);
  const f=r.filter(x=>x[1]);return f.length?f.map(x=>`<div><span>${x[0]}</span><b>${X(x[1])}</b></div>`).join(''):'<p class="q3-note">고르신 내용이 여기에 정리됩니다. 비운 칸은 상담 때 정해도 됩니다.</p>';
 }
 const wcTotal=()=>S.wc.manual+S.wc.power+S.wc.tilt+S.wc.bed+S.wc.scooter;
