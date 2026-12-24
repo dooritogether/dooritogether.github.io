@@ -531,6 +531,31 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .at-t{border:1.5px solid #12355B;border-radius:8px;margin:0;padding:12px 10px;font-size:16px;font-weight:700;color:#12355B;background:#fff;text-align:center}
 .at-t:hover{background:#F2F8F6}.at-t.on{background:#12355B;color:#fff;border-color:#12355B}.at-t:focus-visible{outline:3px solid #7fc8b8;outline-offset:2px}
 @media (max-width:600px){.at-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.at-t{font-size:14.5px;padding:10px 6px}}
+
+/* 위험물 (12-24) */
+.at-dg{margin:28px 0 8px;padding-top:20px;border-top:1px solid #DCE6EE}
+.at-dg h2{font-size:22px;margin:0 0 6px;color:#0D2A3F}.at-dgl{margin:0 0 12px;line-height:1.45}.at-dgs{color:#5E6E7E;font-size:14.5px}
+.at-dgg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.at-dgg li{border:1px solid #DCE6EE;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;line-height:1.35}
+.at-dgg img{height:62px;width:auto;max-width:100%;object-fit:contain;object-position:left center;margin-bottom:4px}
+.at-dgg b{font-size:16px;color:#12355B}.at-dgg span{font-size:14.5px;color:#243746}
+.at-dgg .at-go{margin-top:auto;padding-top:4px;font-size:14px;font-weight:700;color:#12355B}
+.at-dgh{font-size:18px;margin:18px 0 8px;color:#0D2A3F}
+.at-dgt{overflow-x:auto}.at-dgt table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+.at-dgt th,.at-dgt td{border-bottom:1px solid #E4EBF1;padding:7px 8px;text-align:left;vertical-align:top}
+.at-dgt thead th{background:#EEF6F3;color:#12355B;font-size:14px;white-space:nowrap}
+.at-dgt tbody th{font-weight:700;color:#12355B;width:24%}.at-dgt td:nth-child(2),.at-dgt td:nth-child(3){width:9%;text-align:center;font-weight:700}
+.at-dgt .at-dgw td:nth-child(2){text-align:left;font-weight:500}.at-dgt a{font-weight:700;color:#12355B}
+.at-dgn{font-size:13.5px;color:#5E6E7E;margin:8px 0 0;line-height:1.45}
+@media (max-width:1000px){.at-dgg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.at-dgg{grid-template-columns:1fr}.at-dgg img{height:48px}.at-dgt thead{display:none}.at-dgt tr{display:grid;grid-template-columns:auto auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid #E4EBF1}.at-dgt th,.at-dgt td{border:0;padding:0;width:auto!important;text-align:left!important}.at-dgt tbody th{grid-column:1/-1}.at-dgt td:nth-child(2)::before{content:'기내 '}.at-dgt td:nth-child(3)::before{content:'부치는 짐 '}.at-dgt td:nth-child(4){grid-column:1/-1;font-weight:400}.at-dgt .at-dgw td:nth-child(2)::before{content:''}}
+.at-dgt table{table-layout:fixed}.at-dgt th,.at-dgt td{background:#fff}.at-dgt thead th{background:#EEF6F3}
+.at-dgt thead th:nth-child(1){width:23%}.at-dgt thead th:nth-child(2),.at-dgt thead th:nth-child(3){width:9%;text-align:center}.at-dgt thead th:nth-child(4){width:auto}
+.at-dgg img{height:72px}
+@media (max-width:600px){.at-dgt table{table-layout:auto}.at-dgg img{height:52px}}
+.at-dgt tbody th{background:#fff!important}
+@media (max-width:600px){.at-dgg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.at-dgg li{padding:8px}.at-dgg img{height:auto;max-height:44px}.at-dgg b{font-size:15px}.at-dgg span{font-size:13.5px}.at-dgg .at-go{font-size:13.5px}}
+@media (max-width:1000px){.at-dgg li:last-child{grid-column:1/-1}.at-dgg li:last-child img{max-height:52px}}
 </style><style id="v191-lecture">.lec{max-width:1040px}
 .lec h3{font-size:1.06rem;margin:0 0 4px;line-height:1.3;color:#0D2A3F}
 .lec p,.lec li{font-size:16px;line-height:1.5;margin:0}
@@ -4951,7 +4976,7 @@ function atMeasure(){
  const fig=Object.entries(AT_MS).map(([k,[img,w,l,h,tw,tl,th]])=>`<figure class="at-mf" data-for="${k}"><svg viewBox="0 0 480 640" role="img" aria-label="${k==='m'?'접은 수동휠체어 사진에 폭 38, 길이 95, 높이 95cm를 재는 선':'사진 바깥에 폭·길이·높이를 재는 선'}"><defs><marker id="atM${k}" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#12355B"/></marker></defs><image href="img/airtabs/${img}.jpg" width="480" height="640"/>${ln(w,tw,k)}${ln(l,tl,k)}${ln(h,th,k)}</svg></figure>`).join('');
  return `<div class="at-ms">${fig}</div>`;}
 function atMsSide(){return `<div class="at-msx"><div data-for="m"><b>예시: 43사이즈 수동휠체어 접은 크기</b><br>폭 38 × 길이 95 × 높이 95cm · 14.7kg · 짐으로 부칩니다<br><button type="button" class="at-exb" data-ex="95,38,95,14.7">예시값 넣어 보기</button></div><div data-for="e s i b">사진 바깥 선처럼 <b>폭</b>(좌우), <b>길이</b>(앞뒤), <b>높이</b>(바닥부터 가장 높은 곳) 세 방향을 잽니다. 숫자는 제품마다 달라 적지 않았습니다.</div></div>`;}
-function atBar(){return `<div class="at-bar" role="tablist" aria-label="항공 정보 나누어 보기">${[['air','공항별 탑승'],['wc','내 휠체어로 비행기 타기'],['svc','휠체어 서비스'],['help','보조견 · 침대형 좌석']].map(([k,n],i)=>`<button type="button" role="tab" class="at-t${i?'':' on'}" data-at="${k}" aria-selected="${!i}">${n}</button>`).join('')}</div>`;}
+function atBar(){return `<div class="at-bar" role="tablist" aria-label="항공 정보 나누어 보기">${[['air','공항 · 금지 물품'],['wc','내 휠체어로 비행기 타기'],['svc','휠체어 서비스'],['help','보조견 · 침대형 좌석']].map(([k,n],i)=>`<button type="button" role="tab" class="at-t${i?'':' on'}" data-at="${k}" aria-selected="${!i}">${n}</button>`).join('')}</div>`;}
 function atCaveat(){return `<p class="at-cv"><b>최종 탑재는 항공사 확인</b> · 같은 편이라도 기종은 당일 바뀔 수 있습니다.</p>`;}
 const AT_DL='https://www.delta.com/content/www/en_US/traveling-with-us/special-travel-needs/disabilities/aircraft-bin-doors.html',AT_DLW='https://www.delta.com/us/en/accessible-travel-services/wheelchair-services';
 /* 기종별 화물칸 크기: [기종, [[출처, 높이, 폭, 길이(실을 수 있는 최대일 때)]], 띄우는 항공사(출처에 나온 곳만)] */
@@ -5068,6 +5093,24 @@ function atSvc(){
  </div></div>`;}
 const AT_KEMED='https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/medical-services',AT_KEDOG='https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/service-animal',AT_SSR='https://www.iata.org/contentassets/7b3762815ac44a10b83ccf5560c1b308/best-practices-on-the-application-of-ssr-codes-and-assistance-service.pdf';
 const AT_SSRC=[['WCHR','Ramp','계단을 오르내리고 기내 좌석까지 걸을 수 있음. 탑승구·비행기까지 <b>먼 거리만</b> 휠체어'],['WCHS','Steps','기내 좌석까지는 걸을 수 있으나 <b>계단은 어려움</b>. 계단에서 이송 도움·리프트 필요'],['WCHC','Cabin seat','스스로 움직이기 어려워 <b>기내 좌석까지</b> 휠체어와 옮겨 앉기 도움 필요'],['WCOB','On board','항공사의 <b>기내용 휠체어</b>가 필요함 (48시간 전 요청 권장)'],['WCMP','Manual power','본인 <b>수동휠체어</b>를 가지고 감'],['WCBD','Dry battery','본인 전동휠체어·스쿠터, <b>건식·새지 않는 습식(젤·AGM)·니켈수소</b> 배터리'],['WCBW','Wet battery','본인 전동휠체어·스쿠터, <b>액이 샐 수 있는 습식</b> 배터리'],['WCLB','Lithium battery','본인 전동휠체어·스쿠터, <b>리튬이온</b> 배터리'],['STCR','Stretcher','<b>침대형 좌석(스트레처)</b>으로 이동']];
+/* 위험물: 국토교통부 포스터 그림 + 현재 기준(확인 2026-12-24) */
+const AT_DG=[['ex','폭발물','탄약 · 폭죽 · 연막탄'],['ga','가스','가스 라이터* · 스프레이(에어로졸)* · 캠핑가스 · 부탄가스 · 소화기 · LP 가스'],['fl','불붙기 쉬운 액체','페인트 · 알코올 · 신나 · 라이터 기름 · 휘발유'],['fs','불붙기 쉬운 고체','성냥* · 고체연료 · 번개탄 · 바비큐 숯'],['ox','산화성 물질','표백제 · 염소계 세정제 · 파마약*'],['tx','독성·전염성 물질','제초제 · 살충제 · 전염성 물질'],['ra','방사성 물질','방사성 동위원소 · 방사선 검사 장비'],['co','부식성 물질','빙초산 · 습식 배터리 · 수은 체온계*','wet'],['mi','그 밖의 위험물','일회용 리튬전지* · 여분 리튬 배터리(보조배터리)* · 드라이아이스* · 전자담배* · 연료전지']];
+const AT_DGOK=[
+ ['보조배터리 · 여분 리튬 배터리','○','×','1명 2개까지, 개당 160Wh 이하. 100Wh를 넘으면 항공사 승인. 비행 중 충전·사용 금지, 선반 말고 몸이나 좌석 주머니에. 단자는 테이프나 파우치로 막기'],
+ ['휴대폰 · 노트북 등 리튬 배터리 기기','○','○','배터리 100Wh 이하. 100~160Wh는 항공사 승인. 부칠 때는 전원을 완전히 끄고 눌리지 않게'],
+ ['전자담배','○','×','몸에 지니고만. 기내에서 피우거나 충전 금지'],
+ ['라이터 · 성냥','○','×','휴대용 라이터, 작은 안전성냥 각 1개까지 몸에 지니고만'],
+ ['화장품 · 의약품 · 스프레이 (염색약 · 파마약 포함)','△','○','국제선 기내는 100ml 이하 용기, 1L 지퍼백 1개. 부치는 짐은 용기당 500ml 이하, 1명 모두 2kg(2L)까지'],
+ ['수은 체온계','○','○','보호 케이스에 넣었을 때'],
+ ['드라이아이스','승인','승인','1명 2.5kg까지, 가스가 빠지게 포장하고 항공사 승인']];
+function atDg(){return `<section class="at-dg" id="at-dg"><h2>비행기에 가져갈 수 없는 물건</h2>
+<p class="at-dgl">불이 붙거나 터질 수 있는 위험물은 <b>몸에 지니는 짐, 부치는 짐 모두 안 됩니다.</b> <span class="at-dgs">* 표시는 아래 조건을 지키면 가져갈 수 있습니다.</span></p>
+<ul class="at-dgg">${AT_DG.map(([k,n,it,w])=>`<li><img src="img/airtabs/dg-${k}.jpg" alt="${n} 예: ${it.replace(/\*/g,'')}"><b>${n}</b><span>${it}</span>${w?`<a href="#access-air" class="at-go" data-go="bat">전동휠체어 · 스쿠터 배터리는 따로 기준이 있습니다 → 배터리 단계</a>`:''}</li>`).join('')}</ul>
+<h3 class="at-dgh">조건을 지키면 가져갈 수 있는 것</h3>
+<div class="at-dgt"><table><thead><tr><th scope="col">물건</th><th scope="col">기내</th><th scope="col">부치는 짐</th><th scope="col">조건</th></tr></thead><tbody>${AT_DGOK.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}
+<tr class="at-dgw"><th scope="row">전동휠체어 · 전동스쿠터</th><td colspan="2">부치는 짐(배터리 기준 따로)</td><td><a href="#access-air" class="at-go" data-go="bat">배터리 종류별 싣는 방법 보기 →</a></td></tr></tbody></table></div>
+<p class="at-dgn">○ 가능 · × 안 됨 · △ 조건부. 국제선은 도착하는 나라에 따로 금지 물건이 있을 수 있습니다. 궁금한 물건은 카카오톡 채널 ‘물어보안’이나 항공보안365에서 찾아볼 수 있습니다. <b>최종 기준은 항공사 확인.</b><br>그림 국토교통부 ‘위험물 기내반입 금지’ 안내 · 기준 확인 2026-12-24: 국토교통부(보조배터리 2026.4.8 발표, 보관 2025.2.13 발표, 항공기 반입금지 물품 안내), 한국공항공사, IATA 2026</p></section>`;}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.at-go');if(!a)return;e.preventDefault();const t=document.querySelector('.at-t[data-at="wc"]');if(t)t.click();const f=document.querySelector('.at-flow');if(f&&/^[mib]$/.test(f.dataset.ty||'')){const c=document.querySelector('.at-tyc .tc[data-v="e"]');if(c)c.click();}setTimeout(()=>{const b=document.querySelector('.at-bps');const sc=b&&b.closest('section');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'});},60);});
 function atHelp(){
  return `<div class="at-p" data-t="help" hidden><div class="at-g2">
  <div><h2>와상장애인 · 침대형 좌석(스트레처)</h2><p class="at-lead">누워서 이동해야 하는 분은 기내에 <b>의료용 침대</b>를 설치해 탑니다. 아래는 대한항공 기준입니다.</p>
@@ -6626,7 +6669,7 @@ function spHref(x){return typeof SPM!=='undefined'&&x.no&&SPM[x.no]?'#spot-map?'
 /* v180-acm */ /* v181-qa */
 window.PL_REDIR={'lift-bus':'access-move',marina:'access-move',haenyeo:'access-spot',eorimok:'access-spot',sangumburi:'jd-09a4e6b1',jeolmul:'jd-b8efd7ef',saryeoni:'jd-79d2599e',hueree:'jd-1ee80975',yongyeon:'jd-1a90d450',mokgwana:'jd-04292c78',noru:'spot-map?11'};
 if(typeof DA_MAPNO!=='undefined')DA_MAPNO['jd-09a4e6b1']=74;
-function accAirExtra(){return '';}
+function accAirExtra(){return `<div class="at-p" data-t="air">${typeof atDg==='function'?atDg():''}</div>`;}
 (function(){const _air=V['access-air'];V['access-air']=function(sel){const x=_air(sel);const k=x.lastIndexOf('<aside class="ac-foot"');const add=accAirExtra();return k>0?x.slice(0,k)+add+x.slice(k):x.replace(/<\/div><\/section>\s*$/,add+'</div></section>');};
  V['access-map']=function(){if(typeof spS!=='undefined'){spS.f='spm';spS.p=0;}location.replace('#access-spot');return '';};
  const _pl=V.place;V.place=function(p){const id=p&&(p.id||p);const to=window.PL_REDIR[id];if(to){location.replace('#'+to);return '';}return _pl.apply(this,arguments);};
