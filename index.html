@@ -4208,11 +4208,24 @@ function audSync(){const v=audV();document.querySelectorAll('.aud2').forEach(n=>
 function audV(){return 'b';} /* 2026-12-19 대표님 실사이트 A안 보고 "너무 복잡하다, 픽토그램으로" → B 아이콘 탭(사진 카드 CSS는 남겨 둠) */
 function audCount(k){return D.TRIPS.filter(t=>t.kind==='quote'&&(!k||(t.aud||[]).includes(k))).length;}
 const PKG_LIST=()=>D.TRIPS.filter(t=>t.kind==='package'||t.kind==='private').sort((a,b)=>(a.kind==='package'?0:1)-(b.kind==='package'?0:1)); /* 출발일 확정 패키지 먼저 */
+/* v202 대표님 그림 "이걸로 바꿔줘": 기관 유형 단추 아이콘(남색 선 + 민트 채움) */
+const A3S=(b)=>`<svg viewBox="0 0 48 48" fill="none" stroke="#12355B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${b}</svg>`;
+const A3M='#8EDDCB';
+const AUD3_IC={
+ all:A3S('<rect x="9" y="9" width="12" height="12" rx="3.5"/><rect x="27" y="9" width="12" height="12" rx="3.5"/><rect x="9" y="27" width="12" height="12" rx="3.5"/><rect x="27" y="27" width="12" height="12" rx="3.5"/>'),
+ respite:A3S('<path d="M7 23 24 9l17 14"/><path d="M11 20v19h26V20"/><path d="M24 33.5c-4.6-3-7-5.3-7-8 0-2 1.6-3.5 3.5-3.5 1.5 0 2.7.9 3.5 2.1.8-1.2 2-2.1 3.5-2.1 1.9 0 3.5 1.5 3.5 3.5 0 2.7-2.4 5-7 8z" fill="'+A3M+'"/>'),
+ 'day-center':A3S('<path d="M14 31a10 10 0 0 1 20 0z" fill="'+A3M+'"/><path d="M8 31h32M11 35h26"/><path d="M24 10v4M13 15l2.5 2.8M35 15l-2.5 2.8M7 24h3M38 24h3"/>'),
+ 'welfare-center':A3S('<path d="M7 18 24 8l17 10z"/><circle cx="24" cy="14" r="1.2" fill="#12355B"/><path d="M11 18v16h26V18"/><path d="M16 22h4v12h-4zM22 22h4v12h-4zM28 22h4v12h-4z" fill="'+A3M+'"/><path d="M8 38h32"/>'),
+ 'il-center':A3S('<circle cx="17" cy="10" r="3.2" fill="'+A3M+'"/><path d="M17 15l-2 10 5 5 1 9M15 25l-4 13M16 18l-5 5M17 17l6 4"/><path d="M28 24h12M36 20l4 4-4 4" stroke="'+A3M+'"/>'),
+ vocational:A3S('<rect x="7" y="15" width="34" height="23" rx="3.5" fill="'+A3M+'"/><path d="M18 15v-4h12v4"/><path d="M7 25h34"/><rect x="21" y="22" width="6" height="6" rx="1" fill="#fff"/>'),
+ association:A3S('<circle cx="24" cy="14" r="4.5"/><path d="M15 34a9 9 0 0 1 18 0z" fill="'+A3M+'"/><circle cx="12" cy="19" r="3.3"/><circle cx="36" cy="19" r="3.3"/><path d="M5 33a7 7 0 0 1 9-6.5M43 33a7 7 0 0 0-9-6.5"/>'),
+ workshop:A3S('<path d="M6 9h36M9 9v22h30V9"/><path d="M24 31v4M24 35l-6 6M24 35l6 6"/><path d="M16 26v-4M21 26v-7M26 26v-5M31 26v-10" stroke="'+A3M+'" stroke-width="3.2"/>')};
+const AUD3_LB={'':'전체 프로그램',respite:'발달장애인<br>휴식지원사업','day-center':'주간활동센터·최중증<br>돌봄센터','welfare-center':'장애인복지관','il-center':'장애인자립생활센터',vocational:'직업재활시설·<br>보호작업장',association:'장애인단체·협회',workshop:'기관 직원 워크숍'};
 function audBar(mode,cur){if(cur===undefined)cur=audCur();if(!AUD_BTN.some(b=>b[0]===cur))cur='';
   const ph=k=>{if(!k)return `<span class="ad-ph ad-all"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${AUD_IC['']}</svg></span>`;const a=AUD[k];return `<span class="ad-ph"><img src="${IMG(AUD_PH[k]||a&&a.img||'forest-group')}" alt="" loading="lazy"></span>`;};
-  const inner=(k,n)=>`${ph(k)}<span class="ad-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${AUD_IC[k]}</svg></span><span class="ad-tx"><span class="ad-t">${esc(n)}</span><span class="ad-n">프로그램 <b>${audCount(k)}</b>개</span></span>`;
+  const inner=(k,n)=>`<span class="a3-ic" aria-hidden="true">${AUD3_IC[k||'all']||''}</span><span class="a3-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><span class="ad-tx"><span class="ad-t">${AUD3_LB[k]||esc(n)}</span><span class="ad-n">프로그램 <b>${audCount(k)}</b>개</span></span>`;
   const item=(k,n)=>mode==='filter'?`<button type="button" class="ad-i" data-aud="${k}" aria-pressed="${cur===k}">${inner(k,n)}</button>`:`<a class="ad-i" href="${k==='workshop'?'#trips-workshop':k?'#trips-aud?'+k:'#trips'}" data-aud="${k}" aria-pressed="${!!k&&cur===k}">${inner(k,n)}</a>`;
-  return `<nav class="dtype aud2 v-${audV()}${mode==='filter'?' dt-f':''}" id="aud-bar" data-mode="${mode}" aria-label="우리 기관에 맞는 프로그램 찾기"><div class="ad-hd"><span class="dt-lb" id="dt-lb">우리 기관에 맞는 프로그램</span><span class="ad-sub">기관 유형을 고르면 맞는 프로그램만 보여 드립니다</span><a class="ad-pkg" href="#trips-package"><span>개인·가족 여행은</span><b>개별 패키지 ${PKG_LIST().length}개 →</b></a></div><div class="dt-list" role="group" aria-labelledby="dt-lb">${item('','전체 프로그램')}${AUD_BTN.map(([k])=>item(k,AUD_CARD[k])).join('')}</div></nav>${mode==='filter'?'<p class="dt-cnt" id="dt-cnt" aria-live="polite"></p>':''}`;}
+  return `<nav class="dtype aud2 aud3 v-${audV()}${mode==='filter'?' dt-f':''}" id="aud-bar" data-mode="${mode}" aria-label="우리 기관에 맞는 프로그램 찾기"><div class="ad-hd"><span class="dt-lb" id="dt-lb">우리 기관에 맞는 프로그램</span><span class="ad-sub">기관 유형을 고르면 맞는 프로그램만 보여 드립니다</span><a class="ad-pkg" href="#trips-package"><span>개인·가족 여행은</span><b>개별 패키지 ${PKG_LIST().length}개 →</b></a></div><div class="dt-list" role="group" aria-labelledby="dt-lb">${item('','전체 프로그램')}${AUD_BTN.map(([k])=>item(k,AUD_CARD[k])).join('')}</div></nav>${mode==='filter'?'<p class="dt-cnt" id="dt-cnt" aria-live="polite"></p>':''}`;}
 /* v105 대표님 "특별 상품은 메인에 잘 보이게": 배너 바로 아래 '특별 기획' 띠. 출발일 확정형 패키지 중 예약 마감 전인 것만, 마감 지나면 자동으로 사라짐 */
 function homeSpecial(){const now=new Date();const L=evList(now);if(!L.length)return '';
   return `<section class="sp-band" aria-label="특별 기획 상품">${L.slice(0,2).map(t=>{const d=t.deps[0];const dd=t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-now)/864e5):null;
@@ -6313,7 +6326,7 @@ function pickCards(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='packa
  const L2=L.filter(t=>!sp.has(t.id));const S=L2.map((t,i)=>[rk(t),i,t]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);
  return S.map((t,i)=>{const p=tripPrice(t);
   return `<article class="nm-card" data-nmg="${g(t)}" data-aud="${esc((t.aud||[]).join(' '))}"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${t.kind==='package'?'<span class="rb">출발일 확정</span>':''}</a>
-  <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):(t.deps&&t.deps[0]?' · '+esc(t.deps[0].days):'')}</p><h3><a href="#trip-${esc(t.id)}">${esc(t.title)}</a></h3><p class="ds">${esc(t.sum||'')}</p>
+  <p class="rg">${esc(REG[t.region]||'')}${t.days?' · '+esc(t.days):(t.deps&&t.deps[0]?' · '+esc(t.deps[0].days):'')}</p><h3><a href="#trip-${esc(t.id)}" title="${esc(t.title)}">${esc((t.title||'').replace(/^\[[^\]]*\]\s*/,''))}</a></h3>${typeof piRow==='function'?piRow(t).replace(/<span>청각<\/span>/g,'<span>농인·청각</span>'):''}<p class="ds">${esc(t.sum||'')}</p>
   <p class="pr">${t.kind==='package'&&t.deps&&t.deps[0]?`<b>${won(t.deps[0].price)}~</b>/ 1인`:p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?'<small>최소 '+(+p.min)+'명 기준</small>':''}`:'<b class="ask">요금 상담 후 안내</b>'}</p>
   <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="${t.kind==='package'?'#book?'+esc(t.id):'#quote?|'+esc(t.id)}">${t.kind==='package'?'예약 상담 신청':'상담 및 견적 문의'}</a></div></article>`;}).join('');}
 
@@ -8956,6 +8969,7 @@ const SEA_TIP={spring:'일교차가 큽니다. 얇은 겉옷을 챙겨 주시고
 function curSea(){const m=new Date(Date.now()+9*36e5).getUTCMonth()+1;return m>=3&&m<=5?'spring':m<=8&&m>=6?'summer':m>=9&&m<=11?'autumn':'winter';}
 const ALLSEA=['spring','summer','autumn','winter'];
 const TM_DRAFT={
+ 'jeju-workshop':{tags:[],sea:ALLSEA},'jeju-univ-field':{tags:[],sea:ALLSEA},'abroad-study':{tags:[],sea:ALLSEA},'abroad-access-tour':{tags:[],sea:ALLSEA},
  'jeju-dev-senses':{tags:['오감체험','감귤따기','공연관람','숲길','쉬운말안내서','힐링'],sea:ALLSEA},
  'jeju-wheel-healing':{tags:['리프트특장차량','무장애여행코디','트래블헬퍼','장애인객실','바다','감귤따기','우천대체일정','힐링'],sea:['autumn','winter']},
  'jeju-il-camp':{tags:['리프트특장차량','무장애여행코디','장애인객실','숲길','공연관람','감귤따기','자립체험'],sea:['autumn','winter']},
@@ -12719,6 +12733,57 @@ html body .nm-all .nm-card.tm-now::after{content:none}
  window.nmPick=function(all){_p(all);const w=(document.querySelector('.nm-wh[aria-pressed=true]')||{dataset:{wh:'dom'}}).dataset.wh;const K=w==='dom'?'jj':w;
   const sb=document.querySelector('[data-tms][aria-pressed=true]');const s=sb?sb.dataset.tms:'';const C=[...document.querySelectorAll('.nm-all .nm-card')].filter(c=>c.dataset.nmg===K&&(!s||(c.dataset.sea||'').split(' ').includes(s)));
   document.querySelectorAll('.nm-audf .ad-i').forEach(b=>{const a=b.dataset.aud;const e=b.querySelector('.ad-n b');if(e)e.textContent=C.filter(c=>!a||c.dataset.aud.split(' ').includes(a)).length;});};
+ if(document.querySelector('.nm-all'))window.nmPick();})();</script>
+<style id="audbtn-v202">
+/* v202 기관 유형 단추(대표님 그림): 흰 바탕·연파랑 테두리·둥근 모서리, 아이콘 위·이름 아래, 고른 단추 = 남색 채움 + 민트 체크 */
+html body nav.aud3 .dt-list{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px!important;flex-wrap:nowrap!important;overflow:visible!important;padding:0!important;margin:0!important;background:none!important;border:0!important}
+html body nav.aud3 .dt-list .ad-i{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;height:116px!important;min-height:0!important;width:auto!important;min-width:0!important;max-width:none!important;padding:16px 6px 10px!important;margin:0!important;background:#fff!important;border:1px solid #C9D6E4!important;border-radius:14px!important;box-shadow:none!important;color:#0D2A3F!important;text-decoration:none!important;text-align:center!important;transition:border-color .15s,background .15s}
+html body nav.aud3 .dt-list .ad-i::before,html body nav.aud3 .dt-list .ad-i::after{content:none!important;display:none!important}
+html body nav.aud3 .dt-list .ad-i:hover{border-color:#12355B!important}
+html body nav.aud3 .dt-list .ad-i:focus-visible{outline:3px solid #12355B!important;outline-offset:3px!important}
+html body nav.aud3 .ad-i .ad-ph,html body nav.aud3 .ad-i .ad-ic,html body nav.aud3 .ad-i .ad-n{display:none!important}
+html body nav.aud3 .ad-i .a3-ic{display:block;width:44px;height:44px;flex:none}
+html body nav.aud3 .ad-i .a3-ic svg{width:100%;height:100%;display:block}
+html body nav.aud3 .ad-i .ad-tx{display:flex!important;flex:1;align-items:center!important;justify-content:center!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important}
+html body nav.aud3 .ad-i .ad-t{display:block!important;font-size:14.5px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.02em!important;color:#0D2A3F!important;white-space:nowrap!important;margin:0!important;text-align:center!important}
+html body nav.aud3 .ad-i .a3-ck{display:none;position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#8EDDCB;align-items:center;justify-content:center}
+html body nav.aud3 .ad-i .a3-ck svg{width:16px;height:16px;fill:none;stroke:#12355B;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+html body nav.aud3 .ad-i[aria-pressed=true],html body nav.aud3 .ad-i[aria-current=page]{background:#12355B!important;border-color:#12355B!important}
+html body nav.aud3 .ad-i[aria-pressed=true] .ad-t,html body nav.aud3 .ad-i[aria-current=page] .ad-t{color:#fff!important}
+html body nav.aud3 .ad-i[aria-pressed=true] .a3-ck,html body nav.aud3 .ad-i[aria-current=page] .a3-ck{display:flex}
+html body nav.aud3 .ad-i[aria-pressed=true] .a3-ic svg,html body nav.aud3 .ad-i[aria-current=page] .a3-ic svg{stroke:#fff}
+html body nav.aud3 .ad-i[aria-pressed=true] .a3-ic svg [fill="#12355B"]{fill:#fff}
+html body nav.aud3 .ad-i[hidden]{display:none!important}
+/* 메인: 같은 모양, 조금 낮게(첫 화면에 상품이 더 보이게) */
+html body .nm-audl{display:block!important}
+html body .nm-audl .nm-audt{display:block!important;margin:0 0 10px!important;text-align:left!important}
+html body .nm-audf nav.aud3 .ad-hd{display:none!important}
+html body .nm-audf nav.aud3 .dt-list .ad-i{height:96px!important;padding:12px 4px 8px!important;gap:6px!important}
+html body .nm-audf nav.aud3 .ad-i .a3-ic{width:36px;height:36px}
+html body .nm-audf nav.aud3 .ad-i .ad-t{font-size:13.5px!important}
+@media (max-width:1279.98px){html body nav.aud3 .dt-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:767.98px){html body nav.aud3 .dt-list{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:8px!important;padding:2px 2px 6px!important;scrollbar-width:none}
+ html body nav.aud3 .dt-list::-webkit-scrollbar{display:none}
+ html body nav.aud3 .dt-list .ad-i,html body .nm-audf nav.aud3 .dt-list .ad-i{flex:0 0 112px!important;height:96px!important;scroll-snap-align:start;padding:12px 4px 8px!important}
+ html body nav.aud3 .ad-i .a3-ic{width:34px;height:34px}
+ html body nav.aud3 .ad-i .ad-t{font-size:12.5px!important;white-space:normal!important}}
+</style>
+<style id="audbtn-v202b">
+html body .nm-all a.nm-more{display:none!important}
+html body .nm-pick p.nm-more:not([hidden]){display:flex!important;justify-content:center;margin:28px 0 0!important}
+html body .nm-pick #nm-morebtn{height:48px;padding:0 28px;border:1px solid #12355B!important;border-radius:999px;background:#fff!important;color:#12355B!important;font-size:15px;font-weight:600;cursor:pointer}
+html body .nm-pick #nm-morebtn:hover,html body .nm-pick #nm-morebtn:focus-visible{background:#12355B!important;color:#fff!important}
+html body .nm-pick #nm-morebtn:focus-visible{outline:3px solid #12355B;outline-offset:3px}
+html body .nm-all .nm-card .tr-pi{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:0 0 8px!important;padding:0!important;font-size:13px;color:#243746}
+html body .nm-all .nm-card .tr-pi li{display:flex;align-items:center;gap:5px;margin:0!important;padding:0!important}
+html body .nm-all .nm-card .tr-pi svg{width:18px;height:18px;flex:none}
+@media (max-width:767.98px){html body nav.aud3 .dt-list .ad-i,html body .nm-audf nav.aud3 .dt-list .ad-i{flex:0 0 132px!important}html body nav.aud3 .ad-i .ad-t{font-size:12px!important;white-space:nowrap!important;letter-spacing:-.04em!important}}
+</style>
+<script id="audbtn-v202-js">(function(){const _p=window.nmPick;if(typeof _p!=='function')return;
+ window.nmPick=function(all){_p(all);const mb=document.getElementById('nm-morebtn');if(!mb)return;const w=document.querySelector('.nm-wh[aria-pressed=true]');const wl=w?w.querySelector('b').textContent:'';
+  const K=(w?w.dataset.wh:'dom')==='dom'?'jj':w.dataset.wh;const a=document.querySelector('.nm-audf .ad-i[aria-pressed=true]');const av=a?a.dataset.aud:'';
+  const n=[...document.querySelectorAll('.nm-all .nm-card')].filter(c=>c.dataset.nmg===K&&(!av||c.dataset.aud.split(' ').includes(av))).length;
+  const al=a&&av?a.querySelector('.ad-t').textContent+' ':'';mb.textContent=`${wl} ${al}${n}개 모두 보기`;};
  if(document.querySelector('.nm-all'))window.nmPick();})();</script>
 </body>
 </html>
