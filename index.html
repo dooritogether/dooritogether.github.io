@@ -13471,29 +13471,7 @@ html:root[data-contrast="high"] body .tr-pi li svg,html:root[data-contrast="high
 }
 @media print{header,footer,.fab,.mbar,.q3-side,.q3-nav{display:none!important}.q3{padding:0}}
 </style>
-<script id="meal-ph-v211">(function(){
-/* [정규식, 사진, 대체 텍스트] — 메뉴가 확실히 같은 음식일 때만. 관리자 settings.mealPh 가 있으면 그것을 씀 */
-var DEF=[
- ['전복\\s*돌솥밥','img/meal/jeonbok-dolsot.jpg','전복돌솥밥'],
- ['생선\\s*구이\\s*(정식|백반)','img/meal/saengseon-gui.jpg','생선구이 정식'],
- ['돌문어\\s*볶음','img/meal/dolmuneo-bokkeum.jpg','돌문어볶음'],
- ['^(중식|석식|점심|저녁)\\s*(돼지고기\\s*)?수육\\s*(쌈\\s*)?(정식|백반|쌈밥)?$','img/meal/suyuk.jpg','돼지고기 수육']
-];
-function list(){var s=window.CMS&&CMS.settings&&CMS.settings.mealPh;var L=(Array.isArray(s)&&s.length?s:DEF);
- return L.map(function(r){try{return Array.isArray(r)?[new RegExp(r[0]),r[1],r[2]||'']:[new RegExp(r.re||r.k),r.src,r.alt||'']}catch(e){return null}}).filter(function(r){return r&&r[1]})}
-function src(s){return /^\/_blob\//.test(s)&&typeof IMG==='function'?IMG(s):s}
-function run(root){var L=null;(root||document).querySelectorAll('li.dx-meal:not([data-mp])').forEach(function(li){
- li.setAttribute('data-mp','1');var n=li.querySelector('.dx-n');if(!n)return;
- var t=n.textContent.replace(/\s+/g,' ').trim();L=L||list();
- for(var i=0;i<L.length;i++){if(L[i][0].test(t)){var w=document.createElement('span');w.className='dx-mp';w.tabIndex=0;
-  var u=src(L[i][1]),a=L[i][2]+' 사진';w.setAttribute('role','img');w.setAttribute('aria-label',a);
-  w.innerHTML='<img class="dx-mp-s" alt="" width="44" height="44"><img class="dx-mp-l" alt="" loading="lazy">';
-  w.firstChild.src=u;w.lastChild.src=u.replace(/(\.jpg)$/,'-l$1');w.lastChild.onerror=function(){this.src=u};
-  var bd=li.querySelector('.dx-bd');bd.insertBefore(w,bd.firstChild);li.classList.add('has-mp');break}}})}
-var st=document.createElement('style');st.textContent='html:root body li.dx-meal .dx-mp{position:relative;flex:0 0 44px;width:44px;height:44px;margin:0 10px 0 0;align-self:center;display:block;cursor:zoom-in;border-radius:4px}html:root body li.dx-meal .dx-mp-s{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}html:root body li.dx-meal .dx-mp-l{display:none;position:absolute;left:54px;top:50%;transform:translateY(-50%);width:240px;height:240px;max-width:none;max-height:none;object-fit:cover;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:30;background:#fff}html:root body li.dx-meal .dx-mp:hover .dx-mp-l,html:root body li.dx-meal .dx-mp:focus .dx-mp-l{display:block}html:root body li.dx-meal .dx-mp:focus{outline:2px solid #12355B;outline-offset:2px}html:root body li.dx-meal.has-mp .dx-ic{display:none}html:root body li.dx-meal.has-mp .dx-bd{display:flex;align-items:center}@media(max-width:760px){html:root body li.dx-meal .dx-mp{width:40px;height:40px;flex-basis:40px}html:root body li.dx-meal .dx-mp-l{width:200px;height:200px;left:48px}}';
-document.head.appendChild(st);
-var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});
-run();window.mealPhRun=run;})();</script><style id="daytab-v213">
+<style id="daytab-v213">
 html body #d-itin .sld-nav a.on::before,html body .sld-nav a.on::before{content:none!important;display:none!important;margin:0!important}
 html body #d-itin .sld-nav a[aria-selected="true"]{background:#12355B!important;color:#fff!important;border-color:#12355B!important}
 html body #d-itin .sld-nav a[aria-selected="false"]{background:#fff!important;color:#12355B!important;font-weight:600!important}
@@ -13575,5 +13553,29 @@ html body .tr-pi li.pi-when.wrap{margin-left:0!important}</style>
 .hs-one a{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:#EEF1F4}.hs-one img{width:100%;height:100%;object-fit:cover;display:block}
 .hs-bsec{border-top:1px solid #E6E4DF}.hs-bsec .hs-strip{margin:0}
 @media (max-width:1100px){.hs-one li:nth-child(n+7){display:none}}@media (max-width:760px){.hs-one li:nth-child(n+5){display:none}}
-</style></body>
+</style><script id="meal-ph-v211">(function(){
+/* v211 식사 메뉴 사진 — 일차별 일정 식사 줄(li.dx-meal)에 메뉴 사진. 목록 {k:'메뉴 이름(쉼표로 여러 개)',ex:'빼는 말',src,srcL,alt}
+   글자 비교는 띄어쓰기 무시. 메뉴가 확실히 같은 음식일 때만 넣기. */
+var DEF=[{"k": "전복돌솥밥", "ex": "", "src": "img/meal/jeonbok-dolsot-l.jpg", "srcL": "img/meal/jeonbok-dolsot-l.jpg", "alt": "전복돌솥밥"}, {"k": "생선구이정식, 생선구이백반", "ex": "", "src": "img/meal/saengseon-gui-l.jpg", "srcL": "img/meal/saengseon-gui-l.jpg", "alt": "생선구이 정식"}, {"k": "돌문어볶음", "ex": "", "src": "img/meal/dolmuneo-bokkeum-l.jpg", "srcL": "img/meal/dolmuneo-bokkeum-l.jpg", "alt": "돌문어볶음"}, {"k": "수육정식, 수육백반, 수육쌈, 돼지고기수육", "ex": "흑돼지, 고기국수, 옥돔, 고등어, 밀면", "src": "img/meal/suyuk-l.jpg", "srcL": "img/meal/suyuk-l.jpg", "alt": "돼지고기 수육"}];
+var LIVE=null;
+function list(){var s=window.CMS&&CMS.settings&&CMS.settings.mealPh;return (Array.isArray(LIVE)?LIVE:(Array.isArray(s)&&s.length?s:DEF))||[];}
+function sp(v){return String(v||'').split(/[,，\n]/).map(function(x){return x.replace(/\s+/g,'')}).filter(Boolean)}
+function hit(t,r){var s=String(t).replace(/\s+/g,'');var ks=sp(r.k),ex=sp(r.ex);return !!r.src&&ks.some(function(k){return s.indexOf(k)>=0})&&!ex.some(function(e){return s.indexOf(e)>=0})}
+window.mealPhFind=function(t){var L=list();for(var i=0;i<L.length;i++)if(hit(t,L[i]))return L[i];return null};
+function runTc(){document.querySelectorAll('li.tc-meal:not([data-mp])').forEach(function(li){li.setAttribute('data-mp','1');var n=li.querySelector('.tc-n'),e=li.querySelector('figure .tc-empty');if(!n||!e)return;
+ var r=window.mealPhFind(n.textContent);if(!r)return;var im=document.createElement('img');im.alt=(r.alt||sp(r.k)[0]||'식사');im.loading='lazy';im.src=r.srcL||r.src;im.className='dx-mp';e.style.display='none';e.parentNode.appendChild(im);li.classList.add('has-mp')})}
+function run(){document.querySelectorAll('li.dx-meal:not([data-mp])').forEach(function(li){
+ li.setAttribute('data-mp','1');var n=li.querySelector('.dx-n'),bd=li.querySelector('.dx-bd');if(!n||!bd)return;
+ var r=window.mealPhFind(n.textContent);if(!r)return;
+ var lab=(r.alt||sp(r.k)[0]||'식사');
+ var f=document.createElement('figure');f.className='dx-ph dx-mp';var im=document.createElement('img');im.alt=lab;im.loading='lazy';im.decoding='async';im.width=960;im.height=720;im.src=r.srcL||r.src;f.appendChild(im);
+ bd.insertBefore(f,bd.firstChild);var k=document.createElement('p');k.className='dx-k dx-mpk';k.textContent='식사';n.parentNode.insertBefore(k,n);if(n.tagName==='P'){var h=document.createElement('h4');h.className='dx-n dx-mph';h.innerHTML=n.innerHTML;n.parentNode.replaceChild(h,n)}
+ li.classList.remove('dx-sm');li.classList.add('dx-big','has-mp');})}
+window.mealPhRefresh=function(L){if(L!==undefined)LIVE=L;document.querySelectorAll('li.tc-meal[data-mp]').forEach(function(li){li.removeAttribute('data-mp');li.classList.remove('has-mp');var m=li.querySelector('img.dx-mp');if(m)m.remove();var e=li.querySelector('.tc-empty');if(e)e.style.display=''});document.querySelectorAll('li.dx-meal[data-mp]').forEach(function(li){li.removeAttribute('data-mp');if(li.classList.contains('has-mp')){li.classList.remove('has-mp','dx-big');li.classList.add('dx-sm')}li.querySelectorAll('.dx-mp,.dx-mpk').forEach(function(m){m.remove()});var h=li.querySelector('h4.dx-mph');if(h){var p=document.createElement('p');p.className='dx-n';p.innerHTML=h.innerHTML;h.parentNode.replaceChild(p,h)}});run();runTc()};
+var st=document.createElement('style');st.textContent="html:root body li.dx-meal.has-mp .dx-ic{display:none}html:root body li.dx-meal.has-mp .dx-n{margin-top:0}";document.head.appendChild(st);
+var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run();runTc()})}).observe(document.documentElement,{childList:true,subtree:true});
+run();runTc();
+
+})();
+</script></body>
 </html>
