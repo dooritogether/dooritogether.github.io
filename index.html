@@ -13049,5 +13049,26 @@ html:root body .nm-grid.nm-all{row-gap:28px!important}
 @media (max-width:767.98px){html:root body #main .nm-grid.nm-all .nm-card h3 a,html:root body .nm-card h3 a,html:root body .trow h3 a{font-size:16px!important}}
 </style>
 <style id="pimint-v209">:root:not([data-contrast="high"]) body .nm-card .tr-pi svg,:root:not([data-contrast="high"]) body .trow .tr-pi svg{color:#9FD6D3!important;stroke:#9FD6D3!important;stroke-width:2.2!important}</style>
+<style id="cardline-v210">
+html:root body #main .nm-grid.nm-all .nm-card h3 a,html:root body .nm-card h3 a,html:root body .trow h3 a{font-weight:500!important}
+html:root body .nm-card p.rg.v210,html:root body .trow p.tr-k.v210{display:none!important}
+html:root body .nm-card .tr-pi,html:root body .trow .tr-pi{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:8px!important;row-gap:2px!important}
+html:root body .tr-pi li.pi-when{font-size:13.5px;color:#5B6B77;white-space:nowrap;gap:0!important}
+html:root body .tr-pi li.pi-when::before{content:"·";margin-right:8px;color:#9AA7B2}
+html:root body .tr-pi li.pi-when:first-child::before{content:none}
+html:root body .v210-top .nm-card p.rg.v210,html:root body .v210-top .trow p.tr-k.v210{display:block!important}
+html:root body .v210-top li.pi-when{display:none!important}
+</style>
+<script id="cardline-v210-js">(function(){
+function jejuOnly(c){if(c.classList.contains('nm-card'))return c.dataset.nmg==='jj';return /^#trips-jeju/.test(decodeURIComponent(location.hash));}
+function fix(){document.querySelectorAll('.nm-card p.rg:not(.v210),.trow p.tr-k:not(.v210)').forEach(function(r){var c=r.closest('.nm-card,.trow');if(!c)return;var t=r.textContent.trim();if(!t)return;
+ var w=t,jo=jejuOnly(c);if(jo){var i=t.indexOf(' · ');w=i>=0?t.slice(i+3).trim():'';}
+ r.classList.add('v210');r.textContent=w;if(!w)return;var ul=c.querySelector('ul.tr-pi');if(!ul){ul=document.createElement('ul');ul.className='tr-pi';r.parentNode.insertBefore(ul,(c.querySelector('h3')||r).nextSibling);}
+ var old=ul.querySelector('li.pi-when');if(old)old.remove();var li=document.createElement('li');li.className='pi-when'+(jo?' j':'');li.textContent=w;ul.appendChild(li);});}
+function chk(){document.querySelectorAll('.trows,.nm-grid').forEach(function(g){var bad=false;g.querySelectorAll('ul.tr-pi').forEach(function(u){if(bad||!u.offsetParent)return;var w=u.querySelector('li.pi-when:not(.j)');if(!w)return;var f=u.firstElementChild;if(w!==f&&w.getBoundingClientRect().top>f.getBoundingClientRect().top+6)bad=true;});g.classList.toggle('v210-top',bad);});}
+var q=0;function run(){fix();if(!q){q=1;requestAnimationFrame(function(){q=0;var gs=document.querySelectorAll('.v210-top');gs.forEach(function(g){g.classList.remove('v210-top');});chk();});}}
+window.addEventListener('resize',run);
+run();new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener('hashchange',function(){document.querySelectorAll('.v210').forEach(function(r){r.classList.remove('v210');});setTimeout(run,0);});})();</script>
 </body>
 </html>
