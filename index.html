@@ -13262,7 +13262,7 @@ function navs(){document.querySelectorAll('.sld-nav:not([data-cv])').forEach(fun
  if(ds.length){var b=document.createElement('button');b.type='button';b.className='cv-all';b.textContent='일정 전체 펼치기';b.addEventListener('click',function(){var all=[].every.call(ds,function(d){return d.open});[].forEach.call(ds,function(d){d.open=!all});b.textContent=all?'일정 전체 펼치기':'일정 접기';});n.appendChild(b);}
  function set(a){as.forEach(function(x){x.classList.toggle('on',x===a);if(x===a)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});}
  as.forEach(function(a){a.addEventListener('click',function(){set(a);});});
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=as.find(function(x){return x.getAttribute('data-sldjump')===e.target.id});if(a)set(a);}});},{rootMargin:'-30% 0px -60% 0px'});as.forEach(function(a){var t=document.getElementById(a.getAttribute('data-sldjump'));if(t)io.observe(t);});}
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=as.find(function(x){return x.getAttribute('data-sldjump')===e.target.id});if(a&&(n.dataset.dt13==null||n.dataset.dt13==='all'))set(a);}});},{rootMargin:'-30% 0px -60% 0px'});as.forEach(function(a){var t=document.getElementById(a.getAttribute('data-sldjump'));if(t)io.observe(t);});}
 });}
 function run(){cards();navs();}
 var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run();});}).observe(document.documentElement,{childList:true,subtree:true});
@@ -13753,5 +13753,6 @@ html body #d-itin .sld-zz article.sld>.sld-im img{width:100%!important;height:au
 .hs-one a{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:#EEF1F4}.hs-one img{width:100%;height:100%;object-fit:cover;display:block}
 .hs-bsec{border-top:1px solid #E6E4DF}.hs-bsec .hs-strip{margin:0}
 @media (max-width:1100px){.hs-one li:nth-child(n+7){display:none}}@media (max-width:760px){.hs-one li:nth-child(n+5){display:none}}
-</style></body>
+</style><style id="dt13off-v222">html body #d-itin#d-itin .dt13-off{display:none!important}</style>
+</body>
 </html>
