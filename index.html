@@ -556,6 +556,26 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .at-dgt tbody th{background:#fff!important}
 @media (max-width:600px){.at-dgg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.at-dgg li{padding:8px}.at-dgg img{height:auto;max-height:44px}.at-dgg b{font-size:15px}.at-dgg span{font-size:13.5px}.at-dgg .at-go{font-size:13.5px}}
 @media (max-width:1000px){.at-dgg li:last-child{grid-column:1/-1}.at-dgg li:last-child img{max-height:52px}}
+
+/* 국내선 타는 순서 (12-24) */
+.at-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.at-day h2{font-size:22px;margin:4px 0 10px;color:#0D2A3F}
+.at-dyid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.at-dyid>div{border:1.5px solid #12355B;border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;line-height:1.45}
+.at-dyid>div>b{font-size:17px;color:#12355B}.at-dyid span{font-size:14.5px;color:#243746}
+.at-dyn{font-size:14px;color:#5E6E7E;margin:8px 0 6px;line-height:1.45}
+.at-dyd{margin:0 0 12px;font-size:14.5px}.at-dyd summary{cursor:pointer;font-weight:700;color:#12355B;padding:4px 0}
+.at-dyd ul{margin:4px 0 0;padding-left:18px;line-height:1.5}.at-dyd li b{color:#12355B;margin-right:6px}
+.at-dys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.at-dys li{border:1px solid #DCE6EE;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;line-height:1.42;font-size:14.5px}
+.at-dys .n{width:26px;height:26px;border-radius:50%;background:#12355B;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.at-dys li>b{font-size:16.5px;color:#12355B}.at-dys p{margin:0;color:#243746}
+.at-dys p.w{margin-top:auto;background:#EEF6F3;border-radius:6px;padding:8px 10px}.at-dys p.w em{display:block;font-style:normal;font-weight:700;color:#12355B;font-size:13.5px;margin-bottom:2px}
+.at-dys a,.at-day a{font-weight:700;color:#12355B;white-space:nowrap}
+.at-p[data-t="day"] .at-dg{margin-top:22px}
+@media (max-width:1100px){.at-dys{grid-template-columns:repeat(2,minmax(0,1fr))}.at-dys li:last-child{grid-column:1/-1}}
+@media (max-width:600px){.at-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.at-bar .at-t:first-child{grid-column:1/-1}.at-dyid,.at-dys{grid-template-columns:1fr}.at-day h2{font-size:19px}}
+@media (max-width:600px){.at-bar .at-t:last-child{grid-column:auto}}
 </style><style id="v191-lecture">.lec{max-width:1040px}
 .lec h3{font-size:1.06rem;margin:0 0 4px;line-height:1.3;color:#0D2A3F}
 .lec p,.lec li{font-size:16px;line-height:1.5;margin:0}
@@ -4976,7 +4996,7 @@ function atMeasure(){
  const fig=Object.entries(AT_MS).map(([k,[img,w,l,h,tw,tl,th]])=>`<figure class="at-mf" data-for="${k}"><svg viewBox="0 0 480 640" role="img" aria-label="${k==='m'?'접은 수동휠체어 사진에 폭 38, 길이 95, 높이 95cm를 재는 선':'사진 바깥에 폭·길이·높이를 재는 선'}"><defs><marker id="atM${k}" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#12355B"/></marker></defs><image href="img/airtabs/${img}.jpg" width="480" height="640"/>${ln(w,tw,k)}${ln(l,tl,k)}${ln(h,th,k)}</svg></figure>`).join('');
  return `<div class="at-ms">${fig}</div>`;}
 function atMsSide(){return `<div class="at-msx"><div data-for="m"><b>예시: 43사이즈 수동휠체어 접은 크기</b><br>폭 38 × 길이 95 × 높이 95cm · 14.7kg · 짐으로 부칩니다<br><button type="button" class="at-exb" data-ex="95,38,95,14.7">예시값 넣어 보기</button></div><div data-for="e s i b">사진 바깥 선처럼 <b>폭</b>(좌우), <b>길이</b>(앞뒤), <b>높이</b>(바닥부터 가장 높은 곳) 세 방향을 잽니다. 숫자는 제품마다 달라 적지 않았습니다.</div></div>`;}
-function atBar(){return `<div class="at-bar" role="tablist" aria-label="항공 정보 나누어 보기">${[['air','공항 · 금지 물품'],['wc','내 휠체어로 비행기 타기'],['svc','휠체어 서비스'],['help','보조견 · 침대형 좌석']].map(([k,n],i)=>`<button type="button" role="tab" class="at-t${i?'':' on'}" data-at="${k}" aria-selected="${!i}">${n}</button>`).join('')}</div>`;}
+function atBar(){return `<div class="at-bar" role="tablist" aria-label="항공 정보 나누어 보기">${[['day','국내선 타는 순서 · 짐'],['air','공항별 탑승'],['wc','내 휠체어로 비행기 타기'],['svc','휠체어 서비스'],['help','보조견 · 침대형 좌석']].map(([k,n],i)=>`<button type="button" role="tab" class="at-t${i?'':' on'}" data-at="${k}" aria-selected="${!i}">${n}</button>`).join('')}</div><div class="at-p" data-t="day">${atDay()}${atDg()}</div>`;}
 function atCaveat(){return `<p class="at-cv"><b>최종 탑재는 항공사 확인</b> · 같은 편이라도 기종은 당일 바뀔 수 있습니다.</p>`;}
 const AT_DL='https://www.delta.com/content/www/en_US/traveling-with-us/special-travel-needs/disabilities/aircraft-bin-doors.html',AT_DLW='https://www.delta.com/us/en/accessible-travel-services/wheelchair-services';
 /* 기종별 화물칸 크기: [기종, [[출처, 높이, 폭, 길이(실을 수 있는 최대일 때)]], 띄우는 항공사(출처에 나온 곳만)] */
@@ -5093,6 +5113,21 @@ function atSvc(){
  </div></div>`;}
 const AT_KEMED='https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/medical-services',AT_KEDOG='https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/service-animal',AT_SSR='https://www.iata.org/contentassets/7b3762815ac44a10b83ccf5560c1b308/best-practices-on-the-application-of-ssr-codes-and-assistance-service.pdf';
 const AT_SSRC=[['WCHR','Ramp','계단을 오르내리고 기내 좌석까지 걸을 수 있음. 탑승구·비행기까지 <b>먼 거리만</b> 휠체어'],['WCHS','Steps','기내 좌석까지는 걸을 수 있으나 <b>계단은 어려움</b>. 계단에서 이송 도움·리프트 필요'],['WCHC','Cabin seat','스스로 움직이기 어려워 <b>기내 좌석까지</b> 휠체어와 옮겨 앉기 도움 필요'],['WCOB','On board','항공사의 <b>기내용 휠체어</b>가 필요함 (48시간 전 요청 권장)'],['WCMP','Manual power','본인 <b>수동휠체어</b>를 가지고 감'],['WCBD','Dry battery','본인 전동휠체어·스쿠터, <b>건식·새지 않는 습식(젤·AGM)·니켈수소</b> 배터리'],['WCBW','Wet battery','본인 전동휠체어·스쿠터, <b>액이 샐 수 있는 습식</b> 배터리'],['WCLB','Lithium battery','본인 전동휠체어·스쿠터, <b>리튬이온</b> 배터리'],['STCR','Stretcher','<b>침대형 좌석(스트레처)</b>으로 이동']];
+/* 국내선 타는 순서 (두리함께 2017 현장 안내 바탕, 현재 기준 확인 2026-12-24) */
+const AT_DAY=[
+ ['공항 도착','<b>우리 권장 시간</b>: 보장구 이용 고객은 출발 <b>2시간 전</b>, 그 밖의 단체는 <b>1시간 30분 전</b>.','교통약자 전용 승하차구역에서 내리고, 휠체어가 더 필요하면 안내데스크에서 빌립니다(신분증 맡김). <a href="#access-air" class="at-gt" data-go="air">공항별 시설 보기</a>'],
+ ['체크인 · 짐 맡기기','항공사 카운터에서 탑승 수속. 기내 가방은 55×40×20cm(세 변 합 115cm), 10kg까지. 라이터·보조배터리·전자담배는 부치지 말고 몸에.','교통약자 전용 카운터에서 <b>좌석 배정 → 보장구 수하물표 붙이기 → 배터리 종류 알리기</b>. <a href="#access-air" class="at-go" data-go="bat">배터리 기준 보기</a>'],
+ ['신분 확인','출발장 입구에서 신분증과 탑승권을 보여 줍니다. 마스크·모자·선글라스는 잠시 벗습니다.','장애인 본인은 <b>복지카드</b>, 동반자는 <b>신분증</b>.'],
+ ['보안검색','가방·겉옷·휴대폰·지갑을 바구니에 담고 금속탐지기를 지나갑니다.','장애인 <b>우선검색대</b>를 씁니다. 목발 같은 보조기도 X-ray 검색. 인공심장박동기는 카드나 수술증명서를 먼저 보여 주면 손으로 검색받습니다.'],
+ ['탑승','탑승구에서 기다렸다가 안내에 따라 탑승합니다.','내 휠체어로 탑승구까지 → <b>배터리 분리·휠체어 상태 확인</b> → 기내용 휠체어로 옮겨 앉고 내 휠체어는 화물칸으로 → 기내 이동. 탑승교가 없는 공항은 리프트카나 계단. <a href="#access-air" class="at-gt" data-go="air">공항별 탑승 방법</a>']];
+function atDay(){return `<section class="at-day"><h2>처음 타는 국내선, 이 순서대로</h2>
+<div class="at-dyid"><div><b>장애인 본인 · 복지카드</b><span>신분증으로 쓰이고, 장애인 할인 증빙입니다. 할인을 받으려면 탑승일에 꼭 챙기세요. 항공사 안내에는 할인 증빙으로 모바일이 나오지 않으니 <b>실물 카드</b>를 가져가세요.</span></div>
+<div><b>동반자 · 신분증</b><span>주민등록증·운전면허증·여권, 또는 정부24 모바일 신분증·모바일 운전면허증. 동반자 할인은 심한 장애인과 같은 편으로 함께 갈 때 1명까지, 만 13세 미만 동반자는 받지 못합니다.</span></div></div>
+<p class="at-dyn">할인율은 항공사마다 다릅니다. 예: 대한항공 심한 장애 본인·동반 1명 50%, 심하지 않은 장애 본인 30% · 제주항공 40%(정해진 운임만). 예약할 때 할인 종류를 고르고, 산 뒤에는 바꿀 수 없습니다.</p>
+<details class="at-dyd"><summary>인정되는 신분증 전체</summary><ul><li><b>만 19세 이상</b> 주민등록증, 운전면허증, 여권, 장애인등록증(복지카드), 외국인등록증, 공무원증 등</li><li><b>만 19세 미만</b> 생년월일이 나온 주민등록 등·초본, 가족관계증명서, 건강보험증, 학생증, 재학증명서, 청소년증</li><li><b>모바일</b> 정부24 모바일 신분증, 모바일 운전면허증, 모바일 공무원증</li><li><b>바이오정보</b> 공항에서 손바닥·지문을 미리 등록하면 신분증 없이 통과(만 7세 이상, 만 14세 미만은 사람이 있는 등록대에서)</li></ul></details>
+<ol class="at-dys">${AT_DAY.map(([t,all,wc],i)=>`<li><span class="n">${i+1}</span><b>${t}</b><p>${all}</p><p class="w"><em>휠체어 이용인</em>${wc}</p></li>`).join('')}</ol>
+<p class="at-dgn">짐 쌀 때 안 되는 물건은 아래에 있습니다. 출처: 무장애여행 현장 안내(두리함께 2017 바탕, 도착 시간은 우리 권장) · 한국공항공사 김포공항 항공기 탑승·장애인 고령자 동반 안내 · 대한항공 국내선 탑승·운임 · 제주항공 국내선 할인 · 확인 2026-12-24 · <b>할인과 신분증 최종 기준은 항공사 확인</b></p></section>`;}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.at-gt');if(!a)return;e.preventDefault();const t=document.querySelector('.at-t[data-at="'+a.dataset.go+'"]');if(t){t.click();t.scrollIntoView({behavior:'smooth',block:'start'});}});
 /* 위험물: 국토교통부 포스터 그림 + 현재 기준(확인 2026-12-24) */
 const AT_DG=[['ex','폭발물','탄약 · 폭죽 · 연막탄'],['ga','가스','가스 라이터* · 스프레이(에어로졸)* · 캠핑가스 · 부탄가스 · 소화기 · LP 가스'],['fl','불붙기 쉬운 액체','페인트 · 알코올 · 신나 · 라이터 기름 · 휘발유'],['fs','불붙기 쉬운 고체','성냥* · 고체연료 · 번개탄 · 바비큐 숯'],['ox','산화성 물질','표백제 · 염소계 세정제 · 파마약*'],['tx','독성·전염성 물질','제초제 · 살충제 · 전염성 물질'],['ra','방사성 물질','방사성 동위원소 · 방사선 검사 장비'],['co','부식성 물질','빙초산 · 습식 배터리 · 수은 체온계*','wet'],['mi','그 밖의 위험물','일회용 리튬전지* · 여분 리튬 배터리(보조배터리)* · 드라이아이스* · 전자담배* · 연료전지']];
 const AT_DGOK=[
@@ -5102,6 +5137,7 @@ const AT_DGOK=[
  ['라이터 · 성냥','○','×','휴대용 라이터, 작은 안전성냥 각 1개까지 몸에 지니고만'],
  ['화장품 · 의약품 · 스프레이 (염색약 · 파마약 포함)','△','○','국제선 기내는 100ml 이하 용기, 1L 지퍼백 1개. 부치는 짐은 용기당 500ml 이하, 1명 모두 2kg(2L)까지'],
  ['수은 체온계','○','○','보호 케이스에 넣었을 때'],
+ ['칼 · 가위 · 공구 · 골프채 등','×','○','커터칼·다용도칼·과도, 날이 6cm 넘는 가위, 10cm 넘는 렌치·펜치, 골프채·야구배트는 부치는 짐으로'],
  ['드라이아이스','승인','승인','1명 2.5kg까지, 가스가 빠지게 포장하고 항공사 승인']];
 function atDg(){return `<section class="at-dg" id="at-dg"><h2>비행기에 가져갈 수 없는 물건</h2>
 <p class="at-dgl">불이 붙거나 터질 수 있는 위험물은 <b>몸에 지니는 짐, 부치는 짐 모두 안 됩니다.</b> <span class="at-dgs">* 표시는 아래 조건을 지키면 가져갈 수 있습니다.</span></p>
@@ -5189,7 +5225,7 @@ V['access-air']=function(sel){const cur=AIR.find(a=>a.k===sel)||AIR.find(a=>a.k=
  const chips=`<div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','차량'],['access-air','항공']].map(([hh,nn])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-air'}">${nn}</a>`).join('')}</div>`;
  const steps=AIR_HOW.map(([t,ti,a,w,c],i)=>`<li class="b-${t}">${airHowFig(t)}<div class="ah-t"><span class="air-n">${i+1}</span><b>${ti}</b></div><p>${a}</p><dl class="ah-dl"><div><dt>휠체어는</dt><dd>${w}</dd></div><div><dt>확인할 점</dt><dd>${c}</dd></div></dl></li>`).join('');
  return head('제주 무장애 관광 정보','항공 정보','국내 공항 안내 · 전국 15개 공항의 탑승 방법과 휠체어 대여·장애인 화장실·주차·시각·청각장애인 안내를 한 곳에 모았습니다. 공항을 고르면 그 공항 정보만 보입니다.','jeju-airport-helpers')+
- `<section class="sec air-sec"><div class="wrap">${chips}${atBar()}<div class="at-p" data-t="air">
+ `<section class="sec air-sec"><div class="wrap">${chips}${atBar()}<div class="at-p" data-t="air" hidden>
  <div class="air-how"><h2>휠체어 이용인이 비행기에 타는 방법</h2><ol>${steps}</ol><p class="air-warn">같은 공항이라도 항공편과 주기장(비행기가 서는 자리)에 따라 탑승 방법이 달라집니다. <b>예약할 때 항공사에 꼭 확인하세요.</b></p><div class="ah-ask"><div><h3>언제까지, 어디에 신청하나요</h3><ul><li><b>항공권 예약할 때</b> 휠체어 이용과 탑승 방법을 함께 알립니다. 단체는 명단과 휠체어 종류(수동·전동·스쿠터)를 한 번에 전달합니다.</li><li><b>출발 48시간 전까지</b> 휠체어 도움·전동휠체어를 신청합니다(제주항공 기준, 고객센터 1599-1500). 대한항공은 공항에 나오기 전 누리집·서비스센터·여행사로 신청합니다.</li><li><b>출발 당일</b> 탑승 수속 때 신청 내용을 다시 확인합니다.</li></ul></div><div><h3>예약할 때 물어볼 말</h3><ul class="ah-q"><li>이 항공편은 탑승교가 배정되나요?</li><li>탑승교가 안 되면 리프트카를 배정해 주실 수 있나요?</li><li>계단으로만 탈 수 있다면 누가 어떻게 도와주나요?</li><li>기내용 휠체어와 옮겨 앉기 도움이 신청됐나요?</li><li>휠체어 이용 승객이 여러 명인데 한 항공편에 함께 탈 수 있나요?</li></ul></div></div><p class="air-warn"><b>단체 여행이라면</b> 한 항공편에 휠체어 이용 승객이 많으면 탑승이 제한될 수 있습니다(제주항공: 휠체어 승객 10명 이상, 직원 도움이 필요한 휠체어 승객 4명 이상). 인원이 많으면 항공편을 나누어 예약합니다. 무장애여행이 기관 여행에서 이 조율을 대신합니다.</p><p class="air-src">출처 <a href="https://www.jejuair.net/ko/linkService/help/main.do?index=2" target="_blank" rel="noopener">제주항공 도움이 필요한 승객</a> · <a href="https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/wheelchair?hl=ko" target="_blank" rel="noopener">대한항공 휠체어 서비스</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156266080" target="_blank" rel="noopener">국토교통부 보도자료(2018.4, 탑승교 우선 배정)</a> · 확인 2026-12-23<br>사진 위키미디어 커먼즈(일부 잘라 씀): Jnpet <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Silvassun, Prateek Karandikar, Whisper of the heart <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div>
  <div class="air-pick" role="group" aria-label="공항 고르기">${AIR.map(a=>`<button type="button" class="air-b${a.k===cur.k?' on':''}" data-k="${a.k}" aria-pressed="${a.k===cur.k}">${esc(a.s)}</button>`).join('')}</div>
  <div class="air-grid"><figure class="air-map"><svg viewBox="0 0 ${AIR_MAP.w} ${AIR_MAP.h}" role="group" aria-label="전국 공항 지도. 공항을 고르면 오른쪽에 접근성 정보가 열립니다.">${AIR_MAP.p.map(d=>`<path d="${d}"/>`).join('')}${AIR.map(airPin).join('')}</svg>
@@ -6669,7 +6705,7 @@ function spHref(x){return typeof SPM!=='undefined'&&x.no&&SPM[x.no]?'#spot-map?'
 /* v180-acm */ /* v181-qa */
 window.PL_REDIR={'lift-bus':'access-move',marina:'access-move',haenyeo:'access-spot',eorimok:'access-spot',sangumburi:'jd-09a4e6b1',jeolmul:'jd-b8efd7ef',saryeoni:'jd-79d2599e',hueree:'jd-1ee80975',yongyeon:'jd-1a90d450',mokgwana:'jd-04292c78',noru:'spot-map?11'};
 if(typeof DA_MAPNO!=='undefined')DA_MAPNO['jd-09a4e6b1']=74;
-function accAirExtra(){return `<div class="at-p" data-t="air">${typeof atDg==='function'?atDg():''}</div>`;}
+function accAirExtra(){return '';}
 (function(){const _air=V['access-air'];V['access-air']=function(sel){const x=_air(sel);const k=x.lastIndexOf('<aside class="ac-foot"');const add=accAirExtra();return k>0?x.slice(0,k)+add+x.slice(k):x.replace(/<\/div><\/section>\s*$/,add+'</div></section>');};
  V['access-map']=function(){if(typeof spS!=='undefined'){spS.f='spm';spS.p=0;}location.replace('#access-spot');return '';};
  const _pl=V.place;V.place=function(p){const id=p&&(p.id||p);const to=window.PL_REDIR[id];if(to){location.replace('#'+to);return '';}return _pl.apply(this,arguments);};
