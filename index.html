@@ -505,6 +505,20 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 
 .at-obw{display:block;border:1px solid #dfe6eb;border-radius:8px;padding:12px 16px;margin:12px 0}.at-obs{width:100%;max-width:460px;height:auto;display:block;margin:8px auto 0}
 
+
+.at-bnote{margin:0 0 8px;font-size:14.5px;line-height:1.45;color:#0D2A3F;background:#F2F8F6;border-left:4px solid #12355B;padding:7px 12px;border-radius:4px}
+.at-two4{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.at-btab{display:block;max-width:none;border:1px solid #dfe6eb;border-radius:8px;overflow:hidden}
+.at-bh,.at-btab .at-br{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.6fr);gap:10px}
+.at-bh{background:#12355B;color:#fff;font-weight:700;font-size:13.5px;padding:7px 12px}
+.at-btab .bp{display:grid;width:100%;border:0;border-top:1px solid #e6ebef;border-radius:0;min-height:0;padding:8px 12px;font-size:13.5px;line-height:1.45;text-align:left;box-shadow:none}
+.at-btab .bp:first-of-type{border-top:0}.at-btab .bp:hover{background:#F7FAFB}
+.at-btab .bp.on{background:#E9F4F1;box-shadow:inset 4px 0 0 #12355B}
+.at-btab .c1 b{font-size:14px}.at-btab .c2 small,.at-btab .c1 small{display:block;font-size:12px;color:#5b6b77}
+.at-btab .at-bun{display:block;background:#fafbfc}.at-btab .at-bun b{display:inline;margin-right:8px}.at-btab .at-bun small{display:inline}
+@media (max-width:900px){.at-two4{grid-template-columns:1fr}}
+@media (max-width:700px){.at-bh{display:none}.at-btab .at-br{grid-template-columns:1fr;gap:3px}.at-btab .c2::before,.at-btab .c3::before{content:attr(data-l)' · ';color:#5b6b77;font-size:12px}}
+.at-btab .c2 b,.at-btab .c3 b{display:inline;font-size:inherit;color:#0D2A3F}.at-btab .c2 small{margin-top:2px}
 </style><style id="v191-lecture">.lec{max-width:1040px}
 .lec h3{font-size:1.06rem;margin:0 0 4px;line-height:1.3;color:#0D2A3F}
 .lec p,.lec li{font-size:16px;line-height:1.5;margin:0}
@@ -4962,7 +4976,7 @@ function atWc(){
  const cat=AT_CAT.map(([mk,k,w,l,h,kg,b])=>`<tr><td><b>${mk}</b><small>${k}</small></td><td data-l="폭">${w}</td><td data-l="길이">${l}</td><td data-l="높이">${h}</td><td data-l="무게">${kg}</td><td data-l="배터리">${b}</td></tr>`).join('');
  const st=(n,t,body,cls)=>`<section class="at-st${cls?' '+cls:''}"><div class="at-sn" aria-hidden="true">${n}</div><div class="at-sb"><h3><span class="sr">${n}단계 </span>${t}</h3>${body}</div></section>`;
  const tc=(v,img,alt,nm,sm,on)=>`<button type="button" class="tc${on?' on':''}" data-v="${v}" role="radio" aria-checked="${!!on}">${img?`<img src="img/airtabs/${img}.jpg" alt="${alt}" loading="lazy">`:'<span class="noimg">사진 준비 중</span>'}<b>${nm}</b>${sm&&sm!==1?`<small>${sm}</small>`:''}</button>`;
- const bp=AT_BK.map(([v,n,sm])=>`<button type="button" class="bp" data-v="${v}" role="radio" aria-checked="false"><b>${n}</b><small>${sm}</small></button>`).join('');
+ const bp=AT_BR.map(([v,n,sm,cap,how])=>`<button type="button" class="bp at-br" data-v="${v}" role="radio" aria-checked="false"><span class="c1"><b>${n}</b><small>${sm}</small></span><span class="c2" data-l="허용 용량">${cap}</span><span class="c3" data-l="싣는 방법과 꼭 할 일">${how}</span></button>`).join('')+`<button type="button" class="bp at-bun" data-v="un" role="radio" aria-checked="false"><b>잘 모르겠어요</b><small>라벨 보는 법 · 무장애여행 상담</small></button>`;
  return `<div class="at-p" data-t="wc" hidden><div class="at-flow" data-ty="e" data-bt="">
  <div class="at-fhd"><h2>내 휠체어로 비행기 타기</h2><p class="at-lead">내 휠체어가 그 비행기 화물칸에 <b>들어가는지</b>, 내 배터리로 <b>어떤 순서로 타는지</b> 차례로 확인합니다. 넣은 값은 이 화면에서만 쓰고 저장하거나 보내지 않습니다.</p></div>
  ${st(1,'어떤 휠체어인가요?',`<div class="at-two"><div class="at-tyc" role="radiogroup" aria-label="휠체어 종류">${tc('m','wc-manual','수동휠체어(뒤에 전동 보조 장치를 단 모습)','수동휠체어','손으로 미는')}${tc('e','wc-power2','전동휠체어','전동휠체어','배터리 구동',1)}${tc('s','wc-scooter','전동스쿠터','전동스쿠터','핸들로 운전')}${tc('i','wc-inner','몸에 맞춘 이너 시트를 얹은 휠체어','이너 휠체어','몸 맞춤 시트')}${tc('b','wc-stroller','유모차처럼 생긴 자세 유지 휠체어','유모차형','자세 유지형')}</div>
@@ -4972,8 +4986,8 @@ function atWc(){
  <div class="at-in at-opt"><label>길이<input type="number" inputmode="numeric" id="at-l" placeholder="선택"> cm</label><label>무게<input type="number" inputmode="numeric" id="at-kg" placeholder="선택"> kg</label></div>
  <p class="air-src">재는 기준 <a href="${AT_DLW}" target="_blank" rel="noopener">델타항공(접었을 때 높이·너비)</a> · <a href="${AT_SXW}" target="_blank" rel="noopener">스타럭스항공(포장 후 세로·가로·높이)</a> · 확인 ${AT_CHK}</p></div></div>`)}
  ${st(3,'내 휠체어가 들어가는 비행기 기종',`<div class="at-res" id="at-res"></div>${atCaveat()}`)}
- ${st(4,'배터리는 어떤 종류인가요?',`<div class="at-two"><div class="at-bps" role="radiogroup" aria-label="배터리 종류">${bp}</div>
- <div class="at-side at-lbl"><h4>배터리 라벨 보는 법</h4><dl><dt>Li-ion · LiFePO4</dt><dd>리튬이온</dd><dt>GEL · AGM · Non-spillable</dt><dd>새지 않는 습식</dd><dt>Ni-MH</dt><dd>니켈수소</dd><dt>액 넣는 마개(캡)가 있음</dt><dd>액이 샐 수 있는 습식</dd></dl><p>현장에서 '건식'이라 부르는 배터리 중 상당수는 젤·AGM입니다. 라벨에 GEL·AGM이 있으면 <b>새지 않는 습식</b>을 고르세요.</p></div></div>`,'at-bonly')}
+ ${st(4,'배터리는 어떤 종류인가요?',`<p class="at-bnote"><b>예약한 뒤 항공사에 미리 알리고 승인받으세요.</b> 최종 기준은 항공사와 기종에 따라 다릅니다. 내 배터리 줄을 누르면 5단계에 타는 순서가 나옵니다.</p><div class="at-two at-two4"><div><div class="at-bps at-btab" role="radiogroup" aria-label="배터리 종류"><div class="at-bh" aria-hidden="true"><span>배터리 종류</span><span>허용 용량</span><span>싣는 방법과 꼭 할 일</span></div>${bp}</div><p class="air-src">출처 <a href="${AT_IATA}" target="_blank" rel="noopener">IATA 배터리 전동휠체어·보조기기 안내(2026년 기준판)</a> · <a href="${AT_SXW}" target="_blank" rel="noopener">스타럭스항공</a> · <a href="${AT_FN}" target="_blank" rel="noopener">핀에어</a> · 확인 ${AT_CHK}</p></div>
+ <div class="at-side at-lbl"><h4>배터리 라벨 보는 법</h4><p><b>Wh 찾기</b>: 라벨의 '○○Wh'를 봅니다. 없으면 전압(V) × 용량(Ah) = Wh (예: 24V × 10Ah = 240Wh).</p><dl><dt>Li-ion · LiFePO4</dt><dd>리튬이온</dd><dt>GEL · AGM · Non-spillable</dt><dd>새지 않는 습식</dd><dt>Ni-MH</dt><dd>니켈수소</dd><dt>액 넣는 마개(캡)가 있음</dt><dd>액이 샐 수 있는 습식</dd></dl><p>현장에서 '건식'이라 부르는 배터리 중 상당수는 젤·AGM입니다. 라벨에 GEL·AGM이 있으면 <b>새지 않는 습식</b>을 고르세요.</p></div></div>`,'at-bonly')}
  ${st(5,'그 배터리로 비행기 타는 순서',`<div class="at-two at-two5"><div id="at-proc" aria-live="polite"><p class="at-sm at-pend">4단계에서 배터리 종류를 고르면 예약부터 탑승까지의 순서를 보여 드립니다.</p></div>
  <div class="at-side at-whc" hidden><h4>리튬 배터리 용량(Wh) 계산</h4><p class="at-sm">배터리 겉면의 전압(V) × 용량(Ah) = Wh</p>
  <div class="at-in"><label>싣는 방법<select id="at-bm"><option value="on">휠체어에 단 채로</option><option value="off" selected>떼어 낸 배터리</option><option value="sp">예비 배터리</option></select></label></div>
@@ -4992,9 +5006,7 @@ function atWc(){
 function atBatTables(){
  const rows=AT_BAT.map(([k,u,on,off,sp])=>`<tr><td><b>${k}</b><small>${u}</small></td><td data-l="휠체어에 단 채로">${on}</td><td data-l="떼어 낸 배터리">${off}</td><td data-l="예비 배터리">${sp}</td></tr>`).join('');
  const al=AT_BAL.map(([n,on,off,s])=>`<tr><th scope="row">${n}</th><td data-l="단 배터리">${on}</td><td data-l="떼어 낸·예비">${off}</td><td data-l="근거">${s}</td></tr>`).join('');
- return `<details class="at-dt"><summary>배터리 종류별 한눈 표 (IATA 공통 기준)</summary><div class="tbl"><table class="t at-tb at-bt"><thead><tr><th>배터리 종류</th><th>휠체어에 단 채로</th><th>떼어 낸 배터리</th><th>예비 배터리</th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="air-src">출처 <a href="${AT_IATA}" target="_blank" rel="noopener">IATA 배터리 전동휠체어·보조기기 안내(2026년 기준판)</a> · 확인 ${AT_CHK} · 항공사가 더 엄격할 수 있습니다.</p></details>
- <details class="at-dt"><summary>리튬 배터리, 항공사마다 다른 점</summary><div class="tbl"><table class="t at-tb at-bal"><thead><tr><th>기준</th><th>휠체어에 단 배터리</th><th>떼어 낸 · 예비 배터리</th><th>근거</th></tr></thead><tbody>${al}</tbody></table></div>
+ return `<details class="at-dt"><summary>리튬 배터리, 항공사마다 다른 점</summary><div class="tbl"><table class="t at-tb at-bal"><thead><tr><th>기준</th><th>휠체어에 단 배터리</th><th>떼어 낸 · 예비 배터리</th><th>근거</th></tr></thead><tbody>${al}</tbody></table></div>
  <p class="air-src">출처 <a href="${AT_SXW}" target="_blank" rel="noopener">스타럭스항공 개인용 휠체어 위탁</a> · <a href="${AT_FN}" target="_blank" rel="noopener">핀에어 휠체어·이동 보조 기구</a> · 확인 ${AT_CHK}</p></details>`;}
 function atBat(){return '';}
 function atSvc(){
@@ -5064,10 +5076,16 @@ function atHelp(){
  <li>나라별 검역 증명서가 필요할 수 있고, 미국 노선은 미국 교통부 양식을 따로 냅니다(생후 6개월 이상, 최대 2마리).</li></ul>
  <p class="air-src">출처 <a href="${AT_KEDOG}" target="_blank" rel="noopener">대한항공 보조견 동행 고객</a> · 확인 ${AT_CHK}</p></div>
 </div><p class="at-cv"><b>이용 가능 여부와 요금은 항공사 최종 확인</b> · 의학적 판단은 담당 의사와 상의합니다.</p></div>`;}
-const AT_BK=[['li','리튬이온','Li-ion · 가벼운 새 기종'],['np','새지 않는 습식','젤 · AGM'],['dr','건식 · 니켈수소','Ni-MH'],['sp','액이 샐 수 있는 습식','마개 있는 납산'],['un','잘 모르겠어요','라벨 보는 법 · 상담']];
+const AT_BK=[['li','리튬이온','Li-ion · 가벼운 새 기종'],['np','건식 · 새지 않는 습식 · 니켈수소','젤 · AGM'],['dr','건식 · 니켈수소','Ni-MH'],['sp','액이 샐 수 있는 습식','마개 있는 납산'],['un','잘 모르겠어요','라벨 보는 법 · 상담']];
+const AT_BR=[
+ ['li','리튬이온 · 떼어 낼 수 있는 주배터리','가벼운 새 전동휠체어·보조 장치','<b>300Wh 이하</b><br><small>배터리 2개 기기는 각 160Wh 이하</small>','휠체어에서 떼어 <b>배터리 끝부분(단자)에 테이프</b>를 붙이고 비닐 지퍼백 등에 넣어 <b>객실로 들고 탑니다</b>. 짐으로 부칠 수 없습니다. 휠체어 본체는 짐으로 부칩니다.'],
+ ['li','리튬이온 · 떼어 낼 수 없는 일체형','배터리가 본체에 붙어 있음','IATA 공통 기준은 한도 없음<br><small>300Wh를 넘으면 항공사가 추가 조치를 요구할 수 있음 · 스타럭스항공은 300Wh 이하</small>','전원을 끄고 단자를 덮은 뒤 <b>휠체어에 단 채로 짐으로 부칩니다</b>. 항공사 <b>미리 승인</b>이 꼭 필요합니다.'],
+ ['li','리튬이온 · 예비(교체용) 배터리','여분으로 가져가는 배터리','<b>300Wh 이하 1개</b> 또는 <b>160Wh 이하 2개</b>','단자에 테이프를 붙여 <b>객실로만</b> 들고 탑니다. 짐으로 부칠 수 없습니다.'],
+ ['np','건식 · 새지 않는 습식(젤·AGM) · 니켈수소','대부분의 국산 전동휠체어·스쿠터','Wh 기준 없음<br><small>라벨에 Non-spillable · GEL · AGM 확인</small>','단자를 덮고 전원을 끈 뒤 <b>휠체어에 단 채로 짐으로</b>. 떼어 낸 배터리는 단단한 상자에 넣어 화물칸. 예비는 새지 않는 습식 <b>1개</b>, 건식·니켈수소 <b>2개</b>까지 화물칸.'],
+ ['sp','액이 샐 수 있는 습식','마개가 있는 오래된 납산 배터리','Wh 기준 없음','휠체어를 <b>똑바로 세워</b> 싣고 내릴 수 있으면 단 채로 짐으로. 아니면 떼어 새지 않는 단단한 상자에 담아 화물칸. <b>예비 배터리 불가</b>. 항공사가 받는지 먼저 확인.']];
 const AT_PR={
- li:[['예약할 때 알리고 미리 허락받기','리튬이온 · 용량(Wh) · 개수 · 뗄 수 있는지 알립니다. 스타럭스항공·핀에어는 <b>출발 48시간 전</b>까지 신청합니다.'],['서류 챙기기','종류·Wh가 보이는 라벨, <b>UN 38.3 시험 보고서</b> 출력본(스타럭스항공은 공항에 지참 요구).'],['공항에서 배터리 다루기','뗄 수 있게 만든 배터리는 떼어 <b>배터리 연결 부분(단자)을 덮어 합선을 막고 객실로</b> 들고 탑니다(300Wh 이하). 뗄 수 없으면 단자를 덮고 휠체어에 단단히 고정한 채 짐으로 부칩니다.'],['전원 끄기','실수로 켜지지 않게 전원을 끄고, 휠체어는 수동(밀기)으로 바꿔 맡깁니다.'],['예비 배터리','<b>객실로만</b>. 300Wh 이하 1개 또는 160Wh 이하 2개까지.']],
- np:[['예약할 때 알리고 미리 허락받기','새지 않는 습식(젤·AGM) · 개수 · 뗄 수 있는지 알립니다.'],['서류 챙기기','<b>Non-spillable</b> 표시가 보이는 라벨과 제조사 <b>배터리 확인서</b> 출력본. 겉보기로는 구분이 어려워 공항에서 다시 묻는 일이 많습니다.'],['공항에서 배터리 다루기','배터리 연결 부분(단자)을 덮어 합선을 막고, 휠체어에 단 채로 <b>짐으로 부칩니다</b>.'],['떼어 낸 배터리','단단한 상자에 넣어 화물칸으로 보냅니다.'],['예비 배터리','<b>1개까지</b>, 화물칸.']],
+ li:[['예약할 때 알리고 미리 허락받기','리튬이온 · 용량(Wh) · 개수 · 뗄 수 있는지 알립니다. 스타럭스항공·핀에어는 <b>출발 48시간 전</b>까지 신청합니다.'],['서류 챙기기','종류·Wh가 보이는 라벨, <b>UN 38.3 시험 보고서</b> 출력본(스타럭스항공은 공항에 지참 요구).'],['공항에서 배터리 다루기','뗄 수 있게 만든 배터리는 떼어 <b>배터리 연결 부분(단자)을 덮어 합선을 막고 객실로</b> 들고 탑니다(300Wh 이하, 배터리 2개 기기는 각 160Wh 이하). 뗄 수 없으면 단자를 덮고 휠체어에 단단히 고정한 채 짐으로 부칩니다.'],['전원 끄기','실수로 켜지지 않게 전원을 끄고, 휠체어는 수동(밀기)으로 바꿔 맡깁니다.'],['예비 배터리','<b>객실로만</b>. 300Wh 이하 1개 또는 160Wh 이하 2개까지.']],
+ np:[['예약할 때 알리고 미리 허락받기','건식·새지 않는 습식(젤·AGM)·니켈수소 중 어느 것인지, 개수, 뗄 수 있는지 알립니다.'],['서류 챙기기','<b>Non-spillable</b> 표시가 보이는 라벨과 제조사 <b>배터리 확인서</b> 출력본. 겉보기로는 구분이 어려워 공항에서 다시 묻는 일이 많습니다.'],['공항에서 배터리 다루기','배터리 연결 부분(단자)을 덮어 합선을 막고, 휠체어에 단 채로 <b>짐으로 부칩니다</b>.'],['떼어 낸 배터리','단단한 상자에 넣어 화물칸으로 보냅니다.'],['예비 배터리','새지 않는 습식 <b>1개</b>, 건식·니켈수소 <b>2개</b>까지, 화물칸.']],
  dr:[['예약할 때 알리고 미리 허락받기','건식 또는 니켈수소 · 개수 · 뗄 수 있는지 알립니다.'],['서류 챙기기','종류가 보이는 라벨과 제조사 배터리 확인서 출력본.'],['공항에서 배터리 다루기','배터리 연결 부분(단자)을 덮어 합선을 막고 전원을 끈 뒤, 휠체어에 단 채로 <b>짐으로 부칩니다</b>.'],['떼어 낸 배터리','단단한 상자에 넣어 화물칸으로 보냅니다.'],['예비 배터리','<b>2개까지</b>, 화물칸.']],
  sp:[['예약할 때 알리고 미리 허락받기','액이 샐 수 있는 습식이라고 알리고, 항공사가 받는지 먼저 확인합니다.'],['휠체어를 세운 채 실을 수 있을 때','휠체어를 <b>똑바로 세운 채</b> 싣고 내릴 수 있을 때만 배터리를 단 채로 짐으로 부칩니다.'],['그렇지 않을 때','배터리를 떼어 <b>새지 않는 단단한 상자</b>에 담아 화물칸으로 보냅니다.'],['단자 덮기 · 전원 끄기','배터리 연결 부분(단자)을 덮어 합선을 막고 전원을 끕니다.'],['예비 배터리','<b>실을 수 없습니다</b>.']],
  un:[['라벨 다시 보기','배터리 겉면이나 케이스 안 라벨에서 4단계 <b>배터리 라벨 보는 법</b>의 글자를 찾습니다.'],['사진 보내기','그래도 모르겠으면 라벨 사진을 찍어 <b>무장애여행 상담</b>으로 보내 주세요. 종류와 싣는 방법을 함께 확인합니다.'],['예약할 때','종류를 확인하기 전이라면 항공사에 "배터리 종류 확인 중"이라고 알리고, 확인 뒤 다시 알립니다.']]};
