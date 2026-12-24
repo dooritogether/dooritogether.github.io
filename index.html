@@ -471,10 +471,10 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .at-st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #e6ebef}
 .at-sn{width:30px;height:30px;border-radius:50%;background:#12355B;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
 .at-sb{min-width:0}.at-sb>h3{margin:3px 0 8px!important;font-size:17px!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.at-flow[data-ty="m"] .at-bonly{display:none}
+.at-flow[data-ty="m"] .at-bonly,.at-flow[data-ty="i"] .at-bonly,.at-flow[data-ty="b"] .at-bonly{display:none}.at-oi,.at-ob{display:none}.at-flow[data-ty="i"] .at-oi,.at-flow[data-ty="b"] .at-ob{display:list-item}.at-tyc .tc small{display:block;font-size:12px;color:#5b6b77;font-weight:400;margin-top:1px}
 .at-two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}.at-two>*{min-width:0}
 .at-side{background:#F2F8F6;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.45;color:#243746}.at-side p{margin:0 0 6px}.at-side p:last-child{margin:0}.at-side h4{margin:0 0 6px;font-size:14.5px;color:#0D2A3F}
-.at-flow .at-tyc{grid-template-columns:repeat(3,150px);margin:0}.at-flow .at-tyc .tc img,.at-flow .at-tyc .noimg{max-height:none;height:180px}
+.at-flow .at-tyc{grid-template-columns:repeat(5,128px);margin:0}.at-flow .at-tyc .tc img,.at-flow .at-tyc .noimg{max-height:none;height:180px}
 .at-fin .at-in{margin:0 0 8px}.at-fin .at-hw input{width:84px}.at-tip{font-size:13.5px;margin:0 0 8px}.at-opt{font-size:13.5px;color:#4a5a68}.at-opt input{width:70px}
 .at-st .at-res{margin:0 0 6px}
 .at-bps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px}
@@ -488,7 +488,7 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .at-btn{display:inline-block;margin-top:6px;background:#12355B;color:#fff!important;text-decoration:none;border-radius:6px;padding:8px 14px;font-weight:700;font-size:14px}
 .at-st .at-dt{margin:10px 0 0}
 @media (max-width:900px){.at-two,.at-two5{grid-template-columns:1fr}.at-bps{max-width:none}}
-@media (max-width:600px){.at-st{grid-template-columns:26px minmax(0,1fr);gap:8px}.at-sn{width:24px;height:24px;font-size:13px}.at-flow .at-tyc{grid-template-columns:repeat(3,minmax(0,1fr))}.at-flow .at-tyc .tc img,.at-flow .at-tyc .noimg{height:130px}.at-bps{grid-template-columns:repeat(2,minmax(0,1fr))}.at-sb>h3{font-size:16px!important}}
+@media (max-width:600px){.at-st{grid-template-columns:26px minmax(0,1fr);gap:8px}.at-sn{width:24px;height:24px;font-size:13px}.at-flow .at-tyc{grid-template-columns:repeat(3,minmax(0,1fr))}.at-flow .at-tyc .tc img,.at-flow .at-tyc .noimg{height:130px}.at-bps{grid-template-columns:repeat(2,minmax(0,1fr))}.at-sb>h3{font-size:16px!important}.at-flow .at-tyc .tc b{font-size:12.5px;letter-spacing:-.3px}.at-flow .at-tyc .tc small{font-size:11.5px}}
 @media (max-width:600px){.at-lbl dl{grid-template-columns:1fr;gap:0}.at-lbl dd{margin:0 0 5px;color:#4a5a68}}
 </style></head>
 <body>
@@ -4753,14 +4753,14 @@ function atWc(){
  const rows=AT_WC.map(([m,k,b,kg,h0,h1,w,memo])=>`<tr><td><b>${m}</b><small>${k} · ${b}</small></td><td data-l="무게">${kg}</td><td data-l="원래 높이">${h0}</td><td data-l="접은 높이">${h1}</td><td data-l="폭">${w}</td><td class="m">${memo}</td></tr>`).join('');
  const cat=AT_CAT.map(([mk,k,w,l,h,kg,b])=>`<tr><td><b>${mk}</b><small>${k}</small></td><td data-l="폭">${w}</td><td data-l="길이">${l}</td><td data-l="높이">${h}</td><td data-l="무게">${kg}</td><td data-l="배터리">${b}</td></tr>`).join('');
  const st=(n,t,body,cls)=>`<section class="at-st${cls?' '+cls:''}"><div class="at-sn" aria-hidden="true">${n}</div><div class="at-sb"><h3><span class="sr">${n}단계 </span>${t}</h3>${body}</div></section>`;
- const tc=(v,img,alt,nm,on)=>`<button type="button" class="tc${on?' on':''}" data-v="${v}" role="radio" aria-checked="${!!on}">${img?`<img src="img/airtabs/${img}.jpg" alt="${alt}" loading="lazy">`:'<span class="noimg">사진 준비 중</span>'}<b>${nm}</b></button>`;
+ const tc=(v,img,alt,nm,sm,on)=>`<button type="button" class="tc${on?' on':''}" data-v="${v}" role="radio" aria-checked="${!!on}">${img?`<img src="img/airtabs/${img}.jpg" alt="${alt}" loading="lazy">`:'<span class="noimg">사진 준비 중</span>'}<b>${nm}</b>${sm&&sm!==1?`<small>${sm}</small>`:''}</button>`;
  const bp=AT_BK.map(([v,n,sm])=>`<button type="button" class="bp" data-v="${v}" role="radio" aria-checked="false"><b>${n}</b><small>${sm}</small></button>`).join('');
  return `<div class="at-p" data-t="wc" hidden><div class="at-flow" data-ty="e" data-bt="">
  <div class="at-fhd"><h2>내 휠체어로 비행기 타기</h2><p class="at-lead">내 휠체어가 그 비행기 화물칸에 <b>들어가는지</b>, 내 배터리로 <b>어떤 순서로 타는지</b> 차례로 확인합니다. 넣은 값은 이 화면에서만 쓰고 저장하거나 보내지 않습니다.</p></div>
- ${st(1,'어떤 휠체어인가요?',`<div class="at-two"><div class="at-tyc" role="radiogroup" aria-label="휠체어 종류">${tc('m','wc-manual','수동휠체어(뒤에 전동 보조 장치를 단 모습)','수동휠체어')}${tc('e','wc-power2','전동휠체어','전동휠체어',1)}${tc('s','wc-scooter','전동스쿠터','전동스쿠터')}</div>
- <div class="at-side"><p><b>전동 보조 장치를 단 수동휠체어</b>는 배터리가 있으니 <b>전동휠체어</b>를 고릅니다.</p><p class="at-mo">수동휠체어는 배터리가 없어 <b>3단계</b>에서 끝납니다.</p><p>전동스쿠터는 대부분 접히지 않아 크기가 큽니다. 2단계에서 길이까지 재어 두세요.</p></div></div><p class="air-src">전동휠체어·전동스쿠터 사진 국민건강보험공단 보장구 안내 · 수동휠체어 사진 두리함께 현장</p>`)}
+ ${st(1,'어떤 휠체어인가요?',`<div class="at-two"><div class="at-tyc" role="radiogroup" aria-label="휠체어 종류">${tc('m','wc-manual','수동휠체어(뒤에 전동 보조 장치를 단 모습)','수동휠체어','손으로 미는')}${tc('e','wc-power2','전동휠체어','전동휠체어','배터리 구동',1)}${tc('s','wc-scooter','전동스쿠터','전동스쿠터','핸들로 운전')}${tc('i','wc-inner','몸에 맞춘 이너 시트를 얹은 휠체어','이너 휠체어','몸 맞춤 시트')}${tc('b','wc-stroller','유모차처럼 생긴 자세 유지 휠체어','유모차형','자세 유지형')}</div>
+ <div class="at-side"><p><b>전동 보조 장치를 단 수동휠체어</b>는 배터리가 있으니 <b>전동휠체어</b>를 고릅니다.</p><p class="at-mo">수동휠체어는 배터리가 없어 <b>3단계</b>에서 끝납니다.</p><p>전동스쿠터는 대부분 접히지 않아 크기가 큽니다. 2단계에서 길이까지 재어 두세요.</p><p><b>이너·유모차형</b>은 배터리가 없으면 3단계에서 끝납니다. 전동 틀에 이너를 얹었다면 <b>전동휠체어</b>를 고릅니다.</p></div></div><p class="air-src">전동휠체어·전동스쿠터·이너·유모차형 사진 국민건강보험공단 보장구 안내 · 수동휠체어 사진 두리함께 현장</p>`)}
  ${st(2,'접은 뒤 높이와 폭을 재세요',`<div class="at-two at-two2">${atMeasure()}<div class="at-side at-fin"><div class="at-in at-hw"><label>높이<input type="number" inputmode="numeric" id="at-h" placeholder="예: 75"> cm</label><label>폭<input type="number" inputmode="numeric" id="at-w" placeholder="예: 63"> cm</label></div>
- <ul class="at-ul at-tip"><li>등받이를 접고 머리받침·발판처럼 <b>뗄 수 있는 것을 뗀 뒤</b> 잽니다.</li><li>항공사는 <b>가장 작게 만든 크기</b>로 판단합니다. 포장한다면 포장한 뒤에 잽니다.</li><li>길이는 옆에서 봤을 때 앞 발판 끝부터 뒤쪽 끝까지입니다.</li></ul>
+ <ul class="at-ul at-tip"><li>등받이를 접고 머리받침·발판처럼 <b>뗄 수 있는 것을 뗀 뒤</b> 잽니다.</li><li>항공사는 <b>가장 작게 만든 크기</b>로 판단합니다. 포장한다면 포장한 뒤에 잽니다.</li><li>길이는 옆에서 봤을 때 앞 발판 끝부터 뒤쪽 끝까지입니다.</li><li class="at-oi"><b>이너 휠체어</b>는 현장에서 <b>이너 시트를 떼어</b> 틀만 부치는 경우가 많습니다. 시트를 뗀 틀로 잽니다. 뗀 시트를 객실로 가져가거나 좌석에서 쓸 수 있는지는 <b>예약할 때 항공사 확인</b>.</li><li class="at-ob"><b>유모차형</b>은 접히는지, 어떻게 접는지가 제품마다 다릅니다. 접은 상태로 재고 <b>제작업체 설명서</b>를 확인합니다.</li></ul>
  <div class="at-in at-opt"><label>길이<input type="number" inputmode="numeric" id="at-l" placeholder="선택"> cm</label><label>무게<input type="number" inputmode="numeric" id="at-kg" placeholder="선택"> kg</label></div>
  <p class="air-src">재는 기준 <a href="${AT_DLW}" target="_blank" rel="noopener">델타항공(접었을 때 높이·너비)</a> · <a href="${AT_SXW}" target="_blank" rel="noopener">스타럭스항공(포장 후 세로·가로·높이)</a> · 확인 ${AT_CHK}</p></div></div>`)}
  ${st(3,'내 휠체어가 들어가는 비행기 기종',`<div class="at-res" id="at-res" aria-live="polite"></div>${atCaveat()}`)}
