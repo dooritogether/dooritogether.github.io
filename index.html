@@ -9133,7 +9133,7 @@ function bfRank(t){const cs=curSea(),SQ=['spring','summer','autumn','winter'],ns
 function bfSort(L){return L.map((t,i)=>[bfRank(t),i,t]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);}
 function f3Sea(){return `<div class="f3-row f3-sea" role="group" aria-label="계절로 고르기"><span class="f3-lb">계절</span>${[['','전체']].concat(SEA).map(([k,n])=>`<button type="button" class="f3-c" data-f3sea="${k}" aria-pressed="${!k}">${n}${k===curSea()?' · 지금':''}</button>`).join('')}</div>`;}
 function f3Bar(){const DY=[['','전체'],['당일','당일'],['1박2일','1박 2일'],['2박3일','2박 3일'],['3박','3박 이상']];const SD=[['','전체'],['wheel','휠체어·지체'],['dev','발달'],['vis','시각'],['hear','농인·청각']];
- return `<div class="f3-row f3-two"><div role="group" aria-label="장애유형으로 고르기"><span class="f3-lb">장애유형</span>${SD.map(([k,n])=>`<button type="button" class="f3-c" data-f3std="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div><div role="group" aria-label="기간으로 고르기"><span class="f3-lb">기간</span>${DY.map(([k,n])=>`<button type="button" class="f3-c" data-f3day="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div></div><p class="f3-cnt" id="f3-cnt" aria-live="polite"></p>`;}
+ return `<div class="f3-row f3-two"><div role="group" aria-label="장애유형으로 고르기"><span class="f3-lb">장애유형</span>${SD.map(([k,n])=>`<button type="button" class="f3-c" data-f3std="${k}" aria-pressed="${!k}">${k?piSvg(k):''}${n}</button>`).join('')}</div><div role="group" aria-label="기간으로 고르기"><span class="f3-lb">기간</span>${DY.map(([k,n])=>`<button type="button" class="f3-c" data-f3day="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div></div><p class="f3-cnt" id="f3-cnt" aria-live="polite"></p>`;}
 function f3Day(d){d=String(d||'').replace(/\s/g,'');if(/당일|하루/.test(d))return '당일';const m=d.match(/(\d+)박/);if(!m)return '';const n=+m[1];return n===1?'1박2일':n===2?'2박3일':'3박';}
 function f3Apply(){const g=document.getElementById('trip-grid');if(!g)return;const v=a=>{const b=document.querySelector(`[${a}][aria-pressed=true]`);return b?b.getAttribute(a):'';};
  const s=v('data-f3sea'),d=v('data-f3day'),x=v('data-f3std');let n=0;const R=[...g.querySelectorAll('.trow')];
@@ -13578,5 +13578,29 @@ run();runTc();
 .hs-one a{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:#EEF1F4}.hs-one img{width:100%;height:100%;object-fit:cover;display:block}
 .hs-bsec{border-top:1px solid #E6E4DF}.hs-bsec .hs-strip{margin:0}
 @media (max-width:1100px){.hs-one li:nth-child(n+7){display:none}}@media (max-width:760px){.hs-one li:nth-child(n+5){display:none}}
-</style></body>
+</style><style id="dayphoto-v215">@media (min-width:768px){
+html body #d-itin article.sld:has(.dx-it):has(.sld-im){display:grid!important;grid-template-columns:280px minmax(0,1fr)!important;column-gap:24px!important;row-gap:0!important;align-items:start}
+html body #d-itin article.sld:has(.dx-it):has(.sld-im)>.sld-txt{display:contents!important}
+html body #d-itin article.sld:has(.dx-it)>.sld-im{grid-column:1!important;grid-row:1/span 4!important;max-height:none!important;width:280px!important;margin:0 0 18px!important;border-radius:14px;overflow:hidden;order:0!important}
+html body #d-itin article.sld:has(.dx-it)>.sld-im img{width:280px!important;height:210px!important;max-height:210px!important;aspect-ratio:4/3;object-fit:cover!important;object-position:50% 50%!important}
+html body #d-itin article.sld:has(.dx-it):has(.sld-im) :is(.sld-hd,.sld-chips,.sld-tx){grid-column:2!important;align-self:start}
+html body #d-itin article.sld:has(.dx-it):has(.sld-im) :is(.sld-c,.sld-f,.dt13-next,.sld-row,figure:not(.sld-im)){grid-column:1/-1!important}
+}</style>
+<style id="picolor-v216">:root{--pi-wheel:#DCEBF7;--pi-dev:#FBE3CC;--pi-vis:#FAF0B8;--pi-hear:#E7E1F8;--pi-mental:#FADFE5;--pi-multi:#D3EFEB;--pi-elder:#E3F0CF;--pi-staff:#E6EAEF;--pi-all:#fff;--pi-ink:#12355B}
+html:root body .tr-pi li{display:inline-flex!important;align-items:center;gap:4px!important;height:26px;padding:0 8px 0 5px!important;border-radius:5px;background:var(--pi-bg,#EEF2F5)!important;color:var(--pi-ink)!important;line-height:1!important;white-space:nowrap}
+html:root body .tr-pi li.pi-when{background:none!important;padding:0!important;height:auto;color:inherit!important}
+html:root body .pi-wheel{--pi-bg:var(--pi-wheel)}html:root body .pi-dev{--pi-bg:var(--pi-dev)}html:root body .pi-vis{--pi-bg:var(--pi-vis)}html:root body .pi-hear{--pi-bg:var(--pi-hear)}html:root body .pi-mental{--pi-bg:var(--pi-mental)}html:root body .pi-multi{--pi-bg:var(--pi-multi)}html:root body .pi-elder{--pi-bg:var(--pi-elder)}html:root body .pi-staff{--pi-bg:var(--pi-staff)}html:root body .pi-all{--pi-bg:var(--pi-all)}
+html:root body .tr-pi li.pi-all{box-shadow:inset 0 0 0 1px var(--pi-ink)}
+html:root body .tr-pi li svg,html:root body .tr-pi li[class] svg,html:root body .std11-c svg,html:root body .f3-c svg{width:18px!important;height:18px!important;flex:0 0 18px!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--pi-ink)!important;stroke:var(--pi-ink)!important;stroke-width:2!important}
+@media (max-width:767.98px){html:root body .nm-card .tr-pi li svg,html:root body .trow .tr-pi li svg{width:16px!important;height:16px!important;flex-basis:16px!important}html:root body .nm-card .tr-pi li:not(.pi-when),html:root body .trow .tr-pi li:not(.pi-when){height:24px;padding:0 6px 0 4px!important}}
+html:root body .std11-c label:has(input[value="wheel"]) span,html:root body .f3-c[data-f3std="wheel"]{--pi-bg:var(--pi-wheel)}html:root body .std11-c label:has(input[value="dev"]) span,html:root body .f3-c[data-f3std="dev"]{--pi-bg:var(--pi-dev)}html:root body .std11-c label:has(input[value="vis"]) span,html:root body .f3-c[data-f3std="vis"]{--pi-bg:var(--pi-vis)}html:root body .std11-c label:has(input[value="hear"]) span,html:root body .f3-c[data-f3std="hear"]{--pi-bg:var(--pi-hear)}html:root body .std11-c label:has(input[value="mental"]) span,html:root body .f3-c[data-f3std="mental"]{--pi-bg:var(--pi-mental)}html:root body .std11-c label:has(input[value="multi"]) span,html:root body .f3-c[data-f3std="multi"]{--pi-bg:var(--pi-multi)}html:root body .std11-c label:has(input[value="elder"]) span,html:root body .f3-c[data-f3std="elder"]{--pi-bg:var(--pi-elder)}html:root body .std11-c label:has(input[value="staff"]) span,html:root body .f3-c[data-f3std="staff"]{--pi-bg:var(--pi-staff)}html:root body .std11-c label:has(input[value="all"]) span,html:root body .f3-c[data-f3std="all"]{--pi-bg:var(--pi-all)}
+html:root body .std11-c label span{background:var(--pi-bg);border-radius:5px;padding:3px 9px 3px 6px;color:var(--pi-ink)}
+html:root body .f3-c[data-f3std]:not([data-f3std=""]){display:inline-flex;align-items:center;gap:5px}
+html:root body .f3-c[data-f3std]:not([data-f3std=""])[aria-pressed="false"]{background:var(--pi-bg)!important;border-color:transparent!important;color:var(--pi-ink)!important}
+html:root body .f3-c[data-f3std][aria-pressed="true"] svg{color:#fff!important;stroke:#fff!important}
+html:root[data-contrast="high"] body .tr-pi li:not(.pi-when),html:root[data-contrast="high"] body .std11-c label span,html:root[data-contrast="high"] body .f3-c[data-f3std][aria-pressed="false"]{background:#fff!important;color:#0B2540!important;box-shadow:inset 0 0 0 1.5px #0B2540}
+html:root[data-contrast="high"] body .tr-pi li svg{stroke:#0B2540!important}
+</style>
+<script id="dayphoto-v215-js">document.addEventListener("load",function(e){var i=e.target;if(i.tagName==="IMG"&&i.closest&&i.closest("#d-itin .sld-im")&&i.naturalHeight>i.naturalWidth*1.05)i.style.objectPosition="50% 30%";},true);</script>
+</body>
 </html>
