@@ -6410,7 +6410,7 @@ V.estimate=(arg)=>{
     ${QE.unlocked?`<p class="ea-done">${psvg('check')}<span><b>담당자에게 전달했습니다.</b> ${eaPriced()?'고르신 구성을 확인한 뒤 연락드리고, 정확한 상세 요금은 항목별 견적서로 확정해 드립니다.':'예산 수립에 참고하실 기초예산안을 보내 드립니다. 확정 금액이 아니며, 정확한 상세 요금은 상담 후 항목별 견적서로 확정해 드립니다.'}</span></p>`:''}</section>`;
   return `<section class="sec ea"><div class="wrap"><div class="ea-top"><p class="ea-eye">견적·상담</p><h1>기초예산 알아보기</h1>
     <ol class="ea-prog">${EA_STEPS.map((x,i)=>`<li class="${i+1===s?'on':i+1<s?'done':''}"><button type="button" data-go="${i+1}"${i+1===s?' aria-current="step"':''}${i===3&&!QE.unlocked?' disabled':''}><em>${i+1}</em><span>${x}</span></button></li>`).join('')}</ol></div>
-   <div class="ea-wrap"><form id="eform" class="ea-main" novalidate>${st1}${st2}${st3}${st4}<div class="ea-nav ea-nav-in">${eaNav()}</div><p class="ea-toq"><a href="#quote?|${esc(QE.ref||'')}">고른 내용 그대로 <b>상담·견적 문의</b>로 넘어가기 →</a><small>기초예산 없이 담당자와 바로 상담하실 수 있습니다. 지금까지 고른 인원·보조기기·여행지·숙소가 함께 넘어갑니다.</small></p></form>
+   <div class="ea-wrap"><form id="eform" class="ea-main" novalidate>${st1}${st2}${st3}${st4}<div class="ea-nav ea-nav-in">${eaNav()}</div><p class="ea-toq"><a href="#quote?|${esc(QE.ref||'')}">고른 내용 그대로 <b>맞춤여행상담</b>으로 넘어가기 →</a><small>기초예산 없이 담당자와 바로 상담하실 수 있습니다. 지금까지 고른 인원·보조기기·여행지·숙소가 함께 넘어갑니다.</small></p></form>
    <aside class="ea-side" aria-label="고르신 구성">${QE.unlocked&&s<3?eaSum(false):`<div class="ea-sideinfo"><p class="ea-k">고르신 구성</p>${eaCfg()}</div>${s<3?eaLock():''}`}<div class="ea-nav">${eaNav()}</div></aside></div>
    <div class="ea-mbar">${s>=3?'':eaBar()}<div class="ea-mnav">${eaNav()}</div></div></div></section>`;
 };
@@ -10092,9 +10092,9 @@ document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='q3form')retu
  if(!S.quick&&S.step<4){push();S.step++;rerender(true);return;}
  const miss=[];if(!(Q.manager||'').trim())miss.push('담당자 성함');if(!(Q.phone||'').trim()&&!(Q.email||'').trim())miss.push('휴대전화 또는 이메일');if(!S.ok)miss.push('개인정보 동의');
  if(miss.length){if((miss[0]!=='개인정보 동의')&&S.step!==1){S.step=1;S.quick=false;rerender(true);}setErr('꼭 필요한 칸을 채워 주세요: '+miss.join(', '));const id=miss[0]==='담당자 성함'?'q3-manager':miss[0]==='개인정보 동의'?null:'q3-phone';const el=id?document.getElementById(id):document.querySelector('[data-q3c="ok"]');if(el)el.focus();return;}
- push();const R=lines();const nt0=Q.notes;
+ push();const R=lines();const nt0=Q.notes;/* bf-fix3-v223 */const wcN=wcTotal()||(has(S.move,'휠체어를 이용해요')?1:0);if(wcN&&!wcTotal())R.push('휠체어: 이용 (인원 미입력 — 최소 1명으로 접수, 상담 때 확인)');
  Object.assign(Q,{type:S.org||'기관',region:[S.depReg,S.depCity].filter(Boolean).join(' '),purpose:S.purpose.join(', ')||Q.orgType||'',budgetType:S.bud?('1인 '+(S.bud==='직접 입력'?S.budIn+'만원':S.bud)):'',budget:S.bud==='직접 입력'?(+S.budIn||0)*10000:0,
-  wheelchairs:wcTotal(),rooms:S.wcRooms?'휠체어 이용 가능 '+S.wcRooms+'실':'',housing:[S.stay,S.room.join(', ')].filter(Boolean).join(' · '),transport:[S.car,S.air&&S.air+(S.air==='항공 이용 없음'?'':'공항'),S.ticket.join(', ')].filter(Boolean).join(' · '),
+  wheelchairs:wcN,rooms:S.wcRooms?'휠체어 이용 가능 '+S.wcRooms+'실':'',housing:[S.stay,S.room.join(', ')].filter(Boolean).join(' · '),transport:[S.car,S.air&&S.air+(S.air==='항공 이용 없음'?'':'공항'),S.ticket.join(', ')].filter(Boolean).join(' · '),
   meals:[S.meal.join(', '),(Q.mealNote||'').trim()].filter(Boolean).join(' · '),communication:S.svc.filter(x=>/수어|쉬운|시각/.test(x)).join(', '),support:S.svc.join(', '),notes:R.join('\n')});
  if(!Q.title)Q.title=(Q.name||Q.manager||'고객')+' 맞춤여행상담';window.__q3done={rows:R.slice(),contact:S.contact.slice(),name:Q.name||'',manager:Q.manager||'',receipt:''};
  cmsSendInquiry('맞춤여행상담');window.__q3done.receipt=Q.receipt||'';Q.notes=nt0;location.hash='quote-done';});
@@ -13754,5 +13754,11 @@ html body #d-itin .sld-zz article.sld>.sld-im img{width:100%!important;height:au
 .hs-bsec{border-top:1px solid #E6E4DF}.hs-bsec .hs-strip{margin:0}
 @media (max-width:1100px){.hs-one li:nth-child(n+7){display:none}}@media (max-width:760px){.hs-one li:nth-child(n+5){display:none}}
 </style><style id="dt13off-v222">html body #d-itin#d-itin .dt13-off{display:none!important}</style>
-</body>
+<script id="bf-fix3-v223">/* v223 관광지 정보 제목 숫자 = 고른 조건의 수 */
+(function(){var raf=0;function sync(){raf=0;var h=document.querySelector('#m189 #s189h small'),n=document.querySelector('#m189 .s189-n');if(!h||!n)return;
+ if(!h.dataset.tot)h.dataset.tot=(h.textContent.match(/\d+/)||[''])[0];var t=h.dataset.tot,c=(n.textContent.match(/\d+/)||[''])[0];
+ var v=(c&&c!==t)?c+'곳 <span style="font-weight:400;color:#5A6B7C">/ 전체 '+t+'곳</span>':t+'곳';if(h.dataset.v!==v){h.dataset.v=v;h.innerHTML=v;}}
+ function q(){if(!raf)raf=requestAnimationFrame(sync);}
+ ['click','input','change','keyup','hashchange'].forEach(function(e){(e==='hashchange'?window:document).addEventListener(e,function(){q();setTimeout(q,120);setTimeout(q,500);},true);});
+ new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});q();})();</script></body>
 </html>
