@@ -3803,7 +3803,7 @@ const DAY_CHIPS=['장애인 화장실 있음','경사로 진입','엘리베이�
 function dayChips(t,x,i){const c=[...new Set([...(x.chips||[]),...(((t._dchips||[])[i])||[])])];return c.length?`<ul class="sld-chips" aria-label="그날의 접근성">${c.map(v=>`<li${/계단|없음/.test(v)?' class="w"':''}>${e(v)}</li>`).join('')}</ul>`:'';}
 function dayImgs(x){return (x.imgs||[]).filter(m=>m&&m.src);}
 function days(t,course){
-  const it=t.itin||[];if(!it.length)return '';const l=lay(t.layout),X=t.dayx||[];course=course||[];
+  const it=t.itin||[];if(!it.length)return '';const l=(window.BF_DAYLAY_KEEP?lay(t.layout):'zigzag'),X=t.dayx||[];course=course||[];/*daylay-v219*/
   const nav=it.length>=3?`<nav class="sld-nav" aria-label="일차 바로가기">${it.map((d,i)=>`<a href="#sld-${e(t.id)}-${i}" data-sldjump="sld-${e(t.id)}-${i}">${e(d[0])}</a>`).join('')}</nav>`:'';
   const body=it.map((d,i)=>{const x=X[i]||{},ims=dayImgs(x),c=course[i]||'',id=`sld-${e(t.id)}-${i}`;
     const head=`<header class="sld-hd"><span class="sld-n">${e(d[0])}</span><h3>${e(d[1])}</h3></header>`;
@@ -13674,5 +13674,23 @@ html:root body .trow h3,html:root body .trow h3 a,html:root body .nm-card h3,htm
 <script id="phbtn-v218-js">(function(){function vis(f,box){if(!f.offsetParent)return false;const r=f.getBoundingClientRect();if(r.width<8||r.height<8)return false;return r.right<=box.right+2&&r.left>=box.left-2;}
 function run(){document.querySelectorAll('button[data-allph][data-tot]').forEach(b=>{const g=b.parentElement;if(!g)return;const box=g.getBoundingClientRect();const n=[...g.querySelectorAll('figure')].filter(f=>vis(f,box)).length;const tot=+b.dataset.tot||0;b.classList.toggle('ph-none',!(tot>n));});}
 let t;const q=()=>{clearTimeout(t);t=setTimeout(run,120)};new MutationObserver(q).observe(document.body,{childList:true,subtree:true});addEventListener('resize',q);addEventListener('load',q);q();})();</script>
+<style id="daylay-v219">
+html body #d-itin .sld-zz article.sld.rev{direction:ltr!important}
+html body #d-itin .sld-zz article.sld.rev>.sld-im{order:0!important}
+@media (min-width:768px){
+html body #d-itin .sld-zz article.sld:has(>.sld-im){display:grid!important;grid-template-columns:280px minmax(0,1fr)!important;column-gap:24px!important;row-gap:0!important;align-items:start!important}
+html body #d-itin .sld-zz article.sld:has(>.sld-im)>.sld-txt{display:contents!important}
+html body #d-itin .sld-zz article.sld>.sld-im{grid-column:1!important;grid-row:1/span 4!important;max-height:none!important;width:280px!important;margin:0 0 18px!important;border-radius:14px;overflow:hidden;order:0!important}
+html body #d-itin .sld-zz article.sld>.sld-im img{width:280px!important;height:210px!important;max-height:210px!important;aspect-ratio:4/3;object-fit:cover!important}
+html body #d-itin .sld-zz article.sld:has(>.sld-im) :is(.sld-hd,.sld-chips,.sld-tx){grid-column:2!important;align-self:start}
+html body #d-itin .sld-zz article.sld:has(>.sld-im) :is(.sld-c,.sld-f,.dt13-next,.sld-row,figure:not(.sld-im),.dx-it){grid-column:1/-1!important}
+html body #d-itin .sld-zz article.sld.no-im{display:block!important}
+}
+@media (max-width:767px){
+html body #d-itin .sld-zz article.sld{display:block!important}
+html body #d-itin .sld-zz article.sld>.sld-im{width:100%!important;margin:0 0 12px!important}
+html body #d-itin .sld-zz article.sld>.sld-im img{width:100%!important;height:auto!important;aspect-ratio:4/3;max-height:none!important;object-fit:cover!important}
+}
+</style>
 </body>
 </html>
