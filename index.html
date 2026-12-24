@@ -13037,5 +13037,16 @@ html:root body .f3-cnt a.ad-pkg{margin-left:auto;min-height:30px!important;paddi
 function sh(t){t=String(t||'').trim();var i=t.indexOf(' — ');if(i<0)return t;var a=t.slice(0,i).trim();return OV[a]||a;}
 function fix(){document.querySelectorAll('.nm-card h3 a,.nm-card h3,.trow h3 a,.trow h3').forEach(function(e){if(e.matches('h3')&&e.querySelector('a'))return;if(e.dataset.full)return;var f=e.textContent.trim();if(f.indexOf(' — ')<0)return;var s=sh(f);if(s===f)return;e.dataset.full=f;e.textContent=s;e.setAttribute('title',f);if(e.tagName==='A')e.setAttribute('aria-label',f);});}
 fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<style id="cardslim-v208">
+html:root body #main .nm-grid.nm-all .nm-card h3 a,html:root body .nm-card h3 a,html:root body .trow h3 a{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;font-weight:700!important;font-size:17px!important;line-height:1.38!important;letter-spacing:-.02em!important;color:#0D2A3F!important;height:auto!important;max-height:2.76em!important;min-height:0!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html:root body .nm-card h3,html:root body .trow h3{margin:0 0 6px!important;padding:0!important;min-height:0!important;height:auto!important}
+html:root body .nm-card p.rg,html:root body .trow p.tr-k{margin:0 0 4px!important;font-size:13px!important;line-height:1.4!important;color:#5B6B77!important}
+html:root body .nm-all .nm-card .ph,html:root body .trow .tr-ph{margin-bottom:10px!important}
+html:root body .nm-card .pr,html:root body .nm-card .nm-bt,html:root body .nm-card .ea-cb,html:root body .trow .tr-price,html:root body .trow .tr-btns,html:root body .trow .ea-cb{display:none!important}
+html:root body .nm-card .tr-pi,html:root body .trow .tr-pi{margin:0!important}
+html:root body .trow .tr-bd-wrap{padding-bottom:0!important;min-height:0!important}
+html:root body .nm-grid.nm-all{row-gap:28px!important}
+@media (max-width:767.98px){html:root body #main .nm-grid.nm-all .nm-card h3 a,html:root body .nm-card h3 a,html:root body .trow h3 a{font-size:16px!important}}
+</style>
 </body>
 </html>
