@@ -13070,5 +13070,10 @@ var q=0;function run(){fix();if(!q){q=1;requestAnimationFrame(function(){q=0;var
 window.addEventListener('resize',run);
 run();new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 window.addEventListener('hashchange',function(){document.querySelectorAll('.v210').forEach(function(r){r.classList.remove('v210');});setTimeout(run,0);});})();</script>
+<style id="cardline-v210b">@media (max-width:767.98px){html:root body .nm-card .tr-pi,html:root body .trow .tr-pi{column-gap:5px!important}html:root body .nm-card .tr-pi li,html:root body .trow .tr-pi li{font-size:13px!important;gap:3px!important;letter-spacing:-.02em}html:root body .nm-card .tr-pi svg,html:root body .trow .tr-pi svg{width:16px!important;height:16px!important;flex-basis:16px!important}html:root body .tr-pi li.pi-when::before{margin-right:5px!important}}
+html:root body .tr-pi li.pi-when.wrap::before{content:none!important}</style>
+<script id="cardline-v210b-js">(function(){var q=0;function m(){document.querySelectorAll('ul.tr-pi li.pi-when').forEach(function(w){var u=w.parentNode,f=u.firstElementChild;if(!w.offsetParent||f===w){w.classList.remove('wrap');return;}w.classList.toggle('wrap',w.getBoundingClientRect().top>f.getBoundingClientRect().top+6);});}
+function run(){if(q)return;q=1;requestAnimationFrame(function(){q=0;m();});}
+window.addEventListener('resize',run);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();})();</script>
 </body>
 </html>
