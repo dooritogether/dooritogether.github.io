@@ -12953,5 +12953,10 @@ html:root body .f3-cnt a.ad-pkg{margin-left:auto;min-height:30px!important;paddi
 <script id="compact-v206-js">(function(){function fix(){document.querySelectorAll('nav.aud3.dt-f .ad-hd').forEach(function(h){var l=h.querySelector('.dt-lb');if(l&&l.textContent!=='기관')l.textContent='기관';var a=h.querySelector('a.ad-pkg'),c=document.querySelector('p.f3-cnt');if(a&&c&&!c.querySelector('a.ad-pkg'))c.appendChild(a.cloneNode(true));});
  document.querySelectorAll('.nm-pick .nm-audl .nm-audt').forEach(function(t){if(t.textContent!=='기관')t.textContent='기관';});}
  fix();new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<style id="shorttitle-v207">html:root body .f3-cnt a.ad-pkg b{margin-left:4px}</style>
+<script id="shorttitle-v207">(function(){var OV={'가족과 함께':'가족과 함께 만지는 박물관'};
+function sh(t){t=String(t||'').trim();var i=t.indexOf(' — ');if(i<0)return t;var a=t.slice(0,i).trim();return OV[a]||a;}
+function fix(){document.querySelectorAll('.nm-card h3 a,.nm-card h3,.trow h3 a,.trow h3').forEach(function(e){if(e.matches('h3')&&e.querySelector('a'))return;if(e.dataset.full)return;var f=e.textContent.trim();if(f.indexOf(' — ')<0)return;var s=sh(f);if(s===f)return;e.dataset.full=f;e.textContent=s;e.setAttribute('title',f);if(e.tagName==='A')e.setAttribute('aria-label',f);});}
+fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html>
