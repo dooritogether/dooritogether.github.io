@@ -500,6 +500,11 @@ window.addEventListener('hashchange',go);window.addEventListener('load',go);})()
 .at-t2{display:none}.at-flow[data-ty="m"] .at-t2[data-for="m"],.at-flow[data-ty="e"] .at-t2[data-for="e s"],.at-flow[data-ty="s"] .at-t2[data-for="e s"],.at-flow[data-ty="i"] .at-t2[data-for="i"],.at-flow[data-ty="b"] .at-t2[data-for="b"]{display:inline}
 
 .at-qk{background:#fff;border:1.5px solid #12355B;border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:14.5px;line-height:1.45;color:#0D2A3F}.at-qk p{margin:0}.at-qk .sm{font-size:13.5px;color:#4a5a68;margin-top:2px}.at-qk a{color:#12355B;font-weight:700}
+
+.at-df{margin-top:8px}.at-df h4{margin:0 0 4px;font-size:14px;color:#0D2A3F}.at-df ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}.at-df li{border:1px dashed #12355B;border-radius:6px;padding:3px 8px;font-size:13px;line-height:1.35}.at-df li small{display:block;color:#5b6b77;font-size:11.5px}.at-ty2 td small{display:block}
+
+.at-obw{display:block;border:1px solid #dfe6eb;border-radius:8px;padding:12px 16px;margin:12px 0}.at-obs{width:100%;max-width:460px;height:auto;display:block;margin:8px auto 0}
+
 </style><style id="v191-lecture">.lec{max-width:1040px}
 .lec h3{font-size:1.06rem;margin:0 0 4px;line-height:1.3;color:#0D2A3F}
 .lec p,.lec li{font-size:16px;line-height:1.5;margin:0}
@@ -4942,12 +4947,12 @@ const AT_TYPH=[['티웨이항공 B737',80,119],['이스타항공 B737',80,100]];
 function atFits(x,h,w,L){return h<=x[1]&&w<=x[2]&&!(L&&x[3]&&L>x[3]);}
 function atSrcTxt(s){return s.map(([n,h,w,l])=>`<span class="sx">${n} ${h}×${w}${l?` · 길이 ${l}`:''}</span>`).join('');}
 function atPlane(){
- const ty=AT_TY.map(([k,s,ph,op])=>{const hs=s.map(x=>x[1]),ws=s.map(x=>x[2]),h=Math.min(...hs),w=Math.min(...ws),H=Math.max(...hs),W=Math.max(...ws),diff=s.length>1&&(h!==H||w!==W);
-  return `<tr${h<80?' class="s"':''}><th scope="row">${k}</th><td data-l="공식 범위"><b>${diff?`${h}×${w} ~ ${H}×${W}`:`${h} × ${w}`}</b>${diff?'<span class="re">자료마다 다름</span>':''}</td><td data-l="출처별">${atSrcTxt(s)}${ph.length?`<span class="sx ph">전화로 확인한 값(2024.1): ${ph.map(x=>x[0]+' '+x[1]+'×'+x[2]).join(', ')}</span>`:''}</td><td data-l="띄우는 항공사">${op}</td></tr>`;}).join('')+`<tr><th scope="row">B737 (세부 기종 미상)</th><td data-l="공식 범위">공개한 크기 없음</td><td data-l="출처별"><span class="sx ph">전화로 확인한 값(2024.1): ${AT_TYPH.map(x=>x[0]+' '+x[1]+'×'+x[2]).join(', ')}</span></td><td data-l="띄우는 항공사">티웨이항공 · 이스타항공(전화 조사)</td></tr>`;
+ const ty=AT_TY.map(([k,s,ph,op])=>{const bs=atBase(s),ot=s.filter(x=>x!==bs),inch=AT_IN[k];
+  return `<tr${bs&&bs[1]<80?' class="s"':''}><th scope="row">${k}</th><td data-l="기준 크기">${bs?`<b>${bs[1]} × ${bs[2]} cm</b>${inch?`<small>${inch[0]} × ${inch[1]} in</small>`:''}`:'<small>기준 표에 없음</small>'}</td><td data-l="항공사에 따라 다를 수 있음">${ot.length?atSrcTxt(ot):'<small>—</small>'}${ph.length?`<span class="sx ph">전화로 확인한 값(2024.1): ${ph.map(x=>x[0]+' '+x[1]+'×'+x[2]).join(', ')}</span>`:''}</td><td data-l="띄우는 항공사">${op}</td></tr>`;}).join('')+`<tr><th scope="row">B737 (세부 기종 미상)</th><td data-l="기준 크기"><small>기준 표에 없음</small></td><td data-l="항공사에 따라 다를 수 있음"><span class="sx ph">전화로 확인한 값(2024.1): ${AT_TYPH.map(x=>x[0]+' '+x[1]+'×'+x[2]).join(', ')}</span></td><td data-l="띄우는 항공사">티웨이항공 · 이스타항공(전화 조사)</td></tr>`;
  const seen={};const al=AT_AL.filter(r=>{if(seen[r[0]])return false;seen[r[0]]=1;return true;}).map(([a,k,off,ph,cnt,bat,app,tel,re])=>`<tr><th scope="row">${a}</th><td data-l="전동휠체어 접수">${cnt}${re?'<small class="ph">전화로 확인한 값(2024.1)</small>':''}</td><td data-l="배터리">${bat||'5단계 배터리 기준'}</td><td data-l="신청">${app}</td><td data-l="문의">${tel}</td></tr>`).join('');
  return `<div class="at-p" data-t="wc" hidden>
- <details class="at-dt"><summary>기종별 화물칸 크기 · 자료마다 다른 크기 (높이 × 폭, cm)</summary><p class="at-lead">휠체어가 실리는지는 항공사가 아니라 <b>비행기 기종</b>에 따라 달라집니다. 같은 기종이라도 항공사가 휠체어를 싣는 화물칸(앞·뒤·벌크)이 달라 공개한 크기가 다를 수 있어 <b>자료별로 나란히</b> 보여 드립니다. 3단계 계산은 항공사가 공개한 크기만 씁니다.</p>
- <div class="tbl"><table class="t at-tb at-ty2"><thead><tr><th>기종</th><th>항공사가 공개한 크기</th><th>자료마다 다른 크기</th><th>이 기종을 띄우는 항공사<small>(출처에 나온 곳만)</small></th></tr></thead><tbody>${ty}</tbody></table></div>
+ <details class="at-dt"><summary>항공기별 화물칸 출입구 크기 (높이 × 폭)</summary><p class="at-lead">휠체어가 실리는지는 항공사가 아니라 <b>비행기 기종</b>에 따라 달라집니다. <b>기준 크기</b>는 항공기별 화물칸 출입구 표(대한항공 공개)이고, 3단계 계산도 이 값을 씁니다. 같은 기종이라도 휠체어를 싣는 화물칸(앞·뒤·벌크)이 달라 다른 항공사가 공개한 값은 옆 칸에 따로 둡니다.</p>
+ <div class="tbl"><table class="t at-tb at-ty2"><thead><tr><th>기종</th><th>기준 크기</th><th>항공사에 따라 다를 수 있음</th><th>이 기종을 띄우는 항공사<small>(출처에 나온 곳만)</small></th></tr></thead><tbody>${ty}</tbody></table></div>
  <p class="air-src">출처 <a href="${AT_KE}" target="_blank" rel="noopener">대한항공 항공기별 화물칸 출입구</a> · <a href="${AT_SXW}" target="_blank" rel="noopener">스타럭스항공</a> · <a href="${AT_FN}" target="_blank" rel="noopener">핀에어</a> · <a href="${AT_DL}" target="_blank" rel="noopener">델타항공 화물칸 문</a> · 확인 ${AT_CHK} · 전화 확인 두리함께 항공사 콜센터 조사(2024년 1월)<br>같은 기종도 항공사마다 휠체어를 싣는 화물칸(앞·뒤·벌크)이 달라 수치가 크게 다를 수 있습니다(예: A321neo 대한항공 58×50 · 스타럭스 100×139). 굵은 줄은 높이 80cm 미만 기종입니다.</p></details>
  <details class="at-dt"><summary>항공사마다 다른 규정 (전동휠체어 대수 · 배터리 · 신청 · 문의)</summary><p class="at-lead">전동휠체어 접수 대수, 배터리, 신청 기한, 문의처는 회사 규정이라 항공사별로 봅니다.</p>
  <div class="tbl"><table class="t at-tb at-al2"><thead><tr><th>항공사</th><th>전동휠체어 접수</th><th>배터리</th><th>신청</th><th>문의</th></tr></thead><tbody>${al}</tbody></table></div>
@@ -4996,7 +5001,7 @@ function atSvc(){
  const codes=AT_SSRC.map(([c,e,m])=>`<tr><td><b>${c}</b><small>${e}</small></td><td>${m}</td></tr>`).join('');
  return `<div class="at-p" data-t="svc" hidden><div class="at-g2">
  <div><h2>공항 휠체어 서비스 신청</h2><div class="tbl"><table class="t at-tb at-sv"><thead><tr><th>항공사</th><th>신청 기한</th><th>알아 둘 점</th></tr></thead><tbody>
- <tr><th scope="row">대한항공</th><td data-l="신청 기한">공항 오기 전 누리집·서비스센터</td><td data-l="알아 둘 점">기내 전용 휠체어(가로 39·세로 69·높이 84cm) 미리 신청</td></tr>
+ <tr><th scope="row">대한항공</th><td data-l="신청 기한">공항 오기 전 누리집·서비스센터</td><td data-l="알아 둘 점">기내 전용 휠체어 미리 신청(아래 안내)</td></tr>
  <tr><th scope="row">제주항공</th><td data-l="신청 기한">출발 48시간 전 · 1599-1500</td><td data-l="알아 둘 점">한 편에 휠체어 승객 10명 이상, 직원 도움이 필요한 승객 4명 이상이면 탑승이 제한될 수 있음</td></tr>
  <tr><th scope="row">스타럭스항공</th><td data-l="신청 기한">출발 24시간 전 · 단체 10대 이상은 48시간(영업일 2일) 전</td><td data-l="알아 둘 점">편마다 옮겨 앉기 보드와 기내 휠체어 1대(최대 250kg), 객실에 접이식 수동휠체어 1대 보관 공간(선착순, 24시간 전 신청)</td></tr>
  <tr><th scope="row">핀에어</th><td data-l="신청 기한">출발 48시간 전 · 특별 지원 양식</td><td data-l="알아 둘 점">A330·A350은 기내 휠체어 상시, A319~A321은 48시간 전 요청. 기내 휠체어는 혼자 또는 동반인과 옮겨 앉을 수 있어야 함. 공항에 공구가 없어 직접 챙김</td></tr></tbody></table></div>
@@ -5005,7 +5010,29 @@ function atSvc(){
  <p class="air-src">출처 <a href="${AT_SXG}" target="_blank" rel="noopener">스타럭스항공 탑승구까지 개인용 휠체어 사용</a> · 확인 ${AT_CHK}</p></div>
  <div><h2>내 상황에 맞는 공항 휠체어 서비스</h2><p class="at-lead">공항·비행기에서 필요한 도움을 셋 중 하나로 고르면, 예약 때 그 코드로 신청합니다.</p>
  <div class="at-pick"><div><span class="cd">WCHR</span><b>비행기 앞까지만 휠체어</b><p>계단을 오르내리고 기내 좌석까지 걸을 수 있어요. 탑승구까지 먼 거리만 휠체어로 갑니다.</p></div><div><span class="cd">WCHS</span><b>계단에서 도움 필요</b><p>계단은 어렵지만 기내 좌석까지는 걸을 수 있어요. 계단이 있으면 리프트나 이송 도움을 받습니다.</p></div><div><span class="cd">WCHC</span><b>기내 좌석까지 휠체어</b><p>스스로 이동이 어려워 좌석까지 휠체어로 가고 옮겨 앉기 도움을 받습니다.</p></div></div>
- <p class="at-sm">기내에서 화장실 등을 오갈 때는 <b>기내 휠체어(WCOB)</b>를 함께 신청합니다. 스타럭스항공 기내 휠체어는 최대 250kg까지입니다.</p>
+ <div class="at-obw"><div><h3 style="margin-top:0">기내 전용 휠체어</h3><p class="at-lead">비행기 통로를 지나갈 수 있게 폭을 좁게 만든 휠체어입니다. <b>좌석까지 갈 때, 비행 중 화장실에 갈 때</b> 씁니다.</p><ul class="at-ul"><li><b>예시 크기</b>: 펼쳤을 때 가로 39 × 세로 69 × 높이 84cm</li><li>항공사와 기종에 따라 실려 있는지, 크기가 다를 수 있습니다. <b>예약할 때 확인하고 미리 신청</b>하세요(코드 WCOB).</li><li>스타럭스항공 기내 휠체어는 최대 250kg까지입니다.</li></ul><p class="air-src">그림 무장애여행(예시 크기 기준으로 새로 그림)</p></div><svg class="at-obs" viewBox="0 0 520 318" role="img" aria-label="기내 전용 휠체어를 앞과 옆에서 그린 그림. 예시 크기 가로 39, 세로 69, 높이 84cm"><defs><marker id="atOb" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#12355B"/></marker></defs>
+<g font-size="13" fill="#5E6E7E" font-weight="600"><text x="121" y="24" text-anchor="middle">앞에서 본 모습</text><text x="390" y="24" text-anchor="middle">옆에서 본 모습</text></g>
+<path d="M40 270H200M290 270H500" stroke="#c9d3da" stroke-width="2"/>
+<g stroke="#12355B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="#E4F3EF">
+<rect x="70" y="50" width="12" height="16" rx="4"/><rect x="160" y="50" width="12" height="16" rx="4"/>
+<rect x="80" y="58" width="82" height="112" rx="10"/>
+<path d="M84 80L158 150M158 80L84 150" fill="none" stroke-width="5" stroke="#12355B" opacity=".75"/>
+<rect x="70" y="160" width="102" height="24" rx="7"/>
+<path d="M76 184V250M166 184V250" fill="none"/><path d="M76 222H166" fill="none"/>
+<rect x="92" y="228" width="58" height="12" rx="3"/>
+<circle cx="82" cy="258" r="12"/><circle cx="160" cy="258" r="12"/><circle cx="82" cy="258" r="3" fill="#12355B"/><circle cx="160" cy="258" r="3" fill="#12355B"/>
+<path d="M458 58H481" fill="none" stroke-width="5"/>
+<path d="M440 52L446 52L462 178L446 182Z"/>
+<rect x="332" y="164" width="124" height="22" rx="7"/>
+<path d="M346 186L320 232M450 186V246M330 246H456" fill="none"/>
+<rect x="300" y="232" width="46" height="10" rx="3"/>
+<path d="M400 120L446 120" fill="none" stroke-width="5" opacity=".75"/>
+<circle cx="452" cy="252" r="18"/><circle cx="452" cy="252" r="4" fill="#12355B"/><circle cx="334" cy="258" r="12"/><circle cx="334" cy="258" r="3" fill="#12355B"/></g>
+<g stroke="#12355B" stroke-width="2" fill="none"><path d="M70 294H172" marker-start="url(#atOb)" marker-end="url(#atOb)"/><path d="M70 276V300M172 276V300" stroke-dasharray="3 3"/>
+<path d="M30 50V270" marker-start="url(#atOb)" marker-end="url(#atOb)"/><path d="M24 50H70M24 270H70" stroke-dasharray="3 3"/>
+<path d="M300 294H481" marker-start="url(#atOb)" marker-end="url(#atOb)"/><path d="M300 246V300M481 62V300" stroke-dasharray="3 3"/>
+<path d="M505 50V270" marker-start="url(#atOb)" marker-end="url(#atOb)"/><path d="M462 50H511" stroke-dasharray="3 3"/></g>
+<g font-weight="700" fill="#12355B" font-size="15" text-anchor="middle"><text x="121" y="314">가로 39</text><text x="390" y="314">세로 69</text><text x="16" y="165" transform="rotate(-90 16 165)">높이 84</text><text x="516" y="165" transform="rotate(-90 516 165)">높이 84</text></g></svg></div>
  <h3>예약할 때 쓰는 휠체어 코드 전체</h3><p class="at-sm">이동 정도 코드 하나와 가져가는 휠체어·배터리 코드 하나를 함께 붙입니다.</p>
  <div class="tbl"><table class="t at-tb at-cd"><thead><tr><th>코드</th><th>뜻</th></tr></thead><tbody>${codes}</tbody></table></div>
  <p class="air-src">출처 <a href="${AT_SSR}" target="_blank" rel="noopener">IATA 특별 서비스 코드 적용 안내</a> · 확인 ${AT_CHK}</p>
@@ -5050,14 +5077,23 @@ function atProc(){const f=document.querySelector('.at-flow'),bt=f.dataset.bt,o=d
  const nm=AT_BK.find(x=>x[0]===bt)[1];
  o.innerHTML=`<p class="at-ph"><b>${nm}</b>${bt==='un'?'일 때':' 배터리로 타는 순서'}</p><ol class="at-ol">${AT_PR[bt].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>`+(bt==='un'?'':`<p class="air-src">출처 <a href="${AT_IATA}" target="_blank" rel="noopener">IATA 배터리 전동휠체어·보조기기 안내(2026년 기준판)</a>${bt==='li'?` · <a href="${AT_SXW}" target="_blank" rel="noopener">스타럭스항공</a> · <a href="${AT_FN}" target="_blank" rel="noopener">핀에어</a>`:''} · 확인 ${AT_CHK} · <b>최종 판단은 항공사 확인</b></p>`);}
 const AT_NOOFF='아시아나항공 · 제주항공 · 진에어 · 티웨이항공 · 이스타항공 · 에어부산 · 에어서울 · 에어로케이';
+function atBase(s){return s.find(x=>/^대한항공/.test(x[0]));}
+const AT_IN={'B787-9 · 787-10':[44,35],'B777-200ER':[47,44],'B777-300 · 300ER':[40,33],'B747-8I':[47,44],'B737-8':[31,48],'B737-800':[31,48],'B737-900 · 900ER':[30,45],'A330-300':[34,48],'A350-900':[27,33],'A380-800':[23,23],'A220-300':[30,24],'A321neo':[23,20]};
 function atCalcH(){const $=i=>document.getElementById(i),h=+$('at-h').value,w=+$('at-w').value,L=+$('at-l').value,o=$('at-res');
- const q=$('at-qk');if(!h||!w){if(q)q.innerHTML='높이와 폭을 넣으면 <b>들어가는 기종</b>이 여기에 바로 나옵니다.';o.className='at-res';o.innerHTML='2단계에서 높이와 폭을 넣으면 기종별로 <b>들어감 · 항공사에 따라 다름 · 들어가지 않음</b>으로 나눠 보여 드립니다.';return;}
- const ok=[],vary=[],no=[];AT_TY.forEach(([k,s])=>{const y=s.filter(x=>atFits(x,h,w,L)),n=s.filter(x=>!atFits(x,h,w,L)),nm=x=>x[0].replace(/ (출입구|화물칸 문|벌크 화물칸 문|실을 수 있는 최대)/,'').replace(/\(.*\)/,'');
-  if(!n.length)ok.push(`<span class="ac"><b>${k}</b></span>`);else if(y.length)vary.push(`<li><b>${k}</b><small>들어가는 자료: ${y.map(nm).join(' · ')} / 넘는 자료: ${n.map(nm).join(' · ')}</small></li>`);else{const H=Math.max(...s.map(x=>x[1])),W=Math.max(...s.map(x=>x[2])),r=[h>H?'높이':'',w>W?'폭':'',(L&&s.every(x=>!x[3]||L>x[3])&&s.some(x=>x[3]))?'길이':''].filter(Boolean);no.push(`<span class="ac">${k} <i class="d">${r.join('·')||'크기'} 넘음</i></span>`);}});
- if(q)q.innerHTML=`<p><b>들어가는 기종 ${ok.length}개</b>${ok.length?' · '+ok.map(x=>x.replace(/<[^>]+>/g,'')).join(', '):''}</p><p class="sm">항공사에 따라 다름 ${vary.length}개 · 들어가지 않음 ${no.length}개 · <a href="#at-res" class="at-qkl">3단계에서 자세히</a></p>`;o.className='at-res at-fres';o.innerHTML=`<p class="at-fh">높이 <b>${h}cm</b> · 폭 <b>${w}cm</b>${L?` · 길이 ${L}cm`:''} · 항공사가 공개한 크기가 있는 기종 ${AT_TY.length}개</p>
- <div class="at-f3"><div><h4>들어감 <span>${ok.length}</span></h4><div class="chips">${ok.join('')||'<i class="no0">없음</i>'}</div></div>
- <div><h4>항공사에 따라 다름 <span>${vary.length}</span></h4><ul>${vary.join('')||'<li class="no0">없음</li>'}</ul></div>
- <div><h4>들어가지 않음 <span>${no.length}</span></h4><div class="chips nn">${no.join('')||'<i class="no0">없음</i>'}</div></div></div>
+ const q=$('at-qk');if(!h||!w){if(q)q.innerHTML='높이와 폭을 넣으면 <b>들어가는 기종</b>이 여기에 바로 나옵니다.';o.className='at-res';o.innerHTML='2단계에서 높이와 폭을 넣으면 기종별로 <b>들어감 · 들어가지 않음</b>을 나눠 보여 드립니다.';return;}
+ const nm=x=>x[0].replace(/ (출입구|화물칸 문|벌크 화물칸 문|실을 수 있는 최대)/,'').replace(/\(.*\)/,'');
+ const ok=[],no=[],ex=[],df=[];AT_TY.forEach(([k,s])=>{const bs=atBase(s),ot=s.filter(x=>x!==bs);
+  if(bs){const f=atFits(bs,h,w,L),dis=ot.filter(x=>atFits(x,h,w,L)!==f);
+   if(f)ok.push(k);else{const r=[h>bs[1]?'높이':'',w>bs[2]?'폭':''].filter(Boolean);no.push([k,r.join('·')||'크기']);}
+   if(dis.length)df.push(`<li><b>${k}</b><small>${dis.map(nm).join(' · ')} 자료로는 ${f?'넘음':'들어감'}</small></li>`);}
+  else{const y=s.filter(x=>atFits(x,h,w,L));ex.push(`<li><b>${k}</b><small>${y.length?`들어감: ${y.map(nm).join(' · ')}`:''}${y.length&&y.length<s.length?' / ':''}${y.length<s.length?`넘음: ${s.filter(x=>!atFits(x,h,w,L)).map(nm).join(' · ')}`:''}</small></li>`);}});
+ const exOk=AT_TY.filter(([k,s])=>!atBase(s)&&s.some(x=>atFits(x,h,w,L))).length;
+ if(q)q.innerHTML=`<p><b>들어가는 기종 ${ok.length}개</b>${ok.length?' · '+ok.join(', '):''}</p><p class="sm">들어가지 않음 ${no.length}개${exOk?` · 기준 표에 없는 기종 중 다른 항공사 자료로 들어감 ${exOk}개`:''} · <a href="#at-res" class="at-qkl">3단계에서 자세히</a></p>`;
+ o.className='at-res at-fres';o.innerHTML=`<p class="at-fh">높이 <b>${h}cm</b> · 폭 <b>${w}cm</b>${L?` · 길이 ${L}cm`:''} · 기준: 항공기별 화물칸 출입구 크기(대한항공 공개)</p>
+ <div class="at-f3"><div><h4>들어감 <span>${ok.length}</span></h4><div class="chips">${ok.map(k=>`<span class="ac"><b>${k}</b></span>`).join('')||'<i class="no0">없음</i>'}</div></div>
+ <div><h4>들어가지 않음 <span>${no.length}</span></h4><div class="chips nn">${no.map(([k,r])=>`<span class="ac">${k} <i class="d">${r} 넘음</i></span>`).join('')||'<i class="no0">없음</i>'}</div></div>
+ <div><h4>기준 표에 없는 기종 <span>${ex.length}</span></h4><ul>${ex.join('')||'<li class="no0">없음</li>'}</ul></div></div>
+ ${df.length?`<div class="at-df"><h4>항공사에 따라 다를 수 있음</h4><ul>${df.join('')}</ul></div>`:''}
  <p class="at-sm">폭이 넘으면 높이를 더 낮춰도 들어가지 않습니다. 무게는 계산에 넣지 않습니다(예: 핀에어 최대 300kg). 돌리거나 눕혀 싣는 것은 항공사 직원이 판단합니다. 크기를 공개하지 않은 항공사(${AT_NOOFF})와 전화로 확인한 값은 계산하지 않습니다.</p>`;}
 function atCalcB(){const $=i=>document.getElementById(i),v=+$('at-v').value,a=+$('at-a').value,md=$('at-bm').value,o=$('at-wh');if(!v||!a){o.className='at-res';o.textContent='전압과 용량을 넣으면 고른 싣는 방법의 기준과 비교해 드립니다.';return;}
  const wh=Math.round(v*a*10)/10,f=`${v}V × ${a}Ah = <b>${wh}Wh</b> → `,sx='<br><small>스타럭스항공은 더 엄격해 휠체어에 단 배터리도 300Wh 이하(배터리 2개 기기는 각 160Wh 이하)만 받습니다.</small>';let c,m;
