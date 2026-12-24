@@ -6808,7 +6808,7 @@ new MutationObserver(()=>{const f=document.getElementById('q2form');if(!f||!wind
 })();
 
 /* v190-spph 도청 제출 PPT 현장 사진(자료 제공 두리함께) */
-const SP_PH2=new Set([40,2, 4, 5, 9, 10, 11, 13, 14, 15, 34, 35, 36, 39, 41, 44, 45, 46, 47, 48, 49, 79, 80, 81, 82, 83, 85, 86, 87, 106, 109, 111, 114, 115, 116, 135, 137, 138, 140, 141, 143, 144, 145, 157, 159, 160, 161, 164, 165, 166, 168, 169, 171, 172, 173]);
+const SP_PH2=new Set([40,31,182,185,2, 4, 5, 9, 10, 11, 13, 14, 15, 34, 35, 36, 39, 41, 44, 45, 46, 47, 48, 49, 79, 80, 81, 82, 83, 85, 86, 87, 106, 109, 111, 114, 115, 116, 135, 137, 138, 140, 141, 143, 144, 145, 157, 159, 160, 161, 164, 165, 166, 168, 169, 171, 172, 173]);
 const _spOrig=daSpotList;daSpotList=function(){daLoad();if(!DA)return _spOrig();return spBlock();};
 const _m189M=V['access-map'];V['access-map']=function(){let x=_m189M();x=x.replace(/<aside class="mapadd">[\s\S]*?<\/aside>/,`<aside class="mapadd s189-to"><h3>관광지별 무장애 지도</h3><p>두리함께 팀이 무장애 지도를 만든 제주 관광지 ${M189.length}곳은 관광지 목록에서 지역·이름으로 찾을 수 있습니다. 지도 그림은 차례로 싣습니다.</p><p><a class="s189-d" href="#access-spot">관광지 목록에서 찾기 →</a></p></aside>`);return x;};
 document.addEventListener('click',e=>{const r=e.target.closest('#m189 [data-r]'),f=e.target.closest('#m189 [data-sf]'),p=e.target.closest('#m189 [data-p]');if(!r&&!f&&!p)return;
