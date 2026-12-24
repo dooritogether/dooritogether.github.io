@@ -9193,6 +9193,32 @@ function tmSeaBox(t){const s=tmSea(t);const alt=t.seaAlt&&Object.keys(t.seaAlt).
   ${SEA.map(([k,n])=>`<div class="tm-sp" data-tmsp="${k}" role="tabpanel"${k===cur?'':' hidden'}><p class="tm-tip"><b>${n}에 챙길 점</b> ${SEA_TIP[k]}</p>${altRows(k)?`<ul class="tm-alt">${altRows(k)}</ul>`:''}</div>`).join('')}</section>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tmsea]');if(!b)return;const box=b.closest('.tm-sea');box.querySelectorAll('[data-tmsea]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));box.querySelectorAll('[data-tmsp]').forEach(p=>p.hidden=p.dataset.tmsp!==b.dataset.tmsea);});
 if(typeof d2Sum==='function'){const _ds=d2Sum;d2Sum=function(t,o){const row=tmCondRow(t,o);return (row||_ds(t,o))+tmSeaBox(t)+(t.tags&&t.tags.length?`<div class="tm-dtags">${tmTags(t,8)}</div>`:'');};}
+/* kpoint-v217 핵심 포인트 */
+const KP_IC={s:'<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',m:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 1.2-2.5 3.4-2.5 6.5 0 1.5.8 2.5 2.5 2.5V21"/>',h:'<path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.8"/>',v:'<rect x="3" y="5" width="18" height="11" rx="2"/><path d="M3 11h18M7 19.5h.01M17 19.5h.01M6 16v2M18 16v2"/>'};
+function kpRows(t){if(Array.isArray(t.kp)&&t.kp.length)return t.kp.filter(r=>r&&r[2]);
+ const inc=(t.inc||[]).map(r=>[String(r[0]||''),String(r[1]||'')]);const iv=re=>{const r=inc.find(x=>re.test(x[0]));return r?(r[1]||r[0]):''};
+ const days=t.itin||[];const MEAL=/^(조식|중식|석식|점심|저녁|간식|호텔 조식|아침)/;
+ const SKIP=/(→|공항|탑승|출발|도착|미팅|조식|만찬|자유 시간|자유시간|^[AB]안|승차|하차|집결|귀가|해산|체크인|체크아웃|휴식|^호텔$|^숙소|^리조트|돌아보기|^쉼$|정리|오리엔테이션|세미나|강의|교육|워크숍|회의|발표|간담회|^이동|교류 시간|리조트$|호텔$|[AB]안)/;
+ const sights=[],meals=[];const perDay=[];days.forEach(d=>{let n=0;(d[2]||[]).forEach(x=>{x=String(x).trim();if(!x)return;if(MEAL.test(x)||/식사|도시락/.test(x)){meals.push(x);return}if(SKIP.test(x)&&!/견학|체험|관람/.test(x))return;sights.push(x);n++;});perDay.push(n);});
+ const cut=(x,n)=>{x=x.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n).trim()+'…':x};
+ const GEN=x=>{x=String(x);if(/캠퍼트리|오노마|롯데|레이크사이드|한방가족호텔/.test(x)){const m=x.match(/(리조트|호텔|캠핑장)/);return (/산청/.test(x)?'산청 ':/부여/.test(x)?'부여 ':/대전|대청/.test(x)?'대청호 ':'')+(m?m[1]:'숙소')+(/스위트/.test(x)?' 패밀리 스위트':'')}return x};
+ const R=[];const nd=String(t.days||'');const day1=/당일/.test(nd)||days.length===1;
+ if(sights.length){const nm=sights.slice(0,2).map(x=>cut(x.split(' · ')[0].replace(/^[^:]{1,8}:\s*/,''),16));const act=perDay.filter(Boolean);const avg=act.length?Math.round(act.reduce((a,b)=>a+b,0)/act.length):0;
+  R.push(['s','관광',nm.join(' · '),day1?`하루 ${sights.length}곳`:`${days.length}일 동안 ${sights.length}곳${avg>=2?` · 하루 ${avg}곳 안팎`:''}`]);}
+ const BADM=/(돌아보기|교류|^공항 식당$)|^(식사|도시락|숙소|휴식|석식|중식|팀별|.*팀별|마라도|일정에.*)$/;
+ const mm=meals.filter(x=>!/조식|아침/.test(x)).map(x=>x.replace(MEAL,'').replace(/^\s*[·:]?\s*/,'').trim());const named=[...new Set(mm.map(x=>x.replace(/\s*팀별.*$/,'').trim()).filter(x=>x.length>1&&!BADM.test(x)))];
+ if(meals.length){const n=mm.length||meals.length;R.push(['m','식사',named.slice(0,2).map(x=>cut(x,14)).filter(Boolean).join(' · ')||(day1?'점심 한 끼':'일정에 식사 포함'),day1?'':`식사 ${n}회${meals.length>mm.length?' · 조식 포함':''}`]);}
+ else{const mi=iv(/^식사|중식/);if(mi)R.push(['m','식사',day1?'점심 한 끼':cut(mi,22),'']);}
+ if(!day1){const dx=(t.dayx||[]).map(d=>d&&d.stay).find(Boolean);const st=GEN(dx||iv(/숙박|숙소/));if(st&&!/사진|확인/.test(st)){const m2=nd.match(/(\d+)박/);R.push(['h','숙소',cut(String(st).split(/[(,]/)[0],20),[m2?m2[1]+'박':'',/2인 1실/.test(st)?(/2인 1실/.test(String(st).split(/[(,]/)[0])?'':'2인 1실'):'객실은 상담 때 확인'].filter(Boolean).join(' · ')]);}}
+ const ck=inc.find(x=>/차량|버스|특장/.test(x[0]));const sf=inc.find(x=>/헬퍼/.test(x[0]))||inc.find(x=>/코디|가이드/.test(x[0])&&x!==ck);
+ if(ck||sf){let ct='';if(ck){const gen=/^(전용 )?(차량|버스)(·가이드)?$/.test(ck[0]);const v=ck[1].replace(/출발 지역에서 왕복,?\s*/,'출발 지역 왕복 · ');ct=gen?(v&&v.length<=18?(/차량|버스|특장/.test(v)?v:ck[0].replace('·가이드','')+' · '+v):ck[0].replace('·가이드','')):ck[0];}
+  let sd='';if(sf&&sf!==ck){const v=sf[1]||'';sd=v.includes(sf[0])?v:(v&&v.length<=10?sf[0]+' '+v:sf[0]+' 동행');}else if(ck&&/가이드/.test(ck[0])){const v=ck[1]||'';sd=v&&!/차량|버스/.test(v)?v:'가이드 동행';}
+  R.push(['v','이동·동행',cut(ct||sf[0],22),cut(ct?sd:(sf[1]||''),24)]);}
+ return R;}
+function kpBox(t){const R=kpRows(t);if(R.length<3)return '';
+ return `<section class="kp" aria-labelledby="kp-h"><h2 id="kp-h">핵심 포인트</h2><ul style="--n:${R.length}">${R.map(r=>`<li><p class="k"><svg viewBox="0 0 24 24" aria-hidden="true">${KP_IC[r[0]]||KP_IC.s}</svg>${esc(r[1])}</p><b title="${esc(r[2])}">${esc(r[2])}</b>${r[3]?`<span class="d" title="${esc(r[3])}">${esc(r[3])}</span>`:''}</li>`).join('')}</ul></section>`;}
+if(typeof d2Sum==='function'){const _k=d2Sum;d2Sum=function(t,o){const k=kpBox(t);if(!k)return _k(t,o);return k+(t.tags&&t.tags.length?`<div class="tm-dtags">${tmTags(t,8)}</div>`:'');};}
+
 /* 메인 '어디로 떠나세요?' 계절 칩: 지금 계절 추천을 앞에, 칩으로 거르기 */
 (function(){const run=()=>{const g=document.querySelector('.nm-all');if(!g||g.dataset.tm)return;g.dataset.tm='1';const cs=curSea();
   [...g.querySelectorAll('.nm-card')].forEach(c=>{const a=c.querySelector('a[href^="#trip-"]')||c;const id=(a.getAttribute('href')||'').replace('#trip-','');const t=(typeof TRIP!=='undefined'&&TRIP[id])||D.TRIPS.find(x=>x.id===id);const s=t?(tmSea(t).length?tmSea(t):(tmT(t).sea||[])):[];c.dataset.sea=s.join(' ');if(s.includes(cs)&&s.length<4){c.classList.add('tm-now');}});
@@ -13602,5 +13628,14 @@ html:root[data-contrast="high"] body .tr-pi li:not(.pi-when),html:root[data-cont
 html:root[data-contrast="high"] body .tr-pi li svg{stroke:#0B2540!important}
 </style>
 <script id="dayphoto-v215-js">document.addEventListener("load",function(e){var i=e.target;if(i.tagName==="IMG"&&i.closest&&i.closest("#d-itin .sld-im")&&i.naturalHeight>i.naturalWidth*1.05)i.style.objectPosition="50% 30%";},true);</script>
+<style id="kpoint-v217">html body .kp{margin:18px 0 16px}html body .kp h2{font-size:19px!important;font-weight:700;color:#0D2A3F;margin:0 0 10px!important;letter-spacing:-.02em;font-family:Pretendard,sans-serif!important}
+html body .kp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+html body .kp li{border:1px solid #E1E7ED;border-radius:12px;padding:12px 14px;background:#fff;min-width:0;margin:0}
+html body .kp .k{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#12355B;margin:0 0 6px}
+html body .kp svg{width:22px;height:22px;flex:0 0 22px;padding:2px;box-sizing:border-box;border-radius:50%;background:#8EDDCB;stroke:#12355B;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body .kp b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:16px;font-weight:700;color:#0D2A3F;line-height:1.35;overflow:hidden;word-break:keep-all}
+html body .kp span.d{display:block;font-size:14px;color:#4A5B6B;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:767.98px){html body .kp ul{grid-template-columns:1fr;gap:0;border:1px solid #E1E7ED;border-radius:12px;overflow:hidden}html body .kp li{border:0;border-radius:0;border-top:1px solid #EEF2F5;padding:10px 12px;display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:8px;align-items:start}html body .kp li:first-child{border-top:0}html body .kp .k{margin:1px 0 0;grid-row:1/3;white-space:nowrap}html body .kp b{font-size:15px;white-space:normal}html body .kp span.d{white-space:normal}}
+html[data-contrast="high"] body .kp svg{background:#fff;box-shadow:inset 0 0 0 1px #0B2540}</style>
 </body>
 </html>
