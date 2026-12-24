@@ -8199,7 +8199,7 @@ const PI_SET={
  elder:['노약자','<circle cx="9" cy="4" r="1.8"/><path d="M9.4 7.2c1.6 1.4 2.1 3.3 1.7 5.6"/><path d="M11.1 12.8 9.2 21"/><path d="M11.1 12.8l2 3.2V21"/><path d="M10.2 9.2l4 2.4"/><path d="M15.2 11.4V21"/><path d="M13.8 11.6c0-1.3 2.8-1.3 2.8 0"/>'],
  all:['모두를 위한','<circle cx="12" cy="5.2" r="2"/><circle cx="5.2" cy="8.4" r="1.7"/><circle cx="18.8" cy="8.4" r="1.7"/><path d="M8.6 20v-5.2a3.4 3.4 0 0 1 6.8 0V20"/><path d="M2.6 20v-4a2.6 2.6 0 0 1 4.2-2"/><path d="M21.4 20v-4a2.6 2.6 0 0 0-4.2-2"/><path d="M2 21.5h20"/>']};
 const piSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PI_SET[k][1]}</svg>`;
-function piKeys(t){const o=[];(t.std||[]).forEach(k=>{if(k==='sense'){const tg=(t.tags||[]).join(' '),sv=/시각/.test(tg),sh=/농인|청각/.test(tg);if(sv||sh){if(sv)o.push('vis');if(sh)o.push('hear');}else o.push('vis','hear');}else if(PI_SET[k])o.push(k);});
+function piKeys(t){const o=[];(t.std||[]).forEach(k=>{if(k==='sense'){const tg=(t.tags||[]).join(' ')+' '+(t.title||''),sv=/시각/.test(tg),sh=/농인|청각/.test(tg);if(sv||sh){if(sv)o.push('vis');if(sh)o.push('hear');}else o.push('vis','hear');}else if(PI_SET[k])o.push(k);});
   const u=[...new Set(o)];if(t.all||new Set(t.std||[]).size>=3)u.unshift('all');return u;}
 function piRow(t,cls='tr-pi'){const ks=piKeys(t);return ks.length?`<ul class="${cls}" aria-label="대상 장애유형">${ks.map(k=>`<li class="pi-${k}">${piSvg(k)}<span>${PI_SET[k][0]}</span></li>`).join('')}</ul>`:'';}
 function tripHelp(t){if(t.ratio)return t.ratio;const r=HELP_RATIO.find(x=>t.std.includes(x[0]));return r?r[1]:'상담 후 배치';}
