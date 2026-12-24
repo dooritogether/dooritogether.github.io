@@ -6617,7 +6617,7 @@ function spHref(x){return typeof SPM!=='undefined'&&x.no&&SPM[x.no]?'#spot-map?'
 /* v180-acm */ /* v181-qa */
 window.PL_REDIR={'lift-bus':'access-move',marina:'access-move',haenyeo:'access-spot',eorimok:'access-spot',sangumburi:'jd-09a4e6b1',jeolmul:'jd-b8efd7ef',saryeoni:'jd-79d2599e',hueree:'jd-1ee80975',yongyeon:'jd-1a90d450',mokgwana:'jd-04292c78',noru:'spot-map?11'};
 if(typeof DA_MAPNO!=='undefined')DA_MAPNO['jd-09a4e6b1']=74;
-function accAirExtra(){return `<div class="at-p" data-t="air"><div class="dinfo ac-airx">${typeof daAir==='function'?daAir():''}</div></div>`;}
+function accAirExtra(){return '';}
 (function(){const _air=V['access-air'];V['access-air']=function(sel){const x=_air(sel);const k=x.lastIndexOf('<aside class="ac-foot"');const add=accAirExtra();return k>0?x.slice(0,k)+add+x.slice(k):x.replace(/<\/div><\/section>\s*$/,add+'</div></section>');};
  V['access-map']=function(){if(typeof spS!=='undefined'){spS.f='spm';spS.p=0;}location.replace('#access-spot');return '';};
  const _pl=V.place;V.place=function(p){const id=p&&(p.id||p);const to=window.PL_REDIR[id];if(to){location.replace('#'+to);return '';}return _pl.apply(this,arguments);};
