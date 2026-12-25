@@ -679,7 +679,7 @@ html:root body p.dx-foot{margin:10px 0 0;font-size:13px;color:#5b6b77}
 @media (max-width:860px){html body .ea-mbar .ea-bt{height:auto;min-height:24px;flex-wrap:wrap;row-gap:2px;line-height:1.35}html body .ea-mbar .ea-bt small{font-size:12.5px}}
 @media (min-width:861px){html body .ea-recv{display:none}}
 html body .ea-s3 .es-bd{max-height:none;overflow:visible}
-</style></head>
+</style><style id="bf-estlabel-v225-css">html body .es-gh small{font-weight:400;color:#5A6B7C;font-size:.86em}html body .es-fin b{color:#12355B}html body .es-fin span{font-weight:700}</style></head>
 <body>
 <script>
 window.__bfSend=function(b){
@@ -6118,13 +6118,13 @@ function estLock(k){return QE.tier==='basic'&&['survey','report'].includes(k);}
 function estSumHTML(){const R=estCalc(),a=estAuto(),q=QE;
   if(!R)return `<div class="es-tot"><p class="es-k">기초예산</p><p class="es-big">금액은 견적서로 안내합니다</p><p class="es-s">아래에서 고른 항목으로 담당자가 항목별 견적서를 보내 드립니다.</p></div>`;
   const row=x=>`<li><span class="es-l">${esc(x.label)}<small>${esWon(x.unit)} × ${x.qty}${x.times>1?' × '+x.times:''} <em>${esc(x.note)}</em></small></span><b>${esWon(x.amt)}</b></li>`;
-  const grp=(g,t,s)=>R.G[g].length?`<div class="es-g"><p class="es-gh"><span>${t}</span><b>${esWon(R.S[g])}</b></p>${s?`<p class="es-gs">${s}</p>`:''}<ul>${R.G[g].map(row).join('')}</ul></div>`:'';
+  /* bf-estlabel-v225 */const grp=(g,t,s)=>R.G[g].length?`<div class="es-g"><p class="es-gh"><span>${t} <small>· ${R.P}명 전체</small></span><b>${esWon(R.S[g])}</b></p>${s?`<p class="es-gs">${s}</p>`:''}<ul>${R.G[g].map(row).join('')}</ul></div>`:'';
   const lo=R.tot*(1-(+R.E.lo||0)/100),hi=R.tot*(1+(+R.E.hi||0)/100);
   return `<div class="es-tot" aria-live="polite"><p class="es-k">기초예산 · ${R.P}명 · ${esc(q.days)}${R.E.demo?' <em class="pdemo">예시 값</em>':''}</p>
    <p class="es-big"><small>1인</small> 약 ${esMan(R.per)}</p><p class="es-must">지금 금액은 <b>기초예산</b>입니다. 정확한 상세 요금은 상담 후 확정됩니다.</p><p class="es-all">총 ${esWon(R.tot)} <small>${R.E.vat?'부가세 포함':'부가세 별도'}</small></p>
    ${(+R.E.lo||+R.E.hi)?`<p class="es-s">시기·운임에 따라 ${esMan(lo)} ~ ${esMan(hi)}</p>`:''}</div>
-   <div class="es-bd">${grp('per','① 1인 비용','항공·숙박·식사·입장·보험')}${grp('com','② 공통 비용',`팀 전체 비용 ÷ ${R.P}명 = 1인 ${esWon(R.S.com/R.P)}`)}${grp('fee','③ 무장애여행 전문 기획·운영비',esc((EST_TIER.find(t=>t[0]===q.tier)||[])[1]||''))}${grp('opt','④ 선택형 서비스','')}
-   <p class="es-gh es-net"><span>합계</span><b>${esWon(R.net)}</b></p>${R.E.vat?`<p class="es-gh es-net"><span>부가세 10%</span><b>${esWon(R.vat)}</b></p>`:''}</div>
+   <div class="es-bd">${(()=>{const pp=g=>`1인 ${esWon(Math.round(R.S[g]/R.P))}`+(R.E.vat?' (부가세 별도)':'');return grp('per','① 여행경비',`항공·숙박·식사·입장·보험 · ${pp('per')}`)+grp('com','② 공통 비용',`차량·인력 ÷ ${R.P}명 · ${pp('com')}`)+grp('fee','③ 무장애여행 전문 기획·운영비',`${esc((EST_TIER.find(t=>t[0]===q.tier)||[])[1]||'')} · ÷ ${R.P}명 · ${pp('fee')}`)+grp('opt','④ 선택형 서비스',`÷ ${R.P}명 · ${pp('opt')}`);})()}
+   <p class="es-gh es-net"><span>합계 <small>· ${R.P}명 전체${R.E.vat?', 부가세 별도':''}</small></span><b>${esWon(R.net)}</b></p>${R.E.vat?`<p class="es-gh es-net"><span>부가세 10%</span><b>${esWon(R.vat)}</b></p>`:''}<p class="es-gh es-net es-fin"><span>총액 <small>· ${R.P}명 전체${R.E.vat?', 부가세 포함':''}</small></span><b>${esWon(R.tot)}</b></p><p class="es-gh es-net es-fin"><span>1인 금액 <small>· 총액 ÷ ${R.P}명</small></span><b>${esWon(Math.round(R.per))}</b></p></div>
    <p class="es-note">홈페이지 기준값으로 바로 계산한 기초예산입니다. 항공 운임·출발 시기·숙소에 따라 달라지며, 확정 금액은 담당자가 항목별 견적서로 드립니다.</p>`;}
 function estBar(){const R=estCalc();return R?`<span>1인 약 <b>${esMan(R.per)}</b> <small>기초예산 · 상담 후 확정</small></span>`:'<span>고른 구성으로 견적서를 보내 드립니다</span>';}
 V.estimate=(arg)=>{
@@ -6179,7 +6179,7 @@ V.estimate=(arg)=>{
 function estText(){const R=estCalc(),q=QE,a=estAuto();const L=['※ 홈페이지 기초예산입니다. 정확한 상세 요금은 상담 후 확정됩니다.',`[기초예산] ${a.pax}명 · ${q.days} · 휠체어 ${a.wc}명(전동 ${estN(q.power)}) · 발달 ${estN(q.dev)} · 시각 ${estN(q.vis)} · 청각 ${estN(q.deaf)} · 기관 인솔 ${estN(q.staff)}`,'서비스 단계: '+((EST_TIER.find(t=>t[0]===q.tier)||[])[1]||'')];
   if(QE.air){const f=estFare();L.push(`항공 운임 인원: 심한 장애인 ${f.sev} + 동반 ${f.comp}(입력 ${f.cIn}) · 심하지 않은 장애인 ${f.mild} · 일반 ${f.gen}`);}
   if(!R){L.push('고른 항목: '+['air','stay','meal','ticket','ins','bus','guide','coord','helper'].filter(k=>q[k]).join(', '));return L.join('\n');}
-  [['per','① 1인 비용'],['com','② 공통 비용'],['fee','③ 전문 기획·운영비'],['opt','④ 선택형 서비스']].forEach(([g,t])=>{if(!R.G[g].length)return;L.push(t+' '+esWon(R.S[g]));R.G[g].forEach(x=>L.push(` - ${x.label}: ${esWon(x.unit)} × ${x.qty}${x.times>1?' × '+x.times:''} = ${esWon(x.amt)}`));});
+  [['per','① 여행경비'],['com','② 공통 비용'],['fee','③ 전문 기획·운영비'],['opt','④ 선택형 서비스']].forEach(([g,t])=>{if(!R.G[g].length)return;L.push(`${t} (${R.P}명 전체) ${esWon(R.S[g])} · 1인 ${esWon(Math.round(R.S[g]/R.P))}${R.E.vat?' (부가세 별도)':''}`);R.G[g].forEach(x=>L.push(` - ${x.label}: ${esWon(x.unit)} × ${x.qty}${x.times>1?' × '+x.times:''} = ${esWon(x.amt)}`));});
   L.push('세금계산서: '+(QE.bill||'상담 때 정하기'));
   L.push(`합계 ${esWon(R.net)}${R.E.vat?' / 부가세 '+esWon(R.vat):''} / 총 ${esWon(R.tot)} / 1인 ${esWon(R.per)}${R.E.demo?' (시안 예시 값)':''}`);return L.join('\n');}
 function estRefresh(){const s=$('#es-sum');if(s)s.innerHTML=estSumHTML();const fr=$('#es-fare');if(fr)fr.innerHTML=estFareHTML();const b=document.querySelector('.es-bar');if(b)b.innerHTML=estBar()+'<b>내역 보기</b>';}
@@ -6346,13 +6346,13 @@ function eaChips(k,list,cur,name){return `<div class="ea-chips" role="radiogroup
 function eaPhoto(k,title,sub,img){const on=QE[k];return `<label class="ea-ph${on?' on':''}"><input type="checkbox" data-e="${k}"${on?' checked':''}><span class="ea-im" style="background-image:url(img/${img})"></span><span class="ea-pt"><b>${title}</b><small>${sub}</small></span><i class="ea-ck" aria-hidden="true"></i></label>`;}
 function eaSum(full){const R=estCalc(),q=QE;
   if(!R)return `<div class="ea-sum"><p class="ea-k">기초예산</p><p class="ea-big ea-none">금액은 견적서로 안내합니다</p><p class="ea-must">고르신 구성 그대로 담당자가 항목별 견적서를 보내 드립니다.</p></div>`;
-  const P=R.P,seg=[['per','1인 비용','#12355B'],['com','공통 비용 ÷ '+P+'명','#5C86AE'],['fee','전문 기획·운영비','#7FC4BF'],['opt','선택 서비스','#C9D6E2']].filter(x=>R.S[x[0]]>0);const net=R.net||1;
+  const P=R.P,seg=[['per','여행경비 (1인당)','#12355B'],['com','공통 비용 (1인당)','#5C86AE'],['fee','전문 기획·운영비 (1인당)','#7FC4BF'],['opt','선택 서비스 (1인당)','#C9D6E2']].filter(x=>R.S[x[0]]>0);const net=R.net||1;
   return `<div class="ea-sum" aria-live="polite"><p class="ea-k">${P}명 · ${esc(q.days)} · 1인 기준${R.E.demo?' <em class="pdemo">예시 값</em>':''}</p>
    <p class="ea-big">${eaRange(R)}</p>
    <p class="ea-must">지금 금액은 <b>기초예산</b>입니다. 정확한 상세 요금은 상담 후 확정됩니다.</p>
    <div class="ea-bar" aria-hidden="true">${seg.map(x=>`<i style="width:${(R.S[x[0]]/net*100).toFixed(1)}%;background:${x[2]}"></i>`).join('')}</div>
    <ul class="ea-lg">${seg.map(x=>`<li><i style="background:${x[2]}"></i><span>${x[1]}</span><b>${esMan(R.S[x[0]]*(R.E.vat?1.1:1)/P)}</b></li>`).join('')}</ul>
-   <p class="ea-all">총 ${esWon(R.tot)} <small>${R.E.vat?'부가세 포함':'부가세 별도'}</small></p>
+   <p class="ea-all">${P}명 총액 ${esWon(R.tot)} <small>${R.E.vat?'부가세 포함 · 1인당 금액도 부가세 포함':'부가세 별도'}</small></p>
    ${full?`<details class="ea-dt"><summary>비용 항목 안내 보기</summary>${estSumHTML().replace(/^[\s\S]*?<div class="es-bd">/,'<div class="es-bd">').replace(/<p class="es-note">[\s\S]*$/,'')}</details>`:''}</div>`;}
 function eaNav(){const s=QE.step;
   if(s===4)return `<button type="button" class="ea-next ea-alt" data-go="2">구성 바꿔서 다시 보기</button>`;
