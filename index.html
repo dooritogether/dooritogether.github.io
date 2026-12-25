@@ -3782,7 +3782,7 @@ main#main .wh-hero h1{font-weight:700!important}
       <p class="ft-contact">상담 전화 <a data-tel href="tel:0647420078"><span data-telno>064-742-0078</span></a> · 메일 <a href="mailto:tour@bftour.kr">tour@bftour.kr</a></p>
     </div>
     <div><b>여행 프로그램</b><a href="#trips">전체 프로그램</a><a href="#trips-jeju">제주여행</a><a href="#trips-korea">국내여행</a><a href="#trips-abroad">해외여행</a><a href="#trips-workshop">워크숍·연수</a><a href="#trips-theme">테마별</a></div>
-    <div><b>무장애여행 이야기</b><a href="#concept">무장애여행이란?</a><a href="#process">서비스 방식 7단계</a><a href="#helper">트래블헬퍼</a><a href="#board?guide">무장애여행 가이드</a><a href="#access">제주 무장애 관광 정보</a><a href="#stories">기관 여행 사례</a><a href="#album">여행 앨범</a><a href="#history">현장 포토갤러리</a></div>
+    <div><b>무장애여행 이야기</b><a href="#concept">무장애여행이란?</a><a href="#process">서비스 방식 7단계</a><a href="#helper">트래블헬퍼</a><a href="#board?guide">무장애여행 가이드</a><a href="#access">무장애 관광 정보</a><a href="#stories">기관 여행 사례</a><a href="#album">여행 앨범</a><a href="#history">현장 포토갤러리</a></div>
     <div><b>고객센터</b><a href="#quote?|">상담 및 견적 문의</a><a href="#faq">자주 묻는 질문</a><a href="#docs">기관 담당자 준비 자료</a><a href="#qa">접근성 바로 묻기</a><a href="#trips-package">개별 패키지</a><a href="#about">회사소개</a><a href="#sitemap">사이트맵</a></div>
     <div class="cp">© JEJUBFTOUR Corp. · BARRIERFREE TOUR. All rights reserved.</div>
   </div>
@@ -4118,7 +4118,7 @@ const NAV = [
  {id:'trips-korea',name:'국내여행',groups:[['국내여행',D.TRIPS.filter(t=>t.region==='korea'&&bfKind(t)!=='ws').map(t=>['trip-'+t.id,t.title])]]},
  {id:'trips-abroad',name:'해외여행',groups:[['해외여행',D.TRIPS.filter(t=>t.region==='abroad'&&bfKind(t)!=='ws').map(t=>['trip-'+t.id,t.title])]]},
  {id:'trips-workshop',name:'워크숍·연수',groups:[['워크숍·연수',D.TRIPS.filter(t=>t.kind==='quote'&&bfKind(t)==='ws').map(t=>['trip-'+t.id,t.title])]]},
- {id:'access',name:'제주 무장애 관광 정보',groups:[['제주 무장애 관광 정보',[['access','한눈에 보기'],['access-spot','관광지 정보'],['access-stay','숙소 정보'],['access-move','차량 정보'],['access-air','항공 정보'],['qa','접근성 바로 묻기']]]]}, /* v126 대표님 "관광지 접근성 정보를 넣어야 영상·지도·차량까지 넣을 수 있다" */
+ {id:'access',name:'무장애 관광 정보',groups:[['무장애 관광 정보',[['access','한눈에 보기'],['access-spot','관광지 정보'],['access-stay','숙소 정보'],['access-move','차량 정보'],['access-air','항공 정보'],['qa','접근성 바로 묻기']]]]}, /* v126 대표님 "관광지 접근성 정보를 넣어야 영상·지도·차량까지 넣을 수 있다" */
  {id:'board',name:'무장애여행 이야기',groups:[['무장애여행 이야기',[['board','전체 글'],['board?guide','무장애여행 가이드'],['board?case','기관 여행 사례'],['board?service','서비스 안내'],['service-tiers','서비스 단계 안내'],['album','여행 앨범'],['history','현장 포토갤러리']]]]},
 ];
 /* 오른쪽 위 작은 메뉴 */
@@ -4157,7 +4157,7 @@ BOARD_POSTS.forEach(p=>{if(!R[p[1]]||R[p[1]][1]==='home'||R[p[1]][3]==='board') 
 Object.assign(R,{field:['현장 이야기','board',2,'board'],stories:['기관 여행 사례','board',2,'board'],'stories-reviews':['여행 후기','stories',3,'board'],trend:['무장애여행 트렌드','board',2,'board'],
  for:['맞춤 견적 요청','ask',2,'ask'],planner:['맞춤 일정 바로 받기','ask',2,'ask'],estimate:['기초예산 알아보기','ask',2,'ask'],'quote-done':['접수 완료','quote',3,'ask'],sitemap:['사이트맵','home',1,'sitemap']});
 R.support=['서비스 방식','board',2,'board']; if(!R.book)R.book=['개별 여행 신청·상담','ask',2,'ask']; if(!R.qboard)R.qboard=['여행상담','ask',2,'ask'];
-R.access=['제주 무장애 관광 정보','home',1,'access'];R.videos=['현장 영상','home',1,'videos'];['access-spot','access-stay','access-move','access-air','access-map','qa'].forEach(k=>{if(R[k])R[k]=[R[k][0],'access',2,'access'];});
+R.access=['무장애 관광 정보','home',1,'access'];R.videos=['현장 영상','home',1,'videos'];['access-spot','access-stay','access-move','access-air','access-map','qa'].forEach(k=>{if(R[k])R[k]=[R[k][0],'access',2,'access'];});
 Object.assign(R,{'trips-jeju':['제주여행','trips',2,'trips-jeju'],'trips-korea':['국내여행','trips',2,'trips-korea'],'trips-workshop':['워크숍·연수','trips',2,'trips-workshop'],'trips-abroad':['해외여행','trips',2,'trips-abroad'],'trips-theme':['테마별 프로그램','trips',2,'trips-theme'],'trips-aud':['대상 기관별 프로그램','trips',2,'trips-aud'],'trips-package':['개별 패키지','trips',2,'trips-package']});
 D.AUD.forEach(a=>{if(!R['for-'+a.id])R['for-'+a.id]=[a.name,'trips-aud',2,'trips-aud'];}); /* 기관 유형 페이지: 주소·위치 표시는 유지 */
 
@@ -4780,8 +4780,8 @@ V.access = (cat)=>{
   const c=cat||'all';
   const list=D.PLACES.filter(p=>c==='all'||p.cat===c);
   const ttl={all:'접근성 정보 검색',spot:'관광지 정보',stay:'숙소 정보',move:'차량 정보'}[c];
-  if(c==='spot'&&typeof daSpotList==='function') return head('제주 무장애 관광 정보','관광지 정보','두리함께 팀이 현장을 다니며 기록한 제주 관광지의 주차·출입구·동선·화장실 정보입니다.','gangneung-ojukheon-ramp')+`<section class="sec"><div class="wrap"><div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','차량'],['access-air','항공']].map(([hh,n])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-spot'}">${n}</a>`).join('')}</div>${daSpotList()}</div></section>`;
-  return head('제주 무장애 관광 정보',ttl,'무장애여행이 직접 재고 찍은 정보입니다. 장애유형별로 따로 판정하고, 확인일을 함께 적습니다.','gangneung-ojukheon-ramp')+
+  if(c==='spot'&&typeof daSpotList==='function') return head('무장애 관광 정보','관광지 정보','두리함께 팀이 현장을 다니며 기록한 제주 관광지의 주차·출입구·동선·화장실 정보입니다.','gangneung-ojukheon-ramp')+`<section class="sec"><div class="wrap"><div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','차량'],['access-air','항공']].map(([hh,n])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-spot'}">${n}</a>`).join('')}</div>${daSpotList()}</div></section>`;
+  return head('무장애 관광 정보',ttl,'무장애여행이 직접 재고 찍은 정보입니다. 장애유형별로 따로 판정하고, 확인일을 함께 적습니다.','gangneung-ojukheon-ramp')+
   `<section class="sec"><div class="wrap">
    <form class="finder" style="margin:0 0 20px;max-width:none" id="acc-search"><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fld" style="flex:1;min-width:200px"><label for="acc-q">장소 이름</label><input id="acc-q" placeholder="예: 산굼부리, 사려니숲"></div><button class="btn btn-p btn-lg" style="align-self:end" type="submit">검색</button></div>
    <div class="hint"><span>유형</span>${[['access','전체'],['access-spot','관광지'],['access-stay','숙소'],['access-move','차량·교통'],['access-map','관광지 접근성 지도']].map(([h,n])=>`<a class="chip" href="#${h}" aria-pressed="${('access'+(c==='all'?'':'-'+c))===h}">${n}</a>`).join('')}</div></form>
@@ -5290,7 +5290,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 V['access-air']=function(sel){const cur=AIR.find(a=>a.k===sel)||AIR.find(a=>a.k==='cju');
  const chips=`<div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','차량'],['access-air','항공']].map(([hh,nn])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-air'}">${nn}</a>`).join('')}</div>`;
  const steps=AIR_HOW.map(([t,ti,a,w,c],i)=>`<li class="b-${t}">${airHowFig(t)}<div class="ah-t"><span class="air-n">${i+1}</span><b>${ti}</b></div><p>${a}</p><dl class="ah-dl"><div><dt>휠체어는</dt><dd>${w}</dd></div><div><dt>확인할 점</dt><dd>${c}</dd></div></dl></li>`).join('');
- return head('제주 무장애 관광 정보','항공 정보','국내 공항 안내 · 전국 15개 공항의 탑승 방법과 휠체어 대여·장애인 화장실·주차·시각·청각장애인 안내를 한 곳에 모았습니다. 공항을 고르면 그 공항 정보만 보입니다.','jeju-airport-helpers')+
+ return head('무장애 관광 정보','항공 정보','국내 공항 안내 · 전국 15개 공항의 탑승 방법과 휠체어 대여·장애인 화장실·주차·시각·청각장애인 안내를 한 곳에 모았습니다. 공항을 고르면 그 공항 정보만 보입니다.','jeju-airport-helpers')+
  `<section class="sec air-sec"><div class="wrap">${chips}${atBar()}<div class="at-p" data-t="air" hidden>
  <div class="air-how"><h2>휠체어 이용인이 비행기에 타는 방법</h2><ol>${steps}</ol><p class="air-warn">같은 공항이라도 항공편과 주기장(비행기가 서는 자리)에 따라 탑승 방법이 달라집니다. <b>예약할 때 항공사에 꼭 확인하세요.</b></p><div class="ah-ask"><div><h3>언제까지, 어디에 신청하나요</h3><ul><li><b>항공권 예약할 때</b> 휠체어 이용과 탑승 방법을 함께 알립니다. 단체는 명단과 휠체어 종류(수동·전동·스쿠터)를 한 번에 전달합니다.</li><li><b>출발 48시간 전까지</b> 휠체어 도움·전동휠체어를 신청합니다(제주항공 기준, 고객센터 1599-1500). 대한항공은 공항에 나오기 전 누리집·서비스센터·여행사로 신청합니다.</li><li><b>출발 당일</b> 탑승 수속 때 신청 내용을 다시 확인합니다.</li></ul></div><div><h3>예약할 때 물어볼 말</h3><ul class="ah-q"><li>이 항공편은 탑승교가 배정되나요?</li><li>탑승교가 안 되면 리프트카를 배정해 주실 수 있나요?</li><li>계단으로만 탈 수 있다면 누가 어떻게 도와주나요?</li><li>기내용 휠체어와 옮겨 앉기 도움이 신청됐나요?</li><li>휠체어 이용 승객이 여러 명인데 한 항공편에 함께 탈 수 있나요?</li></ul></div></div><p class="air-warn"><b>단체 여행이라면</b> 한 항공편에 휠체어 이용 승객이 많으면 탑승이 제한될 수 있습니다(제주항공: 휠체어 승객 10명 이상, 직원 도움이 필요한 휠체어 승객 4명 이상). 인원이 많으면 항공편을 나누어 예약합니다. 무장애여행이 기관 여행에서 이 조율을 대신합니다.</p><p class="air-src">출처 <a href="https://www.jejuair.net/ko/linkService/help/main.do?index=2" target="_blank" rel="noopener">제주항공 도움이 필요한 승객</a> · <a href="https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/wheelchair?hl=ko" target="_blank" rel="noopener">대한항공 휠체어 서비스</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156266080" target="_blank" rel="noopener">국토교통부 보도자료(2018.4, 탑승교 우선 배정)</a> · 확인 2026-12-23<br>사진 위키미디어 커먼즈(일부 잘라 씀): Jnpet <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Silvassun, Prateek Karandikar, Whisper of the heart <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div>
  <div class="air-pick" role="group" aria-label="공항 고르기">${AIR.map(a=>`<button type="button" class="air-b${a.k===cur.k?' on':''}" data-k="${a.k}" aria-pressed="${a.k===cur.k}">${esc(a.s)}</button>`).join('')}</div>
@@ -6614,7 +6614,7 @@ function accHub(){if(typeof daLoad==='function'&&(typeof DA==='undefined'||!DA))
   ['access-move','lift','차량 정보',`특장차량 ${(typeof DOORI_CAR!=='undefined'?DOORI_CAR.length:0)}종`,'리프트 특장버스·특장 카니발 제원과 휠체어 좌석 배치입니다.'],
   ['access-air','plane','항공 정보','전국 15개 공항','탑승 방법과 공항별 휠체어·화장실·주차, 휠체어 서비스·화물칸 크기·배터리 기준, 침대형 좌석·보조견 안내를 봅니다.']];
  const ver=(D.PLACES||[]).filter(p=>p.status!=='pending'&&!/예정/.test(p.measured||'')&&!/예정/.test(typeof placeCard==='function'?placeCard(p):'')).slice(0,4);
- return head('제주 무장애 관광 정보','제주 무장애 관광 정보','여행지를 고르기 전에, 갈 수 있는지부터 확인하세요. 두리함께가 현장을 다니며 기록한 주차·출입구·동선·화장실 자료를 정리했습니다.','gangneung-ojukheon-ramp')+
+ return head('무장애 관광 정보','무장애 관광 정보','여행지를 고르기 전에, 갈 수 있는지부터 확인하세요. 두리함께가 현장을 다니며 기록한 주차·출입구·동선·화장실 자료를 정리했습니다.','gangneung-ojukheon-ramp')+
  `<section class="sec ac-hub"><div class="wrap"><ul class="ac-tiles">${T.map(t=>`<li><a class="ac-t" href="#${t[0]}"><span class="ac-ic">${psvg(t[1])}</span><span class="ac-tx"><b>${t[2]}</b><small>${esc(t[3])}</small><span>${t[4]}</span></span><span class="ac-ar" aria-hidden="true">→</span></a></li>`).join('')}</ul>
  <div class="ac-std"><h2>정보를 이렇게 만듭니다</h2><ol><li><b>현장에서 기록합니다</b><span>주차·출입구·동선·화장실을 사진과 실측 메모로 남긴 두리함께 자료입니다.</span></li><li><b>장애유형별로 따로 봅니다</b><span>휠체어 이용인, 시각·청각장애인, 발달장애인, 보행약자 기준이 다릅니다.</span></li><li><b>확인 시점을 적습니다</b><span>오래된 정보는 일정에 넣기 전에 다시 확인합니다.</span></li></ol></div>
  ${accFoot('spot').replace(accAsof('spot'),'자료마다 표기')}</div></section>`;}
@@ -7530,7 +7530,7 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.ro
 $('#gnb').innerHTML=NAV.map(n=>`<li><a href="#${n.id}" data-top="${n.id}">${n.name}</a></li>`).join(''); /* v96 대표님 "마우스 올리면 상품이 길게 나와 불편" → 큰 메뉴 드롭다운 없앰, 누르면 목록 페이지로 */
 /* v44 전체메뉴 (모두투어식 구조 참고: 아이콘 타일 2줄 + 묶음별 글 링크. 로고·아이콘·색은 자체) */
 const ALLM_T=[['wave','제주여행','trips-jeju'],['mount','국내여행','trips-korea'],['globe','해외여행','trips-abroad'],['org','워크숍·연수','trips-workshop'],['wave','테마별','trips-theme'],['shield','상담 및 견적 문의','for'],['chat','개별 여행 문의','book'],
- ['book','무장애여행 이야기','board'],['lift','무장애여행 가이드','board?guide'],['pin','제주 무장애 관광 정보','access'],['photo','여행 앨범','album'],['story','회사소개','about'],['helper','고객센터','ask']];
+ ['book','무장애여행 이야기','board'],['lift','무장애여행 가이드','board?guide'],['pin','무장애 관광 정보','access'],['photo','여행 앨범','album'],['story','회사소개','about'],['helper','고객센터','ask']];
 (function(){
   const li=document.createElement('li');li.className='allm-li';
   li.innerHTML=`<button type="button" class="allbtn" id="allbtn" aria-expanded="false" aria-controls="allm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체메뉴</button>`;
@@ -7564,7 +7564,7 @@ const ALLM_T=[['wave','제주여행','trips-jeju'],['mount','국내여행','trip
     const P=(D.PLACES||[]).filter(p=>!(window.PL_REDIR||{})[p.id]).map(p=>({g:'place',h:'place-'+p.id,t:p.name,s:p.reg+(p.status==='pending'?' · 현장 확인 예정':''),k:nrm([p.name,p.reg,p.cat,({spot:'관광지 명소',stay:'숙소 호텔 객실',move:'차량 교통 이동',food:'식당 맛집'})[p.cat]||'',p.type,(p.items||[]).map(i=>i[0]).join(' ')].join(' '))}));
     return T.concat(B,P);};
   let IDX=null;
-  const GN={trip:'여행 프로그램',post:'무장애여행 이야기',place:'제주 무장애 관광 정보'};
+  const GN={trip:'여행 프로그램',post:'무장애여행 이야기',place:'무장애 관광 정보'};
   const CHIPS=['휠체어','발달장애','시각장애','제주','워크숍','해외 연수','크루즈','리프트 차량'];
   const pn=document.createElement('div');pn.className='schp';pn.id='schp';pn.hidden=true;
   pn.innerHTML=`<div class="wrap"><form class="sch-f" role="search" aria-label="사이트 검색"><label for="sch-q" class="sr-only">검색어</label>
@@ -12371,7 +12371,7 @@ function roomChecks(t){
  return '<ul class="bx-checks">'+L.map(function(x){return '<li>'+IC[x.i]+'<span><b>'+x.n+'</b><small>'+(x.ok?'여정안내서에서 확인한 항목입니다.':'객실 조건을 확인해 안내해 드립니다.')+'</small></span></li>'}).join('')+'</ul>';
 }
 function hub(){
- if(location.hash!=='#access')return;var h=document.querySelector('main h1');if(!h||h.textContent.trim()!=='제주 무장애 관광 정보')return;var p=h.nextElementSibling;if(!p||p.tagName!=='P'||document.querySelector('.bx-hubline'))return;
+ if(location.hash!=='#access')return;var h=document.querySelector('main h1');if(!h||h.textContent.trim()!=='무장애 관광 정보')return;var p=h.nextElementSibling;if(!p||p.tagName!=='P'||document.querySelector('.bx-hubline'))return;
  p.insertAdjacentHTML('afterend','<p class="bx-hubline">좋다·나쁘다는 여행자가 정합니다. 우리는 경사로와 화장실 위치를 사실 그대로 적습니다.</p>');
 }
 function enhance(){
@@ -13775,5 +13775,93 @@ html body #d-itin .sld-zz article.sld>.sld-im img{width:100%!important;height:au
  var v=(c&&c!==t)?c+'곳 <span style="font-weight:400;color:#5A6B7C">/ 전체 '+t+'곳</span>':t+'곳';if(h.dataset.v!==v){h.dataset.v=v;h.innerHTML=v;}}
  function q(){if(!raf)raf=requestAnimationFrame(sync);}
  ['click','input','change','keyup','hashchange'].forEach(function(e){(e==='hashchange'?window:document).addEventListener(e,function(){q();setTimeout(q,120);setTimeout(q,500);},true);});
- new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});q();})();</script></body>
+ new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});q();})();</script><style id="hs-v220-css">
+.hs-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:4px 0 20px;font-size:15px;overflow-x:auto;white-space:nowrap}
+.hs-tabs a{padding:9px 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.hs-tabs a[aria-current=page]{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+.hs h2.hs-h{font-size:24px;color:#0D2A3F;margin:0 0 6px;line-height:1.3}
+.hs .hs-lead{font-size:15px;color:var(--muted);max-width:780px;margin:0;line-height:1.5}
+.hs .hs-src{font-size:12.5px;color:var(--muted);margin:8px 0 18px;line-height:1.45}
+.hs .hs-chk{display:inline-block;background:var(--note);color:var(--note-ink);border:1px solid var(--note-line);font-size:11.5px;border-radius:4px;padding:0 6px}
+.hs-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.hs-kpi>div{border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;flex-direction:column}
+.hs-kpi em{font-style:normal;font-size:13px;color:var(--muted)}
+.hs-kpi strong{font-size:28px;line-height:1.2;color:var(--brand);font-weight:700;margin:2px 0}
+.hs-kpi small{font-size:12.5px;color:var(--muted);margin-top:auto}
+.hs-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.hs-card{border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+.hs-card h3{font-size:16px;color:#0D2A3F;margin:0 0 8px;font-weight:600}
+.hs-bar{display:grid;grid-template-columns:62px minmax(0,1fr) 104px;align-items:center;gap:10px;font-size:13.5px;margin:6px 0}
+.hs-bar i{display:block;height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.hs-bar i b{display:block;height:100%;background:var(--brand);border-radius:6px}
+.hs-bar i b.z{background:#8EDDCB}
+.hs-bar span:last-child{text-align:right;color:#0D2A3F;font-variant-numeric:tabular-nums}
+.hs-card .hs-n{font-size:13px;color:var(--muted);margin:6px 0 0}
+.hs-ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.hs-ins>div{border-top:2px solid var(--brand);padding:11px 2px 0}
+.hs-ins h3{font-size:15px;color:#0D2A3F;margin:0 0 4px;font-weight:600;line-height:1.35}
+.hs-ins p{font-size:13.5px;margin:0;line-height:1.45}
+.hs-tr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);padding:6px 4px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.hs-tr span{text-align:right}.hs-tr span:first-child{text-align:left}
+.hs-th{color:var(--muted)}
+.hs,.hs *{line-height:1.45!important}
+.hs .hs-kpi strong{line-height:1.2!important}
+.hs-btn{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:var(--brand)!important;color:#fff!important;font-weight:600;font-size:15px;text-decoration:none}
+.hs-reg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.hs-how{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.hs-how summary{cursor:pointer;color:var(--brand)}
+.hs-how ul{margin:6px 0 0 18px;padding:0}
+.hs-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#F1FAF7;border-radius:12px;padding:15px 20px;margin:18px 0 6px}
+.hs-cta p{margin:0;font-size:14.5px;color:#0D2A3F}
+.hs-cta .btn{flex:none}
+@media (max-width:767px){.hs h2.hs-h{font-size:21px}.hs-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hs-kpi strong{font-size:23px}.hs-two,.hs-ins,.hs-reg{grid-template-columns:1fr}.hs-bar{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;font-size:13px}.hs-bar span{white-space:nowrap}.hs-reg .hs-tbl+.hs-tbl .hs-th{display:none}.hs-cta{flex-direction:column;align-items:flex-start}.hs-tabs{gap:18px;font-size:14px}}
+</style><script id="hs-v220">
+(function(){var HS={"n0": 321, "n": 242, "has": 208, "rooms": 486, "ge3": 40, "nostep": 30, "grade": [["3성", 89, 122], ["4성", 75, 76], ["5성", 44, 44]], "dist": [["없음", 34], ["1실", 94], ["2실", 74], ["3실 이상", 40]], "type": [["더블", 321], ["트윈", 163], ["온돌", 2]], "reg": [["서울", 102, 91, 216], ["경기", 21, 17, 45], ["인천", 13, 13, 44], ["부산", 22, 17, 39], ["강원", 16, 14, 26], ["경남", 12, 10, 23], ["경북", 9, 7, 21], ["전남", 11, 9, 16], ["대전", 6, 6, 15], ["전북", 6, 5, 10], ["울산", 6, 5, 9], ["광주", 6, 5, 8], ["대구", 4, 3, 6], ["충남", 3, 3, 4], ["충북", 5, 3, 4]], "when": "2025년 기준 전화 조사", "who": "두리함께"};
+function pct(a,b){return Math.round(a/b*100);}
+function bar(l,w,t,z){return '<div class="hs-bar"><span>'+l+'</span><i><b'+(z?' class="z"':'')+' style="width:'+w+'%"></b></i><span>'+t+'</span></div>';}
+function tabs(on){return '<nav class="hs-tabs" aria-label="숙소 정보">'+[['access-stay','제주 숙소 사진·실측'],['access-stay?hotel','전국 호텔 편의객실 조사']].map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===on?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('')+'</nav>';}
+function report(){var mx=Math.max.apply(null,HS.dist.map(function(d){return d[1];}));
+ var tot=HS.type.reduce(function(a,t){return a+t[1];},0);
+ var rows=HS.reg.map(function(r){return '<div class="hs-tr"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span><span>'+r[3]+'</span></div>';});
+ var half=Math.ceil(rows.length/2), th='<div class="hs-tr hs-th"><span>지역</span><span>응답 호텔</span><span>보유 호텔</span><span>편의객실</span></div>';
+ var when=HS.when?HS.when:'<span class="hs-chk">[확인 필요] 조사 기간</span>';
+ var lo=HS.dist[0][1]+HS.dist[1][1];
+ return '<div class="hs">'+
+ '<h2 class="hs-h">전국 3~5성급 호텔, 장애인 편의객실은 몇 실일까요</h2>'+
+ '<p class="hs-lead">단체 여행에서 가장 먼저 막히는 곳은 객실입니다. '+HS.who+' 팀이 전국 3~5성급 호텔 '+HS.n0+'곳에 직접 전화해 편의객실 수와 객실 형태, 일반 객실의 턱까지 물었습니다.</p>'+
+ '<p class="hs-src">자료 제공 '+HS.who+' · '+when+' · 대상 문화체육관광부 호텔 등급 현황(2023년 4월 5일 기준) 3~5성급 '+HS.n0+'곳 · 제주 호텔은 대상 목록에 없어 제외</p>'+
+ '<div class="hs-kpi"><div><em>응답 호텔</em><strong>'+HS.n+'곳</strong><small>'+HS.n0+'곳 중 · 응답률 '+pct(HS.n,HS.n0)+'%</small></div>'+
+ '<div><em>편의객실 1실 이상</em><strong>'+pct(HS.has,HS.n)+'%</strong><small>'+HS.n+'곳 중 '+HS.has+'곳</small></div>'+
+ '<div><em>확인된 편의객실</em><strong>'+HS.rooms+'실</strong><small>호텔 1곳 평균 '+(HS.rooms/HS.n).toFixed(1)+'실</small></div>'+
+ '<div><em>3실 이상 보유</em><strong>'+HS.ge3+'곳</strong><small>응답 호텔의 '+pct(HS.ge3,HS.n)+'%</small></div></div>'+
+ '<div class="hs-two"><div class="hs-card"><h3>등급별 편의객실 보유 호텔</h3>'+HS.grade.map(function(g){return bar(g[0],pct(g[1],g[2]),pct(g[1],g[2])+'% · '+g[1]+'/'+g[2]);}).join('')+
+ '<p class="hs-n">3성급은 네 곳 중 한 곳꼴로 편의객실이 없습니다.</p></div>'+
+ '<div class="hs-card"><h3>호텔 한 곳의 편의객실 수</h3>'+HS.dist.map(function(d,i){return bar(d[0],Math.round(d[1]/mx*100),d[1]+'곳 · '+pct(d[1],HS.n)+'%',i===0);}).join('')+
+ '<p class="hs-n">절반 이상('+pct(lo,HS.n)+'%)이 0~1실입니다.</p></div></div>'+
+ '<div class="hs-ins"><div><h3>휠체어 이용인 3명부터 호텔 선택지가 좁아집니다</h3><p>편의객실 3실 이상인 호텔은 '+HS.ge3+'곳뿐입니다. 그래서 무장애여행은 일정보다 객실을 먼저 확보합니다.</p></div>'+
+ '<div><h3>편의객실 3실 중 2실은 더블</h3><p>'+HS.type.map(function(t){return t[0]+' '+t[1];}).join(' · ')+'실. 동반자와 침대를 따로 쓰는 트윈은 더 빨리 마감됩니다.</p></div>'+
+ '<div><h3>일반 객실까지 턱이 없는 곳은 '+HS.nostep+'곳</h3><p>편의객실이 차면 일반 객실의 문 폭과 욕실 턱을 다시 확인해 배정합니다.</p></div></div>'+
+ '<div class="hs-card"><h3>지역별 응답 호텔과 편의객실</h3><div class="hs-reg"><div class="hs-tbl">'+th+rows.slice(0,half).join('')+'</div><div class="hs-tbl">'+th+rows.slice(half).join('')+'</div></div>'+
+ '<details class="hs-how"><summary>조사 방법과 읽는 법</summary><ul><li>호텔 대표 전화로 편의객실 수, 객실 형태(더블·트윈·온돌), 일반 객실과 욕실의 턱을 물었습니다.</li><li>전화를 받지 않거나 번호가 바뀐 곳, 영업을 멈춘 곳 등 '+(HS.n0-HS.n)+'곳은 빼고 '+HS.n+'곳으로 계산했습니다.</li><li>호텔이 답한 내용이며 현장 실측값은 아닙니다. 객실 구성은 바뀔 수 있어, 여행 전에 다시 확인합니다.</li><li>호텔 이름과 객실 실측값은 일정이 정해지면 상담 때 안내해 드립니다.</li></ul></details></div>'+
+ '<div class="hs-cta"><p>우리 기관 인원으로 객실이 맞는 호텔이 있는지, 상담 때 호텔 이름과 실측값으로 안내해 드립니다.</p><a class="hs-btn" href="#quote">맞춤여행상담</a></div>'+
+ '</div>';}
+function arg(){var r=decodeURIComponent(location.hash.slice(1)).split('?');return [r[0],r[1]||''];}
+function run(){var m=document.getElementById('main');if(!m)return;var h=arg();
+ if(h[0]==='access'){m.querySelectorAll('span,p').forEach(function(p){if(p.children.length===0&&p.textContent.indexOf('롤인 샤워를 확인한 숙소입니다')>=0&&!p.dataset.hs){p.dataset.hs=1;p.textContent='제주 숙소 실측과 전국 3~5성급 호텔 '+HS.n+'곳 편의객실 조사입니다.';var sm=p.previousElementSibling;if(sm&&sm.tagName==='SMALL')sm.textContent='제주 숙소 · 전국 호텔 '+HS.n+'곳';}});return;}
+ if(h[0]!=='access-stay')return;var ch=m.querySelector('.ac-chips');if(!ch)return;
+ var hot=h[1]==='hotel',on=hot?'access-stay?hotel':'access-stay';
+ var t=m.querySelector('.hs-tabs');
+ if(!t||t.dataset.on!==on){if(t)t.remove();ch.insertAdjacentHTML('afterend',tabs(on));t=m.querySelector('.hs-tabs');t.dataset.on=on;}
+ var r=m.querySelector('.hs');
+ var n=t.nextElementSibling;while(n){if(hot&&n!==r){if(!n.dataset.hshide){n.dataset.hshide=1;n.style.setProperty('display','none','important');}}else if(!hot&&n.dataset.hshide){delete n.dataset.hshide;n.style.removeProperty('display');}n=n.nextElementSibling;}
+ if(hot){
+  if(!r)t.insertAdjacentHTML('afterend',report());}
+ else if(r){r.remove();}}
+var q=0;function soon(){if(q)return;q=setTimeout(function(){q=0;run();},30);}
+addEventListener('hashchange',soon);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();var m=document.getElementById('main');if(m)new MutationObserver(soon).observe(m,{childList:true,subtree:true});});
+else{run();var mm=document.getElementById('main');if(mm)new MutationObserver(soon).observe(mm,{childList:true,subtree:true});}
+})();
+</script>
+</body>
 </html>
