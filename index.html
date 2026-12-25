@@ -6094,7 +6094,7 @@ function estRec(){const q=QE,need=estN(q.wc)+estN(q.dev)+estN(q.vis),st=estN(q.s
   if(need>0||estN(q.deaf)>0)return ['standard','휠체어 이용인·발달·시각·청각 참가자가 있어 좌석·객실·동선 조율이 필요합니다'];
   return ['basic','예약과 사전 접근성 확인만 맡기셔도 되는 구성입니다'];}
 function estCalc(){const q=QE,E=estData();if(!E||q.region==='abroad')return null;const a=estAuto(),P=a.pax;const G={per:[],com:[],fee:[],opt:[]};
-  const L=(g,label,unit,qty,times,note)=>{const amt=(+unit||0)*qty*times;if(qty>0&&times>0)G[g].push({label,unit:+unit||0,qty,times,amt,note:note||''});};
+  const L=(g,label,unit,qty,times,note)=>{const amt=(+unit||0)*qty*times;if(qty>0&&times>0&&amt>0)G[g].push({label,unit:+unit||0,qty,times,amt,note:note||''});};
   if(q.air){const A=E.air[q.airIx]||E.air[0]||{};const F=estFare();
     L('per','항공 복지할인 · 심한 장애인 본인',A.sev,F.sev,1,'왕복');L('per','항공 복지할인 · 동반 보호자 (1:1)',A.comp==null?A.sev:A.comp,F.comp,1,'왕복');L('per','항공 복지할인 · 심하지 않은 장애인',A.mild,F.mild,1,'왕복');L('per','항공 일반 운임',A.gen,F.gen,1,'왕복');
     if(q.seat)L('per','항공 사전 좌석 배정',E.seat,P,2,'편도 2회');}
