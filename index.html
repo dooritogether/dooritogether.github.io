@@ -9328,7 +9328,7 @@ const SEA_TIP={spring:'일교차가 큽니다. 얇은 겉옷을 챙겨 주시고
 function bfRank(t){const cs=curSea(),SQ=['spring','summer','autumn','winter'],ns=SQ[(SQ.indexOf(cs)+1)%4];const a0=tmSea(t);const s=a0.length?a0:(tmT(t).sea||[]);const day=/^p40-day-/.test(t.id);const pr=!!tripPrice(t);
  let a=s.includes(cs)&&s.length<4&&pr?0:day?1:s.includes(cs)&&s.length<4?2:s.includes(cs)?3:s.includes(ns)?4:5;return a*10+(pr?0:2)+((t.dayx&&t.dayx.length)?0:1);}
 function bfSort(L){return L.map((t,i)=>[bfRank(t),i,t]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);}
-function f3Sea(){return `<div class="f3-row f3-sea" role="group" aria-label="계절로 고르기"><span class="f3-lb">계절</span>${[['','전체']].concat(SEA).map(([k,n])=>`<button type="button" class="f3-c" data-f3sea="${k}" aria-pressed="${!k}">${n}${k===curSea()?' · 지금':''}</button>`).join('')}</div>`;}
+function f3Sea(){return `<div class="f3-row f3-sea" role="group" aria-label="계절로 고르기"><span class="f3-lb">계절</span>${[['','전체']].concat(SEA).map(([k,n])=>`<button type="button" class="f3-c" data-f3sea="${k}" aria-pressed="${!k}">${k?`<img class="sea-ic" src="img/season-ic-${k}.jpg" alt="" width="26" height="26" loading="lazy">`:''}<span>${n}${k===curSea()?' · 지금':''}</span></button>`).join('')}</div>`;}
 function f3Bar(){const DY=[['','전체'],['당일','당일'],['1박2일','1박 2일'],['2박3일','2박 3일'],['3박','3박 이상']];const SD=[['','전체'],['wheel','휠체어·지체'],['dev','발달'],['vis','시각'],['hear','농인·청각'],...((typeof D!=='undefined'&&D.TRIPS||[]).some(t=>(t.pkx||[]).includes('deafblind'))?[['deafblind','시청각']]:[])];
  return `<div class="f3-row f3-two"><div role="group" aria-label="장애유형으로 고르기"><span class="f3-lb">장애유형</span>${SD.map(([k,n])=>`<button type="button" class="f3-c" data-f3std="${k}" aria-pressed="${!k}">${k?piSvg(k):''}${n}</button>`).join('')}</div><div role="group" aria-label="기간으로 고르기"><span class="f3-lb">기간</span>${DY.map(([k,n])=>`<button type="button" class="f3-c" data-f3day="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div></div><p class="f3-cnt" id="f3-cnt" aria-live="polite"></p>`;}
 function f3Day(d){d=String(d||'').replace(/\s/g,'');if(/당일|하루/.test(d))return '당일';const m=d.match(/(\d+)박/);if(!m)return '';const n=+m[1];return n===1?'1박2일':n===2?'2박3일':'3박';}
@@ -9386,7 +9386,7 @@ function tmSeaBox(t){const s=tmSea(t);const alt=t.seaAlt&&Object.keys(t.seaAlt).
  const days=t.itin||[];const altRows=k=>alt?Object.entries(alt).map(([pos,v])=>{const a=v&&v[k];if(!a||!(a.p||'').trim())return '';const [di,ci]=pos.split('-').map(Number);const orig=((days[di]||[])[2]||[])[ci]||'';
    return `<li>${a.src?`<img src="${esc(IMG(a.src))}" alt="${esc(a.p)}" loading="lazy">`:''}<div><small>${di+1}일차 · ${esc(orig)}</small><b>${esc(a.p)}</b>${a.l?`<p>${esc(a.l)}</p>`:''}</div></li>`;}).join(''):'';
  return `<section class="tm-sea" aria-labelledby="tm-sea-h"><h2 id="tm-sea-h">추천 계절${t.seaDraft?' <span class="pdemo">초안 · 확인 전</span>':''}</h2>
-  <div class="tm-sc" role="tablist" aria-label="계절">${SEA.map(([k,n])=>`<button type="button" role="tab" data-tmsea="${k}" aria-selected="${k===cur}"${s.includes(k)?' class="rec"':''}>${n}${s.includes(k)?' <small>추천</small>':''}</button>`).join('')}</div>
+  <div class="tm-sc" role="tablist" aria-label="계절">${SEA.map(([k,n])=>`<button type="button" role="tab" data-tmsea="${k}" aria-selected="${k===cur}"${s.includes(k)?' class="rec"':''}>${k?`<img class="sea-ic" src="img/season-ic-${k}.jpg" alt="" width="26" height="26" loading="lazy">`:''}<span>${n}${s.includes(k)?' <small>추천</small>':''}</span></button>`).join('')}</div>
   ${SEA.map(([k,n])=>`<div class="tm-sp" data-tmsp="${k}" role="tabpanel"${k===cur?'':' hidden'}><p class="tm-tip"><b>${n}에 챙길 점</b> ${SEA_TIP[k]}</p>${altRows(k)?`<ul class="tm-alt">${altRows(k)}</ul>`:''}</div>`).join('')}</section>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tmsea]');if(!b)return;const box=b.closest('.tm-sea');box.querySelectorAll('[data-tmsea]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));box.querySelectorAll('[data-tmsp]').forEach(p=>p.hidden=p.dataset.tmsp!==b.dataset.tmsea);});
 if(typeof d2Sum==='function'){const _ds=d2Sum;d2Sum=function(t,o){const row=tmCondRow(t,o);return (row||_ds(t,o))+tmSeaBox(t)+(t.tags&&t.tags.length?`<div class="tm-dtags">${tmTags(t,8)}</div>`:'');};}
@@ -9427,7 +9427,7 @@ return h+`<section class="scb" aria-labelledby="scb-h"><h2 id="scb-h">${esc(T)}<
   /* v201 순서는 pickCards가 정함 */
   const anyS=[...g.querySelectorAll('.nm-card')].some(c=>c.dataset.sea);if(!anyS)return;
   const row=document.createElement('div');row.className='nm-chips tm-seac';row.setAttribute('role','group');row.setAttribute('aria-label','계절로 좁히기');
-  row.innerHTML=`<span class="tm-sl">계절</span>`+[['','전체']].concat(SEA).map(([k,n])=>`<button type="button" class="nm-chip" data-tms="${k}" aria-pressed="${k?'false':'true'}">${n}${k===cs?' · 지금':''}</button>`).join('');
+  row.innerHTML=`<span class="tm-sl">계절</span>`+[['','전체']].concat(SEA).map(([k,n])=>`<button type="button" class="nm-chip" data-tms="${k}" aria-pressed="${k?'false':'true'}">${k?`<img class="sea-ic" src="img/season-ic-${k}.jpg" alt="" width="26" height="26" loading="lazy">`:''}<span>${n}${k===cs?' · 지금':''}</span></button>`).join('');
   const at=document.querySelector('.nm-audl')||document.getElementById('nm-cnt');at&&at.parentNode.insertBefore(row,at.nextSibling);if(typeof window.nmPick==='function')window.nmPick();};
  new MutationObserver(run).observe(document.getElementById('main')||document.body,{childList:true});setTimeout(run,0);
  const _p=window.nmPick;if(typeof _p==='function')window.nmPick=function(all){_p(all);const b=document.querySelector('[data-tms][aria-pressed=true]');const k=b?b.dataset.tms:'';if(!k)return;let n=0;
@@ -14086,6 +14086,16 @@ html:root body nav.aud3.aud3.aud3 .ad-i[aria-pressed=true] .ad-t,html:root body 
 @media(min-width:1280px){html:root body nav.aud3.aud3.aud3 .dt-list>.ad-i,html:root body .nm-audf nav.aud3.aud3.aud3 .dt-list>.ad-i{flex:1 1 auto!important}}
 html:root body nav.aud3.aud3.aud3 .ad-i[aria-pressed=true] .a3-ck,html:root body nav.aud3.aud3.aud3 .ad-i[aria-current=page] .a3-ck{display:inline-flex!important;position:static!important;width:14px!important;height:14px!important;background:none!important;border:0!important;margin-right:4px}
 html:root body nav.aud3.aud3.aud3 .ad-i .a3-ck svg{width:14px!important;height:14px!important;stroke:#fff!important}
-@media(max-width:767.98px){html:root body nav.aud3.aud3.aud3.dt-f{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}html:root body nav.aud3.aud3.aud3.dt-f .ad-hd .dt-lb{min-width:0!important;font-size:14px!important;font-weight:700!important;color:#0D2A3F!important}html:root body nav.aud3.aud3.aud3.dt-f .ad-hd{display:block!important;flex:none!important}html:root body nav.aud3.aud3.aud3.dt-f .ad-hd .ad-sub,html:root body nav.aud3.aud3.aud3.dt-f .ad-hd a.ad-pkg{display:none!important}html:root body nav.aud3.aud3.aud3.dt-f .dt-list{flex:1 1 auto;min-width:0}}</style>
+@media(max-width:767.98px){html:root body nav.aud3.aud3.aud3.dt-f{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}html:root body nav.aud3.aud3.aud3.dt-f .ad-hd .dt-lb{min-width:0!important;font-size:14px!important;font-weight:700!important;color:#0D2A3F!important}html:root body nav.aud3.aud3.aud3.dt-f .ad-hd{display:block!important;flex:none!important}html:root body nav.aud3.aud3.aud3.dt-f .ad-hd .ad-sub,html:root body nav.aud3.aud3.aud3.dt-f .ad-hd a.ad-pkg{display:none!important}html:root body nav.aud3.aud3.aud3.dt-f .dt-list{flex:1 1 auto;min-width:0}}
+/* v235 계절 단추 사진(대표님 12-27: 봄 유채·여름 바다·가을 낙엽·겨울 눈 속 동백) */
+.f3-sea .f3-c,.tm-seac .nm-chip,.tm-sc button{display:inline-flex!important;align-items:center;gap:7px}
+.f3-sea .f3-c:has(.sea-ic),.tm-seac .nm-chip:has(.sea-ic){padding-left:5px!important}
+.sea-ic{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;display:block;box-shadow:0 0 0 1px rgba(13,42,63,.08)}
+[aria-pressed="true"] .sea-ic,[aria-selected="true"] .sea-ic{box-shadow:0 0 0 2px #fff}
+.f3-sea .f3-c[aria-pressed=true]:has(.sea-ic)::before{content:none}
+.tm-sc button .sea-ic{width:24px;height:24px}
+@media (max-width:600px){.sea-ic{width:24px;height:24px}}
+@media (max-width:480px){.tm-sc .sea-ic{display:none}}
+</style>
 </body>
 </html>
