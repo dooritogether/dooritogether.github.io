@@ -14107,5 +14107,18 @@ html:root body main .q3-form li:not(.cur) button .l{color:#4A5B6B!important}
 <script id="canola-link">/* 숲 데크와 유채꽃 상품 화면에 소개 페이지로 가는 글 단추 */
 (function(){function f(){if(location.hash.indexOf('#trip-p40-il-spring-forest-canola')!==0)return;var b=document.querySelector('main .dtp-bt');if(!b||b.querySelector('[data-canola]'))return;var a=document.createElement('a');a.className='dtp-itin';a.href='/spring-canola/';a.setAttribute('data-canola','');a.textContent='유채꽃 여행 소개 보기 →';b.appendChild(a)}
 new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();</script>
+<style id="canola-home-css">/* 첫 화면 크루즈 아래 3월 유채꽃 여행 소개 */
+.cn-ad{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:center;width:min(1280px,100% - 32px);margin:40px auto 0}
+.cn-ad img{display:block;width:100%;height:300px;object-fit:cover;object-position:60% 60%;border-radius:6px}
+html:root body main .cn-ad .cn-t{font-family:'Noto Serif KR',Georgia,serif;font-size:34px!important;line-height:1.3!important;font-weight:600;letter-spacing:-.34px;color:#0D2A3F;margin:0 0 8px}
+html[data-contrast="high"] body main .cn-ad .cn-t{color:#000}
+.cn-ad p{margin:0 0 10px}.cn-ad .cn-k{font-size:15px;line-height:22.5px;font-weight:600;color:var(--ink)}
+.cn-ad .cn-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 0}
+.cn-ad .cn-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 22px;border:1px solid var(--brand);border-radius:999px;color:var(--brand);font-weight:700;text-decoration:none;background:#fff}
+.cn-ad .cn-go:hover{background:var(--brand);color:#fff}.cn-ad .cn-go:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (max-width:760px){.cn-ad{grid-template-columns:1fr;gap:12px;margin:28px auto 0}.cn-ad img{height:210px}html:root body main .cn-ad .cn-t{font-size:24px!important}}
+</style>
+<script id="canola-home">(function(){function f(){var ad=document.querySelector('main > .nm-ad');if(!ad||document.querySelector('main > .cn-ad'))return;var e=document.createElement('section');e.className='cn-ad';e.setAttribute('aria-labelledby','cn-t');e.innerHTML='<img src="img/hallim-canola-path.jpg" alt="노란 유채꽃이 핀 돌담길을 전동휠체어 여행자들이 나란히 지나가는 뒷모습" loading="lazy"><div><p class="cn-k">휠체어 이용인 · 제주 2박3일</p><h2 class="cn-t" id="cn-t">유채꽃 길을 따라,<br>3월의 제주</h2><p>성산 유채꽃밭과 올레 해안 유채꽃길을 만납니다. 경사와 장애인 화장실 정보를 일정마다 적었습니다.</p><p class="cn-act"><a class="cn-go" href="/spring-canola/">유채꽃 여행 보기 <span aria-hidden="true">→</span></a><strong>1인 48만원~ <span style="font-weight:400">(24명 기준)</span></strong></p></div>';ad.after(e)}
+new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();</script>
 </body>
 </html>
