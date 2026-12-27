@@ -7074,16 +7074,22 @@ document.addEventListener('input',e=>{if(e.target.id!=='s189q')return;spS.q=e.ta
 
 function nmAdsData(){const ev=(typeof CMS!=='undefined'&&CMS.events)||{};const now=new Date();const day=s=>s?new Date(s+'T00:00:00+09:00'):null;
  const A=(Array.isArray(ev.ads)?ev.ads:[]).filter(a=>a&&!a.off&&a.title&&(!a.from||day(a.from)<=now)&&(!a.to||new Date(a.to+'T23:59:59+09:00')>=now));
- if(A.length)return A;const t=evList(now)[0];if(!t)return [];const d=t.deps[0];const dd=t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-now)/864e5):null;
- return [{img:/^cruise/.test(t.id)?'cruise-adora-sea':t.img[0],kicker:'특별 기획',title:/크루즈/.test(t.title)?'바다 위에서 만나는 ==무장애 해외여행==':t.title,sub:`${depShort(d.go)} ${d.from.replace(' 국제여객터미널','')} 출발 · ${/크루즈/.test(t.title)?'**후쿠오카·상해** 배리어프리 크루즈 ':''}${d.days}`,badge:[dd!==null?'D-'+dd:'',t.special||''].filter(Boolean).join(' · '),price:d.price?`1인 ${won(d.price)}~`:'',href:'#trip-'+t.id,pts:[t.spx?t.spx.replace(/ 포함$/,'').replace(/^후쿠오카·상해\s*/,''):'',t.hl||''].filter(Boolean).slice(0,2)}];}
+ if(A.length)return A;const t=evList(now)[0];if(!t)return [];const d=t.deps[0];const dd=t.close?Math.ceil((new Date(t.close+'T23:59:59+09:00')-now)/864e5):null;const cr=/크루즈/.test(t.title);
+ /* v243 숫자 칸 3개: 기간·도시 / 인원 / 기항지 리프트 버스 — 상품 자료에서 자동 */
+ const spx=t.spx||'';const city=(spx.match(/^(\S+)\s+기항지/)||[])[1]||'';const cap=(t.cap||'').split(' · ')[1]||((d.seats||'').match(/\(([^)]+)\)/)||[])[1]||'';
+ const facts=[[String(d.days||'').replace(/박(?=\d)/,'박 '),city],[t.special||(t.cap||'').split(' · ')[0]||'',cap],/리프트/.test(spx)?['리프트 버스',((spx.match(/기항지\s*\d+곳/)||[])[0]||'기항지')+' 관광']:null].filter(f=>f&&f[0]);
+ return [{img:/^cruise/.test(t.id)?'cruise-adora-sea':t.img[0],kicker:'특별 프로모션',title:cr?'크루즈 타고 떠나는 무장애 해외여행':t.title,sub:`${depShort(d.go)} ${d.from.replace(' 국제여객터미널','')} 출발 · ${cr?'**후쿠오카·상해** 배리어프리 크루즈':d.days}`,badge:dd!==null?'예약 마감 D-'+dd:(t.special||''),price:d.price?`1인 ${won(d.price)}~`:'',pnote:(t.priceNote||'').split(' · ').slice(0,2).join(' · '),go:cr?'크루즈 일정 보기':'',href:'#trip-'+t.id,facts,pts:[spx?spx.replace(/ 포함$/,'').replace(/^후쿠오카·상해\s*/,''):'',t.hl||''].filter(Boolean).slice(0,2)}];}
 /* v133 대표님 "무장애 해외여행 노란 형광펜, 후쿠오카·상해 강조색": 관리자 문구에서 ==글자== 는 옅은 노란 면, **글자** 는 강조색 굵게(글꼴·크기 그대로) */
 function adRich(t){return esc(t||'').replace(/==([^=]{1,30})==/g,'<mark class="nm-hl">$1</mark>').replace(/\*\*([^*]{1,30})\*\*/g,'<strong class="nm-em">$1</strong>');}
+const PM_MEGA='<svg class="pm-mega" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 20v8a2 2 0 0 0 2 2h6l15 9V9L15 18H9a2 2 0 0 0-2 2z"/><path d="M15 30l3 9h5l-2-8"/><path d="M36 18a8 8 0 0 1 0 12"/><path d="M40.5 13.5a14 14 0 0 1 0 21"/></svg>';
 function nmAds(){const A=nmAdsData();if(!A.length)return '';const n=A.length;
- return `<section class="nm-ad" aria-roledescription="광고 슬라이드" aria-label="특별 기획·이벤트">${A.map((a,i)=>`<div class="nm-ad-s${i?'':' on'}" role="group" aria-roledescription="슬라이드" aria-label="${i+1} / ${n}"${i?' hidden':''}>
+ return `<section class="nm-ad pmB" aria-roledescription="광고 슬라이드" aria-label="특별 기획·이벤트">${A.map((a,i)=>{const k=a.kicker&&a.kicker!=='특별 기획'?a.kicker:'특별 프로모션';const F=(a.facts||[]).filter(f=>f&&f[0]).slice(0,3);
+  return `<div class="nm-ad-s${i?'':' on'}" role="group" aria-roledescription="슬라이드" aria-label="${i+1} / ${n}"${i?' hidden':''}>
   <img src="${IMG(a.img||'cruise-lounge')}" alt="">${/cruise/.test(a.href||'')?`<div class="nm-ad-th" aria-hidden="true">${['cruise-bf-room','cruise-bf-shower','cruise-osiris-theater','cruise-argentieri-dining'].map(x=>`<img src="${IMG(x)}" alt="" loading="lazy">`).join('')}</div>`:''}
-  <div class="nm-ad-tx">${a.badge?`<p class="nm-ad-b">${esc(a.badge)}</p>`:''}<p class="nm-ad-k">${esc(a.kicker||'특별 기획')}</p><h2 class="nm-ad-t">${adRich(a.title)}</h2>${a.sub?`<p class="nm-ad-sub">${adRich(a.sub)}</p>`:''}
-  ${(a.pts||[]).length?`<ul class="nm-ad-pts">${a.pts.map(x=>`<li>${adRich(x)}</li>`).join('')}</ul>`:''}
-  <p class="nm-ad-act"><a class="nm-ad-go" href="${esc(/^#[\w\-?|]+$/.test(a.href||'')?a.href:'#events')}">자세히 보기 <span aria-hidden="true">→</span></a>${a.price?`<span class="nm-ad-pr">${esc(a.price)}</span>`:''}</p></div></div>`).join('')}
+  <div class="nm-ad-tx"><div class="pm-ey"><span class="pm-ic">${PM_MEGA}</span><p><b lang="en">SPECIAL PROMOTION</b><span>${esc([k,a.badge].filter(Boolean).join(' · '))}</span></p></div>
+  <h2 class="nm-ad-t">${adRich(a.title)}</h2>${a.sub?`<p class="nm-ad-sub">${adRich(a.sub)}</p>`:''}
+  ${F.length?`<ul class="pm-f">${F.map(f=>`<li><b>${esc(f[0])}</b>${f[1]?`<span>${esc(f[1])}</span>`:''}</li>`).join('')}</ul>`:(a.pts||[]).length?`<ul class="nm-ad-pts">${a.pts.map(x=>`<li>${adRich(x)}</li>`).join('')}</ul>`:''}
+  <p class="nm-ad-act"><a class="nm-ad-go" href="${esc(/^#[\w\-?|]+$/.test(a.href||'')?a.href:'#events')}">${esc(a.go||'자세히 보기')} <span aria-hidden="true">→</span></a>${a.price?`<span class="nm-ad-pr">${a.pnote?`<small>${esc(a.pnote)}</small>`:''}${esc(a.price)}</span>`:''}</p></div></div>`;}).join('')}
   ${n>1?`<div class="nm-ad-nav"><button type="button" class="nm-ad-p" aria-pressed="false" aria-label="자동 넘김 멈춤">❚❚</button>${A.map((_,i)=>`<button type="button" class="nm-ad-dot" data-i="${i}" aria-label="${i+1}번째 광고 보기"${i?'':' aria-current="true"'}></button>`).join('')}</div>`:''}</section>`;}
 (function(){let tm=null;const go=(sec,i)=>{const S=[...sec.querySelectorAll('.nm-ad-s')];i=(i+S.length)%S.length;S.forEach((s,k)=>{s.hidden=k!==i;s.classList.toggle('on',k===i)});sec.querySelectorAll('.nm-ad-dot').forEach((d,k)=>d.toggleAttribute('aria-current',k===i));sec.dataset.i=i;};
  setInterval(()=>{const sec=document.querySelector('.nm-ad');if(!sec||sec.dataset.paused||matchMedia('(prefers-reduced-motion:reduce)').matches||sec.matches(':hover,:focus-within'))return;if(sec.querySelectorAll('.nm-ad-s').length>1)go(sec,(+sec.dataset.i||0)+1);},7000);
@@ -9619,16 +9625,17 @@ function aAdRow(a,i){a=a||{};const v=k=>esc(a[k]||'');return `<fieldset class="a
  <label>작은 제목<br><input name="ad-kicker" value="${v('kicker')}" placeholder="특별 기획" maxlength="20" style="width:100%"></label>
  <label>큰 제목 (필수 · ==글자== 는 노란 면, **글자** 는 강조색)<br><input name="ad-title" value="${v('title')}" placeholder="바다 위에서 만나는 ==무장애 해외여행==" maxlength="40" style="width:100%"></label>
  <label>한 줄 설명<br><input name="ad-sub" value="${v('sub')}" placeholder="5월 7일(금) 부산항 출발 · 5박6일" maxlength="60" style="width:100%"></label>
- <label>배지<br><input name="ad-badge" value="${v('badge')}" placeholder="16명 한정" maxlength="20" style="width:100%"></label>
+ <label>배지 (확성기 옆 줄)<br><input name="ad-badge" value="${v('badge')}" placeholder="예약 마감 4월 7일" maxlength="20" style="width:100%"></label>
  <label>가격 표시<br><input name="ad-price" value="${v('price')}" placeholder="1인 2,246,000원~" maxlength="30" style="width:100%"></label>
  <label>누르면 갈 주소<br><input name="ad-href" value="${v('href')}" placeholder="#trip-cruise-fukuoka-shanghai" style="width:100%"></label>
  <label>보이기 시작일<br><input type="date" name="ad-from" value="${v('from')}"></label>
  <label>보이기 끝날<br><input type="date" name="ad-to" value="${v('to')}"></label></div>
+ <label style="display:block;margin-top:8px">숫자 칸 (한 줄에 하나, 최대 3줄 · "큰 글자 | 작은 글자", 예: 5박 6일 | 후쿠오카·상해) — 채우면 아래 핵심 내용 대신 보입니다<br><textarea name="ad-facts" rows="3" style="width:100%">${esc((a.facts||[]).map(f=>f[1]?f[0]+' | '+f[1]:f[0]).join('\n'))}</textarea></label>
  <label style="display:block;margin-top:8px">핵심 내용 (한 줄에 하나, 최대 3줄)<br><textarea name="ad-pts" rows="3" style="width:100%">${esc((a.pts||[]).join('\n'))}</textarea></label></fieldset>`;}
 function aAdsBox(){const A=((CMS.events||{}).ads)||[];return `<h2 class="adm-h" style="font-size:18px;margin-top:24px">메인 광고 자리</h2><p class="adm-sub">메인 상품 목록 아래 가로 광고입니다. 여러 개를 등록하면 7초마다 넘어가고, 방문자가 멈출 수 있습니다. 끝날이 지나면 자동으로 내려갑니다. 하나도 없으면 노출 중인 첫 특별 기획으로 자동으로 만듭니다. 사람 얼굴이 크게 나온 사진은 게시 동의를 받은 것만 써 주세요.</p>
  <datalist id="ad-imgs">${Object.keys(ALT).map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
  <div id="ad-list">${A.map(aAdRow).join('')}</div><p><button type="button" class="btn btn-o" id="ad-add">+ 광고 추가</button></p>`;}
-function adCollect(f){return [...f.querySelectorAll('.ad-row')].map(r=>{const g=n=>(r.querySelector(`[name=${n}]`)||{}).value||'';const href=g('ad-href').trim();return {off:!r.querySelector('[name=ad-on]').checked,img:g('ad-img').trim(),kicker:g('ad-kicker').trim(),title:g('ad-title').trim(),sub:g('ad-sub').trim(),badge:g('ad-badge').trim(),price:g('ad-price').trim(),href:/^#[\w\-?|]+$/.test(href)?href:'',from:g('ad-from'),to:g('ad-to'),pts:g('ad-pts').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3)};});}
+function adCollect(f){return [...f.querySelectorAll('.ad-row')].map(r=>{const g=n=>(r.querySelector(`[name=${n}]`)||{}).value||'';const href=g('ad-href').trim();return {off:!r.querySelector('[name=ad-on]').checked,img:g('ad-img').trim(),kicker:g('ad-kicker').trim(),title:g('ad-title').trim(),sub:g('ad-sub').trim(),badge:g('ad-badge').trim(),price:g('ad-price').trim(),href:/^#[\w\-?|]+$/.test(href)?href:'',from:g('ad-from'),to:g('ad-to'),pts:g('ad-pts').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),facts:g('ad-facts').split('\n').map(x=>x.split('|').map(y=>y.trim()).slice(0,2)).filter(f=>f[0]).slice(0,3)};});}
 function bindEvent(){const f=document.getElementById('a-ev');if(!f)return;f.addEventListener('click',ev=>{if(ev.target.id==='ad-add'){const A=adCollect(f);A.push({});CMS.events={...(CMS.events||{}),ads:A};document.getElementById('ad-list').innerHTML=A.map(aAdRow).join('');const t=f.querySelectorAll('[name=ad-title]');t[t.length-1].focus();}
   const d=ev.target.closest&&ev.target.closest('[data-addel]');if(d){const A=adCollect(f);A.splice(+d.dataset.addel,1);CMS.events={...(CMS.events||{}),ads:A};document.getElementById('ad-list').innerHTML=A.map(aAdRow).join('');}});f.onsubmit=async e=>{e.preventDefault();const o={hide:[...f.querySelectorAll('input[type=checkbox][data-hide]')].filter(c=>!c.checked).map(c=>c.name),ads:adCollect(f).filter(a=>a.title),bar:{off:!f.elements['bar-on'].checked,text:f.elements['bar-text'].value.trim(),href:(h=>/^#[\w\-?|]+$/.test(h)?h:'')(f.elements['bar-href'].value.trim())}};CMS.events=o;await cmsWrite(CMS.db.doc('settings/events'),o).catch(()=>{});toast('특별 기획 노출을 저장했습니다');rerender();};}
 
@@ -14275,5 +14282,37 @@ addEventListener('click',function(e){if(e.target.closest&&e.target.closest('main
 new MutationObserver(run).observe(q('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-pressed']});var pos={},lk=false,cur=key();addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;lk=true;setTimeout(function(){lk=false},400);if(a.closest('.trow'))pos[key()]=scrollY},true);
 addEventListener('hashchange',function(){var back=!lk&&/^#trip-/.test(cur);cur=key();lk=false;run();if(back&&pos[cur]&&q('#trip-grid')){var y=pos[cur];setTimeout(function(){run();scrollTo({top:y,behavior:'instant'})},80)}});run()})();</script>
 <style id="v242-cnt-css">/* v242 장애유형 단추 개수 */html:root body .f3-c[data-f3std] b.nc{font-weight:600;margin-left:5px;opacity:.7}html:root body .f3-c[data-f3std][aria-pressed="true"] b.nc{opacity:1}html:root body .f3-c[data-f3std].f3-zero:not([aria-pressed="true"]){opacity:.55}</style>
+<style id="promo-b-v243">/* v243 특별 기획 B안: 남색 띠 + 민트 확성기 + 숫자 칸 */
+html:root body main .nm-ad.pmB{background:#12355B!important;color:#fff!important;border-radius:20px!important;padding:44px 48px!important;overflow:hidden!important;box-sizing:border-box}
+html:root body .pmB .nm-ad-s{align-items:center!important;gap:10px 52px!important}
+html:root body .pmB .nm-ad-s>img{height:290px!important}
+html:root body .pmB .pm-ey{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+html:root body .pmB .pm-ey p{margin:0}
+html:root body .pmB .pm-ic{width:52px;height:52px;border-radius:50%;background:#9FD6D3;display:grid;place-items:center;flex:none}
+html:root body .pmB svg.pm-mega{display:block!important;margin:0!important;position:static!important;width:30px!important;height:30px!important;overflow:visible!important;fill:none!important}
+html:root body .pmB svg.pm-mega path{fill:none!important;stroke:#12355B!important;stroke-width:2.6!important}
+html:root body .pmB .pm-ey b{display:block;font-size:13px;letter-spacing:.16em;color:#9FD6D3!important;font-weight:800;line-height:1.2}
+html:root body .pmB .pm-ey span{display:block;font-size:16px;color:#fff!important;font-weight:700;line-height:1.35}
+html:root body main .pmB .nm-ad-t{color:#fff!important;font-size:40px!important;line-height:1.25!important;margin:0 0 10px!important;font-weight:600!important;max-width:12em}
+html:root body .pmB .nm-ad-t mark.nm-hl{background:none!important;color:inherit!important;padding:0}
+html:root body .pmB .nm-ad-sub{color:#E6EEF5!important;margin:0 0 16px!important;font-size:16px}
+html:root body .pmB .nm-ad-sub strong,html:root body .pmB strong.nm-em{color:#9FD6D3!important}
+html:root body .pmB .pm-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px;padding:0;list-style:none}
+html:root body .pmB .pm-f li{border:1px solid rgba(159,214,211,.45);border-radius:12px;padding:10px 12px;margin:0}
+html:root body .pmB .pm-f li::before{content:none!important}
+html:root body .pmB .pm-f b{display:block;font-size:22px;color:#9FD6D3!important;line-height:1.2;font-weight:800}
+html:root body .pmB .pm-f span{display:block;font-size:13px;color:#E6EEF5!important;line-height:1.35}
+html:root body .pmB .nm-ad-pts,html:root body .pmB .nm-ad-pts li{color:#E6EEF5!important}
+html:root body .pmB .nm-ad-pts li::before{color:#9FD6D3!important}
+html:root body .pmB .nm-ad-act{gap:18px}
+html:root body .pmB .nm-ad-go{background:#9FD6D3!important;border:0!important;color:#0D2A3F!important;height:50px;padding:0 26px;font-size:16px}
+html:root body .pmB .nm-ad-go:hover{background:#fff!important;color:#12355B!important}
+html:root body .pmB .nm-ad-go:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+html:root body .pmB .nm-ad-pr{color:#fff!important;font-size:22px!important;font-weight:700}
+html:root body .pmB .nm-ad-pr small{display:block;font-size:12px;color:#C9D6E2!important;font-weight:500}
+html:root body .pmB .nm-ad-nav{left:auto!important;right:16px!important;top:auto!important;bottom:12px!important}
+html[data-contrast="high"] body main .nm-ad.pmB{background:#000!important}
+@media(max-width:760px){html:root body main .nm-ad.pmB{padding:24px 18px!important;border-radius:16px!important}html:root body .pmB .nm-ad-s{display:flex!important;flex-direction:column}html:root body .pmB .nm-ad-tx{order:-1;padding:0 0 16px!important}html:root body main .pmB .nm-ad-t{font-size:27px!important}html:root body .pmB .pm-f{gap:6px}html:root body .pmB .pm-f li{padding:8px}html:root body .pmB .pm-f b{font-size:15px!important;white-space:nowrap}html:root body .pmB .pm-f span{font-size:12px!important;line-height:1.3!important;white-space:nowrap;letter-spacing:-.02em}html:root body .pmB .pm-ic{width:46px;height:46px}html:root body .pmB svg.pm-mega{width:27px!important;height:27px!important}html:root body .pmB .nm-ad-s>img{height:200px!important;width:100%!important}html:root body .pmB .nm-ad-th{width:100%}html:root body .pmB .nm-ad-go{width:100%;justify-content:center}}
+</style>
 </body>
 </html>
