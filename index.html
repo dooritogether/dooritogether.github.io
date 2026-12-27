@@ -14097,5 +14097,15 @@ html:root body nav.aud3.aud3.aud3 .ad-i .a3-ck svg{width:14px!important;height:1
 @media (max-width:600px){.sea-ic{width:24px;height:24px}}
 @media (max-width:480px){.tm-sc .sea-ic{display:none}}
 </style>
+<style id="line-strong">/* 디자인 시스템 line-control: 선택 단추·입력칸 테두리를 또렷하게(고른 단추·장애유형 색 단추는 그대로) */
+html:root:not([data-contrast="high"]){--line-control:#74869A}
+html:root:not([data-contrast="high"]) body main :is(.nm-chip,.nm-wh,.ad-i,.chip,.q3-chip,.q3-ic button,.f3-c:not([data-f3std]),.f3-c[data-f3std=""],.pm-zoom button,.pm-isl button,.s189-pg button):not([aria-pressed="true"],[aria-current],.on,.cur),
+html:root:not([data-contrast="high"]) body main :is(.q3-f input,.q3-step:not(.tot),.s189-q input,.ea-sel){border-color:var(--line-control)!important}
+html:root:not([data-contrast="high"]) body main nav.aud3.aud3.aud3.aud3 .dt-list>.ad-i:not([aria-pressed=true],[aria-current],:hover){border-color:var(--line-control)!important}
+html:root body main .q3-form li:not(.cur) button .l{color:#4A5B6B!important}
+</style>
+<script id="canola-link">/* 숲 데크와 유채꽃 상품 화면에 소개 페이지로 가는 글 단추 */
+(function(){function f(){if(location.hash.indexOf('#trip-p40-il-spring-forest-canola')!==0)return;var b=document.querySelector('main .dtp-bt');if(!b||b.querySelector('[data-canola]'))return;var a=document.createElement('a');a.className='dtp-itin';a.href='/spring-canola/';a.setAttribute('data-canola','');a.textContent='유채꽃 여행 소개 보기 →';b.appendChild(a)}
+new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();</script>
 </body>
 </html>
