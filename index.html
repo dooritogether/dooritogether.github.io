@@ -14263,14 +14263,14 @@ var b=document.createElement('button');b.type='button';b.className='mr-tg';b.set
 sea.classList.add('has-tg');sea.after(b);b.after(box);b.dataset.day=day?'1':'';
 b.addEventListener('click',function(){box.hidden=!box.hidden;b.dataset.touched='1';sync()});
 var m=document.createElement('p');m.className='ls-mw';m.innerHTML='<button type="button" class="ls-more"></button>';var g=q('#trip-grid');if(g)g.after(m);
-m.firstChild.addEventListener('click',function(){var v=vis(),n=lim[key()]||ST;lim[key()]=n+ST;sync();var a=v[n]&&q('h3 a',v[n]);if(a)a.focus({preventScroll:true})})}
+m.firstChild.addEventListener('click',function(){var v=vis(),n=lim[key()]||ST;lim[key()]=n+ST;run();var a=v[n]&&q('h3 a',v[n]);if(a)a.focus({preventScroll:true})})}
 function vis(){return [].slice.call(document.querySelectorAll('#trip-grid>.trow')).filter(function(c){return !c.hidden&&!c.classList.contains('f3-off')})}
 function sync(){var b=q('main .mr-tg'),box=q('#mr-box');if(b&&box){var c=[].slice.call(box.querySelectorAll('.ad-i[aria-pressed="true"]')).filter(function(x){return x.dataset.aud}).length+[].slice.call(box.querySelectorAll('[data-f3day][aria-pressed="true"]')).filter(function(x){return x.dataset.f3day}).length;
 if(c&&!b.dataset.touched&&box.hidden)box.hidden=false;var t=(b.dataset.day?'기관·기간':'기관')+' 더 고르기'+(c?' · '+c+'개 고름':''),s=b.firstChild;if(s.textContent!==t)s.textContent=t;var e=String(!box.hidden);if(b.getAttribute('aria-expanded')!==e)b.setAttribute('aria-expanded',e)}
 var m=q('main .ls-mw');if(!m)return;var v=vis(),n=lim[key()]||ST;v.forEach(function(c,i){var o=i>=n;if(c.classList.contains('ls-off')!==o)c.classList.toggle('ls-off',o)});
-var r=v.length-n;if(m.hidden!==(r<=0))m.hidden=r<=0;var x='프로그램 더 보기 ('+r+'개 남음)';if(r>0&&m.firstChild.textContent!==x)m.firstChild.textContent=x}
-function run(){build();sync()}
-addEventListener('click',function(e){if(e.target.closest&&e.target.closest('main .f3-c,main #aud-bar .ad-i,main #dt-cnt'))delete lim[key()]},true);
+var r=v.length-n;if(m.hidden!==(r<=0))m.hidden=r<=0;var x='프로그램 '+Math.min(ST,r)+'개 더 보기 · '+v.length+'개 중 '+(v.length-r)+'개';if(r>0&&m.firstChild.textContent!==x)m.firstChild.textContent=x}
+function run(){build();sync();try{sessionStorage.setItem('bfLim',JSON.stringify(lim))}catch(e){}}try{var sv=JSON.parse(sessionStorage.getItem('bfLim')||'{}');for(var kk in sv)if(sv[kk]>ST)lim[kk]=sv[kk]}catch(e){}
+addEventListener('click',function(e){if(e.target.closest&&e.target.closest('main .f3-c,main #aud-bar .ad-i,main #dt-cnt')){delete lim[key()];try{sessionStorage.setItem('bfLim',JSON.stringify(lim))}catch(x){}}},true);
 new MutationObserver(run).observe(q('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-pressed']});var pos={},lk=false,cur=key();addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;lk=true;setTimeout(function(){lk=false},400);if(a.closest('.trow'))pos[key()]=scrollY},true);
 addEventListener('hashchange',function(){var back=!lk&&/^#trip-/.test(cur);cur=key();lk=false;run();if(back&&pos[cur]&&q('#trip-grid')){var y=pos[cur];setTimeout(function(){run();scrollTo({top:y,behavior:'instant'})},80)}});run()})();</script>
 </body>
