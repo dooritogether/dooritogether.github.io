@@ -10348,30 +10348,15 @@ return hd+'<dl class="ptx-pq">'+L.map(function(d){return '<div><dt>'+esc(d[0])+'
 /*one-v266*/
 /* 상품 상세를 한 장으로(대표님 12-28 "여행상품 보는게 너무 힘들어"): 제목·사진·일정이 두 번 나오던 것을 합침 */
 /*onep*/
-var APD={},ONEP={'il-jeju-spring-wheel-2n3d':{im:'img/hallim-canola-path.jpg',alt:'노란 꽃이 핀 산책로를 지나는 전동휠체어 여행자들',d:[['media/da/ad2f886b.jpg','안개 낀 사려니숲길'],['media/da/7e47fc64.jpg','스누피가든'],['img/dx-artcircus.jpg','제주아트서커스 공연']]}};
-/* 결재용 한 장: 연락처를 남기면 A4 간단 일정안이 바로 열린다 */
-function apSheet(a,org){var E=esc,n=new Date(),tr=function(k,v){return v?'<tr><th scope="row">'+k+'</th><td>'+v+'</td></tr>':''};
-return '<div class="ap-s"><div class="ap-hd"><div><p>여행 일정안</p><h2>'+E(a.title)+'</h2></div><b>무장애여행</b></div><p class="ap-o"><strong>'+E(org)+' 귀중</strong><span>'+n.getFullYear()+'년 '+(n.getMonth()+1)+'월 '+n.getDate()+'일</span></p>'
-+'<table class="ap-1"><tbody>'+'<tr><th scope="row">여행지·기간</th><td>'+E(a.when)+'</td><th scope="row">함께하는 분</th><td>'+E(a.who?a.who+' · 동반자':'')+'</td></tr><tr><th scope="row">숙소</th><td>'+E(a.room)+'</td><th scope="row">차량</th><td>'+E(a.bus)+'</td></tr><tr><th scope="row">가는 편·오는 편</th><td colspan="3">출발 공항과 날짜에 맞춰 상담에서 정합니다</td></tr><tr><th scope="row">저희 준비</th><td colspan="3">'+a.ft.map(E).join('<br>')+'</td></tr>'+'</tbody></table>'
-+'<div class="ap-i">'+a.im.map(function(x){return '<img src="'+x[0]+'" alt="'+x[1]+'">'}).join('')+'</div>'
-+'<table class="ap-2"><thead><tr><th>일차</th><th>관광·체험</th><th>조식</th><th>중식</th><th>석식</th><th>숙소</th></tr></thead><tbody>'+a.days.map(function(x){return '<tr><th scope="row">'+E(x.n)+'</th><td><strong>'+E(x.th)+'</strong>'+x.pl.map(function(y){return '<span>'+E(y)+'</span>'}).join('')+'</td>'+[x.b,x.l,x.d,x.s].map(function(y){return '<td>'+(E(y)||'-')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'
-+'<table class="ap-1"><tbody>'+tr('포함',a.inc.filter(function(r){return r[0]!=='항공'}).map(function(r){return E(r[0]+': '+r[1])}).join('<br>'))+tr('불포함',a.exc.map(E).join('<br>'))+tr('알아둘 점','요금은 인원과 날짜, 항공편에 맞춰 견적서로 드립니다.<br>공사나 날씨에 따라 같은 접근성 수준의 장소로 바뀔 수 있습니다.')+'</tbody></table>'
-+'<div class="ap-ft"><b>무장애여행 유한회사</b><span>전화 064-742-0078</span><span>tour@bftour.kr</span><span>bftour.kr</span></div></div>'}
-function apOpen(id){var a=APD[id];if(!a)return;var g=document.createElement('dialog');g.className='ap-d';g.setAttribute('aria-labelledby','ap-t');document.body.appendChild(g);
-var X='<button type="button" class="ap-x" data-apx aria-label="닫기">×</button>',me=window.__apMe;
-var sheet=function(o){g.classList.add('v');g.innerHTML='<div class="ap-h"><h2 id="ap-t" tabindex="-1">결재용 한 장</h2><button type="button" class="ap-b" data-app>인쇄·PDF로 저장</button>'+X+'</div><div class="ap-v">'+apSheet(a,o)+'</div>';var v=g.querySelector('.ap-v'),q=v.firstChild,f=function(){q.style.zoom=Math.min(1,(v.clientWidth-(innerWidth<700?16:48))/794)};f();g._f=f;addEventListener('resize',f);g.querySelector('#ap-t').focus()};
-if(me)sheetLater();else g.innerHTML='<form class="ap-f" novalidate>'+X+'<h2 id="ap-t">결재용 한 장 받기</h2><p>일정, 식사, 숙소, 포함 내용을 A4 한 장에 담았습니다. 남겨 주시면 바로 열립니다.</p><label>기관·단체명<input name="org" autocomplete="organization" required></label><label>담당자 이름<input name="who" autocomplete="name" required></label><label>연락처<input name="tel" autocomplete="tel" placeholder="전화번호 또는 이메일" required></label><label class="ap-c"><input type="checkbox" name="ok" required><span>개인정보 수집·이용에 동의합니다 (필수)<small>기관명·담당자·연락처를 상담에만 쓰고, 상담이 끝나면 지체 없이 파기합니다.</small></span></label><p class="ap-e" role="alert"></p><button class="ap-b">한 장 열기</button></form>';
-function sheetLater(){setTimeout(function(){sheet(me)},0)}
-g.addEventListener('submit',function(e){e.preventDefault();var f=e.target,val=function(k){return f.elements[k].value.trim()},er=function(k,m){f.querySelector('.ap-e').textContent=m;f.elements[k].focus()};
-if(!val('org'))return er('org','기관·단체명을 적어 주세요.');if(!val('who'))return er('who','담당자 이름을 적어 주세요.');
-var c=val('tel'),em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);if(!em&&c.replace(/\D/g,'').length<9)return er('tel','전화번호나 이메일을 확인해 주세요.');if(!f.elements.ok.checked)return er('ok','개인정보 동의가 필요합니다.');
-var d=new Date(),z=function(n){return String(n).padStart(2,'0')},no='BF'+String(d.getFullYear()).slice(2)+z(d.getMonth()+1)+z(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-if(window.__bfSend)window.__bfSend({kind:'결재용 한 장 받기',createdAt:d.toISOString(),customer:{type:'기관',name:val('org'),manager:val('who'),phone:em?'':c,email:em?c:''},inquiry:{title:val('org')+' 결재용 한 장: '+a.title,channel:'홈페이지',destination:a.when,ref:a.title+' ('+a.id+')',receipt:no}});
-window.__apMe=val('org');sheet(window.__apMe)});
-g.addEventListener('click',function(e){if(e.target===g||e.target.closest('[data-apx]')){g.close();return}if(e.target.closest('[data-app]')){var p=document.createElement('div');p.id='ap-print';p.innerHTML=apSheet(a,window.__apMe);document.body.appendChild(p);var st=document.createElement('style');st.textContent='@page{size:A4 portrait;margin:0}';document.head.appendChild(st);document.documentElement.classList.add('ap-on');var ot=document.title,end=function(){document.documentElement.classList.remove('ap-on');p.remove();st.remove();document.title=ot;removeEventListener('afterprint',end)};document.title=a.title+' 일정안';addEventListener('afterprint',end);Promise.all([].map.call(p.querySelectorAll('img'),function(i){return i.decode().catch(function(){})})).then(function(){window.print()})}});
-g.addEventListener('close',function(){removeEventListener('resize',g._f);g.remove();if(window.__bfBar)window.__bfBar()});g.showModal()}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ap]');if(b)apOpen(b.getAttribute('data-ap'))});
-addEventListener('hashchange',function(){var g=document.querySelector('.ap-d');if(g)g.close()});
+var ONEP={'il-jeju-spring-wheel-2n3d':{im:'img/hallim-canola-path.jpg',alt:'노란 꽃이 핀 산책로를 지나는 전동휠체어 여행자들',d:[['media/da/ad2f886b.jpg','안개 낀 사려니숲길'],['media/da/7e47fc64.jpg','스누피가든'],['img/dx-artcircus.jpg','제주아트서커스 공연']]}};
+/* 숙소와 차량: 관리자에 등록한 숙소·차량이 있으면 그 사진과 내용, 없으면 상품에 적힌 내용 */
+function sv(t,ac,c){var F=typeof fleetData==='function'?fleetData():{},real=!F.demo,ids={},S=real?(t.dayx||[]).map(function(x){return x&&x.stayId}).filter(function(x){return x&&!ids[x]&&(ids[x]=1)}).map(fleetStay).filter(Boolean):[],K=real&&t.carId?fleetCar(t.carId):null;
+var im=function(x){var m=(x&&x.imgs||[]).filter(function(i){return i&&i.src})[0];return m?[IMG(m.src),m.alt||'']:null},rm=c.filter(function(r){return /객실|숙소/.test(r[0])}).map(function(r){return r[1]}),lift=/리프트/.test(ac.vehicle||''),kr=t.region!=='abroad';
+var I={b:'<path d="M3 19V6M3 16h18M21 19v-6a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/>',v:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M9 5v6M15 5v6"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/>'};
+var card=function(k,i,p,h,L){L=L.filter(Boolean);return h?'<article>'+(p?'<img src="'+esc(p[0])+'" alt="'+esc(p[1])+'" loading="lazy">':'<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[i]+'</svg></i>')+'<div><h3>'+k+'</h3><p><b>'+esc(h)+'</b></p>'+L.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div></article>':''};
+var a=S.length?S.map(function(x){return card('숙소','b',im(x),x.named?x.name:x.name+' 또는 동급',[[x.type,x.region].filter(Boolean).join(' · '),x.rooms,x.acc])}).join(''):card('숙소','b',null,ac.room,rm);
+var b=K?card('차량','v',im(K),[K.name,K.seats].filter(Boolean).join(' '),[K.wc,K.lift,K.rule]):card('차량','v',lift&&kr?['img/lift-bus-onboard.jpg','휠체어에 앉은 채 리프트로 버스에 오르는 여행자']:null,ac.vehicle,lift?['휠체어에 앉은 채 리프트로 오릅니다','안전고리로 휠체어를 고정합니다']:[]);
+return a||b?'<div class="p1-sv">'+a+b+'</div>':''}
 /*/onep*/
 function one(t,p,h){
 var ok=function(a){return (a||[]).filter(function(r){return r&&r[0]&&r[1]})},D=new DOMParser().parseFromString(h,'text/html'),q=ok(p.q),d=(p.d||[]).filter(function(r){return r&&r[1]&&r[2]}),c=ok(p.c),g=ok(p.g);
@@ -10392,18 +10377,16 @@ var sp=two?ln.replace(/<p class="ptx-go">.*?<\/p>/,''):days.map(function(x,i){va
  mt=[['식사',e.meal||x[2].filter(function(y){return MEAL.test(y)}).join(' · ')],['숙소',e.stay],['세심한 준비',pr?'':e.acc]].filter(function(r){return r[1]});
  return '<article class="pn-d'+(src?'':' np')+'"><header><p>'+esc(x[0])+'</p><h3>'+esc(x[1]||'')+'</h3></header>'+(src?'<div class="pn-di"><img src="'+esc(IMG(src))+'" alt="'+esc(pi.alt||alt(src,t)||'')+'" loading="lazy"></div>':'')+'<div class="pn-dt">'+pr+'<ol>'+li.map(function(y){return '<li>'+esc(y[0]||y[1])+(y[1]&&y[0]?'<span><b>미션</b> '+esc(y[1])+'</span>':'')+'</li>'}).join('')+'</ol><dl>'+mt.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl></div></article>'}).join('');
 var inc=ok(t.inc),exc=(t.exc||[]).filter(Boolean),ac=t.acc||{},ax=[['객실',ac.room],['버스',ac.vehicle],['함께하는 인력',ac.staff]].filter(function(r){return r[1]});
-var nav=[['pn-s','일정'],d.length||g.length?['pn-w','다른 점']:0,inc.length?['pn-i','포함 내용']:0,q.length||c.length?['pn-q','자주 하는 걱정']:0,bk?['pn-b','예약 안내']:0].filter(Boolean);
+var nav=[['pn-s','일정'],d.length||g.length?['pn-w','다른 점']:0,ac.room||ac.vehicle?['pn-v','숙소와 차량']:0,inc.length?['pn-i','포함 내용']:0,q.length||c.length?['pn-q','자주 하는 걱정']:0,bk?['pn-b','예약 안내']:0].filter(Boolean);
 var sec=function(id,tt,b,k){return '<section class="pn-c'+(k?' '+k:'')+'" id="'+id+'" tabindex="-1"><div class="pn-w"><h2>'+tt+'</h2>'+b+'</div></section>'};
 /*onep*/
 if(ONEP[t.id]){var o=ONEP[t.id];var IC={plane:'<path d="M21 3 3 10.5l6 2.5 2.5 6z"/><path d="M21 3 9 13"/>',air:'<path d="M12 2.5c-1 0-1.6 1.2-1.6 2.7v4.3L3 14v2l7.4-2.2v4.4L8 20v1.5l4-1 4 1V20l-2.4-1.8v-4.4L21 16v-2l-7.4-4.5V5.2c0-1.5-.6-2.7-1.6-2.7z"/>',bed:'<path d="M3 19V6M3 16h18M21 19v-6a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/>',food:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5.5S15.5 3 17 3z"/>',bus:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M9 5v6M15 5v6"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/>',ticket:'<path d="M3 7h18v3.5a1.8 1.8 0 0 0 0 3.5V17H3v-3a1.8 1.8 0 0 0 0-3.5z"/><path d="M14.5 7v2M14.5 11v2M14.5 15v2"/>',shield:'<path d="M12 3 4.5 5.8v5.7c0 4.6 3.2 7.7 7.5 9.5 4.3-1.8 7.5-4.9 7.5-9.5V5.8z"/><path d="m8.8 12 2.3 2.3 4.2-4.4"/>',church:'<path d="M12 2.5v5M10 4.5h4M6 21V12l6-4.5 6 4.5v9zM10.2 21v-4.5a1.8 1.8 0 0 1 3.6 0V21"/>',people:'<circle cx="8" cy="7.5" r="2.8"/><circle cx="16.5" cy="8.5" r="2.3"/><path d="M2.8 20c0-4 2.2-6.3 5.2-6.3s5.2 2.3 5.2 6.3M15 14c3.6-.7 6.2 1.5 6.2 5.5"/>',show:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',cup:'<path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10.5h1.5a2.3 2.3 0 0 1 0 4.6H17M9 3v3M13 3v3"/>',boat:'<path d="M3 14.5h18l-2.5 4.5h-13zM6 14.5V10h9l2.5 4.5M10 10V6h3"/><path d="M2.5 21.5c1.6 0 1.6-1 3.2-1s1.6 1 3.1 1 1.6-1 3.2-1 1.6 1 3.1 1 1.6-1 3.2-1 1.6 1 3.2 1"/>',spa:'<path d="M4 14c0 4 3.5 6 8 6s8-2 8-6M8 12c-1.5-2 1.5-3 0-5.5M12 12c-1.5-2 1.5-4 0-7M16 12c-1.5-2 1.5-3 0-5.5"/>',tree:'<path d="M12 21v-7M12 3c-3 0-5 2.2-5 4.5-1.8.6-3 2-3 3.7C4 13.4 5.8 15 8 15h8c2.2 0 4-1.6 4-3.8 0-1.7-1.2-3.1-3-3.7C17 5.2 15 3 12 3z"/>',bag:'<path d="M5 8h14l1 12.5H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>',talk:'<path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8 9h8M8 12h5"/>',check:'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.6 2.6 4.9-5.2"/>',pill:'<rect x="2.5" y="8.2" width="19" height="7.6" rx="3.8" transform="rotate(-35 12 12)"/><path d="m9.8 8.9 4.4 6.2"/>'};var KW=[[/항공|비행/,'air'],[/보험/,'shield'],[/예배/,'church'],[/숙박|객실|숙소|호텔/,'bed'],[/식사|식당|간식|메뉴|조식/,'food'],[/우도|섬|배$|바다/,'boat'],[/차량|버스|이동/,'bus'],[/온천|스파|족욕/,'spa'],[/공연|영화|쇼$/,'show'],[/가이드|동행|헬퍼|함께/,'people'],[/쇼핑/,'bag'],[/숲|코스|동선|산책|산 위|케이블카|관광지/,'tree'],[/쉼|쉬는|휴식|속도/,'cup'],[/시간|일정|준비|저녁|아침|밤|마지막|떠나기/,'clock'],[/해설|설명|안내/,'talk'],[/관광|체험|관람|입장|견학|테마파크|프로그램/,'ticket']];
 var ic=function(k){var n=(KW.filter(function(r){return r[0].test(k)})[0]||[0,'check'])[1];return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'};
 var pl=function(x){return x[2].map(nm).filter(function(y){return !MEAL.test(y)&&!/도착|탑승|객실|여행 마무리|체크아웃|체크인/.test(y)})},sh=function(y){return y.replace(/\s*\([^)]*\)/g,'').replace(/ 산책$/,'')};
-var ml=function(e,k){var m=String(e.meal||'').split(/\s*·\s*(?=조식|중식|석식)/).filter(function(y){return y.indexOf(k)===0})[0];return m?m.slice(2).trim():''};
-APD[t.id]={id:t.id,title:name+' '+(t.days||''),who:ty||p.f||'',when:(reg+' '+(t.days||'')).trim(),room:ac.room||'',bus:ac.vehicle||'',ft:d.map(function(r){return r[2]}),im:o.d,days:days.map(function(x,i){var e=(t.dayx||[])[i]||{};return {n:x[0],th:x[1]||'',pl:pl(x),b:ml(e,'조식'),l:ml(e,'중식'),d:ml(e,'석식'),s:e.stay||''}}),inc:inc,exc:exc};
 var fold=function(tt,b){return b?'<details class="p1-f"><summary>'+tt+'</summary><div class="p1-b">'+b+'</div></details>':''};
-return '<div class="pnx p1x"><div class="pn-w"><section class="p1-top"><figure><img src="'+o.im+'" alt="'+o.alt+'" fetchpriority="high"></figure><div><h1>'+esc(name)+'</h1><p class="p1-k"><span>'+esc((reg+' '+(t.days||'')).trim())+'</span>'+(ty?'<span>'+esc(ty)+'</span>':'')+'</p><p class="p1-l">'+esc(p.l||t.sum||'')+'</p><p class="pn-a"><button type="button" class="pn-1" data-ap="'+esc(t.id)+'">결재용 한 장 받기</button><a class="pn-2" href="#estimate?'+esc(t.id)+'">기초예산 알아보기</a></p>'+(ut?ut.outerHTML:'')+'</div></section>'
+return '<div class="pnx p1x"><div class="pn-w"><section class="p1-top"><figure><img src="'+o.im+'" alt="'+o.alt+'" fetchpriority="high"></figure><div><h1>'+esc(name)+'</h1><p class="p1-k"><span>'+esc((reg+' '+(t.days||'')).trim())+'</span>'+(ty?'<span>'+esc(ty)+'</span>':'')+'</p><p class="p1-l">'+esc(p.l||t.sum||'')+'</p><p class="pn-a"><a class="pn-1" href="#estimate?'+esc(t.id)+'">기초예산 알아보기</a><a class="pn-2 p1-c" href="'+esc(qa)+'">맞춤여행상담</a></p>'+(ut?ut.outerHTML:'')+'</div></section>'
 +'<section class="p1-ds" aria-label="일정">'+days.map(function(x,i){return '<article><img src="'+o.d[i][0]+'" alt="'+o.d[i][1]+'"><div><h2>'+esc(x[0])+'</h2><p>'+pl(x).map(function(y){return '<span>'+esc(sh(y))+'</span>'}).join('')+'</p></div></article>'}).join('')+'</section>'
-+'<ul class="p1-p" aria-label="저희가 준비하는 것">'+d.map(function(r){return '<li>'+ic(r[0])+'<span>'+esc(r[2])+'</span></li>'}).join('')+'</ul>'
++sv(t,ac,c,ic)
 +'<div class="p1-fs">'+fold('일정 자세히 보기',(go.length?'<div class="pn-go"><h3>떠나기 전, 저희가 합니다</h3><ul>'+go.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+'<div class="pn-ds n'+days.length+'">'+sp+'</div>')
 +fold('포함 내용',inc.length?'<div class="pn-in"><div><h3>포함</h3><dl>'+inc.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl></div><div>'+(exc.length?'<h3>포함되지 않음</h3><ul>'+exc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div></div>':'')
 +fold('자주 하시는 걱정',q.length||c.length?'<dl class="p1-q">'+(c.length?q.concat([['출발 전에 무엇을 확인하나요?',c.map(function(r){return r[0]+': '+r[1]}).join('\n')]]):q).map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]).replace(/\n/g,'<br>')+'</dd></div>'}).join('')+'</dl>':'')
@@ -10414,7 +10397,7 @@ return '<div class="pnx"><section class="pn-top pn-w"><div class="pn-tx"><p clas
 +'<nav class="pn-n" aria-label="이 상품 안에서 이동"><div class="pn-w">'+nav.map(function(n,i){return '<button type="button" data-pngo="'+n[0]+'"'+(i?'':' aria-current="true"')+'>'+n[1]+'</button>'}).join('')+'</div></nav>'
 +(two?'<div class="pt" id="pn-s" tabindex="-1">'+sp+'</div>':sec('pn-s',(/^\d+박\s*\d+일$/.test(t.days||'')?esc(t.days)+', ':'')+'이렇게 다녀옵니다',(go.length?'<div class="pn-go"><h3>떠나기 전, 저희가 합니다</h3><ul>'+go.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+'<div class="pn-ds n'+days.length+'">'+sp+'</div>'))
 +(d.length||g.length?sec('pn-w','보통의 단체여행과 다른 점','<div class="pn-df s">'+d.map(function(r){return '<div><p>'+esc(r[0])+'</p><h3>'+esc(r[2])+'</h3><small>보통은 '+esc(r[1])+'</small></div>'}).join('')+'</div>'+(g.length&&!d.length?'<div class="pn-gv">'+g.map(function(r){return '<div><p>'+esc(r[0])+'</p><h3>'+esc(r[1])+'</h3><span>'+esc(r[2]||'')+'</span></div>'}).join('')+'</div>':''),'pn-bg'):'')
-+(inc.length?sec('pn-i','포함 내용','<div class="pn-in"><div><h3>포함</h3><dl>'+inc.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl></div><div>'+(exc.length?'<h3>포함되지 않음</h3><ul>'+exc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(ax.length?'<h3>객실·버스·인력</h3><dl>'+ax.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl>':'')+'</div></div>'):'')
++(ac.room||ac.vehicle?sec('pn-v','숙소와 차량',sv(t,ac,c)):'')+(inc.length?sec('pn-i','포함 내용','<div class="pn-in"><div><h3>포함</h3><dl>'+inc.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl></div><div>'+(exc.length?'<h3>포함되지 않음</h3><ul>'+exc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(ax.length&&(ax=ax.filter(function(r){return r[0]==='함께하는 인력'})).length?'<h3>인력</h3><dl>'+ax.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl>':'')+'</div></div>'):'')
 +(q.length||c.length?sec('pn-q','자주 하시는 걱정',(c.length?q.concat([['출발 전에 무엇을 확인하나요?',c.map(function(r){return r[0]+': '+r[1]}).join('\n')]]):q).map(function(r,i){return '<details><summary>'+esc(r[0])+'</summary><p>'+esc(r[1]).replace(/\n/g,'<br>')+'</p></details>'}).join(''),'pn-bg'):'')
 +(bk?'<div class="wrap wide td td2 pn-bk" id="pn-b" tabindex="-1"><div class="dt td-body td2-body"><div>'+bk.outerHTML.replace('id="d-book"','id="pn-book"').replace('class="td-s td2-s"','class="pn-bs"')+'</div></div></div>':'')
 +'<section class="pn-e"><div class="pn-w"><h2>인원과 시기만 알려 주세요</h2><p>'+esc(p.f?p.f+'에 맞춰 ':'')+'일정과 견적을 짜 드립니다.</p><p class="pn-a"><a class="pn-1" href="'+esc(qa)+'">맞춤여행상담</a><a class="pn-2" href="tel:0647420078">전화 064-742-0078</a></p></div></section>'
@@ -15178,7 +15161,7 @@ html:root body #main#main .pnx .pn-in li{padding:8px 0}
 html:root body #main#main .pnx .pn-c summary{min-height:52px;font-size:17px!important}
 }
 </style>
-<style id="onep-v279">/* 상품 한 화면 + 결재용 한 장 */
+<style id="onep-v281">/* 상품 한 화면 · 숙소와 차량 · 줄 높이 */
 html:root body #main#main .p1x.p1x .p1-top{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:40px;align-items:center;padding:20px 0 22px}
 html:root body #main#main .p1x.p1x figure{margin:0}
 html:root body #main#main .p1x.p1x .p1-top figure img{display:block;width:100%;height:312px;object-fit:cover;object-position:88% 50%;border-radius:6px}
@@ -15232,24 +15215,46 @@ html:root body #main#main .p1x.p1x .p1-p{gap:8px}
 html:root body #main#main .p1x.p1x .p1-p li{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
 html:root body #main#main .p1x.p1x .p1-m a{margin:0 12px 0 0}
 }
-.ap-d{border:0;padding:0;background:#fff;color:#243746;border-radius:8px;width:min(480px,100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;font-family:"Noto Sans KR",sans-serif;word-break:keep-all}.ap-d.v{width:min(890px,100vw - 16px);overflow:hidden}.ap-d[open].v{display:flex;flex-direction:column}
-.ap-d::backdrop{background:rgba(13,42,63,.6)}.ap-d :is(h2,p){margin:0}.ap-d h2{font:600 26px/1.35 "Noto Serif KR",serif;color:#0d2a3f;outline:0}
-.ap-f{display:grid;gap:14px;padding:28px 28px 26px;position:relative;font-size:17px;line-height:1.6}.ap-f>label:not(.ap-c){display:grid;gap:4px;font-weight:700;color:#0d2a3f;font-size:16px}
-.ap-f input:not([type=checkbox]){height:50px;border:1px solid #6b7a88;border-radius:6px;padding:0 14px;font:inherit;font-size:17px;font-weight:400;color:#0d2a3f;background:#fff;width:100%;box-sizing:border-box}.ap-f input::placeholder{color:#5b6b7a}
-.ap-c{display:flex;gap:10px;align-items:flex-start;font-size:16px}.ap-c input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#12355b}.ap-c small{display:block;font-size:14px;color:#4a5b6b}.ap-e{color:#b3261e;font-weight:700;font-size:16px}.ap-e:empty{display:none}
-.ap-d .ap-b{min-height:50px;border:0;border-radius:999px;background:#12355b;color:#fff;font:700 17px "Noto Sans KR",sans-serif;padding:0 26px;cursor:pointer}.ap-d .ap-b:hover{background:#0b2540}.ap-d .ap-x{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:#0d2a3f;cursor:pointer}.ap-f .ap-x{position:absolute;right:12px;top:12px}
-.ap-d :is(button,input):focus-visible{outline:3px solid #12355b;outline-offset:2px}.ap-h{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 24px;border-bottom:1px solid #dfe3e7}.ap-h h2{font-size:22px;white-space:nowrap}.ap-h .ap-x{margin-left:auto}
-.ap-v{overflow:auto;background:#dfe5ea;padding:20px 0}.ap-v .ap-s{margin:0 auto;box-shadow:0 6px 24px rgba(13,42,63,.2)}
-.ap-s,.ap-s *{box-sizing:border-box}.ap-s{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:794px;height:1122px;background:#fff;color:#1c2b38;padding:40px 46px 34px;display:flex;flex-direction:column;gap:12px;font:14.5px/1.5 "Noto Sans KR",sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.ap-s .ap-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #12355b;padding-bottom:12px;background:none;position:static;height:auto}.ap-s .ap-hd p{font-size:15px;font-weight:700;color:#12355b;margin:0}.ap-s .ap-hd h2{font:600 28px/1.3 "Noto Serif KR",serif;color:#0d2a3f;margin:0}.ap-s .ap-hd>b{font-size:17px;color:#12355b;white-space:nowrap}
-.ap-s .ap-o{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin:0}.ap-o strong{font-size:18px;color:#0d2a3f}
-.ap-s table{width:100%;border-collapse:collapse;margin:0;font-size:14.5px}.ap-s :is(th,td){border:1px solid #b8c3cd!important;padding:6px 10px!important;text-align:left;vertical-align:middle;font-size:14px!important;line-height:1.45!important;color:#1c2b38;background:#fff;white-space:normal}.ap-s th{background:#eef4f8!important;color:#0d2a3f;font-weight:700}.ap-s .ap-1 th{width:116px}
-.ap-2{flex:1}.ap-s .ap-2 thead th{background:#12355b!important;color:#fff!important;text-align:center;height:34px}.ap-s .ap-2 tbody th{text-align:center;white-space:nowrap;width:62px;font-size:16px}.ap-2 td:nth-child(n+3){width:88px;text-align:center!important}.ap-2 td:last-child{width:104px!important}.ap-2 strong{display:block;color:#12355b}.ap-2 td span{display:block}
-.ap-i{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr);gap:10px;flex:0 100 112px;min-height:60px}.ap-i img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
-.ap-s .ap-ft{display:flex;gap:18px;border-top:2px solid #12355b;padding:10px 0 0;margin:0;background:none;color:#0d2a3f;font-size:14.5px}.ap-s .ap-ft b{margin-right:auto}
-#ap-print{display:none}
-@media(max-width:480px){.ap-f{padding:22px 18px}.ap-h{padding:8px 4px 8px 14px;gap:8px}.ap-h h2{font-size:18px!important}.ap-d .ap-h .ap-b{padding:0 16px;font-size:16px;min-height:46px}}
-@media print{html.ap-on,html.ap-on body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important}html.ap-on body>*:not(#ap-print){display:none!important}html.ap-on #ap-print{display:block!important}html.ap-on #ap-print .ap-s{width:210mm;height:296mm}}
+</style>
+<style id="tight-v281">/* 줄 높이 낮추기 · 숙소와 차량 */
+html:root body #main#main .pnx.pnx .p1-sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+html:root body #main#main .pnx.pnx .p1-sv article{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;align-items:center;border:1px solid #c9d2db;border-radius:6px;overflow:hidden;background:#fff}
+html:root body #main#main .pnx.pnx .p1-sv img,html:root body #main#main .pnx.pnx .p1-sv i{display:flex;width:100%;height:100%;min-height:124px;max-height:150px;object-fit:cover;align-items:center;justify-content:center;background:#eaf0f6;color:#12355b}
+html:root body #main#main .pnx.pnx .p1-sv svg{width:52px;height:52px}
+html:root body #main#main .pnx.pnx .p1-sv article>div{padding:10px 14px 10px 0}
+html:root body #main#main .pnx.pnx .p1-sv h3{font-size:15px!important;line-height:1.4!important;font-weight:700!important;color:#12355b!important;margin:0!important}
+html:root body #main#main .pnx.pnx .p1-sv p{font-size:16px!important;line-height:1.5!important;color:#243746!important}
+html:root body #main#main .pnx.pnx .p1-sv b{font-size:18px!important;font-weight:700!important;color:#0d2a3f!important;line-height:1.4!important}
+html:root body #main#main .pnx.pnx .pn-in dl div,html:root body #main#main .pnx.pnx .pn-in li{padding:3px 0!important}
+html:root body #main#main .pnx.pnx .pn-in dt,html:root body #main#main .pnx.pnx .pn-in dd,html:root body #main#main .pnx.pnx .pn-in li{font-size:16px!important;line-height:1.5!important}
+html:root body #main#main .pnx.pnx .pn-in h3{font-size:18px!important;line-height:1.4!important;padding-bottom:5px!important;margin-bottom:3px!important}
+html:root body #main#main .pnx.pnx .pn-in :is(ul,html:root body #main#main .pnx.pnx dl)+h3{margin-top:14px!important}
+html:root body #main#main .pnx.pnx .p1-q div{padding:7px 0!important}
+html:root body #main#main .pnx.pnx .p1-q dt,html:root body #main#main .pnx.pnx .p1-q dd{font-size:16px!important;line-height:1.5!important;margin-top:0!important}
+@media(min-width:900px){html:root body #main#main .pnx.pnx .pn-c{padding:24px 0!important}
+html:root body #main#main .pnx.pnx .pn-c h2{font-size:26px!important;margin-bottom:10px!important}
+html:root body #main#main .pnx.pnx .pn-c summary{min-height:40px!important}
+html:root body #main#main .pnx.pnx .pn-c details p{padding-bottom:8px!important;line-height:1.55!important}
+html:root body #main#main .pnx.pnx .pn-df>div{padding:8px 0!important}
+html:root body #main#main .pnx.pnx .p1-f>summary{min-height:46px!important;font-size:17px!important}
+html:root body #main#main .pnx.pnx .p1-b{padding:4px 0 16px!important}
+html:root body #main#main .pnx.pnx .pn-bk{padding:24px 0!important}
+html:root body #main#main .pnx.pnx .p1-b .pn-bk{padding:0!important}
+html:root body #main#main .pnx.pnx .p1-m{padding:18px 0 32px!important}
+html:root body #main#main .pnx.pnx .p1x .p1-sv,html:root body #main#main .pnx.pnx .p1-sv{margin-bottom:0}
+html:root body #main#main .pnx.pnx .p1-ds{padding-bottom:16px!important}
+html:root body #main#main .pnx.pnx .p1-fs{margin-top:20px}
+}
+@media(max-width:1100px){html:root body #main#main .pnx.pnx .p1-sv article{grid-template-columns:120px minmax(0,1fr);gap:14px}
+}
+@media(max-width:899px){html:root body #main#main .pnx.pnx .p1-sv{grid-template-columns:minmax(0,1fr);gap:10px}
+html:root body #main#main .pnx.pnx .p1-sv article{grid-template-columns:112px minmax(0,1fr)}
+html:root body #main#main .pnx.pnx .p1-fs{margin-top:18px}
+html:root body #main#main .pnx.pnx .pn-c{padding:24px 0!important}
+html:root body #main#main .pnx.pnx .pn-c h2{margin-bottom:10px!important}
+html:root body #main#main .pnx.pnx .pn-c summary{min-height:46px!important}
+html:root body #main#main .pnx.pnx .pn-a .p1-c.p1-c{display:none!important}
+}
 </style>
 <style id="fav-v269">/* 찜 → 기초예산 */
 html:root body #main#main .nm-card{position:relative}
