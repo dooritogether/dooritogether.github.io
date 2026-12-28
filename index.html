@@ -6486,6 +6486,22 @@ bindEstimate=function(){const f=$('#eform');if(!f)return;const root=f.closest('.
    '인적 서비스: '+([q.guide&&eaGuideName()+'(여행 안내)',q.coord&&'무장애여행 코디(무장애여행 전문가)',q.helper&&'트래블헬퍼(현장 이동·활동 동행) '+(q.helpers==null?a.helpers:q.helpers)+'명',q.opt.sign&&'수어통역사(농인·청각장애인 의사소통)'].filter(Boolean).join(', ')||'없음')];
   const R=estCalc();if(R)add.push('1인 기초예산 범위: '+eaRange(R));else add.push('기초예산: 판매 기준값 입력 전 → 예산 수립 참고용 기초예산안 보내 드릴 것(확정 금액 아님)');
   return t+'\n'+add.filter(Boolean).join('\n');};}
+/* pick1228 기초예산은 상품에서만: 상품 없이 들어오면 여행부터 고르기 */
+V.estimate=(function(_e){return (arg)=>{const id=String(arg==null?'':arg).split('|')[0];
+  if(id&&TRIP[id])return _e(arg);
+  if(arg===undefined&&QE.ref&&TRIP[QE.ref])return _e(arg);
+  return eaPick();};})(V.estimate);
+function eaPick(){
+  const L=D.TRIPS.filter(t=>t.kind==='quote');
+  const grp=t=>{const k=typeof bfKind==='function'?bfKind(t):'';return k==='ws'?'ws':t.region==='abroad'?'ab':t.region==='korea'?'ko':'je';};
+  const G=[['je','제주여행'],['ko','국내여행'],['ab','해외여행'],['ws','워크숍·연수']];
+  const ph=t=>{const u=t.img&&t.img[0]?IMG(t.img[0]):'';return u&&!/^data:/.test(u)?`<span class="pk-ph" style="background-image:url('${esc(u)}')"></span>`:'';};
+  const cd=t=>`<a class="pk-c" href="#estimate?${esc(t.id)}">${ph(t)}<span class="pk-tx"><b>${esc(t.title)}</b><small>${esc(t.days||'')}</small><em><span class="pk-x">이 여행으로 </span>기초예산 짜기 →</em></span></a>`;
+  return `<section class="sec ea pk"><div class="wrap"><div class="ea-top"><p class="ea-eye">상담 없이 직접 짜 보는 예산</p><h1>기초예산은 여행 상품에서 시작합니다</h1>
+   <p class="pk-lead">마음에 드는 여행을 고르시면, 그 일정 그대로 인원·숙소·차량을 골라 우리 기관 예산안을 직접 짜실 수 있습니다. 찾는 여행이 없으면 <a href="#quote?|">맞춤여행상담</a>으로 기획을 요청해 주세요.</p></div>
+   ${G.map(([k,n])=>{const a=L.filter(t=>grp(t)===k);return a.length?`<h2 class="pk-h">${n} <span>${a.length}</span></h2><div class="pk-g">${a.map(cd).join('')}</div>`:'';}).join('')}
+   <div class="pk-no"><div><b>찾는 여행이 없으신가요?</b><p>원하는 지역·일정이 따로 있으면, 무장애여행 코디가 우리 기관만의 여행을 처음부터 기획합니다.</p></div><a class="btn btn-p" href="#quote?|">맞춤여행상담으로 기획 요청</a></div>
+  </div></section>`;}
 window.__ea={QE,sync:eaSyncWc,car:eaCarText};
 /* v155 상품 카드 아래 연한 칸을 둘로(대표님 12-23 "상담 및 견적 문의와 기초예산 알아보기 2개로"): 왼쪽 '기초예산 보기'(그 상품으로 #estimate), 오른쪽 '상담·견적 문의'.
    금액을 계산하는 상품(기관 견적형·해외 아님)만. 크루즈 등 요금 확정 상품·해외는 그대로 한 칸. 카드 높이는 늘리지 않음 */
@@ -10225,7 +10241,7 @@ V.quote=(arg)=>{
   ${tr?`<p class="q3-tip"><span>선택한 프로그램 <b>${X(tr.title)}</b></span><a href="#quote?|">다른 프로그램으로</a></p>`:(/,/.test(Q.ref||'')?`<p class="q3-tip"><span>찜한 프로그램 ${(Q.ref||'').split(',').filter(i=>TRIP[i]).length}개 <b>${X((Q.ref||'').split(',').filter(i=>TRIP[i]).map(i=>TRIP[i].title.split(' — ')[0]).join(' · '))}</b></span><a href="#my?fav">찜 목록 고치기</a></p>`:'')}
   <span class="q3-mph" style="background-image:url(${pic(L.photo[S.step-1])})"></span>
   ${body}${nav}
-  <p class="q3-alt">금액부터 보고 싶으면 <a href="#estimate?${tr?X(Q.ref):''}">기초예산</a> · 리프트 버스·인력만 필요하면 <a href="#services">필요한 서비스만 신청</a></p>
+  <p class="q3-alt">${tr?`이 상품 그대로 금액을 보고 싶으면 <a href="#estimate?${X(Q.ref)}">기초예산</a>`:`마음에 드는 상품이 있으면 <a href="#estimate">상품을 골라 기초예산</a>`} · 리프트 버스·인력만 필요하면 <a href="#services">필요한 서비스만 신청</a></p>
  </form>
  <aside class="q3-side" aria-label="알려 주신 내용"><span class="q3-ph" style="background-image:url(${pic(L.photo[S.step-1])})"></span>
   ${S.step===1&&!Q.ref?'<p class="q3-cap">찾는 상품이 없어도 괜찮습니다. 우리 팀에 맞춘 여행을 처음부터 함께 설계합니다.</p>':''}
@@ -15360,5 +15376,18 @@ window.mountAudBanner=function(target,data,base,opts){
 function f(){var h=document.querySelector('#main .nm-hero');if(!h)return;var p=h.previousElementSibling;if(p&&p.classList.contains('audb-wrap'))return;var w=document.createElement('div');w.className='audb-wrap';h.parentNode.insertBefore(w,h);window.mountAudBanner(w,D,'/img/')}
 new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();
 </script>
-</body>
+<style id="pick1228-css">html body .pk .pk-lead a{color:#12355B;font-weight:700;text-decoration:underline}html body .pk .pk-lead{margin:0;font-size:16px;line-height:1.5;color:#243746;max-width:720px}
+html body .pk .pk-h{margin:22px 0 10px;font-size:20px;color:#0D2A3F}html body .pk .pk-h span{font-size:15px;color:#6B7A89;font-weight:600}
+html body .pk .pk-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+html body .pk .pk-c{display:flex;flex-direction:column;border:1px solid #DDE3EA;border-radius:12px;overflow:hidden;color:#243746;text-decoration:none;background:#fff;height:100%}
+html body .pk .pk-c:hover,html body .pk .pk-c:focus-visible{border-color:#12355B}
+html body .pk .pk-ph{display:block;aspect-ratio:16/9;background:#EEF1F4 center/cover}
+html body .pk .pk-tx{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px;flex:1}
+html body .pk .pk-tx b{font-size:16px;line-height:1.35;color:#0D2A3F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
+html body .pk .pk-tx small{font-size:14px;color:#6B7A89}html body .pk .pk-tx em{margin-top:auto;padding-top:6px;font-style:normal;font-size:14px;font-weight:700;color:#12355B}
+html body .pk .pk-no{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:32px 0 0;padding:18px 20px;border:1.5px solid #12355B;border-radius:12px}
+html body .pk .pk-no b{font-size:18px;color:#0D2A3F}html body .pk .pk-no p{margin:4px 0 0;font-size:15px;line-height:1.5;color:#243746}
+html body .pk .pk-no .btn{flex:none;min-height:52px;border-radius:999px;padding:0 24px}
+@media (max-width:1199px){html body .pk .pk-g{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:1023px){html body .pk .pk-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){html body .pk .pk-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html body .pk .pk-tx b{font-size:15px}html body .pk .pk-x{display:none}html body .pk .pk-no{flex-direction:column;align-items:stretch}html body .pk .pk-no .btn{width:100%}}</style></body>
 </html>
