@@ -703,7 +703,6 @@ html:root body .h2-w{box-sizing:border-box;max-width:1208px;margin:0 auto;paddin
 html:root body .h2 h1,html:root body .h2 h2{font-family:'Noto Serif KR',serif!important;font-weight:600!important;letter-spacing:-0.02em!important;color:#0D2A3F!important;text-align:left!important}
 html:root body .h2-who{padding:44px 0 0}
 html:root body .h2-who h1{margin:0!important;font-size:44px!important;line-height:1.25!important}
-html:root body .h2-key{margin:0 0 6px;font-size:19px;font-weight:700;color:#12355B;line-height:1.4}
 html:root body .h2-lead{margin:8px 0 24px;font-size:19px;color:#4A5B6B}
 html:root body .h2-g4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 html:root body .h2-g4 a{display:flex;flex-direction:column;height:100%;background:#12355B;border-radius:6px;overflow:hidden;color:#fff!important}
@@ -752,7 +751,6 @@ html.v282-home body{padding-bottom:0!important}
  html:root body .h2-who{padding-top:18px}
  html:root body .h2-who h1{font-size:30px!important;line-height:1.3!important;margin-bottom:12px!important}
  html:root body .h2-lead{display:none}
- html:root body .h2-key{font-size:17px;margin-bottom:2px}
  html:root body .h2-g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  html:root body .h2-g4 img{height:124px}
  html:root body .h2-g4 a>span{padding:0 12px;min-height:50px;justify-content:center}
@@ -7371,7 +7369,7 @@ ${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'
    ['우리 직원들과','쉬어 가는 워크숍·연수','forest-group','숲에서 큰 나무 아래 해설을 듣는 단체','#trips-workshop']];
   const S=pickSea(),sn=SEAN[S.k]||'';
   return `<div class="h2"><section class="h2-who" aria-labelledby="h2-q"><div class="h2-w">
-  <p class="h2-key">예약은 당연한 것, 걱정은 우리가 합니다</p><h1 id="h2-q">누구와 떠나세요?</h1><p class="h2-lead">함께 가는 분을 고르면, 그분에게 맞게 준비한 여행만 보여 드립니다.</p>
+  <h1 id="h2-q">누구와 떠나세요?</h1><p class="h2-lead">함께 가는 분을 고르면, 그분에게 맞게 준비한 여행만 보여 드립니다.</p>
   <ul class="h2-g4">${WHO.map(w=>`<li><a href="${w[4]}"><img src="${IMG(w[2])}" alt="${esc(w[3])}"><span><strong>${w[0]}</strong><span class="h2-ws">${w[1]}</span></span></a></li>`).join('')}</ul>
   <p class="h2-reg"><span>지역으로 찾기</span><a href="#trips-jeju">제주 ${cnt.jeju}</a><a href="#trips-korea">국내 ${cnt.korea}</a><a href="#trips-abroad">해외 ${cnt.ab}</a><a href="#trips-workshop">워크숍·연수 ${cnt.ws}</a></p></div></section>
   ${S.L.length?`<section class="h2-sea" aria-labelledby="h2-sh"><div class="h2-w"><div class="h2-sh"><h2 id="h2-sh">${sn}에 떠나는 제주</h2><a class="h2-all" href="#trips-jeju?sea=${S.k}">${sn} 여행 모두 보기</a></div>
