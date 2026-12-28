@@ -7206,7 +7206,7 @@ V.home=function(){
   <button type="button" class="nm-go" id="nm-go">어떤 여행을 찾으세요? <span aria-hidden="true">↓</span></button>
   <p class="nm-note"><span data-k="home.notice">2027년 상반기 기관 여행 상담 접수 중</span></p></section>
  <section class="nm-sec nm-first nm-pick" aria-labelledby="nm-pick"><div class="wrap wide"><div class="nm-hd"><h2 id="nm-pick">어떤 여행을 찾으세요?</h2><p>여행 종류를 고르시면, 기관 유형에 맞춰 더 좁혀 드립니다.</p></div>
-  <div class="nm-where nm-k4" role="group" aria-label="여행 종류 고르기">${[['dom','제주여행','hallim-canola-path'],['kr','국내여행',((D.TRIPS.find(t=>t.region==='korea'&&t.img&&t.img[0]&&!/^ph-/.test(t.img[0]))||{}).img||['forest-group'])[0]],['ab','해외여행','japan-park-path'],['ws','워크숍·연수','forest-deck']].map(([k,l,im],i)=>`<button type="button" class="nm-wh" data-wh="${k}" aria-pressed="${i===0}"><img src="${IMG(im)}" alt=""><span><b>${l}</b><small>프로그램 <em data-whn="${k}">0</em>개</small></span></button>`).join('')}</div>
+  <div class="nm-where nm-k4" role="group" aria-label="여행 종류 고르기">${[['dom','제주여행','hallim-canola-path'],['kr','국내여행',((D.TRIPS.find(t=>t.region==='korea'&&t.img&&t.img[0]&&!/^ph-/.test(t.img[0]))||{}).img||['forest-group'])[0]],['ab','해외여행','japan-park-path'],['ws','워크숍·연수','forest-deck']].map(([k,l,im],i)=>`<button type="button" class="nm-wh" data-wh="${k}" aria-pressed="${i===0}"><img src="${IMG(im)}" alt=""><span><b>${l}</b><small><span class="zn">프로그램 </span><em data-whn="${k}">0</em><span class="zn">개</span></small></span></button>`).join('')}</div>
     <div class="nm-audl"><span class="nm-audt" id="nm-audt">기관 유형으로 좁히기</span><div class="sand nm-audf">${audBar('link')}</div></div>
   <p class="nm-cnt" id="nm-cnt" aria-live="polite"></p>
   <div class="nm-grid nm-all">${pickCards()}</div>
@@ -15046,6 +15046,7 @@ html:root body #main#main .pnx .pn-bk{width:calc(100% - 32px)!important;padding:
 </style>
 <style id="main1-v267">/* 첫 화면 줄이기 1단계 */
 html:root body #main#main .nm-wh small.z0{font-size:0!important}html:root body #main#main .nm-wh small.z0 *{display:none!important}html:root body #main#main .nm-wh small.z0::after{content:"맞춤설계로 진행";font-size:15px}
+html:root body #main#main .nm-wh small:not(.z0),html:root body #main#main .nm-wh small:not(.z0) *{font-size:15px!important}html:root body #main#main .nm-wh small .zn{color:inherit!important;margin:0!important}@media(max-width:760px){html:root body #main#main .nm-wh small:not(.z0),html:root body #main#main .nm-wh small:not(.z0) *{font-size:14px!important}}html:root body #main#main .nm-wh small.z0 .zn{display:none!important}
 html:root body #main#main .vd-sec .vd-t{min-height:0!important}
 html:root body #main#main .ac-hub2{padding-top:0!important}html:root body #main#main .ac-hub+.vd-sec{padding-top:0!important;padding-bottom:64px!important}
 html:root body #main#main .ac-hub+.vd-sec.vd-sec{margin:0!important}html:root body #main#main .ac-hub+.vd-sec .wrap.wrap{width:100%!important;max-width:1328px!important;margin:0 auto!important;padding-left:16px!important;padding-right:16px!important}html:root body #main#main .ac-hub+.vd-sec :is(.nm-hd,.nm-hd h2,.nm-hd p){padding-left:0!important;padding-right:0!important}html:root body #main#main .ac-hub+.vd-sec :is(.vd-note,.vd-all){text-align:left!important;margin-left:0!important;justify-content:flex-start!important}
