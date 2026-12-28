@@ -15475,5 +15475,46 @@ function run(){var m=location.hash.match(/^#trip-(.+)$/);if(!m)return;var s=docu
  var x=document.getElementById('pn-x');x.querySelectorAll('.tb-nav button').forEach(function(b){b.addEventListener('click',function(){x.querySelectorAll('.tb-nav button').forEach(function(c){c.setAttribute('aria-selected',c===b?'true':'false')});x.querySelectorAll('[role=tabpanel]').forEach(function(p){p.hidden=p.getAttribute('data-k')!==b.getAttribute('data-k')})})})}
 var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});addEventListener('hashchange',run);
 })();
-/*/hbx*/</script></body>
+/*/hbx*/</script><style id="v290-css">/* v290 상품 상세 모양 통일 (12-28) — 이 style#v290-css 와 script#v290-js 만 지우면 되돌아감 */
+html:root body #main#main .pnx{--v9n:#12355B;--v9t:#0D2A3F;--v9b:#243746;--v9g:#5A6A78;--v9l:#E1E6EB}
+/* 1. 글꼴: 맨 위 상품 이름만 명조, 나머지 제목은 고딕 하나 */
+html:root body #main#main .pnx h2,html:root body #main#main .pnx .pn-d header p,html:root body #main#main .pnx h3,html:root body #main#main .pnx h4{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif!important}
+html:root body #main#main .pnx h2{font-size:24px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.01em!important;color:var(--v9t)!important}
+html:root body #main#main .pnx .pn-e h2{font-size:26px!important;color:#fff!important}
+/* 일차 머리: '1일차 · 추억과 숲' 같은 크기·같은 굵기 한 줄 */
+html:root body #main#main .pnx .pn-d header{display:flex!important;align-items:baseline!important;gap:0!important;flex-wrap:wrap}
+html:root body #main#main .pnx .pn-d header p{font-size:18px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:0!important;color:var(--v9n)!important;margin:0!important}
+html:root body #main#main .pnx .pn-d header p::after{content:"·";margin:0 7px;color:#9AA6B2;font-weight:400}
+html:root body #main#main .pnx .pn-d header h3{font-size:18px!important;font-weight:700!important;line-height:1.35!important;color:var(--v9t)!important;margin:0!important}
+/* 머리글(작은 윗줄)은 조용하게 */
+html:root body #main#main .pnx .pn-who{font-size:15px!important;font-weight:600!important;color:var(--v9g)!important;letter-spacing:0!important}
+/* 2. 줄높이: 본문 1.5, 제목 1.3 (자동 글자 조정의 1.6~1.65 덮기) */
+html:root body #main#main .pnx p[data-ty],html:root body #main#main .pnx li[data-ty],html:root body #main#main .pnx span[data-ty],html:root body #main#main .pnx em[data-ty],html:root body #main#main .pnx td[data-ty],html:root body #main#main .pnx th[data-ty]{line-height:1.5!important}
+html:root body #main#main .pnx summary[data-ty],html:root body #main#main .pnx b[data-ty],html:root body #main#main .pnx h4[data-ty]{line-height:1.4!important}
+/* 3. 둥근 정도 두 가지: 단추·칩 = 알약, 사진·상자·카드 = 12px */
+html:root body #main#main .pnx img,html:root body #main#main .pnx .pn-di,html:root body #main#main .pnx .pn-go,html:root body #main#main .pnx .pn-pr,html:root body #main#main .pnx .td2-docs a,html:root body #main#main .pnx .pn-df,html:root body #main#main .pnx .pn-g>div img{border-radius:12px!important}
+html:root body #main#main .pnx .pn-g img{border-radius:12px!important}
+/* 4. 단추 두 가지(남색 채움 / 흰 바탕 남색 테두리). 링크 복사·찜하기는 단추 대신 아이콘 글자 */
+html:root body #main#main .pnx .dtp-ut button{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 4px!important;min-height:40px;color:var(--v9g)!important;font-size:15px!important;font-weight:600!important;gap:6px}
+html:root body #main#main .pnx .dtp-ut button:hover{color:var(--v9n)!important;text-decoration:underline}
+html:root body #main#main .pnx .dtp-ut{gap:14px!important}
+/* 서류 카드: 회색 면 → 흰 바탕 얇은 선 */
+html:root body #main#main .pnx .td2-docs a{background:#fff!important;border:1px solid var(--v9l)!important;box-shadow:none!important}
+html:root body #main#main .pnx .td2-docs a:hover{border-color:var(--v9n)!important}
+/* 5. 아이콘: 알아둘 점·서류 아이콘을 얇은 선 24px로 (한눈에 보는 여행 탭과 같게) */
+html:root body #main#main .pnx .d2-know li>svg,html:root body #main#main .pnx .td2-docs a>svg{width:32px!important;height:32px!important;stroke-width:1.4!important;color:var(--v9n)!important}
+/* 6. 자주 하시는 걱정: 전폭 회색 띠 → 흰 바탕(다른 구역과 같은 리듬) */
+html:root body #main#main .pnx .pn-bg{background:#fff!important;border-top:1px solid var(--v9l)}
+@media (max-width:767px){
+ html:root body #main#main .pnx h2{font-size:21px!important}
+ html:root body #main#main .pnx .pn-e h2{font-size:21px!important}
+ html:root body #main#main .pnx .pn-d header p,html:root body #main#main .pnx .pn-d header h3{font-size:17px!important}
+}
+</style><script id="v290-js">/* v290 상세 위 이동 줄: '다른 점'·'숙소와 차량'이 v288 뒤로 갈 곳이 없어 안 움직이던 것 → '한눈에 보는 여행'의 해당 탭을 열고 그리로 이동 */
+(function(){var M={'다른 점':'다른 점','숙소와 차량':'숙소'};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('nav.pn-n button');if(!b)return;var k=b.textContent.trim();if(!(k in M))return;
+var x=document.getElementById('pn-x');if(!x)return;e.preventDefault();e.stopPropagation();
+var t=[].slice.call(x.querySelectorAll('.tb-nav button')).filter(function(n){return n.textContent.trim()===M[k];})[0];if(t)t.click();
+var y=x.getBoundingClientRect().top+window.pageYOffset-126;window.scrollTo({top:y,behavior:'smooth'});},true);})();
+</script></body>
 </html>
