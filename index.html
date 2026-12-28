@@ -6589,7 +6589,7 @@ function nmTopBar(){const ev=(typeof CMS!=='undefined'&&CMS.events)||{};const cf
  const sk=document.querySelector('a.skip');(sk?sk:document.body.firstChild).after?(sk?sk.after(n):document.body.prepend(n)):document.body.prepend(n);}
 new MutationObserver(()=>{if(typeof D!=='undefined')nmTopBar();}).observe(document.getElementById('main')||document.body,{childList:true});
 window.nmPick=function(all){const w=(document.querySelector('.nm-wh[aria-pressed=true]')||{dataset:{wh:'dom'}}).dataset.wh;const K=x=>x==='dom'?'jj':x;
- document.querySelectorAll('[data-whn]').forEach(e=>{e.textContent=[...document.querySelectorAll('.nm-all .nm-card')].filter(c=>c.dataset.nmg===K(e.dataset.whn)).length;});const a=document.querySelector('.nm-audf .ad-i[aria-pressed=true]');const av=a?a.dataset.aud:'';
+ document.querySelectorAll('[data-whn]').forEach(e=>{e.textContent=[...document.querySelectorAll('.nm-all .nm-card')].filter(c=>c.dataset.nmg===K(e.dataset.whn)).length;const z=e.textContent==='0',p=e.parentElement;p.classList.toggle('z0',z);});const a=document.querySelector('.nm-audf .ad-i[aria-pressed=true]');const av=a?a.dataset.aud:'';
  const C=[...document.querySelectorAll('.nm-all .nm-card')];let n=0;const G=document.querySelector('.nm-all');const cols=G?(getComputedStyle(G).gridTemplateColumns.split(' ').filter(Boolean).length||4):4;const LIM=Math.max(8,cols*2);const show=all;
  C.forEach(c=>{const ok=c.dataset.nmg===K(w)&&(!av||c.dataset.aud.split(' ').includes(av));if(ok)n++;c.hidden=!ok||(!show&&n>LIM);});
  const cnt=document.getElementById('nm-cnt');if(cnt)cnt.textContent=av?`맞는 프로그램 ${n}개`:'';
@@ -6642,7 +6642,7 @@ function accHub(){if(typeof daLoad==='function'&&(typeof DA==='undefined'||!DA))
  const ver=(D.PLACES||[]).filter(p=>p.status!=='pending'&&!/예정/.test(p.measured||'')&&!/예정/.test(typeof placeCard==='function'?placeCard(p):'')).slice(0,4);
  return head('무장애 관광 정보','무장애 관광 정보','여행지를 고르기 전에, 갈 수 있는지부터 확인하세요. 두리함께가 현장을 다니며 기록한 주차·출입구·동선·화장실 자료를 정리했습니다.','gangneung-ojukheon-ramp')+
  `<section class="sec ac-hub"><div class="wrap"><ul class="ac-tiles">${T.map(t=>`<li><a class="ac-t" href="#${t[0]}"><span class="ac-ic">${psvg(t[1])}</span><span class="ac-tx"><b>${t[2]}</b><small>${esc(t[3])}</small><span>${t[4]}</span></span><span class="ac-ar" aria-hidden="true">→</span></a></li>`).join('')}</ul>
- <div class="ac-std"><h2>정보를 이렇게 만듭니다</h2><ol><li><b>현장에서 기록합니다</b><span>주차·출입구·동선·화장실을 사진과 실측 메모로 남긴 두리함께 자료입니다.</span></li><li><b>장애유형별로 따로 봅니다</b><span>휠체어 이용인, 시각장애인, 농인·청각장애인, 발달장애인, 보행약자 기준이 다릅니다.</span></li><li><b>확인 시점을 적습니다</b><span>오래된 정보는 일정에 넣기 전에 다시 확인합니다.</span></li></ol></div>
+ </div></section>${typeof vidRow==='function'?vidRow():''}<section class="sec ac-hub ac-hub2"><div class="wrap"><div class="ac-std"><h2>정보를 이렇게 만듭니다</h2><ol><li><b>현장에서 기록합니다</b><span>주차·출입구·동선·화장실을 사진과 실측 메모로 남긴 두리함께 자료입니다.</span></li><li><b>장애유형별로 따로 봅니다</b><span>휠체어 이용인, 시각장애인, 농인·청각장애인, 발달장애인, 보행약자 기준이 다릅니다.</span></li><li><b>확인 시점을 적습니다</b><span>오래된 정보는 일정에 넣기 전에 다시 확인합니다.</span></li></ol></div>
  ${accFoot('spot').replace(accAsof('spot'),'자료마다 표기')}</div></section>`;}
 const _accV=V.access;V.access=function(c,a){if(!c||c==='all')return accHub();const k={spot:'spot',stay:'stay',move:'move'}[c]||'spot';let x=_accV(c,a);
  const chips=`<div class="hint ac-chips"><span>유형</span>${[['access','한눈에'],['access-spot','관광지'],['access-stay','숙소'],['access-move','차량'],['access-air','항공']].map(([hh,nn])=>`<a class="chip" href="#${hh}" aria-pressed="${hh==='access-'+c}">${nn}</a>`).join('')}</div>`;
@@ -7195,6 +7195,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(typeof albRow==='function'){const ar=albRow;albRow=function(){return ar().replace('<p class="nm-more">',hsStrip()+'<p class="nm-more">').replace(/(<a class="nm-btn" href="#album">[\s\S]*?<\/a>)(<\/p>)/,`$1 <a class="nm-btn" href="#history">현장 포토갤러리 <small>${HS.length}장</small></a>$2`);};}
  if(typeof R!=='undefined'){const t=(R.history||[])[3]||(R.album||[])[3]||'board';if(!R.history)R.history=['현장 포토갤러리','album',2,t];HS_REG.forEach(r=>{R['history-'+r[0]]=[r[1],'history',3,t];});}})();
 window.hsStrip=hsStrip;
+window.hsAlb=function(){const L=albData();if(L.length<4)return '';const S=['stonepark-group-pose','japan-wisteria-tunnel-walk','coast-walkway-wave','chiangmai-temple-night-walk'].map(p=>L.findIndex(a=>a.img===p)).filter(i=>i>=0);
+ return `<div class="hs-alb"><div class="hs-sh"><h2>여행 앨범</h2><a href="#album">앨범 모두 보기 →</a></div><p>제주부터 해외까지, 여행자와 함께 다닌 현장입니다.</p><ul class="al-grid al-4">${(S.length===4?S:[0,1,2,3]).map(i=>albCard(L[i],i)).join('')}</ul></div>`;};
 /* v192 현장 포토갤러리 끝 */
 V.home=function(){
  const orgs=(D.AUD||[]).filter(a=>a.grp==='org').map(a=>a.name);
@@ -7220,8 +7222,7 @@ V.home=function(){
    <button type="submit">단독 맞춤 예산 알아보기</button></form></div></section>
  <section class="cs8-line" aria-labelledby="cs8-lh"><div class="wrap wide cs8-lin"><h2 id="cs8-lh" class="cs8-lt">자주 묻는 질문</h2><ul>${(()=>{const L=csFaqList();return [2,3,5].map(k=>HOME_FAQ[k]).filter(Boolean).map(q=>{const n=L.findIndex(x=>x[0]===q[0]);return `<li><a href="#ask?q${n}">${esc(q[0])}</a></li>`;}).join('');})()}</ul><a class="nm-btn fill cs8-go" href="#ask">고객센터 바로가기 <span aria-hidden="true">→</span></a></div></section>
 ${document.getElementById('numora-palette')?'':'<div style="height:48px"></div>'}
- ${typeof albRow==='function'?albRow():''}
- ${typeof vidRow==='function'?vidRow():''}
+ ${/* main1-v267: 앨범은 이야기, 영상은 관광 정보로 */''}
  ${/* v171 B: 고객센터는 자주 묻는 질문 구역과 합침 */''}
  `;};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nm-pause');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'배경 사진 넘김 다시 재생':'배경 사진 넘김 멈추기');b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';b.closest('.nm-hero').classList.toggle('paused',on);});
@@ -14033,7 +14034,7 @@ html body #d-itin .sld-zz article.sld>.sld-im img{width:100%!important;height:au
  function um(){var u=document.getElementById('umenu'),k=u&&u.querySelector('a[data-top="ask"]');
   if(u&&k&&!u.querySelector('a[href="#history"]')){var a=document.createElement('a');a.href='#history';a.setAttribute('data-top','history');a.textContent='포토갤러리';u.insertBefore(a,k);}}
  function bd(){try{if(!/^#board(\?|$)/.test(location.hash||''))return;var m=document.getElementById('main');
-  if(!m||!m.querySelector('.st-sec')||m.querySelector('.hs-bsec')||typeof window.hsStrip!=='function')return;var d=document.createElement('section');d.className='sec hs-bsec';d.innerHTML='<div class="wrap wide">'+window.hsStrip()+'</div>';m.appendChild(d);}catch(e){}}
+  if(!m||!m.querySelector('.st-sec')||m.querySelector('.hs-bsec')||typeof window.hsStrip!=='function')return;var d=document.createElement('section');d.className='sec hs-bsec';d.innerHTML='<div class="wrap wide">'+(window.hsAlb?window.hsAlb():'')+window.hsStrip()+'</div>';m.appendChild(d);}catch(e){}}
  function go(){um();bd();}
  go();window.addEventListener('hashchange',function(){setTimeout(go,0);});
  var m=document.getElementById('main');if(m&&window.MutationObserver)new MutationObserver(function(){bd();}).observe(m,{childList:true});
@@ -15042,6 +15043,18 @@ html:root body #main#main .pnx .pn-gv{gap:20px}
 html:root body #main#main .pnx .pn-in dl div{grid-template-columns:104px minmax(0,1fr)}
 html:root body #main#main .pnx .pn-bk{width:calc(100% - 32px)!important;padding:44px 0!important}
 }
+</style>
+<style id="main1-v267">/* 첫 화면 줄이기 1단계 */
+html:root body #main#main .nm-wh small.z0{font-size:0!important}html:root body #main#main .nm-wh small.z0 *{display:none!important}html:root body #main#main .nm-wh small.z0::after{content:"맞춤설계로 진행";font-size:15px}
+html:root body #main#main .vd-sec .vd-t{min-height:0!important}
+html:root body #main#main .ac-hub2{padding-top:0!important}html:root body #main#main .ac-hub+.vd-sec{padding-top:0!important;padding-bottom:64px!important}
+html:root body #main#main .ac-hub+.vd-sec.vd-sec{margin:0!important}html:root body #main#main .ac-hub+.vd-sec .wrap.wrap{width:100%!important;max-width:1328px!important;margin:0 auto!important;padding-left:16px!important;padding-right:16px!important}html:root body #main#main .ac-hub+.vd-sec :is(.nm-hd,.nm-hd h2,.nm-hd p){padding-left:0!important;padding-right:0!important}html:root body #main#main .ac-hub+.vd-sec :is(.vd-note,.vd-all){text-align:left!important;margin-left:0!important;justify-content:flex-start!important}
+html:root body #main#main .ac-hub+.vd-sec .nm-hd,html:root body #main#main .ac-hub+.vd-sec .nm-hd :is(h2,p){text-align:left!important;margin-left:0!important;margin-right:0!important;justify-content:flex-start}
+html:root body #main#main .ac-hub+.vd-sec .nm-hd h2{font-size:28px!important}
+html:root body #main#main .hs-alb{margin-bottom:48px}html:root body #main#main .hs-alb h2{font:600 28px/1.35 "Noto Serif KR",Georgia,serif!important;color:#0d2a3f!important;margin:0!important}html:root body #main#main .hs-alb>p{margin:4px 0 20px;font-size:17px;color:#4a5b6b}
+html:root body #main#main .cs8-line{margin-bottom:72px!important}
+@media(min-width:761px){html:root body #main#main .nm-hero.nm-hero{height:300px!important}html:root body #main#main .nm-hero h1{font-size:36px!important;margin-bottom:8px!important}html:root body #main#main .nm-hero .nm-sub{margin-bottom:14px!important}html:root body #main#main .nm-pick.nm-first{margin-top:0!important;padding-top:48px!important}html:root body #main#main .nm-pick .nm-hd{margin-bottom:20px!important}}
+@media(max-width:760px){html:root body #main#main .nm-hero.nm-hero{padding-top:76px!important}html:root body #main#main .ac-hub+.vd-sec .vd-rail>:nth-child(4){display:none!important}html:root body #main#main .nm-wh small.z0::after{font-size:14px}html:root body #main#main :is(.hs-alb,.ac-hub+.vd-sec .nm-hd) h2{font-size:24px!important}html:root body #main#main .cs8-line{margin-bottom:48px!important}}
 </style>
 </body>
 </html>
