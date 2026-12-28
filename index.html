@@ -4351,10 +4351,10 @@ V.home = (arg)=>{
    빠진 섹션의 새 자리: 전문성 기준 #standard, 7단계 #process, 접근성 실측 #access-spot, 사례 #stories, 현장 이야기 #field, 팀 경력 #about-record, FAQ·약속 #faq (모두 무장애여행 이야기·고객센터에서 연결) */
 /* v97 대표님 "상품 있는 페이지면 기관 버튼 줄이 고정으로 있어야": 메인·목록·기관별 화면 공통 부품.
    mode 'link' = 누르면 기관별 화면으로 이동(메인·기관별 화면), 'filter' = 지금 목록 안에서 그 기관 프로그램만 보기. 선택은 sessionStorage bf-aud로 기억 */
-const AUD_BTN=[['respite','발달장애인 휴식지원사업'],['day-center','주간활동센터·최중증 돌봄센터'],['welfare-center','장애인복지관'],['il-center','장애인자립생활센터'],['vocational','직업재활시설·보호작업장'],['association','장애인단체·협회'],['workshop','기관 직원 워크숍'],['special-school','특수학교'],['university','대학·학과'],['church','교회 장애인 부서']]; /* v103b 대표님 "직원 워크숍을 하나 더" */
+const AUD_BTN=[['parents','장애인부모회'],['day-center','주간활동센터·최중증 돌봄센터'],['welfare-center','장애인복지관'],['il-center','장애인자립생활센터'],['vocational','직업재활시설·보호작업장'],['association','장애인단체·협회'],['workshop','기관 직원 워크숍'],['special-school','특수학교'],['university','대학·학과'],['church','교회 장애인 부서']]; /* v103b 대표님 "직원 워크숍을 하나 더" */
 function audCur(){try{return sessionStorage.getItem('bf-aud')||'';}catch(e){return '';}}
 /* v103 대표님 "AI 티 나지 않게, 디자인 요소를 넣어서": 기관 줄 2안 = A 현장 사진 카드 / B 기관 아이콘 탭. 시안에서만 비교 버튼 */
-const AUD_CARD={'respite':'발달장애인 휴식지원사업','day-center':'주간활동센터·최중증 돌봄센터','welfare-center':'장애인복지관','il-center':'장애인자립생활센터','vocational':'직업재활시설·보호작업장','association':'장애인단체·협회','workshop':'기관 직원 워크숍','special-school':'특수학교','university':'대학·학과','church':'교회 장애인 부서'};
+const AUD_CARD={'parents':'장애인부모회','respite':'발달장애인 휴식지원사업','day-center':'주간활동센터·최중증 돌봄센터','welfare-center':'장애인복지관','il-center':'장애인자립생활센터','vocational':'직업재활시설·보호작업장','association':'장애인단체·협회','workshop':'기관 직원 워크숍','special-school':'특수학교','university':'대학·학과','church':'교회 장애인 부서'};
 const AUD_PH={'workshop':'saebyeol-plaza-roof'}; /* 워크숍 카드 표지(쇠소깍 테우)와 겹치지 않게 */
 const AUD_IC={
  '':'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
@@ -4381,10 +4381,11 @@ const AUD3_IC={
  vocational:A3S('<rect x="7" y="15" width="34" height="23" rx="3.5" fill="'+A3M+'"/><path d="M18 15v-4h12v4"/><path d="M7 25h34"/><rect x="21" y="22" width="6" height="6" rx="1" fill="#fff"/>'),
  association:A3S('<circle cx="24" cy="14" r="4.5"/><path d="M15 34a9 9 0 0 1 18 0z" fill="'+A3M+'"/><circle cx="12" cy="19" r="3.3"/><circle cx="36" cy="19" r="3.3"/><path d="M5 33a7 7 0 0 1 9-6.5M43 33a7 7 0 0 0-9-6.5"/>'),
  'special-school':A3S('<path d="M8 40V20l16-9 16 9v20"/><path d="M20 40v-9h8v9" fill="'+A3M+'"/><path d="M24 11V5l7 2.5-7 2.5" fill="'+A3M+'"/><path d="M13 24h5M30 24h5M5 40h38"/>'),
+ parents:A3S('<circle cx="15" cy="13" r="5"/><circle cx="33" cy="13" r="5"/><path d="M6 40V28a9 9 0 0 1 12-8.500M42 40V28a9 9 0 0 0-12-8.500"/><circle cx="24" cy="25" r="4.500" fill="'+A3M+'"/><path d="M16 41v-2a8 8 0 0 1 16 0v2"/>'),
  church:A3S('<path d="M24 5v9M20 9h8"/><path d="M10 40V25l14-10 14 10v15"/><path d="M20 40v-8a4 4 0 0 1 8 0v8" fill="'+A3M+'"/><path d="M5 40h38"/>'),
  university:A3S('<path d="M4 18 24 9l20 9-20 9z" fill="'+A3M+'"/><path d="M12 22v9c0 3 5.4 6 12 6s12-3 12-6v-9"/><path d="M40 20v10"/><circle cx="40" cy="32" r="1.8" fill="#12355B"/>'),
  workshop:A3S('<path d="M6 9h36M9 9v22h30V9"/><path d="M24 31v4M24 35l-6 6M24 35l6 6"/><path d="M16 26v-4M21 26v-7M26 26v-5M31 26v-10" stroke="'+A3M+'" stroke-width="3.2"/>')};
-/* v234 대표님 "한줄로": 짧은 이름(전체 이름은 단추 title) */const AUD3_LB={'':'전체',respite:'휴식지원사업','day-center':'주간활동·돌봄센터','welfare-center':'장애인복지관','il-center':'자립생활센터',vocational:'직업재활·보호작업장',association:'장애인단체·협회',workshop:'직원 워크숍','special-school':'특수학교',university:'대학·학과',church:'교회 장애인 부서'};
+/* v234 대표님 "한줄로": 짧은 이름(전체 이름은 단추 title) */const AUD3_LB={'':'전체',parents:'장애인부모회',respite:'휴식지원사업','day-center':'주간활동·돌봄센터','welfare-center':'장애인복지관','il-center':'자립생활센터',vocational:'직업재활·보호작업장',association:'장애인단체·협회',workshop:'직원 워크숍','special-school':'특수학교',university:'대학·학과',church:'교회 장애인 부서'};
 function audBar(mode,cur){if(cur===undefined)cur=audCur();if(!AUD_BTN.some(b=>b[0]===cur))cur='';
   const ph=k=>{if(!k)return `<span class="ad-ph ad-all"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${AUD_IC['']}</svg></span>`;const a=AUD[k];return `<span class="ad-ph"><img src="${IMG(AUD_PH[k]||a&&a.img||'forest-group')}" alt="" loading="lazy"></span>`;};
   const inner=(k,n)=>`<span class="a3-ic" aria-hidden="true">${AUD3_IC[k||'all']||''}</span><span class="a3-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><span class="ad-tx"><span class="ad-t">${AUD3_LB[k]||esc(n)}</span><span class="ad-n">프로그램 <b>${audCount(k)}</b>개</span></span>`;
@@ -9457,7 +9458,7 @@ function kpAuto(t){const kp=t.kp;t.kp=null;t.__kpauto=1;try{return kpRows(t)}fin
 function kpRows(t){if(Array.isArray(t.kp)&&t.kp.length)return t.kp.filter(r=>r&&r[2]);if(KP_DATA[t.id]&&!t.__kpauto)return KP_DATA[t.id];
  const inc=(t.inc||[]).map(r=>[String(r[0]||''),String(r[1]||'')]);const iv=re=>{const r=inc.find(x=>re.test(x[0]));return r?(r[1]||r[0]):''};
  const days=t.itin||[];const MEAL=/^(조식|중식|석식|점심|저녁|간식|호텔 조식|아침)/;
- const SKIP=/(→|공항|탑승|출발|도착|미팅|조식|만찬|자유 시간|자유시간|^[AB]안|승차|하차|집결|귀가|해산|체크인|체크아웃|휴식|^호텔$|^숙소|^리조트|돌아보기|^쉼$|정리|오리엔테이션|세미나|강의|교육|워크숍|회의|발표|간담회|^이동|교류 시간|리조트$|호텔$|[AB]안)/;
+ const SKIP=/(→|공항|탑승|출발|도착|미팅|조식|만찬|자유 시간|자유시간|^[AB]안|승차|하차|집결|귀가|해산|체크인|체크아웃|휴식|^호텔$|^숙소|^리조트|돌아보기|^쉼$|정리|오리엔테이션|세미나|강의|교육|워크숍|회의|발표|간담회|^이동|교류 시간|버스에서|여행 마무리|기념품 가게|리조트$|호텔$|[AB]안)/;
  const sights=[],meals=[];const perDay=[];days.forEach(d=>{let n=0;(d[2]||[]).forEach(x=>{x=String(x).trim();if(!x)return;if(MEAL.test(x)||/식사|도시락/.test(x)){meals.push(x);return}if(SKIP.test(x)&&!/견학|체험|관람/.test(x))return;sights.push(x);n++;});perDay.push(n);});
  const cut=(x,n)=>{x=x.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n).trim()+'…':x};
  const GEN=x=>{x=String(x);if(/캠퍼트리|오노마|롯데|레이크사이드|한방가족호텔/.test(x)){const m=x.match(/(리조트|호텔|캠핑장)/);return (/산청/.test(x)?'산청 ':/부여/.test(x)?'부여 ':/대전|대청/.test(x)?'대청호 ':'')+(m?m[1]:'숙소')+(/스위트/.test(x)?' 패밀리 스위트':'')}return x};
@@ -10158,7 +10159,7 @@ function step1(){
  ${prog()}
  ${q('어디에서 오시나요','고객 구분',icg('org',L.org,S.org,false,0))}
  ${q('누구에게 연락드릴까요','',`<div class="q3-grid q3-g4">${inp('name','기관·단체명','예: ○○복지관',{q:'name',ac:'organization'})}${inp('manager','담당자 성함 <i>*</i>','성함',{q:'manager',ac:'name'})}${inp('phone','휴대전화 <i>*</i>','010-0000-0000',{q:'phone',ac:'tel',type:'tel'})}${inp('email','이메일 <small>견적서 받을 곳</small>','',{q:'email',ac:'email',type:'email'})}</div>
-  <div class="q3-line"><span class="q3-lb">편한 연락 방법</span>${chips('contact',L.contact,S.contact,true)}</div>`,'* 성함과 휴대전화 또는 이메일')}
+  <div class="q3-line"><span class="q3-lb">편한 연락 방법</span>${chips('contact',L.contact,S.contact,true)}</div>`,'성함과 연락처는 필수')}
  ${q('몇 분이 함께 가시나요','대략으로 · 상담 때 바뀌어도 됩니다',`<div class="q3-grid q3-g4">${cnt('pax.part','여행 참여자',S.pax.part)}${cnt('pax.staff','인솔자·종사자',S.pax.staff)}${cnt('pax.guard','보호자·활동지원사',S.pax.guard)}${cnt('','총 여행 인원',tot,1)}</div>`)}`;
 }
 function step2(){
@@ -14560,6 +14561,338 @@ html:root body #main#main .q3-step.q3-step input{height:44px!important}
 html:root body #main#main .q3-quick.q3-quick .q3-lnk,html:root body #main#main .q3-alt.q3-alt a{display:inline-flex!important;align-items:center!important;min-height:44px!important;text-decoration:underline!important;text-underline-offset:4px!important}
 html:root body #main#main .q3-f label i:not(:empty){font-size:0!important}
 html:root body #main#main .q3-f label i:not(:empty)::after{content:"필수";font:700 13px/1.4 "Pretendard Variable",Pretendard,sans-serif;color:#12355b}
+</style>
+<!--org-prep--><style id="org-prep-css">
+html body #main .op{max-width:1296px;margin:0 auto 96px;padding:0;color:#243746;word-break:keep-all}
+.op *{box-sizing:border-box}
+html body #main .op h2{font:600 40px/1.3 "Noto Serif KR",Georgia,serif;color:#0d2a3f;text-align:center;margin:0 0 32px;letter-spacing:-.02em}
+.op-b{display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px}
+.op-l{display:flex;flex-direction:column;border-top:1px solid #dfe3e7}
+html body #main .op-l button{flex:1 1 46px;min-height:46px;display:flex;align-items:center;text-align:left;padding:0 4px 0 0;border:0;border-bottom:1px solid #dfe3e7;border-radius:0;background:none;color:#4a5b6b;font:500 17px/1.3 "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.op-l button::after{content:"";width:18px;height:2px;background:transparent;margin-left:auto}
+html body #main .op-l button:hover{color:#12355b;text-decoration:underline;text-underline-offset:5px}
+html body #main .op-l button[aria-selected=true]{color:#12355b;font-weight:700;text-decoration:none}
+.op-l button[aria-selected=true]::after{background:#12355b}
+html body #main .op :is(button,a,select):focus-visible{outline:3px solid #12355b!important;outline-offset:2px}
+.op-s{display:none}
+.op-p{display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);gap:44px;min-height:506px}
+.op-p img{width:100%;height:100%;min-height:0;max-height:506px;object-fit:cover;border-radius:6px;display:block;background:#edf1f5}
+.op-t{display:flex;flex-direction:column}
+.op-k{margin:0 0 8px;font-weight:700;font-size:16px;color:#12355b}
+html body #main .op h3{font:600 28px/1.42 "Noto Serif KR",Georgia,serif;color:#0d2a3f;margin:0 0 22px;letter-spacing:-.02em;min-height:80px;max-width:400px;text-wrap:balance}
+.op dl{margin:0;border-top:2px solid #12355b}
+.op dl div{padding:15px 0;border-bottom:1px solid #dfe3e7}
+.op dt{font-weight:700;font-size:18px;line-height:1.4;color:#0d2a3f}
+.op dd{margin:3px 0 0;font-size:16px;line-height:1.55}
+.op-a{display:flex;gap:20px;align-items:center;margin-top:auto;padding-top:22px}
+html body #main .op-a a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:700 16px/1.3 "Pretendard Variable",Pretendard,sans-serif;color:#12355b;text-decoration:underline;text-underline-offset:5px}
+html body #main .op-a a:first-child{background:#12355b;color:#fff;text-decoration:none;padding:0 26px;border-radius:999px}
+html body #main .op-a a:first-child:hover{background:#0b2540}
+@media(max-width:1360px){html body #main .op{margin-left:32px;margin-right:32px}}
+@media(max-width:1100px){.op-b{grid-template-columns:180px minmax(0,1fr);gap:28px}.op-p{gap:26px}html body #main .op h3{font-size:23px;min-height:66px}html body #main .op-l button{font-size:15px}}
+@media(max-width:899px){html body #main .op{margin:0 16px 64px}html body #main .op h2{font-size:28px;margin-bottom:18px}.op-b{display:block}.op-l{display:none}
+.op-s{display:block;margin-bottom:16px}.op-s label{display:block;font-weight:700;font-size:16px;color:#0d2a3f;margin-bottom:6px}
+html body #main .op-s select{width:100%;min-height:52px;padding:0 44px 0 16px;border:1px solid #12355b;border-radius:8px;color:#0d2a3f;font:600 17px/1.3 "Pretendard Variable",Pretendard,sans-serif;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2312355b' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.op-p{display:block;min-height:0}.op-p img{height:auto;aspect-ratio:3/2;margin-bottom:18px}.op-k{display:none}html body #main .op h3{font-size:22px;min-height:62px;margin-bottom:14px;max-width:320px}.op-a{flex-wrap:wrap;gap:4px 20px}html body #main .op-a a:first-child{width:100%}html body #main .op-a a{min-height:48px}}
+</style>
+<script type="application/json" id="org-prep">[
+ {
+  "k": "parents",
+  "n": "장애인부모회",
+  "img": "rest-lawn",
+  "alt": "잔디밭에서 쉬는 여행자들",
+  "pos": "50% 100%",
+  "h": "부모님도 여행자가 되는 가족 여행입니다.",
+  "p": [
+   [
+    "가족 단위 설계",
+    "가족별 객실과 이동 순서를 따로 잡습니다."
+   ],
+   [
+    "부모님 쉼 시간",
+    "자녀가 활동하는 동안 부모님이 쉬는 시간을 둡니다."
+   ],
+   [
+    "형제자매 체험",
+    "모든 자녀가 함께하는 체험을 넣습니다."
+   ]
+  ]
+ },
+ {
+  "k": "day-center",
+  "n": "주간활동·돌봄센터",
+  "img": "footbath",
+  "alt": "나란히 앉아 족욕을 하는 여행자들",
+  "pos": "50% 50%",
+  "h": "낯선 곳보다, 미리 알 수 있는 하루가 먼저입니다.",
+  "p": [
+   [
+    "사진 일정표",
+    "출발 전에 장소 사진과 순서를 보여 드립니다."
+   ],
+   [
+    "한적한 시간",
+    "관람객이 적은 시간대로 순서를 짭니다."
+   ],
+   [
+    "대안 일정",
+    "날씨와 컨디션에 따른 다른 일정을 함께 드립니다."
+   ]
+  ]
+ },
+ {
+  "k": "welfare-center",
+  "n": "장애인복지관",
+  "img": "helper-wheelchair-walk",
+  "alt": "휠체어 이용인과 동행자가 함께 산책하는 모습",
+  "pos": "50% 50%",
+  "h": "이동 방법도, 식사 형태도 이용인마다 다릅니다.",
+  "p": [
+   [
+    "여행자 조건표",
+    "이동·식사·소통 방식을 한 장으로 정리합니다."
+   ],
+   [
+    "휠체어 수에 맞춘 차량",
+    "전동·수동 휠체어 수를 받아 배차합니다."
+   ],
+   [
+    "식사 자리 확인",
+    "단체석과 입구 턱을 식당과 미리 맞춥니다."
+   ]
+  ]
+ },
+ {
+  "k": "il-center",
+  "n": "장애인자립생활센터",
+  "img": "nami-group-wheelchair",
+  "alt": "휠체어 이용인 단체의 기념사진",
+  "pos": "50% 50%",
+  "h": "당사자가 고르고 결정하는 여행입니다.",
+  "p": [
+   [
+    "고르는 일정",
+    "오전과 오후마다 선택지를 드립니다."
+   ],
+   [
+    "필요한 것만",
+    "특장버스나 편의객실만 따로 신청할 수 있습니다."
+   ],
+   [
+    "객실 항목 확인",
+    "샤워 시설과 침대 높이를 항목별로 알려 드립니다."
+   ]
+  ]
+ },
+ {
+  "k": "vocational",
+  "n": "직업재활·보호작업장",
+  "img": "stonepark-lawn-group",
+  "alt": "잔디밭에서 함께 몸을 움직이는 여행자들",
+  "pos": "50% 60%",
+  "h": "일과 쉼 사이, 짧은 기간을 알차게 씁니다.",
+  "p": [
+   [
+    "이동 줄인 일정",
+    "차에 있는 시간을 줄이고 핵심 장소를 담습니다."
+   ],
+   [
+    "보람을 나누는 여행",
+    "한 해 일한 보람을 함께 축하합니다."
+   ],
+   [
+    "함께하는 활동",
+    "체험과 쉬는 시간을 번갈아 넣습니다."
+   ]
+  ]
+ },
+ {
+  "k": "association",
+  "n": "장애인단체·협회",
+  "img": "mudeung-railbike-group",
+  "alt": "레일바이크 앞에 모인 단체 여행자들",
+  "pos": "50% 50%",
+  "h": "장애유형에 맞춰 준비도 깊어야 합니다.",
+  "p": [
+   [
+    "전동휠체어 확인",
+    "무게와 배터리 규격을 받아 차량·항공과 협의합니다."
+   ],
+   [
+    "정보 접근",
+    "수어통역과 문자 안내, 음성 해설을 일정에 넣습니다."
+   ],
+   [
+    "해마다 새 코스",
+    "지난 코스와 겹치지 않는 일정을 제안합니다."
+   ]
+  ]
+ },
+ {
+  "k": "workshop",
+  "n": "기관 직원 워크숍",
+  "img": "group-photo",
+  "alt": "단체 기념사진을 찍는 여행자들",
+  "pos": "50% 60%",
+  "h": "회의실 문턱부터 확인하는 워크숍입니다.",
+  "p": [
+   [
+    "회의장 확인",
+    "단차와 경사로, 마이크 동선을 미리 봅니다."
+   ],
+   [
+    "소통 서비스",
+    "수어통역과 문자통역을 회의에 배치할 수 있습니다."
+   ],
+   [
+    "행정 서류",
+    "견적서와 결과보고를 기관 양식에 맞춥니다."
+   ]
+  ]
+ },
+ {
+  "k": "special-school",
+  "n": "특수학교",
+  "img": "forest-group",
+  "alt": "숲길에 모인 여행자들",
+  "pos": "50% 55%",
+  "h": "학생 한 명 한 명의 속도에 맞춘 체험학습입니다.",
+  "p": [
+   [
+    "답사와 안전 수칙",
+    "출발 전에 답사하고 안전 수칙을 맞춥니다."
+   ],
+   [
+    "미리 보는 일정표",
+    "사진으로 장소와 순서를 예습합니다."
+   ],
+   [
+    "버스마다 코디",
+    "버스 한 대에 무장애여행코디가 한 명씩 탑니다."
+   ]
+  ]
+ },
+ {
+  "k": "university",
+  "n": "대학·학과",
+  "img": "ramp-deck",
+  "alt": "경사로가 있는 데크길",
+  "pos": "50% 50%",
+  "h": "여행을 통해 사회복지 현장을 경험합니다.",
+  "p": [
+   [
+    "코디 현장 인솔",
+    "무장애여행코디가 현장 기준을 설명합니다."
+   ],
+   [
+    "접근성 확인 실습",
+    "관광지 접근성 항목대로 조별로 살펴봅니다."
+   ],
+   [
+    "모두의 코스 만들기",
+    "누구나 갈 수 있는 하루 코스를 만들어 발표합니다."
+   ]
+  ]
+ },
+ {
+  "k": "church",
+  "n": "교회 장애인 부서",
+  "img": "lift-bus-onboard",
+  "alt": "휠체어 이용인이 리프트 특장버스에 오르는 모습",
+  "pos": "12% 50%",
+  "h": "예배와 쉼, 여행이 한 일정 안에서 함께 움직입니다.",
+  "p": [
+   [
+    "모임 공간 확인",
+    "저녁 예배할 공간의 휠체어 출입을 확인합니다."
+   ],
+   [
+    "휠체어 수대로 배차",
+    "휠체어 수를 받아 특장버스에 나눠 탑니다."
+   ],
+   [
+    "여유 있는 하루",
+    "장소 수를 줄이고 쉬는 시간을 넉넉히 둡니다."
+   ]
+  ]
+ },
+ {
+  "k": "local-gov",
+  "n": "공공기관·공기업",
+  "img": "group-wheelchairs",
+  "alt": "휠체어 이용인 단체가 함께 이동하는 모습",
+  "pos": "50% 60%",
+  "h": "사업 목적과 결과보고까지 함께 설계합니다.",
+  "p": [
+   [
+    "목적에 맞춘 일정",
+    "사업 목적과 대상에 맞춰 일정을 짭니다."
+   ],
+   [
+    "서류 한 번에",
+    "견적서와 계약, 결과보고를 기관 양식에 맞춥니다."
+   ],
+   [
+    "기록 사진",
+    "결과보고에 쓸 현장 사진을 정리해 드립니다."
+   ]
+  ]
+ }
+]</script>
+<script id="org-prep-js">(function(){
+var A=JSON.parse(document.getElementById('org-prep').textContent),cur=0;
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pane(a){return '<img src="img/'+E(a.img)+'.jpg" alt="'+E(a.alt)+'" loading="lazy" style="object-position:'+E(a.pos)+'"><div class="op-t"><p class="op-k">'+E(a.n)+'</p><h3>'+E(a.h)+'</h3><dl>'+a.p.map(function(p){return '<div><dt>'+E(p[0])+'</dt><dd>'+E(p[1])+'</dd></div>'}).join('')+'</dl><div class="op-a"><a href="#quote?'+a.k+'|">맞춤여행상담</a><a href="#for-'+a.k+'">'+E(a.n)+' 안내 보기</a></div></div>'}
+function set(e,i,f){cur=i;e.querySelectorAll('[role=tab]').forEach(function(b,k){b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;if(f&&k===i)b.focus()});e.querySelector('select').value=i;var p=e.querySelector('.op-p');p.setAttribute('aria-label',A[i].n);p.innerHTML=pane(A[i])}
+function put(){var at=document.querySelector('main > .nm-pick');if(!at||document.querySelector('main > .op'))return;
+var e=document.createElement('section');e.className='op';e.setAttribute('aria-labelledby','op-h');
+e.innerHTML='<h2 id="op-h">기관마다, 준비가 다릅니다</h2><div class="op-b"><div class="op-l" role="tablist" aria-orientation="vertical" aria-label="기관 고르기">'+A.map(function(a){return '<button type="button" role="tab" aria-controls="op-p">'+E(a.n)+'</button>'}).join('')+'</div><div class="op-s"><label for="op-s">어느 기관이신가요?</label><select id="op-s">'+A.map(function(a,i){return '<option value="'+i+'">'+E(a.n)+'</option>'}).join('')+'</select></div><div class="op-p" id="op-p" role="tabpanel"></div></div>';
+at.after(e);set(e,cur);
+e.querySelector('.op-l').addEventListener('click',function(v){var b=v.target.closest('[role=tab]');if(b)set(e,[].indexOf.call(b.parentNode.children,b))});
+e.querySelector('.op-l').addEventListener('keydown',function(v){var n=A.length,i={ArrowDown:cur+1,ArrowUp:cur-1,Home:0,End:n-1}[v.key];if(i===undefined)return;v.preventDefault();set(e,(i+n)%n,true)});
+e.querySelector('select').addEventListener('change',function(){set(e,+this.value)})}
+put();new MutationObserver(put).observe(document.querySelector('main'),{childList:true});
+})();</script><!--/org-prep-->
+<style id="tidy-v262">/* 디자인 통일 2순위: 폭·화면 제목·줄 높이·누르는 크기 */
+@media(min-width:1361px){html:root body #main#main .wrap[class="wrap"]:not(:has(.ea-top)):not([style]),html:root body #main#main :is(.ph-head,.ph-plain)>.wrap{max-width:1328px!important}html:root body #main#main .sv.sv>.wrap{max-width:1328px!important}}
+html:root body #main#main :is(.ph-head,.ph-plain,.sv-top,.ea-top) h1{font-family:"Noto Serif KR",Georgia,serif!important;font-weight:600!important;letter-spacing:-.02em!important;font-size:40px!important;line-height:1.3!important}
+html:root body #main#main :is(.ph-plain,.sv-top,.ea-top) h1{color:#0d2a3f!important}
+html:root body #main#main .op.op h2{font-size:40px!important;margin:0 0 32px!important}
+html:root body #main#main .op.op{margin-top:96px!important}
+html:root body #main#main .ph-plain.ph-plain{padding-top:6px!important;padding-bottom:4px!important}
+html:root body #main#main :is(.sec,.gband,.pg) h2:not([class*="nm-"]){line-height:1.35!important}
+html:root body #main#main .sec h2[data-ty]:not(:has(small)):not(.op h2){font-size:24px!important}
+html:root body #main#main :is(.sld-tx,.lede,.note,.vd-note,.callout,.empty,.punch,.sv-scope){max-width:50em}
+html:root body #main#main .hs-reg.hs-reg{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html:root body #main#main .hs-reg.hs-reg .chip{width:auto!important;flex:0 0 auto!important}
+html:root body #main#main :is(.chip,.sv-chip,.sv-add,.vd-go,.nm-chip,.org-tg,.wt-more,.dtp-itin,.q3-tel),html:root body #main#main .btn.btn,html:root body #main#main :is(.hs-sh,.st-sh,.ta-tier,.ea-hx,.ea-toq,.tm-tags) a,html:root body #main#main .cr-gal .all{min-height:44px!important;display:inline-flex;align-items:center}
+html:root body #main#main :is(.sv-f input,.sv-f select,.sv-in){min-height:44px!important}
+html:root body #main#main .sv-cnt button{width:44px!important;height:44px!important}
+html:root body #main#main .abw-il{display:none!important}
+html:root body footer .cp,html:root body footer .cp *{opacity:1!important;color:#4a5b6b!important}
+html:root body #main#main :is(.td2-demo,.ea-tmp,.ea-priv),html:root body #main#main .ea-wrap small,html:root body #main#main .ea-top :is(li,span,em){opacity:1!important}
+html:root body #main#main :is(.td2-demo,.ea-tmp,.ea-priv),html:root body #main#main .ea-wrap small{color:#4a5b6b!important}
+html:root body#body header nav a[data-top][aria-current="true"][aria-current="true"],html:root body header#top nav a[data-top][aria-current="true"],html:root:root:root body:not(#_a):not(#_b):not(#_c) header nav a[data-top][aria-current="true"]{background:none!important;color:#12355b!important;border-radius:0!important;box-shadow:none!important;text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:10px!important}
+html:root body header.top .hd-cta .btn{min-height:44px!important}
+html:root body #main#main .ea-toq a{display:inline-block!important;line-height:44px!important}
+html:root body #main#main .vd-mapsec h2{font-size:19px!important}
+html:root body #main#main .vd-note{margin-left:auto!important;margin-right:auto!important}
+html:root body #main#main .vd-sec .vd-note{text-align:center}
+@media(min-width:900px){html:root body #main#main .vd-mapsec .vd-side{padding-top:14px!important;padding-bottom:10px!important}html:root body #main#main .vd-mapsec .vd-side:has(.vd-idx) :is(.vd-sd,.vd-sk){display:none!important}html:root body #main#main .vd-mapsec .vd-side :is(ol,ul){gap:0 10px!important;margin:8px 0 0!important;grid-template-columns:44fr 56fr!important}html:root body #main#main .vd-mapsec .vd-side li button{min-height:28px!important;height:28px!important;padding-top:0!important;padding-bottom:0!important;white-space:nowrap!important;letter-spacing:-.05em!important}}
+html:root body #main#main .q3-qh em{color:#12355b!important}
+@media(min-width:768px) and (max-width:899px){html:root body #main#main .op.op{margin-left:32px!important;margin-right:32px!important}}
+@media(max-width:379px){html:root body #main#main .q3-ic.q3-ic button{font-size:14px!important;letter-spacing:-.04em!important;padding-left:9px!important;padding-right:6px!important;gap:6px!important}html:root body #main#main .q3-ic.q3-ic button *{font-size:14px!important}}
+@media(max-width:899px){
+html:root body #main#main :is(.ph-head,.ph-plain,.sv-top,.ea-top) h1{font-size:28px!important}
+html:root body #main#main .op.op h2{font-size:28px!important;margin-bottom:14px!important}html:root body #main#main .op.op{margin-top:56px!important}
+html:root body #main#main .sec h2[data-ty]:not(:has(small)):not(.op h2){font-size:21px!important}
+html:root body #main#main .ph-plain.ph-plain{padding-top:2px!important;padding-bottom:0!important}
+.op-s label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.op-p img{aspect-ratio:2/1!important;margin-bottom:14px!important}html:root body #main#main .op.op h3{min-height:58px!important;font-size:21px!important;line-height:1.38!important;margin-bottom:10px!important}
+.op dl div{padding:10px 0!important}.op dt{font-size:17px!important}.op-a{padding-top:14px!important}
+html:root body .crumb.crumb .wrap{flex-wrap:nowrap!important;white-space:nowrap!important;overflow:hidden!important}html:root body .crumb.crumb :is(a:nth-of-type(4),span:nth-of-type(3)){display:none!important}
+html:root body footer .logo-svg,html:root body footer svg[class*=logo]{width:170px!important;height:auto!important}
+}
 </style>
 </body>
 </html>

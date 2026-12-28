@@ -171,6 +171,14 @@
 }
 
 body{margin:0}.skip{position:absolute;left:-9999px}.bf .skip:focus{left:12px;top:12px;z-index:9;padding:12px 16px;background:var(--bg);color:var(--brand)}@media (max-width:760px){.bf-top__logo svg{width:150px;height:auto}}
+</style><style>
+/* 첫 구역이 한 화면에 차고, 본문 줄 높이를 넉넉하게 */
+.bf main p,.bf main dd,.bf main li{line-height:27px;max-width:44em}
+.bf main dl dd span{line-height:22px}
+.bf .cn-hero{gap:24px 56px}.bf p{text-wrap:pretty}
+@media(min-width:1361px){.bf main{max-width:1360px!important}.bf .cn-photo{flex:10 1 340px!important}}
+@media(min-width:900px){.bf .cn-photo{height:clamp(400px,calc(100svh - 268px),620px)!important}}
+@media(max-width:899px){.bf .cn-hero{padding:16px 0 20px!important}.bf .cn-photo{order:-1;object-position:85% 50%!important;height:auto!important;aspect-ratio:16/10}.bf .cn-hero p{font-size:17px!important;line-height:28px!important}}
 </style></head><body>
 <div class="bf" style="overflow-x: clip">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -190,14 +198,14 @@ body{margin:0}.skip{position:absolute;left:-9999px}.bf .skip:focus{left:12px;top
 
 <main id="main" style="max-width: 1216px; margin: 0 auto; padding: 0 clamp(12px, 2.5vw, 32px)">
 
-<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; padding: 40px 0 32px">
-<div style="flex: 5 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<section class="cn-hero" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; padding: 28px 0">
+<div style="flex: 5 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <span class="bf-type bf-type--lg"><svg class="bf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="4.2" r="1.8"></circle><path d="M10 7.2v6.3h5l2.3 5.3 1.9-.7"></path><path d="M10 10h4.2"></path><path d="M7.3 10.9a5.3 5.3 0 1 0 7.7 6.7"></path></svg>휠체어·지체</span>
-<h1 style="font-family: var(--font-serif); font-size: clamp(30px, 3.6vw, 46px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--title)">유채꽃 길을 따라,<br>3월의 제주 2박3일</h1>
-<p style="max-width: 30em">삼나무 숲 나무 데크를 지나 성산 유채꽃밭으로, 범섬이 보이는 바닷길로 이어집니다. 경사와 노면, 장애인 화장실 정보를 일정마다 적었습니다.</p>
+<h1 style="font-family: var(--font-serif); font-size: clamp(30px, 4vw, 52px); line-height: 1.32; font-weight: 600; letter-spacing: -0.02em; color: var(--title)">유채꽃 길을 따라,<br>3월의 제주 2박3일</h1>
+<p style="max-width: 26em; font-size: 18px; line-height: 30px">삼나무 숲 나무 데크를 지나 성산 유채꽃밭으로, 범섬이 보이는 바닷길로 이어집니다. 경사와 노면, 장애인 화장실 정보를 일정마다 적었습니다.</p>
 <a class="bf-btn bf-btn--lg" href="/#quote?il-center|p40-il-spring-forest-canola">우리 팀 날짜로 상담하기</a>
 </div>
-<img src="/img/hallim-canola-path.jpg" alt="노란 유채꽃이 핀 돌담길을 전동휠체어 여행자들이 나란히 지나가는 뒷모습" style="flex: 7 1 340px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 78% 50%; border-radius: var(--radius-photo)">
+<img src="/img/hallim-canola-path.jpg" alt="노란 유채꽃이 핀 돌담길을 전동휠체어 여행자들이 나란히 지나가는 뒷모습" class="cn-photo" style="flex: 8 1 340px; min-width: 0; width: 100%; height: 540px; object-fit: cover; object-position: 100% 50%; border-radius: var(--radius-photo)">
 </section>
 
 <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 24px; margin: 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
@@ -227,10 +235,10 @@ body{margin:0}.skip{position:absolute;left:-9999px}.bf .skip:focus{left:12px;top
 <div style="flex: 7 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding-top: 8px">
 <div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 19px; line-height: 28px; color: var(--title)">추억의 테마파크</h4><p>옛 교실과 골목을 되살린 곳입니다. 실내가 많아 편하게 둘러봅니다.</p>
 <div class="bf-row"><span class="bf-access bf-access--toilet"><svg class="bf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="11" cy="6.6" r="1.5" fill="currentColor"></circle><path d="M11 9.2v4.2h3.4l1.6 3.6M9 11.4a3.3 3.3 0 1 0 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>장애인 화장실</span><span class="bf-access bf-access--support">일부 이동지원 필요</span></div>
-<p style="color: var(--muted)">길은 대부분 시멘트 포장입니다. 농업박물관과 추억의 학교는 오르내리막이 있어 수동휠체어는 동행이 함께 이동합니다.</p></div>
+<p style="line-height: 26px; color: var(--muted)">길은 대부분 시멘트 포장입니다. 농업박물관과 추억의 학교는 오르내리막이 있어 수동휠체어는 동행이 함께 이동합니다.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 19px; line-height: 28px; color: var(--title)">사려니숲 무장애 나눔숲길</h4><p>삼나무 사이로 놓인 넓은 나무 데크를 천천히 지납니다. 쉼터와 전망대가 있습니다.</p>
 <div class="bf-row"><span class="bf-access bf-access--toilet"><svg class="bf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="11" cy="6.6" r="1.5" fill="currentColor"></circle><path d="M11 9.2v4.2h3.4l1.6 3.6M9 11.4a3.3 3.3 0 1 0 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>장애인 화장실</span></div>
-<p style="color: var(--muted)">1.3km 넓은 나무 데크이며 경사가 완만합니다.</p></div>
+<p style="line-height: 26px; color: var(--muted)">1.3km 넓은 나무 데크이며 경사가 완만합니다.</p></div>
 <p style="font-size: 15px; color: var(--muted)"><b style="color: var(--title)">식사</b> 점심 제철 생선구이 정식, 저녁 고사리 돼지불고기. 생선 뼈가 어려우면 소불고기전골로 바꿉니다.</p>
 </div>
 </article>
@@ -243,13 +251,13 @@ body{margin:0}.skip{position:absolute;left:-9999px}.bf .skip:focus{left:12px;top
 <div style="flex: 7 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding-top: 8px">
 <div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 19px; line-height: 28px; color: var(--title)">휴애리 자연생활공원</h4><p>철마다 다른 꽃과 동물을 가까이에서 만나는 정원입니다.</p>
 <div class="bf-row"><span class="bf-access bf-access--toilet"><svg class="bf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="11" cy="6.6" r="1.5" fill="currentColor"></circle><path d="M11 9.2v4.2h3.4l1.6 3.6M9 11.4a3.3 3.3 0 1 0 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>장애인 화장실</span><span class="bf-access bf-access--support">일부 이동지원 필요</span></div>
-<p style="color: var(--muted)">매표소 앞 오르막(10도, 약 7m)은 동행과 함께 오르고, 무장애 코스 1.6km로 돕니다.</p></div>
+<p style="line-height: 26px; color: var(--muted)">매표소 앞 오르막(10도, 약 7m)은 동행과 함께 오르고, 무장애 코스 1.6km로 돕니다.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 19px; line-height: 28px; color: var(--title)">캐릭터 정원</h4><p>인기 캐릭터로 꾸민 정원에서 사진을 남깁니다.</p>
 <div class="bf-row"><span class="bf-access bf-access--toilet"><svg class="bf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="11" cy="6.6" r="1.5" fill="currentColor"></circle><path d="M11 9.2v4.2h3.4l1.6 3.6M9 11.4a3.3 3.3 0 1 0 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>장애인 화장실</span></div>
-<p style="color: var(--muted)">내부 관람로는 평탄합니다. 바깥은 경사 7~10도와 단차, 잔디 구간이 있어 일부는 건너뜁니다.</p></div>
+<p style="line-height: 26px; color: var(--muted)">내부 관람로는 평탄합니다. 바깥은 경사 7~10도와 단차, 잔디 구간이 있어 일부는 건너뜁니다.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 19px; line-height: 28px; color: var(--title)">섭지코지와 성산 유채꽃밭</h4><p>바다와 성산일출봉이 함께 보이는 해안 언덕을 산책하고 유채꽃밭에 들릅니다.</p>
 <div class="bf-row"><span class="bf-access bf-access--toilet"><svg class="bf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="11" cy="6.6" r="1.5" fill="currentColor"></circle><path d="M11 9.2v4.2h3.4l1.6 3.6M9 11.4a3.3 3.3 0 1 0 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>섭지코지 장애인 화장실</span></div>
-<p style="color: var(--muted)">약 15도 경사가 50m 넘게 이어지는 주차장 쪽을 피해, 반대편에서 무장애 코스 1.3km로 시작합니다.</p></div>
+<p style="line-height: 26px; color: var(--muted)">약 15도 경사가 50m 넘게 이어지는 주차장 쪽을 피해, 반대편에서 무장애 코스 1.3km로 시작합니다.</p></div>
 <p style="font-size: 15px; color: var(--muted)"><b style="color: var(--title)">식사</b> 리조트 조식, 점심 토종닭 칼국수, 저녁 갈치조림과 구이.</p>
 </div>
 </article>
