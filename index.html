@@ -15275,29 +15275,31 @@ html:root:root:root:root body header.top.top .hd a[href^="tel:"]{width:44px!impo
 html:root:root:root:root body header.top.top .hd a[href^="tel:"]>:not(svg){font-size:0!important}
 }
 </style>
-<style id="bq1228-css">html body .pnx .pn-ax{margin:10px 0 0;max-width:520px;font-size:14px;line-height:1.45;color:#4A5B6C;word-break:keep-all}html body .pnx .pn-ax b{color:#12355B;font-weight:700}</style><style id="audb-v283">/* v283 기관 배너: 옛 사진 배너·기관 구역 숨김(되돌리려면 이 style과 audb-v283-js script 삭제) */
+<style id="bq1228-css">html body .pnx .pn-ax{margin:10px 0 0;max-width:520px;font-size:14px;line-height:1.45;color:#4A5B6C;word-break:keep-all}html body .pnx .pn-ax b{color:#12355B;font-weight:700}</style><style id="audb-v284">/* v284 기관 배너: 옛 사진 배너·기관 구역 숨김(되돌리려면 이 style과 audb-v284-js script 삭제) */
 html body #main .audb-wrap ~ .nm-hero,html body #main .audb-wrap ~ section.op{display:none!important}
 </style>
-<script id="audb-v283-js">
-/* v283 메인 배너 = 기관별 준비(2안: 왼쪽 글·오른쪽 사진, 8초마다, 기관 이름 누르면 멈춤) — 대표님 12-28 "2안추천으로"·"홈페이지 올려줘".
-   이전 사진 롤링 배너와 아래 기관 구역은 지우지 않고 숨김만. 되돌리려면 audb-v283 표시 덩어리 두 개(style·script)만 지우면 됨. */
-// 2안 미리보기: 메인 배너 = 기관별 준비(왼쪽 글 · 오른쪽 사진). 실사이트에 올리지 않은 시안.
-// mountAudBanner(target, data, imgBase, opts) — data: [{n,t,items[3],img,q,f}]
+<script id="audb-v284-js">
+/* v284 메인 배너 = 기관별 준비(2안: 왼쪽 글·오른쪽 사진, 사진 폭 3분의 2, 기관마다 사진이 겹쳐 바뀌며 사진에 맞는 준비 설명, 기관 이름 누르면 멈춤) — 대표님 12-28 "2안추천으로"·"홈페이지 올려줘".
+   이전 사진 롤링 배너와 아래 기관 구역은 지우지 않고 숨김만. 되돌리려면 audb-v284 표시 덩어리 두 개(style·script)만 지우면 됨. */
+// v284 메인 배너 = 기관별 준비. 사진(배너 폭 3분의 2)이 겹쳐 바뀌고, 사진마다 그 사진에 맞는 준비 설명이 함께 나옴.
+// mountAudBanner(target, data, imgBase, opts) — data: [{n,t,items[3],desc[3],q,f,slides:[{img,pos,i}]}]  i = 준비 번호(0~2), -1이면 기관 전체 사진
 (function(){
 var CSS=[
 'html body #main .audb{--nv:#12355B;--ink:#0D2A3F;color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif}',
 'html body #main .audb *{box-sizing:border-box;min-width:0}',
 'html body #main .audb .in{max-width:1240px;margin:0 auto;padding:14px 24px 4px}',
-'html body #main .audb .g{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center}',
-'html body #main .audb .msg{font-size:14px;font-weight:600;color:var(--nv);margin:0 0 10px;padding:0}',
-'html body #main .audb .who{font-size:15px;font-weight:700;color:var(--nv);margin:0 0 6px;padding:0}',
-'html body #main .audb h2{font-family:"Noto Serif KR",serif;font-weight:700;font-size:32px;line-height:1.28;letter-spacing:-.3px;margin:0 0 10px;min-height:2.56em}',
-'html body #main .audb .one{font-size:15.5px;color:#243746;margin:0 0 18px}',
-'html body #main .audb .bt{display:flex;gap:18px;align-items:center;flex-wrap:wrap}',
-'html body #main .audb .p{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:22px;background:var(--nv);color:#fff;font-weight:600;font-size:15px;text-decoration:none}',
-'html body #main .audb .l{font-size:15px;font-weight:600;color:var(--nv);text-underline-offset:4px}',
+'html body #main .audb .g{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center}',
+'html body #main .audb .msg{font-size:13.5px;font-weight:600;color:var(--nv);margin:0 0 10px;padding:0}',
+'html body #main .audb .who{font-size:14.5px;font-weight:700;color:var(--nv);margin:0 0 4px;padding:0}',
+'html body #main .audb h2{font-family:"Noto Serif KR",serif;font-weight:700;font-size:25px;line-height:1.3;letter-spacing:-.3px;margin:0 0 10px;min-height:2.6em}',
+'html body #main .audb .its{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;padding:0;list-style:none;font-size:13.5px;color:#6a7a8c}',
+'html body #main .audb .its li{margin:0;padding:0}html body #main .audb .its li.on{color:var(--nv);font-weight:700}',
+'html body #main .audb .dsc{font-size:14.5px;line-height:1.5;color:#243746;margin:0 0 14px;padding:0;min-height:3em}',
+'html body #main .audb .bt{display:flex;gap:16px;align-items:center;flex-wrap:wrap}',
+'html body #main .audb .p{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:var(--nv);color:#fff;font-weight:600;font-size:15px;text-decoration:none}',
+'html body #main .audb .l{font-size:14.5px;font-weight:600;color:var(--nv);text-underline-offset:4px}',
 'html body #main .audb .ph{position:relative;height:270px;border-radius:6px;overflow:hidden;background:#eef2f6}',
-'html body #main .audb .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 40%);opacity:0;transition:opacity .9s ease}',
+'html body #main .audb .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 40%);opacity:0;transition:opacity 1.4s ease}',
 'html body #main .audb .ph img.on{opacity:1}',
 'html body #main .audb .pz{position:absolute;right:10px;top:10px;width:36px;height:36px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--nv);display:grid;place-items:center;cursor:pointer}',
 'html body #main .audb .pz svg{width:14px;height:14px;fill:currentColor}',
@@ -15305,46 +15307,56 @@ var CSS=[
 'html body #main .audb .tabs button{flex:none;border:0;border-radius:0;box-shadow:none;background:none;min-height:44px;padding:8px 0 6px;font:inherit;font-size:13.5px!important;color:#4a5a6e;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}',
 'html body #main .audb .tabs button[aria-selected=true]{color:var(--nv);font-weight:700;border-color:var(--nv)}',
 'html body #main .audb .tabs button:focus-visible,html body #main .audb .pz:focus-visible{outline:2px solid var(--nv);outline-offset:2px}',
-'@media(max-width:600px){html body #main .audb .in{padding:8px 16px 2px}html body #main .audb .g{grid-template-columns:1fr;gap:10px}html body #main .audb .ph{height:190px;order:-1}html body #main .audb .msg{font-size:13px;margin:0 0 6px}html body #main .audb h2{font-size:22px;min-height:2.56em;margin-bottom:6px}html body #main .audb .one{font-size:14px;margin-bottom:12px}html body #main .audb .p{height:42px;padding:0 18px;font-size:14.5px}html body #main .audb .l{font-size:14px}html body #main .audb .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}html body #main .audb .tabs::-webkit-scrollbar{display:none}}',
+'@media(max-width:900px){html body #main .audb .g{grid-template-columns:1fr 1.4fr;gap:24px}}',
+'@media(max-width:600px){html body #main .audb .in{padding:8px 16px 2px}html body #main .audb .g{grid-template-columns:1fr;gap:10px}html body #main .audb .ph{height:200px;order:-1}html body #main .audb .msg{font-size:13px;margin:0 0 6px}html body #main .audb h2{font-size:21px;min-height:2.6em;margin-bottom:6px}html body #main .audb .dsc{font-size:14px;margin-bottom:12px;min-height:4.5em}html body #main .audb .its{font-size:13px;gap:2px 10px;min-height:2.9em;align-content:flex-start}html body #main .audb .p{height:42px;padding:0 18px;font-size:14.5px}html body #main .audb .l{font-size:14px}html body #main .audb .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}html body #main .audb .tabs::-webkit-scrollbar{display:none}}',
 '@media(prefers-reduced-motion:reduce){html body #main .audb .ph img{transition:none}}'
 ].join('\n');
 var IP='<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>',IS='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>';
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 window.mountAudBanner=function(target,data,base,opts){
- opts=opts||{};var sec=opts.ms||8000;
+ opts=opts||{};var MS=opts.ms||5000,MIN=opts.min||8000;
  if(!document.getElementById('audb-css')){var s=el('style');s.id='audb-css';s.textContent=CSS;document.head.appendChild(s)}
  var root=el('section','audb');root.setAttribute('aria-label','기관마다, 준비가 다릅니다');
  var inr=el('div','in'),g=el('div','g'),L=el('div'),ph=el('div','ph');
  L.appendChild(el('p','msg','예약은 당연한 것, 걱정은 우리가 합니다.'));
- var who=el('p','who'),h=el('h2'),one=el('p','one'),bt=el('div','bt'),pa=el('a','p','맞춤여행상담'),la=el('a','l');
- bt.append(pa,la);L.append(who,h,one,bt);
- var live=el('div');live.setAttribute('aria-live','polite');live.append(who,h,one);L.insertBefore(live,bt);
- var imgs=data.map(function(d){var i=el('img');i.src=base+d.img;if(d.pos)i.style.setProperty('--op',d.pos);i.alt='';i.loading='lazy';ph.appendChild(i);return i});
- var pz=el('button','pz');pz.type='button';pz.setAttribute('aria-label','자동 넘김 정지');ph.appendChild(pz);
+ var live=el('div');live.setAttribute('aria-live','polite');
+ var who=el('p','who'),h=el('h2'),its=el('ul','its'),dsc=el('p','dsc');
+ var li=[0,1,2].map(function(){var x=el('li');its.appendChild(x);return x});
+ live.append(who,h,its,dsc);L.appendChild(live);
+ var bt=el('div','bt'),pa=el('a','p','맞춤여행상담'),la=el('a','l');bt.append(pa,la);L.appendChild(bt);
+ var flat=[];data.forEach(function(d,k){d.slides.forEach(function(sl,j){flat.push({k:k,j:j,sl:sl})})});
+ var imgs=flat.map(function(x){var i=el('img');i.src=base+x.sl.img;i.alt='';i.loading=x.k===0?'eager':'lazy';if(x.sl.pos)i.style.setProperty('--op',x.sl.pos);ph.appendChild(i);return i});
+ var pz=el('button','pz');pz.type='button';ph.appendChild(pz);
  g.append(L,ph);inr.appendChild(g);
  var tabs=el('div','tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','기관 고르기');
- var tb=data.map(function(d,k){var b=el('button',null,d.n);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',function(){stop();show(k)});tabs.appendChild(b);return b});
+ var tb=data.map(function(d,k){var b=el('button',null,d.n);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',function(){stop();go(k,0)});tabs.appendChild(b);return b});
  inr.appendChild(tabs);root.appendChild(inr);target.appendChild(root);
- var cur=0,timer=null,hover=false;
- function show(k){cur=k;var d=data[k];who.textContent=d.n;h.textContent=d.t;one.textContent=d.items.join(' · ');
-  pa.href=d.q;la.href=d.f;la.textContent=d.n+' 안내 보기';
-  imgs.forEach(function(i,j){i.classList.toggle('on',j===k)});
-  tb.forEach(function(b,j){b.setAttribute('aria-selected',j===k?'true':'false');b.tabIndex=j===k?0:-1});
-  if(opts.scrollTab!==false&&tb[k].scrollIntoView&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:tb[k].offsetLeft-16,behavior:'smooth'})}
- function play(){if(timer)return;timer=setInterval(function(){if(!root.isConnected){clearInterval(timer);timer=null;return}if(!hover)show((cur+1)%data.length)},sec);pz.innerHTML=IP;pz.setAttribute('aria-label','자동 넘김 정지')}
- function stop(){clearInterval(timer);timer=null;pz.innerHTML=IS;pz.setAttribute('aria-label','자동 넘김 시작')}
- pz.addEventListener('click',function(){timer?stop():play()});
+ var ck=-1,cj=0,timer=null,hover=false,auto=false;
+ function idx(k,j){for(var n=0;n<flat.length;n++)if(flat[n].k===k&&flat[n].j===j)return n;return 0}
+ function go(k,j){var d=data[k],sl=d.slides[j];
+  if(k!==ck){who.textContent=d.n;h.textContent=d.t;d.items.forEach(function(t,m){li[m].textContent=t});pa.href=d.q;la.href=d.f;la.textContent=d.n+' 안내 보기';
+   tb.forEach(function(b,m){b.setAttribute('aria-selected',m===k?'true':'false');b.tabIndex=m===k?0:-1});
+   if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:tb[k].offsetLeft-16,behavior:'smooth'})}
+  var it=sl.i>=0?sl.i:-1;li.forEach(function(x,m){x.classList.toggle('on',m===it)});
+  dsc.textContent=it>=0?d.desc[it]:d.desc[0];
+  var on=idx(k,j);imgs.forEach(function(im,m){im.classList.toggle('on',m===on)});
+  ck=k;cj=j;sched()}
+ function sched(){clearTimeout(timer);timer=null;if(!auto)return;var n=data[ck].slides.length;var wait=n===1?MIN:MS;
+  timer=setTimeout(function tick(){if(!root.isConnected)return;if(hover){timer=setTimeout(tick,800);return}
+   var j=cj+1,k=ck;if(j>=data[k].slides.length){j=0;k=(k+1)%data.length}go(k,j)},wait)}
+ function play(){auto=true;pz.innerHTML=IP;pz.setAttribute('aria-label','자동 넘김 정지');sched()}
+ function stop(){auto=false;clearTimeout(timer);timer=null;pz.innerHTML=IS;pz.setAttribute('aria-label','자동 넘김 시작')}
+ pz.addEventListener('click',function(){auto?stop():play()});
  root.addEventListener('mouseenter',function(){hover=true});root.addEventListener('mouseleave',function(){hover=false});
  root.addEventListener('focusin',function(){hover=true});root.addEventListener('focusout',function(){hover=false});
- tabs.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();stop();var n=(cur+k+data.length)%data.length;show(n);tb[n].focus()});
- show(opts.start||0);
+ tabs.addEventListener('keydown',function(e){var s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!s)return;e.preventDefault();stop();var n=(ck+s+data.length)%data.length;go(n,0);tb[n].focus()});
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduce&&opts.auto!==false)play();else stop();
- return {show:show,stop:stop,root:root};
+ auto=!reduce&&opts.auto!==false;go(opts.start||0,0);if(auto)play();else stop();
+ return {go:go,stop:stop,root:root};
 };
 })();
 
-(function(){var D=[{"n": "장애인부모회", "t": "부모님도 여행자가 되는 가족 여행입니다.", "items": ["가족마다 한 방", "따로 또 같이", "형제자매도 함께"], "img": "rest-lawn.jpg", "q": "#quote?parents|", "f": "#for-parents", "pos": "50% 92%"}, {"n": "주간활동·돌봄센터", "t": "낯선 곳보다, 미리 알 수 있는 하루가 먼저입니다.", "items": ["사진 일정표", "한적한 시간", "대안 일정"], "img": "footbath.jpg", "q": "#quote?day-center|", "f": "#for-day-center"}, {"n": "장애인복지관", "t": "이동 방법도, 식사 형태도 이용인마다 다릅니다.", "items": ["여행자 조건표", "휠체어 수에 맞춘 차량", "식사 자리 확인"], "img": "helper-wheelchair-walk.jpg", "q": "#quote?welfare-center|", "f": "#for-welfare-center"}, {"n": "장애인자립생활센터", "t": "당사자가 고르고 결정하는 여행입니다.", "items": ["고르는 일정", "필요한 것만", "객실 항목 확인"], "img": "nami-group-wheelchair.jpg", "q": "#quote?il-center|", "f": "#for-il-center", "pos": "50% 85%"}, {"n": "직업재활·보호작업장", "t": "일과 쉼 사이, 짧은 기간을 알차게 씁니다.", "items": ["이동 줄인 일정", "보람을 나누는 여행", "함께하는 활동"], "img": "stonepark-lawn-group.jpg", "q": "#quote?vocational|", "f": "#for-vocational"}, {"n": "장애인단체·협회", "t": "장애유형에 맞춰 준비도 깊어야 합니다.", "items": ["전동휠체어 확인", "정보 접근", "해마다 새 코스"], "img": "mudeung-railbike-group.jpg", "q": "#quote?association|", "f": "#for-association"}, {"n": "기관 직원 워크숍", "t": "회의실 문턱부터 확인하는 워크숍입니다.", "items": ["회의장 확인", "소통 서비스", "행정 서류"], "img": "group-photo.jpg", "q": "#quote?workshop|", "f": "#for-workshop", "pos": "50% 62%"}, {"n": "특수학교", "t": "학생 한 명 한 명의 속도에 맞춘 체험학습입니다.", "items": ["답사와 안전 수칙", "미리 보는 일정표", "버스마다 코디"], "img": "forest-group.jpg", "q": "#quote?special-school|", "f": "#for-special-school", "pos": "50% 95%"}, {"n": "대학·학과", "t": "여행을 통해 사회복지 현장을 경험합니다.", "items": ["코디 현장 인솔", "접근성 확인 실습", "모두의 코스 만들기"], "img": "ramp-deck.jpg", "q": "#quote?university|", "f": "#for-university", "pos": "50% 70%"}, {"n": "교회 장애인 부서", "t": "예배와 쉼, 여행이 한 일정 안에서 함께 움직입니다.", "items": ["모임 공간 확인", "휠체어 수대로 배차", "여유 있는 하루"], "img": "lift-bus-onboard.jpg", "q": "#quote?church|", "f": "#for-church"}, {"n": "공공기관·공기업", "t": "사업 목적과 결과보고까지 함께 설계합니다.", "items": ["목적에 맞춘 일정", "서류 한 번에", "기록 사진"], "img": "group-wheelchairs.jpg", "q": "#quote?local-gov|", "f": "#for-local-gov"}];
+(function(){var D=[{"n": "장애인부모회", "t": "부모님도 여행자가 되는 가족 여행입니다.", "items": ["가족마다 한 방", "따로 또 같이", "형제자매도 함께"], "desc": ["가족끼리 묵도록 객실을 나누고, 버스 자리도 가족별로 정합니다.", "자녀가 체험하는 동안 부모님은 차 한잔하며 쉬고, 저녁에 다시 만납니다. 트래블헬퍼 동행은 선택입니다.", "장애가 있는 자녀와 형제자매가 같이 즐길 체험을 고릅니다."], "q": "#quote?parents|", "f": "#for-parents", "slides": [{"img": "rest-lawn.jpg", "pos": "50% 88%", "i": 1}]}, {"n": "주간활동·돌봄센터", "t": "낯선 곳보다, 미리 알 수 있는 하루가 먼저입니다.", "items": ["사진 일정표", "한적한 시간", "대안 일정"], "desc": ["출발 전에 장소 사진과 순서를 보여 드립니다.", "관람객이 적은 시간대로 순서를 짭니다.", "날씨와 컨디션에 따른 다른 일정을 함께 드립니다."], "q": "#quote?day-center|", "f": "#for-day-center", "slides": [{"img": "footbath.jpg", "i": 1}, {"img": "sanyang-forest-path.jpg", "pos": "50% 55%", "i": 1}]}, {"n": "장애인복지관", "t": "이동 방법도, 식사 형태도 이용인마다 다릅니다.", "items": ["여행자 조건표", "휠체어 수에 맞춘 차량", "식사 자리 확인"], "desc": ["이동·식사·소통 방식을 한 장으로 정리합니다.", "전동·수동 휠체어 수를 받아 배차합니다.", "단체석과 입구 턱을 식당과 미리 맞춥니다."], "q": "#quote?welfare-center|", "f": "#for-welfare-center", "slides": [{"img": "helper-wheelchair-walk.jpg", "pos": "50% 60%", "i": -1}, {"img": "shanghai-lift-bus.jpg", "pos": "50% 60%", "i": 1}, {"img": "meal/jeonbok-dolsot-l.jpg", "pos": "50% 50%", "i": 2}]}, {"n": "장애인자립생활센터", "t": "당사자가 고르고 결정하는 여행입니다.", "items": ["고르는 일정", "필요한 것만", "객실 항목 확인"], "desc": ["오전과 오후마다 선택지를 드립니다.", "특장버스나 편의객실만 따로 신청할 수 있습니다.", "샤워 시설과 침대 높이를 항목별로 알려 드립니다."], "q": "#quote?il-center|", "f": "#for-il-center", "slides": [{"img": "nami-group-wheelchair.jpg", "pos": "50% 85%", "i": 0}, {"img": "lift-bus-onboard.jpg", "pos": "50% 55%", "i": 1}, {"img": "cruise-bf-shower.jpg", "pos": "50% 50%", "i": 2}]}, {"n": "직업재활·보호작업장", "t": "일과 쉼 사이, 짧은 기간을 알차게 씁니다.", "items": ["이동 줄인 일정", "보람을 나누는 여행", "함께하는 활동"], "desc": ["차에 있는 시간을 줄이고 핵심 장소를 담습니다.", "한 해 일한 보람을 함께 축하합니다.", "체험과 쉬는 시간을 번갈아 넣습니다."], "q": "#quote?vocational|", "f": "#for-vocational", "slides": [{"img": "stonepark-group-pose.jpg", "pos": "50% 55%", "i": 1}, {"img": "jeju-forest-tractor-train.jpg", "pos": "50% 60%", "i": 2}, {"img": "stonepark-lawn-group.jpg", "pos": "50% 60%", "i": 2}]}, {"n": "장애인단체·협회", "t": "장애유형에 맞춰 준비도 깊어야 합니다.", "items": ["전동휠체어 확인", "정보 접근", "해마다 새 코스"], "desc": ["무게와 배터리 규격을 받아 차량·항공과 협의합니다.", "수어통역과 문자 안내, 음성 해설을 일정에 넣습니다.", "지난 코스와 겹치지 않는 일정을 제안합니다."], "q": "#quote?association|", "f": "#for-association", "slides": [{"img": "field-powerchair.jpg", "pos": "50% 60%", "i": 0}, {"img": "sign-talk.jpg", "pos": "50% 35%", "i": 1}, {"img": "sinchang-windmill-group.jpg", "pos": "50% 70%", "i": 2}]}, {"n": "기관 직원 워크숍", "t": "회의실 문턱부터 확인하는 워크숍입니다.", "items": ["회의장 확인", "소통 서비스", "행정 서류"], "desc": ["단차와 경사로, 마이크 동선을 미리 봅니다.", "수어통역과 문자통역을 회의에 배치할 수 있습니다.", "견적서와 결과보고를 기관 양식에 맞춥니다."], "q": "#quote?workshop|", "f": "#for-workshop", "slides": [{"img": "group-photo.jpg", "pos": "50% 38%", "i": -1}, {"img": "sign-talk.jpg", "pos": "50% 35%", "i": 1}]}, {"n": "특수학교", "t": "학생 한 명 한 명의 속도에 맞춘 체험학습입니다.", "items": ["답사와 안전 수칙", "미리 보는 일정표", "버스마다 코디"], "desc": ["출발 전에 답사하고 안전 수칙을 맞춥니다.", "사진으로 장소와 순서를 예습합니다.", "버스 한 대에 무장애여행코디가 한 명씩 탑니다."], "q": "#quote?special-school|", "f": "#for-special-school", "slides": [{"img": "forest-group.jpg", "pos": "50% 95%", "i": -1}, {"img": "chungju-hwalok-cave-inside.jpg", "pos": "50% 55%", "i": -1}]}, {"n": "대학·학과", "t": "여행을 통해 사회복지 현장을 경험합니다.", "items": ["코디 현장 인솔", "접근성 확인 실습", "모두의 코스 만들기"], "desc": ["무장애여행코디가 현장 기준을 설명합니다.", "관광지 접근성 항목대로 조별로 살펴봅니다.", "누구나 갈 수 있는 하루 코스를 만들어 발표합니다."], "q": "#quote?university|", "f": "#for-university", "slides": [{"img": "helper-guide-walk.jpg", "pos": "50% 45%", "i": 0}, {"img": "ramp-deck.jpg", "pos": "50% 72%", "i": 1}]}, {"n": "교회 장애인 부서", "t": "예배와 쉼, 여행이 한 일정 안에서 함께 움직입니다.", "items": ["모임 공간 확인", "휠체어 수대로 배차", "여유 있는 하루"], "desc": ["저녁 예배할 공간의 휠체어 출입을 확인합니다.", "휠체어 수를 받아 특장버스에 나눠 탑니다.", "장소 수를 줄이고 쉬는 시간을 넉넉히 둡니다."], "q": "#quote?church|", "f": "#for-church", "slides": [{"img": "lift-bus-onboard.jpg", "pos": "50% 55%", "i": 1}, {"img": "forest-deck.jpg", "pos": "50% 62%", "i": 2}, {"img": "tea-class.jpg", "pos": "50% 45%", "i": 2}]}, {"n": "공공기관·공기업", "t": "사업 목적과 결과보고까지 함께 설계합니다.", "items": ["목적에 맞춘 일정", "서류 한 번에", "기록 사진"], "desc": ["사업 목적과 대상에 맞춰 일정을 짭니다.", "견적서와 계약, 결과보고를 기관 양식에 맞춥니다.", "결과보고에 쓸 현장 사진을 정리해 드립니다."], "q": "#quote?local-gov|", "f": "#for-local-gov", "slides": [{"img": "group-wheelchairs.jpg", "pos": "50% 70%", "i": 0}, {"img": "stone-bridge-group.jpg", "pos": "50% 55%", "i": 2}, {"img": "group-photo.jpg", "pos": "50% 38%", "i": 2}]}];
 function f(){var h=document.querySelector('#main .nm-hero');if(!h)return;var p=h.previousElementSibling;if(p&&p.classList.contains('audb-wrap'))return;var w=document.createElement('div');w.className='audb-wrap';h.parentNode.insertBefore(w,h);window.mountAudBanner(w,D,'/img/')}
 new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();
 </script>
