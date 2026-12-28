@@ -15578,5 +15578,43 @@ html:root body #main#main .pnx li.ac.np>em.it-cs{margin:-4px 14px 10px!important
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
  window.addEventListener('hashchange',function(){setTimeout(run,50)});
 })();
-</script></body>
+</script><style id="czf-v294">
+/* v294 메인 크루즈 특별 이벤트 한 줄 접기 — 대표님 12-28 "자리만 차지하니 클릭할 경우 보여주는 걸로". 이 style과 czf-v294-js script를 지우면 되돌림 */
+html body #main section.nm-ad.czf-shut{display:none!important}
+html body #main .czf{max-width:1240px;margin:28px auto 8px;padding:0 24px}
+html body #main .czf button.czf-b{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:1px solid #12355B;border-radius:8px;background:#fff;color:#0D2A3F;cursor:pointer;font-family:inherit}
+html body #main .czf button.czf-b:hover{background:#F4F7FA}
+html body #main .czf button.czf-b:focus-visible{outline:2px solid #12355B;outline-offset:2px}
+html body #main .czf .k{flex:none;font-size:13px;font-weight:700;color:#fff;background:#12355B;border-radius:4px;padding:4px 9px}
+html body #main .czf .t{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-width:0}
+html body #main .czf .t b{font-size:17px;font-weight:700;color:#0D2A3F}
+html body #main .czf .t span{font-size:14.5px;color:#243746}
+html body #main .czf .d{flex:none;font-size:14px;font-weight:700;color:#12355B}
+html body #main .czf .o{flex:none;font-size:14.5px;font-weight:600;color:#12355B;display:flex;align-items:center;gap:6px}
+html body #main .czf .o svg{width:12px;height:12px;fill:currentColor;transition:transform .2s}
+html body #main .czf button[aria-expanded=true] .o svg{transform:rotate(180deg)}
+@media(max-width:600px){html body #main .czf{padding:0 16px;margin:20px auto 6px}html body #main .czf button.czf-b{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;padding:12px 14px}html body #main .czf .t{grid-column:1/-1;grid-row:2;gap:2px 10px}html body #main .czf .t b{flex-basis:100%;font-size:16px}html body #main .czf .t span{font-size:14px}html body #main .czf .dx{display:none}html body #main .czf .d{grid-row:1;grid-column:2;font-size:13.5px}html body #main .czf .o{grid-row:1;grid-column:3}}
+@media(prefers-reduced-motion:reduce){html body #main .czf .o svg{transition:none}}
+</style>
+<script id="czf-v294-js">
+(function(){var open=false;
+function tx(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
+function f(){var s=document.querySelector('#main section.nm-ad');if(!s)return;var p=s.previousElementSibling;
+ if(p&&p.classList.contains('czf')){s.classList.toggle('czf-shut',!open);return}
+ var h=s.querySelector('h2,h3,.nm-ad-h');var title=tx(h)||'특별 이벤트';
+ var date='';[].some.call(s.querySelectorAll('p,li,div'),function(e){if(e.children.length<6&&/출발/.test(e.textContent)&&e.textContent.length<80){date=tx(e);return true}});
+ var pr=tx(s.querySelector('.nm-ad-pr'));var dd='';[].some.call(s.querySelectorAll('b'),function(e){if(/^D-?\d+/.test(tx(e))){dd=tx(e);return true}});
+ var w=document.createElement('div');w.className='czf';var b=document.createElement('button');b.type='button';b.className='czf-b';b.setAttribute('aria-expanded','false');
+ var id='czf-sec';s.id=s.id||id;b.setAttribute('aria-controls',s.id);
+ var k=document.createElement('span');k.className='k';k.textContent=tx(s.querySelector('.nm-ad-k'))||'특별 이벤트';
+ var t=document.createElement('span');t.className='t';var tb=document.createElement('b');tb.textContent=title;t.appendChild(tb);
+ var dp=date.split(' · ');[[dp[0],''],[dp.slice(1).join(' · '),'dx'],[pr,'']].forEach(function(x){if(x[0]){var sp=document.createElement('span');sp.textContent=x[0];if(x[1])sp.className=x[1];t.appendChild(sp)}});
+ var d=document.createElement('span');d.className='d';d.textContent=dd?('예약 마감 '+dd):'';
+ var o=document.createElement('span');o.className='o';o.innerHTML='<em style="font-style:normal">펼쳐 보기</em><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5z"/></svg>';
+ b.append(k,t,d,o);w.appendChild(b);s.parentNode.insertBefore(w,s);
+ function sync(){s.classList.toggle('czf-shut',!open);b.setAttribute('aria-expanded',open?'true':'false');o.firstChild.textContent=open?'접기':'펼쳐 보기'}
+ b.addEventListener('click',function(){open=!open;sync()});sync()}
+new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();
+</script>
+</body>
 </html>
