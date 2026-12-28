@@ -10410,7 +10410,7 @@ return hd+'<dl class="ptx-pq">'+L.map(function(d){return '<div><dt>'+esc(d[0])+'
 /*one-v266*/
 /* 상품 상세를 한 장으로(대표님 12-28 "여행상품 보는게 너무 힘들어"): 제목·사진·일정이 두 번 나오던 것을 합침 */
 /*onep*/
-var ONEP={'il-jeju-spring-wheel-2n3d':{im:'img/hallim-canola-path.jpg',alt:'노란 꽃이 핀 산책로를 지나는 전동휠체어 여행자들',d:[['media/da/ad2f886b.jpg','안개 낀 사려니숲길'],['media/da/7e47fc64.jpg','스누피가든'],['img/dx-artcircus.jpg','제주아트서커스 공연']]}};
+var ONEP={'off-il-jeju-spring-wheel-2n3d':{im:'img/hallim-canola-path.jpg',alt:'노란 꽃이 핀 산책로를 지나는 전동휠체어 여행자들',d:[['media/da/ad2f886b.jpg','안개 낀 사려니숲길'],['media/da/7e47fc64.jpg','스누피가든'],['img/dx-artcircus.jpg','제주아트서커스 공연']]}};
 /* 숙소와 차량: 관리자에 등록한 숙소·차량이 있으면 그 사진과 내용, 없으면 상품에 적힌 내용 */
 function sv(t,ac,c){var F=typeof fleetData==='function'?fleetData():{},real=!F.demo,ids={},S=real?(t.dayx||[]).map(function(x){return x&&x.stayId}).filter(function(x){return x&&!ids[x]&&(ids[x]=1)}).map(fleetStay).filter(Boolean):[],K=real&&t.carId?fleetCar(t.carId):null;
 var im=function(x){var m=(x&&x.imgs||[]).filter(function(i){return i&&i.src})[0];return m?[IMG(m.src),m.alt||'']:null},rm=c.filter(function(r){return /객실|숙소/.test(r[0])}).map(function(r){return r[1]}),lift=/리프트/.test(ac.vehicle||''),kr=t.region!=='abroad';
