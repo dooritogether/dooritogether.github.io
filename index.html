@@ -3764,7 +3764,7 @@ main#main .wh-hero h1{font-weight:700!important}
       <a class="u-tel" data-tel href="tel:0647420078">상담 전화 <span data-telno>064-742-0078</span></a>
     </div>
     <div class="r">
-      <nav class="umenu" aria-label="이용 안내" id="umenu"><a href="#login" data-top="login" class="u-demo">로그인</a><a href="#join" data-top="join" class="u-demo">회원가입</a><a href="#my" data-top="my">마이페이지</a><a href="#check" data-top="check">견적 요청 확인</a><a href="#events" data-top="events">특별 기획</a><a href="#ask" data-top="ask">고객센터</a><a href="#my" class="u-fav" aria-label="찜한 프로그램 0개"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>찜 <b data-favn>0</b></a></nav>
+      <nav class="umenu" aria-label="이용 안내" id="umenu"><a href="#login" data-top="login" class="u-demo">로그인</a><a href="#join" data-top="join" class="u-demo">회원가입</a><a href="#my" data-top="my">마이페이지</a><a href="#check" data-top="check">견적 요청 확인</a><a href="#events" data-top="events">특별 기획</a><a href="#ask" data-top="ask">고객센터</a><a href="#my?fav" class="u-fav" aria-label="찜한 프로그램 0개"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>찜 <b data-favn>0</b></a></nav>
       <button class="tg" id="t-size" aria-pressed="false" type="button">글자 크게</button>
       <button class="tg" id="t-contrast" aria-pressed="false" type="button">고대비</button>
       <button class="tg" id="t-easy" aria-pressed="false" type="button">쉬운 말</button>
@@ -6052,7 +6052,7 @@ V['service-tiers']=()=>head('서비스 안내','서비스 단계 안내','무장
     <div><p class="k">3</p><h4>선택형 서비스</h4><ul class="pl"><li>트래블헬퍼 동행 (전담 케어형은 기본 포함)</li><li>수어·문자통역</li><li>음성·묘사해설</li><li>편의용품 대여 (표준 지원형부터 기본 포함)</li><li>별도 사전 답사 (전담 케어형은 기본 포함)</li></ul></div></div>
    <ul class="stp-note"><li>기획·운영비는 장애 여부로 정하지 않습니다. 고르신 단계와 실제 투입 인력·시간·일정의 복잡도로 정하며, 같은 단계라면 참가자 모두에게 같은 기준을 적용합니다.</li>
     <li>견적서에 따로 적어 드려, 기관 예산의 기획·운영비 항목으로 결재를 올리실 수 있습니다. 기본 여행경비와 겹치지 않게 나눕니다.</li>
-    <li>금액은 인원·일정·서비스 구성에 따라 견적서로 안내합니다. 상품 카드의 1인 요금은 기본 여행경비와 기준 단계의 기획·운영비를 합친 시작 금액입니다.</li></ul></div>
+    <li>금액은 인원·일정·서비스 구성에 따라 견적서로 안내합니다. 출발일이 정해진 패키지 상품은 상품 화면에 정해진 요금을 적습니다.</li></ul></div>
   <details class="svc3-more stp-more"><summary>항목별 전체 비교표</summary>
    <div class="tbl svct-t"><table class="t"><thead><tr><th scope="col">항목</th>${SVC_TIER.map(t=>`<th scope="col" class="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)}</span></th>`).join('')}</tr></thead>
    <tbody>${SVC_ROWS.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td class="${c==='포함'?'on':c==='선택'?'opt':'off'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
@@ -6088,7 +6088,7 @@ const esMan=n=>{const m=Math.round(n/10000);return m>=1?m.toLocaleString('ko-KR'
 /* 상품에서 '예산 알아보기'로 들어오면 그 상품 구성(기간·포함 항목·참고 요금의 최소 인원·단계)으로 시작 */
 function estPreset(t){const inc=(t.inc||[]).map(x=>Array.isArray(x)?x.join(' '):String(x)).join(' ');const P=typeof tripPrice==='function'?tripPrice(t):null;
   QE.ref=t.id;QE.liftRef=t.estLift?t.id:'';QE.region=t.region==='abroad'?'abroad':'jeju';if(EST_DAYS.includes(t.days))QE.days=t.days;
-  QE.pax=P&&+P.min?+P.min:Math.max(t.pax&&t.pax.lo||0,20);if(P&&P.tier)QE.tier=P.tier;
+  QE.pax=P&&+P.min?+P.min:Math.max(t.pax&&t.pax.lo||0,20);{const n=+(MY.get('pax',{})[t.id]||0);if(n>0)QE.pax=n;}if(P&&P.tier)QE.tier=P.tier;
   QE.air=/항공/.test(inc);QE.guide=/가이드/.test(inc);QE.coord=/코디/.test(inc);QE.helper=/트래블헬퍼|헬퍼/.test(inc)||QE.tier==='care';
   QE.meal=QE.ticket=QE.stay=QE.bus=QE.ins=true;QE.acc=QE.gen=QE.meals=QE.helpers=QE.comp=null;QE.sev=0;QE.mild=0;
   QE.opt={sign:/수어/.test(inc),text:/문자통역/.test(inc),desc:/해설/.test(inc),report:/보고/.test(inc)};
@@ -6566,7 +6566,7 @@ function pickCards(){const L=D.TRIPS.filter(t=>t.kind==='quote'||t.kind==='packa
  const rk=t=>{const s=se(t);const day=/^p40-day-/.test(t.id);const pr=!!tripPrice(t);let a=s.includes(cs)&&s.length<4&&pr?0:day?1:s.includes(cs)&&s.length<4?2:s.includes(cs)?3:s.includes(ns)?4:5;let b=(tripPrice(t)?0:2)+((t.dayx&&t.dayx.length)?0:1);return a*10+b;};
  const L2=L.filter(t=>!sp.has(t.id));const S=L2.map((t,i)=>[rk(t),i,t]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);
  return S.map((t,i)=>{const p=tripPrice(t);
-  return `<article class="nm-card" data-nmg="${g(t)}" data-aud="${esc((t.aud||[]).join(' '))}"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${t.kind==='package'?'<span class="rb">출발일 확정</span>':''}</a>
+  return `<article class="nm-card" data-nmg="${g(t)}" data-aud="${esc((t.aud||[]).join(' '))}"><a class="ph" href="#trip-${esc(t.id)}" tabindex="-1" aria-hidden="true"><img src="${IMG(t.img[0])}" alt="" loading="lazy">${t.kind==='package'?'<span class="rb">출발일 확정</span>':''}</a>${favBtn(t)}
   <p class="rg">${esc(t.kind==='quote'?bfWhere(t):(REG[t.region]||''))}${t.days?' · '+esc(t.days):(t.deps&&t.deps[0]?' · '+esc(t.deps[0].days):'')}</p><h3><a href="#trip-${esc(t.id)}" title="${esc(t.title)}">${esc((t.title||'').replace(/^\[[^\]]*\]\s*/,''))}</a></h3>${typeof piRow==='function'?piRow(t).replace(/<span>청각<\/span>/g,'<span>농인·청각</span>'):''}<p class="ds">${esc(t.sum||'')}</p>
   <p class="pr">${t.kind==='package'&&t.deps&&t.deps[0]?`<b>${won(t.deps[0].price)}~</b>/ 1인`:p?`<b>${manwon(p.from)}~</b>/ 1인${p.min?'<small>최소 '+(+p.min)+'명 기준</small>':''}`:'<b class="ask">요금 상담 후 안내</b>'}</p>
   <div class="nm-bt"><a class="nm-btn fill" href="#trip-${esc(t.id)}">상세 일정 보기 <span aria-hidden="true">→</span></a><a class="nm-btn soft" href="${t.kind==='package'?'#book?'+esc(t.id):'#quote?|'+esc(t.id)}">${t.kind==='package'?'예약 상담 신청':'상담 및 견적 문의'}</a></div></article>`;}).join('');}
@@ -9535,7 +9535,7 @@ function mySync(){const n=myFavs().length;document.querySelectorAll('[data-favn]
   document.querySelectorAll('.u-demo').forEach(a=>a.hidden=!DEMO_ON);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fav]');if(!b)return;e.preventDefault();e.stopPropagation();
   const id=b.dataset.fav;let a=MY.get('fav');const on=!a.includes(id);a=on?[id,...a].slice(0,50):a.filter(x=>x!==id);MY.set('fav',a);mySync();
-  toast(on?'찜한 프로그램에 담았습니다. 마이페이지에서 한 번에 견적을 요청할 수 있습니다.':'찜을 해제했습니다');
+  toast(on?'찜했습니다. 위쪽 하트를 누르면 기초예산을 알아보실 수 있습니다.':'찜을 해제했습니다');
   if(curRoute()==='my')rerender();},true);
 function myAddRecent(id){if(!TRIP[id])return;MY.set('rec',[id,...MY.get('rec').filter(x=>x!==id)].slice(0,12));}
 /* 견적 보낼 때 접수 번호를 만들어 메일에 함께 보내고, 이 기기에는 날짜·제목·번호만 남김 */
@@ -9565,10 +9565,10 @@ function myInq(){const real=MY.get('inq');const rows=real.map(x=>({...x,st:0,rea
 function myFav(){const L=myFavs();const px=MY.get('pax',{});
   return `<h2 class="my-h">찜한 프로그램 <span class="my-n">${L.length}</span></h2>
   <div class="my-warn"><b>유의사항</b><ul><li>찜은 예약이나 좌석 확보가 아닙니다. 일정·인원·서비스 구성을 확인한 뒤 견적으로 확정됩니다.</li><li>찜한 목록은 이 기기(브라우저)에만 저장되고, 브라우저 기록을 지우면 사라집니다.</li></ul></div>
-  ${L.length?`<form id="my-favf"><div class="tbl"><table class="my-t my-fav"><thead><tr><th>프로그램</th><th>예상 인원</th><th>1인 요금</th><th><span class="sr">삭제</span></th></tr></thead><tbody>${L.map(id=>{const t=TRIP[id];return `<tr data-id="${esc(id)}"><td><a class="my-pg" href="#trip-${esc(id)}"><img src="${IMG(t.img[0])}" alt="" loading="lazy"><span><b>${esc(t.title)}</b>${piRow(t,'tr-pi my-pi')}</span></a></td>
-   <td><label class="sr" for="px-${esc(id)}">${esc(t.title)} 예상 인원</label><input id="px-${esc(id)}" type="number" min="1" max="300" inputmode="numeric" placeholder="예: 20" value="${esc(px[id]||'')}" data-px>명</td><td>${priceLine(t)}</td>
+  ${L.length?`<form id="my-favf"><div class="tbl"><table class="my-t my-fav"><thead><tr><th>프로그램</th><th>예상 인원</th><th>다음 단계</th><th><span class="sr">삭제</span></th></tr></thead><tbody>${L.map(id=>{const t=TRIP[id];return `<tr data-id="${esc(id)}"><td><a class="my-pg" href="#trip-${esc(id)}"><img src="${IMG(t.img[0])}" alt="" loading="lazy"><span><b>${esc(t.title)}</b>${piRow(t,'tr-pi my-pi')}</span></a></td>
+   <td><label class="sr" for="px-${esc(id)}">${esc(t.title)} 예상 인원</label><input id="px-${esc(id)}" type="number" min="1" max="300" inputmode="numeric" placeholder="예: 20" value="${esc(px[id]||'')}" data-px>명</td><td class="my-go">${t.kind==='package'?`<a class="btn btn-o" href="#book?${esc(id)}">예약 상담</a>${t.deps&&t.deps[0]?`<small>1인 ${won(t.deps[0].price)}부터</small>`:''}`:`<a class="btn btn-p" href="#estimate?${esc(id)}">기초예산 알아보기</a>`}</td>
    <td><button type="button" class="my-del" data-fav="${esc(id)}" aria-label="${esc(t.title)} 찜 해제">삭제</button></td></tr>`;}).join('')}</tbody></table></div>
-   <div class="my-sum"><p>담은 프로그램 <b>${L.length}개</b> · 1인 요금은 최소 인원·서비스 단계 기준 기초예산이며, 날짜별 항공·차량·숙소 가능 여부를 확인한 뒤 상담을 거쳐 확정됩니다.</p><button type="submit" class="btn btn-p btn-lg">담은 프로그램으로 한 번에 견적 요청</button></div></form>`
+   <div class="my-sum"><p>담은 프로그램 <b>${L.length}개</b> · 어느 상품으로 할지 아직 고민 중이시면 담은 그대로 상담하셔도 됩니다.</p><button type="submit" class="btn btn-o btn-lg">담은 상품으로 맞춤여행상담</button></div></form>`
    :`<p class="empty">아직 찜한 프로그램이 없습니다. 프로그램 사진 오른쪽 위 하트를 누르면 여기에 담깁니다.</p><p style="text-align:center"><a class="btn btn-o" href="#trips">프로그램 더 둘러보기</a></p>`}`;}
 function myRec(){const L=MY.get('rec').filter(id=>TRIP[id]);return `<h2 class="my-h">최근 본 프로그램</h2>${L.length?`<div class="trows">${L.map(id=>tripRow(TRIP[id])).join('')}</div><p class="my-note">최근 본 프로그램 12개까지 이 기기에 남습니다. <button type="button" class="lk-btn" data-myclear="rec">기록 지우기</button></p>`:'<p class="empty">아직 본 프로그램이 없습니다. <a href="#trips">프로그램 둘러보기 →</a></p>'}`;}
 function myOrg(){return `<h2 class="my-h">기관 정보</h2>${myLock()}<div class="my-form" aria-disabled="true">${[['기관명','○○ 장애인복지관'],['기관 유형','장애인복지관'],['담당자','홍길동 사회복지사'],['연락처','010-0000-0000'],['이메일','manager@example.org'],['세금계산서 발행 정보','사업자등록번호 · 담당 부서']].map(f=>`<div class="fld"><label>${f[0]}</label><input value="${esc(f[1])}" disabled></div>`).join('')}</div>`;}
@@ -9587,7 +9587,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='my-favf')return;e.preve
   Q.ref=L.join(',');Q.title=L.length===1?TRIP[L[0]].title:`${TRIP[L[0]].title} 외 ${L.length-1}개 프로그램`;if(sum)Q.pax=String(Math.max(...Object.values(px)));
   const line='찜한 프로그램: '+L.map(id=>TRIP[id].title+(px[id]?`(예상 ${px[id]}명)`:'')).join(', ');Q.notes=(Q.notes||'').split('\n').filter(l=>!l.startsWith('찜한 프로그램:')).concat(line).filter(Boolean).join('\n');
   location.hash='quote';});
-document.addEventListener('change',e=>{if(!e.target.matches||!e.target.matches('[data-px]'))return;const id=e.target.closest('tr').dataset.id;const px=MY.get('pax',{});const v=+e.target.value||0;if(v>0)px[id]=v;else delete px[id];MY.set('pax',px);});
+document.addEventListener('change',e=>{if(!e.target.matches||!e.target.matches('[data-px]'))return;const id=e.target.closest('tr').dataset.id;const px=MY.get('pax',{});const v=+e.target.value||0;if(v>0)px[id]=v;else delete px[id];MY.set('pax',px);if(QE.ref===id)QE.ref='';});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-myclear]');if(!b)return;const k=b.dataset.myclear;
   if(k==='all'){['fav','rec','inq','pax'].forEach(x=>{try{localStorage.removeItem(MY.k[x]);}catch(_){}});toast('이 기기에 저장된 기록을 지웠습니다');}else{try{localStorage.removeItem(MY.k[k]);}catch(_){}toast('기록을 지웠습니다');}
   mySync();rerender();});
@@ -10352,7 +10352,7 @@ var ok=function(a){return (a||[]).filter(function(r){return r&&r[0]&&r[1]})},D=n
 var nm=function(x){return String(x).replace(/^place:/,'').replace(NMR,function(m){return NM[m]})};
 var full=String(t.title||''),name=full.split(/\s+[—–]\s+/)[0].replace(/,?\s*(제주|국내|해외)?\s*\d+박\s*\d+일/,'').replace(/,\s*(제주)?\s*$/,'').trim()||full;var af=full.split(/\s+[—–]\s+/)[1];if(af&&String(p.h||'').indexOf(name)===0)name=af.trim();
 var TY={dev:'발달장애인',wheel:'휠체어 이용인',elder:'고령 여행자',vis:'시각장애인',hear:'농인·청각장애인',multi:'중증·중복장애인'},ty=(t.std||[]).map(function(x){return TY[x]}).filter(Boolean).join(', ');
-var reg=((typeof REG!=='undefined'&&REG[t.region])||'').replace('여행',''),price=t.priceAsk||!t.price?'상담 후 안내':Number(t.price).toLocaleString('ko-KR')+'원~';
+var reg=((typeof REG!=='undefined'&&REG[t.region])||'').replace('여행',''),price=t.kind!=='package'||!t.price?'':Number(t.price).toLocaleString('ko-KR')+'원~';
 var fx=[['지역과 기간',(reg+' '+(t.days||'')).trim()],['함께하는 분',ty||p.f||''],['인원',(t.pax&&t.pax.txt)||''],['요금',price]].filter(function(r){return r[1]});
 var qa=(D.querySelector('.td2-mbar a[href^="#quote"],a[href^="#quote"]')||{getAttribute:function(){return '#quote?|'}}).getAttribute('href');
 var ut=D.querySelector('.dtp-ut'),bk=D.querySelector('#d-book'),mb=D.querySelector('.td2-mbar');
@@ -14284,8 +14284,6 @@ html[data-contrast="high"] body main .cn-ad .cn-t{color:#000}
 .cn-ad .cn-go:hover{background:var(--brand);color:#fff}.cn-ad .cn-go:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 @media (max-width:760px){.cn-ad{grid-template-columns:1fr;gap:12px;margin:28px auto 0}.cn-ad img{height:210px}html:root body main .cn-ad .cn-t{font-size:24px!important}}
 </style>
-<script id="canola-home">(function(){function f(){var ad=document.querySelector('main > .nm-ad');if(!ad||document.querySelector('main > .cn-ad'))return;var e=document.createElement('section');e.className='cn-ad';e.setAttribute('aria-labelledby','cn-t');e.innerHTML='<img src="img/hallim-canola-path.jpg" alt="노란 유채꽃이 핀 돌담길을 전동휠체어 여행자들이 나란히 지나가는 뒷모습" loading="lazy"><div><p class="cn-k">휠체어 이용인 · 제주 2박3일</p><h2 class="cn-t" id="cn-t">유채꽃 길을 따라,<br>3월의 제주</h2><p>성산 유채꽃밭과 올레 해안 유채꽃길을 만납니다. 경사와 장애인 화장실 정보를 일정마다 적었습니다.</p><p class="cn-act"><a class="cn-go" href="/spring-canola/">유채꽃 여행 보기 <span aria-hidden="true">→</span></a><strong>1인 48만원~ <span style="font-weight:400">(24명 기준)</span></strong></p></div>';ad.after(e)}
-new MutationObserver(f).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',f);f()})();</script>
 <style id="airy-v239">/* v239 첫 화면 숨 쉬게(대표님 12-27): 모든 구역을 로고 줄에 맞춤 · 기관은 접었다 펼침 · 상품 한 줄 4개 · 구역 사이 넉넉히. 되돌리려면 airy-v239 두 덩어리만 지우면 됨 */
 html:root{--hm-pad:32px;--hm-w:min(1296px,100% - 2*var(--hm-pad))}
 @media (max-width:767.98px){html:root{--hm-pad:16px}}
@@ -15056,6 +15054,14 @@ html:root body #main#main .hs-alb{margin-bottom:48px}html:root body #main#main .
 html:root body #main#main .cs8-line{margin-bottom:72px!important}
 @media(min-width:761px){html:root body #main#main .nm-hero.nm-hero{height:300px!important}html:root body #main#main .nm-hero h1{font-size:36px!important;margin-bottom:8px!important}html:root body #main#main .nm-hero .nm-sub{margin-bottom:14px!important}html:root body #main#main .nm-pick.nm-first{margin-top:0!important;padding-top:48px!important}html:root body #main#main .nm-pick .nm-hd{margin-bottom:20px!important}}
 @media(max-width:760px){html:root body #main#main .nm-hero.nm-hero{padding-top:76px!important}html:root body #main#main .ac-hub+.vd-sec .vd-rail>:nth-child(4){display:none!important}html:root body #main#main .nm-wh small.z0::after{font-size:14px}html:root body #main#main :is(.hs-alb,.ac-hub+.vd-sec .nm-hd) h2{font-size:24px!important}html:root body #main#main .cs8-line{margin-bottom:48px!important}}
+</style>
+<style id="fav-v269">/* 찜 → 기초예산 */
+html:root body #main#main .nm-card{position:relative}
+html:root body #main#main .nm-card .tr-fav{position:absolute!important;top:8px!important;right:8px!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important}
+html:root body #main#main .td-fav[aria-pressed=true],html:root body #main#main .td-fav[aria-pressed=true] span{color:#12355b!important}
+html:root body #main#main .my-go .btn{white-space:nowrap}html:root body #main#main .my-go small{display:block;margin-top:4px;font-size:14px;color:#4a5b6b}
+html:root body #main#main .my-fav input[data-px]{border:1px solid #6b7a88!important;border-radius:6px!important;padding:0 10px!important;font-size:16px!important;color:#0d2a3f}
+@media(max-width:760px){html:root body #main#main .my-fav thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html:root body #main#main .my-fav,html:root body #main#main .my-fav tbody{display:block!important;width:100%!important;min-width:0!important}html:root body #main#main .my-fav tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #dfe3e7}html:root body #main#main .my-fav td{display:block!important;padding:0!important;border:0!important;width:auto!important}html:root body #main#main .my-fav td:first-child,html:root body #main#main .my-fav .my-go{grid-column:1/-1}html:root body #main#main .my-fav td:nth-child(2){order:1}html:root body #main#main .my-fav td:nth-child(4){order:2}html:root body #main#main .my-fav .my-go{order:3}html:root body #main#main .my-go .btn{width:100%;justify-content:center;text-align:center}html:root body #main#main .my-sum .btn{width:100%}}
 </style>
 </body>
 </html>
