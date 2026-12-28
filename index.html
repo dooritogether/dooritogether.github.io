@@ -737,7 +737,7 @@ function css(){if(document.getElementById('bfsf-css'))return;var c=document.crea
 '.bfsf-bar{position:fixed;left:0;right:0;top:0;z-index:2147482999;background:#b3261e;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:15px;white-space:normal}.bfsf-bar span{min-width:0}'+
 '.bfsf-bar button{min-height:36px;border-radius:999px;border:1px solid #fff;background:#fff;color:#b3261e;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}';
 document.head.appendChild(c);}
-function bar(){var a=load(),el=document.getElementById('bfsf-bar');if(!a.length){if(el)el.remove();return;}if(cur)return;css();
+function bar(){var a=load(),el=document.getElementById('bfsf-bar');if(!a.length){if(el)el.remove();return;}if(cur&&cur.isConnected)return;cur=null;css();
   if(!el){el=document.createElement('div');el.id='bfsf-bar';el.className='bfsf-bar';el.setAttribute('role','status');document.body.appendChild(el);}
   el.innerHTML='<span>전송되지 않은 문의 '+a.length+'건</span><button type="button">다시 보내기</button>';
   el.querySelector('button').onclick=function(){show(a[0].f,a[0].no);};}
@@ -751,7 +751,7 @@ function show(f,no){css();var old=document.getElementById('bfsf-bar');if(old)old
    '<a class="b" href="tel:'+esc(tel().replace(/[^0-9]/g,''))+'">전화 상담 '+esc(tel())+'</a>'+
    '<button type="button" data-a="cp">적은 내용 복사하기 (메일로 보낼 때)</button>'+
    '<button type="button" class="x" data-a="cl">닫기</button></div><p class="msg" aria-live="polite"></p></div>';
-  document.body.appendChild(bg);var msg=bg.querySelector('.msg');
+  (document.querySelector('dialog.ap-d[open]')||document.body).appendChild(bg);var msg=bg.querySelector('.msg');
   bg.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
     if(a==='cl'){bg.remove();cur=null;bar();return;}
     if(a==='cp'){var t='받는 곳: tour@bftour.kr\n\n'+text(f);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg.style.color='#12355B';msg.textContent='복사했습니다. 메일(tour@bftour.kr)에 붙여 넣어 보내 주세요.';},function(){msg.textContent='복사가 막혀 있습니다. 전화 상담이나 메일(tour@bftour.kr)로 연락해 주세요.';});return;}
@@ -764,7 +764,7 @@ function show(f,no){css();var old=document.getElementById('bfsf-bar');if(old)old
 function drop(no){save(load().filter(function(x){return x.no!==no;}));}
 window.__bfPost=function(f,b){var no=f['접수 번호']||'';
   post(f).then(function(){if(no)drop(no);},function(){var a=load().filter(function(x){return x.no!==no;});a.unshift({no:no,f:f,at:Date.now()});save(a);show(f,no);});};
-function boot(){bar();}
+window.__bfBar=bar;function boot(){bar();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
@@ -10369,7 +10369,7 @@ var d=new Date(),z=function(n){return String(n).padStart(2,'0')},no='BF'+String(
 if(window.__bfSend)window.__bfSend({kind:'결재용 한 장 받기',createdAt:d.toISOString(),customer:{type:'기관',name:val('org'),manager:val('who'),phone:em?'':c,email:em?c:''},inquiry:{title:val('org')+' 결재용 한 장: '+a.title,channel:'홈페이지',destination:a.when,ref:a.title+' ('+a.id+')',receipt:no}});
 window.__apMe=val('org');sheet(window.__apMe)});
 g.addEventListener('click',function(e){if(e.target===g||e.target.closest('[data-apx]')){g.close();return}if(e.target.closest('[data-app]')){var p=document.createElement('div');p.id='ap-print';p.innerHTML=apSheet(a,window.__apMe);document.body.appendChild(p);var st=document.createElement('style');st.textContent='@page{size:A4 portrait;margin:0}';document.head.appendChild(st);document.documentElement.classList.add('ap-on');var ot=document.title,end=function(){document.documentElement.classList.remove('ap-on');p.remove();st.remove();document.title=ot;removeEventListener('afterprint',end)};document.title=a.title+' 일정안';addEventListener('afterprint',end);Promise.all([].map.call(p.querySelectorAll('img'),function(i){return i.decode().catch(function(){})})).then(function(){window.print()})}});
-g.addEventListener('close',function(){removeEventListener('resize',g._f);g.remove()});g.showModal()}
+g.addEventListener('close',function(){removeEventListener('resize',g._f);g.remove();if(window.__bfBar)window.__bfBar()});g.showModal()}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ap]');if(b)apOpen(b.getAttribute('data-ap'))});
 addEventListener('hashchange',function(){var g=document.querySelector('.ap-d');if(g)g.close()});
 /*/onep*/
