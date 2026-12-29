@@ -780,13 +780,18 @@ function css(){if(document.getElementById('bfsf-css'))return;var c=document.crea
 '.bfsf button.pri{background:#12355B;color:#fff}.bfsf button.x{border:0;min-height:40px;font-weight:500;font-size:15px;color:#4a5d6e}'+
 '.bfsf button:focus-visible,.bfsf a.b:focus-visible,.bfsf-bar button:focus-visible{outline:3px solid #7fc8b8;outline-offset:2px}'+
 '.bfsf .msg{font-size:14px;color:#b3261e;min-height:1em;margin:8px 0 0}'+
-'.bfsf-bar{position:fixed;left:0;right:0;top:0;z-index:2147482999;background:#b3261e;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:15px;white-space:normal}.bfsf-bar span{min-width:0}'+
-'.bfsf-bar button{min-height:36px;border-radius:999px;border:1px solid #fff;background:#fff;color:#b3261e;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}';
+/*bfsf-v304*/'.bfsf-bar{position:relative;z-index:50;background:#b3261e;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:15px;white-space:normal}.bfsf-bar span{min-width:0}'+
+'.bfsf-bar button{min-height:36px;border-radius:999px;border:1px solid #fff;background:#fff;color:#b3261e;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}'+
+'.bfsf-bar button.gh{background:transparent;color:#fff;font-weight:600}';
 document.head.appendChild(c);}
 function bar(){var a=load(),el=document.getElementById('bfsf-bar');if(!a.length){if(el)el.remove();return;}if(cur&&cur.isConnected)return;cur=null;css();
-  if(!el){el=document.createElement('div');el.id='bfsf-bar';el.className='bfsf-bar';el.setAttribute('role','status');document.body.appendChild(el);}
-  el.innerHTML='<span>전송되지 않은 문의 '+a.length+'건</span><button type="button">다시 보내기</button>';
-  el.querySelector('button').onclick=function(){show(a[0].f,a[0].no);};}
+  if(!el){el=document.createElement('div');el.id='bfsf-bar';el.className='bfsf-bar';el.setAttribute('role','status');document.body.insertBefore(el,document.body.firstChild);}
+  el.innerHTML='<span>전송되지 않은 문의 '+a.length+'건</span><button type="button" data-b="re">다시 보내기</button><button type="button" class="gh" data-b="cx">취소</button>';
+  el.onclick=function(e){var b=e.target.closest('[data-b]');if(!b)return;var k=b.getAttribute('data-b');
+    if(k==='re'){show(a[0].f,a[0].no);return;}
+    if(k==='cx'){el.innerHTML='<span>보내지 않은 문의를 지울까요? 지우면 되돌릴 수 없습니다.</span><button type="button" data-b="del">지우기</button><button type="button" class="gh" data-b="keep">그대로 두기</button>';var f=el.querySelector('[data-b=keep]');if(f)f.focus();return;}
+    if(k==='del'){var r=load();r.shift();save(r);el.remove();bar();return;}
+    if(k==='keep'){el.remove();bar();}};}
 function show(f,no){css();var old=document.getElementById('bfsf-bar');if(old)old.remove();if(cur)cur.remove();
   var bg=document.createElement('div');bg.className='bfsf-bg';cur=bg;
   bg.innerHTML='<div class="bfsf" role="alertdialog" aria-modal="true" aria-labelledby="bfsf-t" aria-describedby="bfsf-d">'+
