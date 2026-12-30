@@ -16431,7 +16431,7 @@ html body #main .audb #hk .ch button.more{color:#12355B!important}
 html body #main .audb #hk .ch button.xh{display:none!important}
 html body #main .audb #hk.open .ch{flex-wrap:wrap!important}
 html body #main .audb #hk.open .ch button.xh,html body #main .audb #hk .ch button.xh[aria-pressed=true]{display:inline-flex!important}
-html body #main .audb #hk:not(.open) .ch:has(button.xh[aria-pressed=true]) button:nth-of-type(6){display:none!important}
+html body #main .audb #hk:not(.open) .ch:has(button.xh[aria-pressed=true]) button:nth-of-type(7){display:none!important}
 html body #main .audb.gx-on .af,html body #main .audb.gx-on .g{display:none!important}
 html body #gx div,html body #gx p,html body #gx span,html body #gx h2,html body #gx h3,html body #gx ul,html body #gx li,html body #gx b,html body #gx i{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;min-height:0!important;width:auto!important;font-style:normal!important}
 html body #gx{font-family:Pretendard,"Noto Sans KR",sans-serif!important;color:#243746!important;margin:4px auto 4px!important;max-width:1192px!important}
@@ -16486,6 +16486,24 @@ html body #gx .sv{padding:16px 0 0!important}html body #gx .sv .h b{font-size:21
 html body #gx .cards{grid-template-columns:1fr!important;gap:8px!important}html body #gx .cards li{padding:12px 14px!important}
 html body #gx .act{flex-direction:column!important;align-items:stretch!important}html body #gx .act a{justify-content:center!important}
 }
+html body #main .audb #hk .ch{gap:5px!important;align-items:stretch!important;padding:0 0 10px!important;overflow:visible!important}
+html body #main .audb #hk .ch .lb{display:flex!important;align-items:center!important;font-size:17px!important;font-weight:800!important;color:#0D2A3F!important;padding-left:10px!important;border-left:4px solid #5FC4B4!important;margin-right:4px!important;line-height:1.2!important;align-self:center!important}
+html body #main .audb #hk .ch button{flex-direction:column!important;justify-content:center!important;gap:4px!important;min-height:64px!important;padding:8px 8px!important;border:1px solid #D5DEE7!important;border-radius:12px!important;background:#fff!important;color:#243746!important;font-size:14px!important;font-weight:600!important;position:relative!important;box-shadow:0 1px 2px rgba(13,42,63,.04)!important}
+html body #main .audb #hk .ch button svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;color:#12355B!important}
+html body #main .audb #hk .ch button:hover{border-color:#12355B!important}
+html body #main .audb #hk .ch button[aria-pressed=true]{background:#12355B!important;color:#fff!important;border-color:#12355B!important}
+html body #main .audb #hk .ch button[aria-pressed=true] svg{color:#fff!important}
+html body #main .audb #hk .ch button[aria-pressed=true]::after{content:""!important;position:absolute!important;left:50%!important;bottom:-7px!important;margin-left:-7px!important;border:7px solid transparent!important;border-bottom:0!important;border-top-color:#12355B!important}
+html body #main .audb #hk .ch button.more{flex-direction:row!important;padding:0 12px!important;min-height:44px!important;align-self:center!important;border-radius:22px!important;font-weight:500!important}
+@media(max-width:600px){
+html body #main .audb #hk select,html body #main .audb #hk label{display:none!important}
+html body #main .audb #hk .ch{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x proximity!important;-webkit-overflow-scrolling:touch!important;margin:0 -16px!important;padding:2px 16px 12px!important;scrollbar-width:none!important}
+html body #main .audb #hk .ch::-webkit-scrollbar{display:none!important}
+html body #main .audb #hk .ch .lb,html body #main .audb #hk .ch button.more{display:none!important}
+html body #main .audb #hk .ch button.xh{display:inline-flex!important}
+html body #main .audb #hk .ch button{scroll-snap-align:start!important;min-width:96px!important}
+html body #main .audb #hk:not(.open) .ch:has(button.xh[aria-pressed=true]) button:nth-of-type(7){display:inline-flex!important}
+}
 </style>
 <script id="orgpage-v329-js">
 (function(){
@@ -16527,8 +16545,9 @@ var AUD={};try{JSON.parse(document.getElementById('doori-data').textContent).AUD
 function e(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function s(v){return '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+(v||'')+'</svg>'}
 function audb(){return document.querySelector('#main .audb')}
+var OI={"장애인부모회": "<circle cx=\"9\" cy=\"10\" r=\"3\"/><circle cx=\"16\" cy=\"8\" r=\"3\"/><circle cx=\"23\" cy=\"10\" r=\"3\"/><path d=\"M3 25v-3a6 6 0 0 1 12 0M10 23v-3a6 6 0 0 1 12 0v3M17 25v-3a6 6 0 0 1 12 0\"/>", "주간활동·돌봄센터": "<rect x=\"5\" y=\"7\" width=\"22\" height=\"20\" rx=\"2\"/><path d=\"M5 13h22M11 4v5M21 4v5\"/><path d=\"M16 24s-5-3-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 3-5 6-5 6z\"/>", "장애인복지관": "<path d=\"M16 26s-9-5.5-9-11.5A4.5 4.5 0 0 1 16 12a4.5 4.5 0 0 1 9 2.5C25 20.5 16 26 16 26z\"/><path d=\"M4 20l5 5M28 20l-5 5\"/>", "장애인자립생활센터": "<path d=\"M5 15L16 6l11 9\"/><path d=\"M8 13v13h16V13\"/><path d=\"M14 26v-7h4v7\"/>", "직업재활·보호작업장": "<rect x=\"4\" y=\"10\" width=\"24\" height=\"16\" rx=\"2\"/><path d=\"M12 10V7h8v3\"/><path d=\"M16 14v8M12 18h8\"/>", "장애인단체·협회": "<circle cx=\"11\" cy=\"9\" r=\"3.5\"/><circle cx=\"22\" cy=\"10\" r=\"3\"/><path d=\"M4 26v-3a7 7 0 0 1 14 0v3M17 26v-2a5 5 0 0 1 10 0v2\"/>", "기관 직원 워크숍": "<rect x=\"7\" y=\"5\" width=\"18\" height=\"22\" rx=\"1\"/><path d=\"M11 10h3M18 10h3M11 15h3M18 15h3M11 20h3M18 20h3M14 27v-4h4v4\"/>", "특수학교": "<path d=\"M3 12l13-6 13 6-13 6z\"/><path d=\"M8 15v6c0 2 4 4 8 4s8-2 8-4v-6\"/><path d=\"M29 12v7\"/>", "대학·학과": "<path d=\"M4 8h10a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2H4z\"/><path d=\"M28 8H18a2 2 0 0 0-2 2v17a2 2 0 0 1 2-2h10z\"/>", "교회 장애인 부서": "<path d=\"M16 3v6M13 6h6\"/><path d=\"M8 27V16l8-7 8 7v11z\"/><path d=\"M14 27v-5a2 2 0 0 1 4 0v5\"/>", "공공기관·공기업": "<path d=\"M4 12l12-7 12 7z\"/><path d=\"M7 12v12M12 12v12M20 12v12M25 12v12M4 27h24\"/>"};
 function chips(){var hk=document.getElementById('hk');if(!hk||hk.getAttribute('data-gx'))return;var ch=hk.querySelector('.ch');if(!ch)return;hk.setAttribute('data-gx','1');
- [].forEach.call(ch.querySelectorAll('button'),function(b,i){if(i>=6)b.classList.add('xh')});
+ [].forEach.call(ch.querySelectorAll('button'),function(b,i){var n=b.textContent.trim();b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+(OI[n]||'')+'</svg><span>'+e(n)+'</span>';if(i>=7)b.classList.add('xh')});
  var mo=document.createElement('button');mo.type='button';mo.className='more';mo.setAttribute('aria-expanded','false');mo.textContent='더보기 ▾';
  mo.addEventListener('click',function(){var o=hk.classList.toggle('open');mo.setAttribute('aria-expanded',o?'true':'false');mo.textContent=o?'접기 ▴':'더보기 ▾'});ch.appendChild(mo);}
 function hideGx(){var g=document.getElementById('gx');if(g)g.remove();var a=audb();if(a)a.classList.remove('gx-on')}
@@ -16546,7 +16565,7 @@ function build(k){var a=audb(),A=AUD[k],T=TX[k],B=(window.BF_AUD_D||[]).filter(f
  g.querySelector('.o').addEventListener('click',function(ev){ev.preventDefault();var t=document.querySelector('#main .nm-pick');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
  g.querySelector('.x').addEventListener('click',function(){var x=a.querySelector('.af .x');if(x)x.click();hideGx();var hs=document.getElementById('hk');if(hs)hs.scrollIntoView({block:'nearest'})});
  a.after(g);a.classList.add('gx-on');}
-function sync(){chips();var a=audb();if(!a)return;var f=a.querySelector('.af');if(f&&f.getAttribute('data-k'))build(f.getAttribute('data-k'));else hideGx()}
+function sync(){chips();var pb=document.querySelector('#hk .ch button[aria-pressed=true]');if(pb&&innerWidth<=600&&pb.parentNode.getAttribute('data-sc')!==pb.textContent){pb.parentNode.setAttribute('data-sc',pb.textContent);var c=pb.parentNode,r=pb.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.left<cr.left+16||r.right>cr.right-16)c.scrollLeft+=r.left-cr.left-16;}var a=audb();if(!a)return;var f=a.querySelector('.af');if(f&&f.getAttribute('data-k'))build(f.getAttribute('data-k'));else hideGx()}
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(sync,30)}).observe(document.body,{childList:true,subtree:true});
 sync();
 })();
