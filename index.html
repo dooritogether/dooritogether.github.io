@@ -16644,5 +16644,222 @@ sync();roll();
 })();
 </script>
 
+<style id="orgpage-v337-css">
+/* v337 기관별 여행상품(대표님 12-30 캡처 "이런식으로"): 기관 단추 한 줄 → 사진 띠 → 소개·목적·대상 → 주요 서비스 4칸 → 단추. 기존 단추·글 판(v324·v326)은 숨김만. 되돌리려면 orgpage-v337 두 덩어리만 지우면 됨 */
+html:root body #main#main .audb.ob-on>.in{display:none!important}
+#main#main .ob{--px:max(32px,calc((100% - 1160px)/2));background:#fff;color:#243746;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+#main#main .ob *{box-sizing:border-box;min-width:0}
+#main#main .ob :is(h2,h3,p,ul,li,dl,dt,dd,b,span,a){font-family:inherit!important;letter-spacing:-.01em}
+#main#main .ob :is(h2,h3,p,ul,li,dl,dt,dd){margin:0;padding:0;max-width:none;min-height:0;list-style:none;border:0}
+#main#main .ob :focus-visible{outline:3px solid #12355B!important;outline-offset:2px}
+#main#main .ob .ch{display:grid;grid-template-columns:auto repeat(12,minmax(0,1fr));align-items:stretch;gap:6px;padding:12px var(--px) 16px;background:#fff}
+#main#main .ob .ch .lb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 10px 0 2px;margin:0;color:#0D2A3F!important;text-align:center}
+#main#main .ob .ch .lb span{font-size:16px!important;line-height:20px!important;font-weight:800!important;letter-spacing:-.04em;color:inherit!important;white-space:nowrap}
+#main#main .ob .ch .mic{width:30px;height:30px;fill:none;stroke:#1F7A66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#main#main .ob .ch button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;padding:7px 2px;border:1px solid #D3DBE4;border-radius:14px;background:#fff;color:#14304A;font:600 15px/20px Pretendard,"Noto Sans KR",sans-serif!important;letter-spacing:-.045em;text-align:center;white-space:nowrap;cursor:pointer}
+#main#main .ob .ch .oi{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#main#main .ob .ch button:hover{border-color:#12355B;background:#F4F6F8}
+#main#main .ob .ch button[aria-pressed=true]{background:#12355B!important;border-color:#12355B;color:#fff!important;font-weight:700!important}
+@media(min-width:1200px){html:not([data-size="lg"]) #main#main .ob .ch button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:solid transparent;border-width:0 8px;border-top:8px solid #12355B}}
+html[data-size="lg"] #main#main .ob .ch{grid-template-columns:auto repeat(6,minmax(0,1fr))}html[data-size="lg"] #main#main .ob .ch .lb{grid-row:1/3}html[data-size="lg"] #main#main .ob .ch button{font-size:18px!important;line-height:24px!important}
+#main#main .ob .sl{display:none}
+#main#main .ob .ban{position:relative;height:190px;overflow:hidden;background:#25402B;color:#fff}
+#main#main .ob .ban .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) brightness(.8)}
+#main#main .ob .ban .sh{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;background:linear-gradient(90deg,#22402Bf2 0,#22402Be0 34%,#22402B66 52%,#22402B00 66%)}
+#main#main .ob .ban.full .bg{display:none}#main#main .ob .ban.full .fg{width:100%;--bp:50% 42%;-webkit-mask-image:none;mask-image:none}
+#main#main .ob .ban.full .sh{background:linear-gradient(90deg,#1E3A26d9 0,#1E3A26b3 26%,#1E3A2600 48%)}
+#main#main .ob .ban .fg{position:absolute;right:0;top:0;width:54%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 24%);mask-image:linear-gradient(90deg,#0000 0,#000 24%)}
+#main#main .ob .ban .bt0{position:relative;height:100%;width:calc(var(--px) + 560px);max-width:100%;padding:0 0 0 calc(var(--px) + 14px);display:flex;flex-direction:column;justify-content:center}
+/* v328 틀(#gx)은 이 화면으로 대신함(대표님 12-30 '일단 올려줘봐') */
+html body #main #gx,html body #gx{display:none!important}
+#main#main .ob .ban .cr{margin:0 0 6px!important;padding:0!important;min-height:0!important;height:auto!important}
+#main#main .ob .cr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px!important;line-height:22px!important;color:#fff!important}
+#main#main .ob .cr a{display:inline-flex;align-items:center;min-height:32px;color:#fff!important;font-size:15px!important;text-decoration:none}
+#main#main .ob .cr a:hover{text-decoration:underline}
+#main#main .ob .cr svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#main#main .ob .cr svg.gt{width:12px;height:12px}
+#main#main .ob .cr a.now{font-weight:700!important}
+#main#main .ob .ban h2{font-size:36px!important;line-height:46px!important;font-weight:800!important;color:#fff!important;margin:4px 0 4px;padding-left:18px;border-left:5px solid #5FC4B4}
+#main#main .ob .ban .one{font-size:18px!important;line-height:28px!important;color:#fff!important;padding-left:23px;max-width:27em;text-wrap:balance}
+#main#main .ob .ban :focus-visible{outline-color:#fff!important}
+#main#main .ob .mid{display:grid;grid-template-columns:minmax(0,1fr) 216px minmax(0,482px);gap:16px;align-items:center;margin:0 var(--px);padding:18px 14px 14px;border-bottom:1px solid #DDE3EA}
+#main#main .ob .mid h3{font-size:28px!important;line-height:38px!important;font-weight:800!important;letter-spacing:-.03em;color:#0D2A3F!important;margin:0 0 10px;text-wrap:balance}
+#main#main .ob br.w{display:inline}
+#main#main .ob .mid h3 em{font:inherit!important;letter-spacing:inherit;color:#2F6B1F}
+#main#main .ob .mid .l{font-weight:400!important;font-size:16.5px!important;letter-spacing:-.03em!important;line-height:26px!important;color:#243746!important;text-wrap:pretty}
+#main#main .ob .art{display:block;width:100%;align-self:end}
+#main#main .ob .mid:has(.pic){grid-template-columns:minmax(0,1fr) 262px minmax(0,456px)}
+#main#main .ob .art.pic{align-self:center;height:auto;border-radius:14px}#main#main .ob .art.wh{border-radius:0;max-height:212px;object-fit:contain}
+html:not([data-hw]) #main#main .ob .art.hw,html[data-hw] #main#main .ob .art.nt{display:none}
+#main#main .ob .mid:has(.pic) :is(.l,dd) br.w{display:none}
+@media(min-width:768px){#main#main .ob .ban.cph .bg{display:none}#main#main .ob .ban.cph{background:#22402B}#main#main .ob .ban.cph .fg{width:72%}#main#main .ob .ban.cph .sh{background:linear-gradient(90deg,#22402Bf2 0,#22402Be0 calc(var(--px) + 400px),#22402B00 calc(var(--px) + 720px))}}
+#main#main .ob dl{border-left:1px solid #B9C5D1;padding-left:26px;display:grid;gap:16px}
+#main#main .ob dl>div{display:grid;grid-template-columns:56px auto minmax(0,1fr);gap:4px 16px;align-items:center}
+#main#main .ob dl i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#E4F3EC}
+#main#main .ob dl.wf{gap:10px}#main#main .ob dl.wf>div{grid-template-columns:112px auto minmax(0,1fr);gap:4px 12px}#main#main .ob dl.wf i{justify-self:center}#main#main .ob dl.wf img{display:block;width:112px;height:92px;object-fit:contain}
+#main#main .ob dl svg{width:32px;height:32px;fill:none;stroke:#1F6B57;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#main#main .ob dt{font-size:18px!important;line-height:26px!important;font-weight:800!important;color:#0D2A3F!important}
+#main#main .ob dd{font-size:16px!important;line-height:25px!important;color:#243746!important}
+#main#main .ob .sv{padding:16px var(--px) 24px}
+#main#main .ob .svh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:14px}
+#main#main .ob .svh h3{font-size:24px!important;line-height:34px!important;font-weight:800!important;color:#0D2A3F!important}
+#main#main .ob .svh p{flex:1 1 420px;font-size:17px!important;line-height:26px!important;color:#243746!important}
+#main#main .ob .cd{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+#main#main .ob .cd li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-content:start;padding:16px 8px 16px 16px;border-radius:14px;font-size:15px!important;letter-spacing:-.035em;line-height:23px!important;color:#243746!important;background:#E8F3FB}
+#main#main .ob .cd li:nth-child(2){background:#FDF4DF}#main#main .ob .cd li:nth-child(3){background:#E6F4EB}#main#main .ob .cd li:nth-child(4){background:#EFECF9}
+#main#main .ob .cd svg{grid-row:1/3;width:44px;height:44px;fill:none;stroke:#155246;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#main#main .ob .cd svg .m{stroke:#1F7A66}
+#main#main .ob .cd b{font-size:18px!important;line-height:25px!important;font-weight:800!important;color:#0D2A3F!important}
+#main#main .ob .cd span{grid-column:2;font-size:inherit!important}
+#main#main .ob .go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin-top:16px}
+#main#main .ob .go a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;border-radius:25px;border:1.5px solid #12355B;font-size:17px!important;font-weight:700!important;text-decoration:none;color:#12355B!important;background:#fff}
+#main#main .ob .go a:hover{background:#EEF4FA}
+#main#main .ob .go a.p{background:#12355B!important;color:#fff!important}#main#main .ob .go a.p:hover{background:#0B2540!important}
+#main#main .ob .go a.t{border:0;padding:0 8px;font-weight:600!important;text-decoration:underline;text-underline-offset:5px}
+#main#main .ob .go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html:root body #main#main .audb-wrap~.nm-pick.nm-pick{margin-top:24px!important}
+html[data-contrast="high"] #main#main .ob :is(p,dd,li,dt,.mid h3,.svh h3,.cd b){color:#000!important}html[data-contrast="high"] #main#main .ob .ban :is(p,h2){color:#fff!important}
+html[data-contrast="high"] #main#main .ob .cd li{background:#fff;border:2px solid #000}html[data-contrast="high"] #main#main .ob .ch button{border:2px solid #000}html[data-contrast="high"] #main#main .ob .ch .mic{stroke:#000}
+html[data-size="lg"] #main#main .ob :is(.l,.svh p){font-size:19px!important;line-height:30px!important}html[data-size="lg"] #main#main .ob :is(dd,.cd li){font-size:18px!important;line-height:28px!important}
+@media(max-width:1199.98px){
+#main#main .ob .ch{grid-template-columns:auto repeat(6,minmax(0,1fr))}#main#main .ob .ch .lb{grid-row:1/3}#main#main .ob .ch button{font-size:16px!important}
+#main#main .ob br.w{display:none}#main#main .ob .cd li{font-size:16px!important;line-height:25px!important}
+#main#main .ob .mid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#main#main .ob .art{display:none}
+#main#main .ob .mid:has(.pic){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#main#main .ob dl{padding-left:24px}#main#main .ob dl>div{grid-template-columns:56px minmax(0,1fr)}#main#main .ob dl.wf>div{grid-template-columns:112px minmax(0,1fr)}#main#main .ob dl i,#main#main .ob dl.wf img{grid-row:1/3}#main#main .ob dt{align-self:end}#main#main .ob dd{grid-column:2;align-self:start}
+#main#main .ob .cd{grid-template-columns:1fr 1fr}
+}
+@media(max-width:767.98px){
+#main#main .ob{--px:16px}
+#main#main .ob .ch{display:none}
+#main#main .ob .sl{display:block;padding:12px 16px 14px;background:#fff}
+#main#main .ob .sl .mic{width:28px;height:28px;fill:none;stroke:#1F7A66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#main#main .ob .sl label{display:flex;align-items:center;gap:6px;font-size:18px!important;line-height:26px;font-weight:700;color:#0D2A3F;margin:0 0 6px}
+#main#main .ob .sl select{display:block;appearance:none;-webkit-appearance:none;width:100%;height:54px;padding:0 44px 0 16px;border:1.5px solid #12355B!important;border-radius:27px;font:700 18px Pretendard,"Noto Sans KR",sans-serif!important;color:#12355B!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312355B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/22px}
+#main#main .ob .ban{height:auto;background:#1E3527}
+#main#main .ob .ban .bg{display:none}
+#main#main .ob .ban .fg{position:static;display:block;width:100%;height:200px;-webkit-mask-image:none;mask-image:none}
+#main#main .ob .ban .bt0{width:100%;height:auto;padding:14px 16px 18px}
+#main#main .ob .cr{display:none}
+#main#main .ob .ban h2{font-size:27px!important;line-height:36px!important;margin:0 0 6px;padding-left:12px}
+#main#main .ob .ban .one{font-size:17px!important;line-height:26px!important;padding-left:17px}
+#main#main .ob .mid,#main#main .ob .mid:has(.pic){grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 0}#main#main .ob .art.pic{display:block;max-width:300px;max-height:none;margin:0 auto}
+#main#main .ob .ban .sh{display:none}#main#main .ob .ban.full .fg{width:100%;--bp:initial}
+#main#main .ob .mid h3{font-size:24px!important;line-height:34px!important}
+#main#main .ob dl{border-left:0;padding:0}
+#main#main .ob .cd{grid-template-columns:minmax(0,1fr);gap:10px}
+#main#main .ob .go a{width:100%}
+#main#main .ob .go a.t{width:auto}
+}
+</style>
+<script id="orgpage-v337-js">
+(function(){
+/* 기관 단추 아이콘(대표님 12-30 캡처) */
+var G3='<circle cx="16" cy="8" r="3.600"/><circle cx="6.500" cy="11.500" r="2.700"/><circle cx="25.500" cy="11.500" r="2.700"/><path d="M9.500 26v-5.500a6.500 6.500 0 0 1 13 0V26M2 24v-3a4.600 4.600 0 0 1 6-4.300M30 24v-3a4.600 4.600 0 0 0-6-4.300"/>';
+var OI=[[/부모/,G3],[/주간/,'<rect x="5" y="6" width="22" height="22" rx="3"/><path d="M5 12h22M11 3v6M21 3v6M16 24.500c-3-2-4.500-3.500-4.500-5.300a2.300 2.300 0 0 1 4.500-.8 2.300 2.300 0 0 1 4.500.8c0 1.800-1.500 3.300-4.500 5.300z"/>'],
+[/복지관/,'<path d="M16 18.500c-4.500-3.200-7-5.600-7-8.600a3.700 3.700 0 0 1 7-1.700 3.700 3.700 0 0 1 7 1.700c0 3-2.500 5.400-7 8.600z"/><path d="M5.500 8.500C3 10 2.500 12.500 2.500 15c0 5 3 7 6.500 10l3 3M12 28v-3.500c0-2-3-4-5.500-6.500M26.500 8.500c2.500 1.500 3 4 3 6.500 0 5-3 7-6.500 10l-3 3M20 28v-3.500c0-2 3-4 5.500-6.500"/>'],
+[/자립/,'<path d="M3 15.500L16 4l13 11.500M7 12.500V28h18V12.500"/><path d="M12.500 28v-7.500a3.500 3.500 0 0 1 7 0V28"/>'],
+[/직업|작업/,'<rect x="3.500" y="9" width="25" height="18" rx="3"/><path d="M11 9V6.500A2.500 2.500 0 0 1 13.500 4h5A2.500 2.500 0 0 1 21 6.500V9M3.500 14h25M16 17v7M12.500 20.500h7"/>'],
+[/단체|협회/,G3],[/워크숍/,'<path d="M10 28V4h12v24M10 12H4v16h24V12h-6"/><path d="M14 9h.01M18 9h.01M14 14h.01M18 14h.01M7 17h.01M7 22h.01M25 17h.01M25 22h.01M14 28v-7h4v7"/>'],
+[/특수학교/,'<path d="M2 12.500L16 6l14 6.500L16 19z"/><path d="M8 15.500V23c2 2 5 3 8 3s6-1 8-3v-7.500M29.500 13v8.500"/>'],
+[/대학/,'<path d="M16 8c-3-2.500-7.500-3-13-3v20c5.500 0 10 .5 13 3 3-2.500 7.500-3 13-3V5c-5.500 0-10 .5-13 3zM16 8v20"/>'],
+[/거주/,'<path d="M3 15.500L16 4l13 11.500M7 12.500V28h18V12.500"/><path d="M16 24.500c-3-2-4.500-3.500-4.500-5.300a2.300 2.300 0 0 1 4.500-.8 2.300 2.300 0 0 1 4.500.8c0 1.800-1.500 3.300-4.500 5.300z"/>'],
+[/교회/,'<path d="M16 2v8M13 5h6M8 28V16l8-6 8 6v12zM13.500 28v-5a2.500 2.500 0 0 1 5 0v5"/>'],
+[/공공/,'<path d="M3 12L16 4l13 8zM6 12v12M12.500 12v12M19.500 12v12M26 12v12M3 28h26M5 24h22"/>']];
+function oi(n){for(var i=0;i<OI.length;i++)if(OI[i][0].test(n))return '<svg class="oi" viewBox="0 0 32 32" aria-hidden="true">'+OI[i][1]+'</svg>';return ''}
+var P={
+clip:'<rect x="7" y="6" width="18" height="22" rx="2"/><path d="M12 4h8v4h-8z"/><path class="m" d="M11 15h10M11 20h7"/>',
+route:'<circle cx="8" cy="24" r="3"/><circle cx="24" cy="8" r="3"/><path d="M11 24h9a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h9"/><path class="m" d="M18 13l3 3-3 3"/>',
+check:'<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path class="m" d="M10.5 14l2.5 2.5 4.5-5"/>',
+receipt:'<path d="M8 4h16v24l-3-2-2.5 2-2.5-2-2.5 2-2.5-2-3 2z"/><path class="m" d="M12 11h8M12 16h8M12 21h5"/>',
+wheel:'<circle cx="13" cy="21" r="6"/><circle cx="12" cy="6" r="2"/><path d="M12 9v7h8l3 7h3"/><path class="m" d="M12 12h6"/>',
+talk:'<path d="M5 8h14v9H11l-4 3v-3H5z"/><path class="m" d="M19 12h8v9h-2v3l-4-3h-5v-4"/>',
+pace:'<path d="M4 12h18M4 20h18"/><path class="m" d="M22 8l5 4-5 4M22 16l5 4-5 4"/>',
+people:'<circle cx="11" cy="9" r="3"/><circle cx="22" cy="10" r="2.5"/><path d="M5 25v-4a6 6 0 0 1 12 0v4M17 25v-3a5 5 0 0 1 10 0v3"/><path class="m" d="M4 28h24"/>',
+cal:'<rect x="5" y="7" width="22" height="19" rx="2"/><path d="M5 12h22M11 4v5M21 4v5"/><path class="m" d="M10 18l3 3 6-6"/>',
+face:'<circle cx="16" cy="16" r="11"/><path d="M12 13v1M20 13v1"/><path class="m" d="M11 19a6 6 0 0 0 10 0"/>',
+flag:'<path d="M8 28V5"/><path d="M8 6h15l-3 5 3 5H8"/><path class="m" d="M5 28h8"/>',
+rest:'<path d="M4 20h24M7 20v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M10 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path class="m" d="M14 26h4"/>',
+choose:'<rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><path class="m" d="M19 22l3 3 5-6"/>',
+meal:'<path d="M4 16h24a12 10 0 0 1-24 0z"/><path d="M10 28h12"/><path class="m" d="M12 11c0-2 2-2 2-4M18 11c0-2 2-2 2-4"/>',
+map:'<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/><path class="m" d="M7 15h2M15 17h2M23 13h2"/>',
+cup:'<path d="M6 10h16v9a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M22 13h2a3 3 0 0 1 0 6h-2"/><path class="m" d="M10 4v3M14 4v3M18 4v3"/>'
+},M={'여행자 조건표':'clip','끊기지 않는 이동':'route','접근성 사전 확인':'check','근거 있는 견적':'receipt',
+'보조기기 정보 전달':'wheel','소통 방식 먼저':'talk','같은 속도로':'pace','회원을 잇는 자리':'people',
+'미리 알고 떠나는 일정':'cal','편안하게 표현하는 자리':'face','실제 상황에서 익히는 적응':'flag','가족과 함께, 또는 가족에게 쉼을':'people',
+'함께 짜는 일정':'cal','스스로 해내는 동선':'route','동료와 함께':'people','현장에서 함께 확인':'check',
+'쉬어 가는 일정':'rest','스스로 고르는 순간':'choose','식사와 건강':'meal',
+'쉼이 생기는 일정':'rest','부모가 만나는 자리':'talk','가족 단위 설계':'people','다음 장면 미리 알리기':'cal',
+'코디 현장 인솔':'flag','접근성 확인 실습':'check','모두의 코스 만들기':'map',
+'쉼이 있는 일정':'rest','함께하는 활동':'people','스스로 고르는 경험':'choose','종사자의 쉼':'cup'},IC={'회의장 답사':'<rect x="4" y="5" width="24" height="15" rx="2"/><path d="M16 20v7M10 27h12"/><path class="m" d="M9 15l4-4 3 3 6-6"/>','소통 서비스':'<path d="M5 8h14v9H11l-4 3v-3H5z"/><path class="m" d="M19 12h8v9h-2v3l-4-3h-5v-4"/>','행정 서류':'<path d="M8 4h12l5 5v19H8z"/><path class="m" d="M12 14h9M12 19h9M12 24h5"/>',
+'사전 예습 자료':'<rect x="5" y="7" width="22" height="19" rx="2"/><path d="M5 12h22M11 4v5M21 4v5"/><path class="m" d="M10 18l3 3 6-6"/>','감각 친화 동선':'<circle cx="8" cy="24" r="3"/><circle cx="24" cy="8" r="3"/><path d="M11 24h9a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h9"/><path class="m" d="M18 13l3 3-3 3"/>','체험 학습 연계':'<path d="M16 9c-3-3-7-3-12-3v18c5 0 9 0 12 3 3-3 7-3 12-3V6c-5 0-9 0-12 3z"/><path class="m" d="M16 9v18"/>','코디 동행 권장':'<circle cx="11" cy="9" r="3"/><circle cx="22" cy="10" r="2.5"/><path d="M5 25v-4a6 6 0 0 1 12 0v4M17 25v-3a5 5 0 0 1 10 0v3"/><path class="m" d="M4 28h24"/>',
+'함께하는 일정':'<circle cx="11" cy="9" r="3"/><circle cx="22" cy="10" r="2.5"/><path d="M5 25v-4a6 6 0 0 1 12 0v4M17 25v-3a5 5 0 0 1 10 0v3"/><path class="m" d="M4 28h24"/>','이동과 쉼':'<circle cx="8" cy="24" r="3"/><circle cx="24" cy="8" r="3"/><path d="M11 24h9a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h9"/><path class="m" d="M18 13l3 3-3 3"/>','모임 시간':'<circle cx="16" cy="16" r="11"/><path class="m" d="M16 9v7l5 3"/>',
+'사업 설계':'<path d="M8 4h12l5 5v19H8z"/><path class="m" d="M12 14h9M12 19h9M12 24h5"/>','유형별 준비':'<circle cx="13" cy="21" r="6"/><circle cx="12" cy="6" r="2"/><path d="M12 9v7h8l3 7h3"/><path class="m" d="M12 12h6"/>','접근성 확인':'<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path class="m" d="M10.5 14l2.5 2.5 4.5-5"/>','결과보고':'<path d="M6 27V5M6 27h21"/><path class="m" d="M11 22v-6M17 22V11M23 22v-9"/>'},ALT={'rest-lawn.jpg':'나무 그늘 아래 잔디밭에서 푹신한 의자에 기대어 쉬는 두 사람','footbath.jpg':'숲속 족욕장에서 전동휠체어에 앉아 발을 담근 여행자들','helper-wheelchair-walk.jpg':'넓은 주차장에서 휠체어 이용인과 동행인이 함께 이동하는 모습','nami-group-wheelchair.jpg':'키 큰 나무가 늘어선 숲길에서 휠체어 이용인과 일행이 함께한 모습','stonepark-group-pose.jpg':'돌탑이 있는 잔디밭에서 팔을 벌리고 단체 사진을 찍는 여행자들','field-powerchair.jpg':'안개 낀 초원에서 전동휠체어 이용인과 눈높이를 맞춰 이야기하는 동행인','group-photo.jpg':'표지석 앞에 나란히 모여 단체 사진을 찍는 여행자들','forest-group.jpg':'큰 나무 아래에서 손을 들고 함께 활동하는 사람들','helper-guide-walk.jpg':'나무 데크 길을 흰지팡이를 든 여행자와 동행인이 나란히 걷는 모습','lift-bus-onboard.jpg':'휠체어 이용인이 리프트로 버스에 오르는 모습','group-wheelchairs.jpg':'공원 광장에서 전동휠체어 이용인들이 함께 이동하는 모습'},AUD={},TR=[],cur=0;
+try{var J=JSON.parse(document.getElementById('doori-data').textContent);TR=J.TRIPS||[];J.AUD.forEach(function(a){AUD[a.id]=a})}catch(e){}
+var GT='<svg class="gt" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+HM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>',
+AIM='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="6"/><circle cx="15" cy="17" r="1.4"/><path d="M15 17L26 6M22.500 5.500V9.500h4L29.500 6.500h-3.500V3z"/></svg>',
+WHO='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="4"/><circle cx="22" cy="10" r="3"/><path d="M4 25v-3a7 7 0 0 1 12-5"/><path d="M22 27c-3.500-2.300-5.500-4.200-5.500-6.500a2.800 2.800 0 0 1 5.500-1 2.800 2.800 0 0 1 5.500 1c0 2.300-2 4.200-5.500 6.500z"/></svg>';
+/* 안내 마이크(무선 안내 마이크, 대표님 12-30 '여행이나 안내하는 마이크') */
+var MIC='<svg class="mic" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="3" width="10" height="16" rx="5"/><path d="M6.500 14.500a9.500 9.500 0 0 0 19 0M16 24v5M11 29h10M14.500 8h3M14.500 12h3"/></svg>',
+NL={parents:'장애인<br>부모회','day-center':'주간활동<br>돌봄센터','welfare-center':'장애인<br>복지관',residential:'장애인<br>거주시설','il-center':'장애인자립<br>생활센터',vocational:'직업재활<br>보호작업장',association:'장애인<br>단체·협회',workshop:'기관 직원<br>워크숍','special-school':'특수<br>학교',university:'대학<br>학과',church:'교회<br>장애인 부서','local-gov':'공공기관<br>공기업'};
+var CAL={parents:['org-cal-mf.png','손글씨 꽃구경 가자꾸나. 붉은 꽃나무 아래 여러 사람이 나란히 앉아 있고 곁에 휠체어가 놓인 그림'],'day-center':['org-cal-me.png','손글씨 두리함께 꽃을 피우다. 꽃 핀 가지 아래 두 사람이 나란히 앉은 그림'],'welfare-center':['org-cal-mc.png','손글씨 다시 가자꾸나, 우린 아직 젊으니까. 글자 위에 한 사람이 걸터앉은 그림'],residential:['org-cal-mj.png','손글씨 행복 담은 하루를 당신께 보냅니다. 노란 화분과 나비, 꽃 그림'],'il-center':['org-cal-mm.png','손글씨 길이 있어 내가 가는 것이 아니라 내가 감으로써 길이 생기는 것이다. 바람결과 흩날리는 꽃잎 그림'],vocational:['org-cal-mn.png','손글씨 못할 것 같은 일도 시작해 놓으면 이루어진다. 등불과 별, 낙엽 그림'],association:['org-cal-mh.png','손글씨 우리함께 서로함께 두리함께. 푸른 꽃 그림'],workshop:['org-workshop-ko.svg','줄에 매단 워크숍 글자 카드 아래, 휠체어 이용인과 비장애인 직원이 성산일출봉 앞에서 함께 여행하는 그림'],'special-school':['org-cal-md.png','손글씨 나의 여행에도 봄이 왔으면 좋겠습니다, 당신의 여행에도 봄이 오겠죠. 여행 가방을 든 어린이와 노란 꽃 그림'],university:['org-cal-mi.png','손글씨 어떤이에게 여행은 세상을 넘기는 책장이며 치유이며 선물이다. 펼친 책과 수첩, 꽃 그림'],church:['org-cal-mg.png','손글씨 우리 서로 길이 되어 함께 가요. 두 사람이 손을 잡고 걷는 그림'],'local-gov':['org-cal-ml.png','손글씨 편견 없는 여행. 여러 사람이 글자 위에 모여 웃는 그림']},
+WF={parents:['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],'day-center':['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],'welfare-center':['org-cal-who.jpg','휠체어 이용인 세 명과 동행인 두 명'],residential:['org-who-power.svg','전동휠체어 이용인과 동행인'],'il-center':['org-who-power.svg','전동휠체어 이용인과 동행인'],vocational:['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],association:['org-who-assoc.svg','안내견과 걷는 시각장애인, 수어로 이야기하는 농인'],'special-school':['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],'local-gov':['org-who-visual.svg','안내견과 걷는 시각장애인']},
+NT={parents:['nf.png','붉은 꽃나무 아래 여러 사람이 나란히 앉아 있고 곁에 휠체어가 놓인 그림'],'day-center':['ne.png','꽃 핀 가지 아래 두 사람이 나란히 앉은 그림'],'welfare-center':['nk.png','유채꽃 핀 울타리 길을 걸으며 여행하는 사람 그림'],residential:['nj.png','나무가 자라는 노란 화분과 꽃 그림'],'il-center':['sea.jpg','산방산이 보이는 바닷가에서 휠체어 이용인 세 명과 동행인 두 명이 함께 여행하는 수채화'],vocational:['nn.png','등불과 별, 낙엽 그림'],association:['nh.png','푸른 꽃이 모여 핀 그림'],'special-school':['nd.png','여행 가방을 든 어린이와 노란 꽃 그림'],university:['ni.png','펼친 책과 수첩, 꽃 그림'],church:['ng.png','두 사람이 손을 잡고 걷는 그림'],'local-gov':['group.jpg','휠체어 이용인 세 명과 동행인 두 명이 사진기를 들고 함께 웃는 수채화']},
+CPH={'day-center':['e','50% 45%','보랏빛 꽃밭'],'welfare-center':['c','50% 48%','갯바위에 물결이 이는 제주 바다'],residential:['j','50% 22%','노을빛에 물든 억새'],'il-center':['m','50% 70%','안개 낀 숲길'],vocational:['n','50% 30%','해 질 녘 바다 너머로 보이는 성산일출봉'],association:['h','50% 74%','푸른 바다와 주상절리'],workshop:['b','50% 55%','땅에 내려앉은 붉은 동백꽃'],'special-school':['d','50% 48%','산방산과 해바라기 꽃밭'],university:['i','50% 60%','올려다본 야자수와 하늘'],church:['g','50% 38%','백사장과 에메랄드빛 바다, 비양도'],'local-gov':['l','50% 45%','은빛 억새 들판']};
+function ART(k){var n=NT[k];if(CAL[k])return (n?'<img class="art pic wh nt" src="/img/org-cal-'+n[0]+'" alt="'+n[1]+'">':'<img class="art pic wh" src="/img/'+CAL[k][0]+'" alt="'+CAL[k][1]+'">');return ['parents','day-center','welfare-center','residential','il-center','vocational','association','workshop','special-school','university','church','local-gov'].indexOf(k)<0?'':'<img class="art" src="/img/org-'+k+'.svg" alt="">'}
+/* 대표님 캡처의 문구. 부모를 위한 지원·여행 전후 케어는 실제 제공 확인됨(대표님 12-30 카드) */
+var CAP={church:{one:'예배와 쉼, 여행이 어우러지는 은혜의 미션트립',t:'성도와 교사, 가족이 함께하는 은혜의 미션트립',l:'장애인 부서 성도와 교사, 가족이 예배와 나눔, 쉼을 함께하는 여정입니다. 저녁 예배할 공간의 휠체어 출입을 확인하고, 휠체어 수를 받아 특장버스에 나눠 탑니다.'},parents:{ban:'parents-banner.jpg',one:'부모가 잠시 쉬고, 가족이 함께 성장하는|의미 있는 여행을 지원합니다.',
+ l:'장애인부모회가 여행을 떠나는 이유는 오랜 돌봄에서 잠시 벗어나|쉬고 회복하며, 같은 길을 걷는 부모들과 공감하고,|가족과 자녀의 사회 참여와 추억을 만드는 데 있습니다.',
+ aim:'부모의 쉼과 회복, 가족의 유대 강화,|자녀의 사회 참여 확대를 지원합니다.',who:'장애인부모회 소속 가족(부모·자녀·형제자매) 및|여행 참여를 희망하는 가족 단위.',
+ cl:'부모와 가족의 여행을 안전하고 편안하게 설계·운영합니다.',
+ p:[['쉼이 있는 일정','자녀의 체험 시간과 부모의|휴식 시간을 균형 있게 구성','calr'],['가족 단위 맞춤 설계','가족별 이동 동선과 체험을 고려한|맞춤형 여행 코스','three'],['부모를 위한 지원','여행 전 사전 안내, 부모 교육·|정보 제공, 동행 지원','hand'],['여행 전후 케어','사전 준비부터 여행 중 지원,|여행 후 만족도 피드백까지','cal']]}};
+P.calr='<rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12.500h24M10 3v6M22 3v6"/><path class="m" d="M10.500 18h.01M15 18h.01M10.500 22.500h.01" stroke-width="2.600"/>';
+P.three='<circle cx="16" cy="8.500" r="3.600"/><circle cx="6.500" cy="12" r="2.700"/><circle cx="25.500" cy="12" r="2.700"/><path d="M9.500 27v-6.500a6.500 6.500 0 0 1 13 0V27M2 25v-3.500a4.600 4.600 0 0 1 6-4.300M30 25v-3.500a4.600 4.600 0 0 0-6-4.300"/>';
+P.hand='<path d="M17 13.500c-3.600-2.600-5.600-4.500-5.600-7a3 3 0 0 1 5.600-1.300 3 3 0 0 1 5.600 1.300c0 2.500-2 4.400-5.600 7z"/><path d="M2 20l4-2.500c2-1.200 4-1 6 .2l2 1.100h4a2 2 0 0 1 0 4.200h-5M18.500 21.500l6.500-4c2-1.200 4 .8 2.500 2.500-3 3.500-6 6.500-9.500 7.500-4 1-7-1-10-1l-4 2.500"/>';
+function q(s,r){return (r||document).querySelector(s)}
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function BR(s){return E(s).replace(/·\|/g,'·<br class="w">').replace(/\|/g,'<br class="w"> ')}
+/* 띠는 가로로 길어 얼굴이 잘리지 않게 사진마다 위치를 따로 둠 */
+var BP={'coast-helper.jpg':'50% 24%','group-photo.jpg':'50% 51%','helper-guide-walk.jpg':'50% 18%','helper-wheelchair-walk.jpg':'50% 53%','field-powerchair.jpg':'50% 52%','stonepark-group-pose.jpg':'50% 62%'};
+/* 그 기관 상품이 하나도 없거나 목록 화면이 없으면 전체 목록으로 */
+function list(k){if(k==='workshop')return '#trips-workshop';var x=q('.nm-pick #aud-bar .ad-i[data-aud="'+k+'"]'),m=x&&x.textContent.match(/(\d+)개/);
+ return m&&+m[1]>0&&TR.some(function(t){return (t.aud||[]).indexOf(k)>=0})?'#trips-aud?'+k:''}
+function golist(d){var u=list(key(d));return '<a class="ls" href="'+(u||'#trips-aud')+'">'+(u?E(d.n)+' 여행상품 보기':'전체 여행상품 보기')+GT+'</a>'}
+function key(d){return (d.f||'').replace('#for-','')}
+/* 글은 모두 기존 자료(기관 안내·배너)에서 가져옴 */
+function info(d){var a=AUD[key(d)]||{},y=a.why||{},s=a.sub||'',o={p:a.prep||[],one:d.t,cl:a.close||''};
+ var same=s&&s.slice(0,8)===d.t.slice(0,8);
+ if(y.lead){o.t=a.title||s||d.t;o.l=y.lead.split(/\.\s/)[0].replace(/\.$/,'')+'.'}
+ else{o.t=s||d.t;o.l=(d.desc||[]).slice(0,2).join(' ')}
+ o.aimL='목적';o.aim=(y.pts||[]).map(function(x){return x[0]}).filter(function(x){return !/장벽$/.test(x)}).join(', ');
+ if(!o.aim){o.aimL='준비 사항';o.aim=(d.items||[]).join(', ')}
+ var w=(a.team||[]).filter(function(x){return !/서류|휴식|\d박|행사|조율|활동|졸업|경험이/.test(x)});o.who=(w.length?w:(a.team||[]).slice(0,1)).join(', ');
+ var c=CAP[key(d)];if(c)for(var z in c)o[z]=c[z];
+ return o}
+function title(t){return title0(t).replace(/^(.{6,}?), /,'$1,<br class="w"> ')}
+function title0(t){var w=t.split(' ');if(w.length<4)return E(t);var n=w[w.length-2]==='가는'?3:2;return E(w.slice(0,-n).join(' '))+' <em>'+E(w.slice(-n).join(' '))+'</em>'}
+function icon(n,i){var p=P[i]||P[M[n]]||IC[n]||P.check;return '<svg viewBox="0 0 32 32" aria-hidden="true">'+p+'</svg>'}
+function body(d){var x=info(d),sl=(d.slides||[])[0]||{},im='/img/'+E(sl.img),pos=E(BP[sl.img]||sl.pos||'50% 50%'),k=E(key(d)),n=E(d.n),cp=CPH[key(d)];if(cp){im='/img/org-cal-p'+cp[0]+'.jpg';pos=cp[1]}
+ return '<div class="ban'+(x.ban?' full':cp?' cph':'')+'"><img class="bg" src="'+im+'" alt="" style="object-position:'+pos+'"><picture>'+(x.ban?'<source media="(min-width:768px)" srcset="/img/'+x.ban+'">':'')+'<img class="fg" src="'+im+'" alt="'+E(cp?cp[2]:ALT[sl.img]||(sl.img==='coast-helper.jpg'?'바닷가 데크길에서 동행 인력이 휠체어 이용인과 함께 걷는 뒷모습':''))+'" style="object-position:'+(x.ban?'var(--bp,'+pos+')':pos)+'"></picture><i class="sh"></i><div class="bt0"><nav class="cr" aria-label="현재 위치"><a href="#home" aria-label="홈">'+HM+'</a>'+GT+'<a href="#trips-aud">기관별 여행상품</a>'+GT+'<a class="now" href="'+E(d.f)+'">'+n+'</a></nav><h2>'+n+'</h2><p class="one">'+BR(x.one)+'</p></div></div>'
+ +'<div class="mid"><div><h3>'+title(x.t)+'</h3><p class="l">'+BR(x.l)+'</p></div>'+ART(key(d))+'<dl'+(WF[key(d)]?' class="wf"':'')+'><div><i>'+AIM+'</i><dt>'+x.aimL+'</dt><dd>'+BR(x.aim)+'</dd></div>'+(x.who?'<div>'+(WF[key(d)]?'<img src="/img/'+WF[key(d)][0]+'" alt="'+WF[key(d)][1]+'">':'<i>'+WHO+'</i>')+'<dt>주요 대상</dt><dd>'+BR(x.who)+'</dd></div>':'')+'</dl></div>'
+ +'<div class="sv"><div class="svh"><h3>주요 서비스</h3>'+(x.cl?'<p>'+BR(x.cl)+'</p>':'')+'</div><ul class="cd" style="--n:'+x.p.length+'">'+x.p.map(function(p){return '<li>'+icon(p[0],p[2])+'<b>'+E(p[0])+'</b><span>'+BR(p[1])+'</span></li>'}).join('')+'</ul>'
+ +'<div class="go"><a class="p" href="'+E(d.q)+'">맞춤여행상담하기'+GT+'</a>'+golist(d)+'</div></div>'}
+function build(){
+ var b=q('#main .audb'),O=window.BF_AUD_D||[];if(!b||!O.length||q('.ob',b))return;
+ var r=document.createElement('div');r.className='ob';r.setAttribute('data-tg-off','');
+ r.innerHTML='<div class="ch" role="group" aria-label="기관별 여행상품"><span class="lb">'+MIC+'<span>기관별<br>여행상품</span></span>'+O.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-label="'+E(d.n)+'">'+oi(d.n)+'<span>'+(NL[key(d)]||E(d.n))+'</span>'+'</button>'}).join('')+'</div><div class="sl"><label for="ob-sel">'+MIC+'기관별 여행상품</label><select id="ob-sel">'+O.map(function(d,i){return '<option value="'+i+'">'+E(d.n)+'</option>'}).join('')+'</select></div><div class="bd" aria-live="polite"></div>';
+ var ch=q('.ch',r),se=q('select',r);
+ function paint(){q('.bd',r).innerHTML=body(O[cur]);[].forEach.call(ch.querySelectorAll('[data-i]'),function(x){x.setAttribute('aria-pressed',String(+x.dataset.i===cur))});se.value=String(cur)}
+ ch.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=+x.dataset.i;paint()});
+ se.addEventListener('change',function(){cur=+se.value;paint()});
+ if(cur>=O.length)cur=0;
+ b.insertBefore(r,b.firstChild);b.classList.add('ob-on');paint();
+ [600,2000].forEach(function(w){setTimeout(function(){var l=q('.ls',r);if(l)l.outerHTML=golist(O[cur])},w)});
+ /* 위 단추는 소개만 바꾸고, 아래 첫 화면 상품 목록은 늘 전체로 둠 */
+ var x=q('.nm-pick #aud-bar .ad-i[data-aud=""]');if(x&&x.getAttribute('aria-pressed')!=='true')x.click();
+}
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(build,30)}).observe(document.body,{childList:true,subtree:true});
+build();
+})();
+</script>
 </body>
 </html>
