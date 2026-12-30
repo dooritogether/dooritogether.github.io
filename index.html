@@ -16422,6 +16422,7 @@ build();icons();
 </script>
 
 <style id="orgpage-v329-css">
+/* v332 메인 처음부터 기관 화면(옛 배너 없앰)·목적 가로·준비 카드·11개 기관 */
 /* v329 기관별 화면 GPT 디자인 그대로(대표님 12-30 "이런디자인을 해줘") */
 html body #main .audb #hk .ch{flex-wrap:nowrap!important;overflow:hidden!important}
 html body #main .audb #hk .ch .lb{flex:none!important;white-space:nowrap!important}
@@ -16504,10 +16505,70 @@ html body #main .audb #hk .ch button.xh{display:inline-flex!important}
 html body #main .audb #hk .ch button{scroll-snap-align:start!important;min-width:96px!important}
 html body #main .audb #hk:not(.open) .ch:has(button.xh[aria-pressed=true]) button:nth-of-type(7){display:inline-flex!important}
 }
+html body #gx{margin:2px auto 0!important}
+html body #gx .band{height:112px!important}
+html body #gx .band .t{padding:0 32px!important}
+html body #gx .band h2{font-size:26px!important;margin:0 0 4px!important}
+html body #gx .band .s{font-size:16px!important}
+html body #gx .mid.mx{display:grid!important;grid-template-columns:minmax(0,4fr) minmax(0,8fr)!important;gap:24px!important;align-items:center!important;padding:14px 24px 12px!important;border-bottom:1px solid #E3E8EE!important}
+html body #gx .mx .in h3{font-family:inherit!important;font-size:24px!important;line-height:1.3!important;font-weight:800!important;color:#0D2A3F!important;margin:0 0 6px!important;word-break:keep-all!important}
+html body #gx .mx .in h3 em{font-style:normal!important;color:#1F8A7A!important}
+html body #gx .mx .in p{font-size:15px!important;line-height:1.45!important;color:#43566A!important;word-break:keep-all!important}
+html body #gx .mx .in p.w{margin-top:4px!important;font-size:14px!important;color:#5B6E80!important}
+html body #gx .mx .in p.w b{color:#12355B!important;font-weight:700!important;margin-right:6px!important}
+html body #gx .mx .pu{display:grid!important;grid-template-columns:repeat(var(--p,4),minmax(0,1fr))!important;list-style:none!important}
+html body #gx .mx .pu li{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:6px!important;padding:0 10px!important;border-left:1px solid #E3E8EE!important;min-height:132px!important}
+html body #gx .mx .pu li:first-child{border-left:0!important}
+html body #gx .mx .pu i{width:52px!important;height:52px!important;border-radius:50%!important;background:#E4F3EF!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:none!important}
+html body #gx .mx .pu svg{width:28px!important;height:28px!important;fill:none!important;stroke:#12355B!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #gx .mx .pu svg .m{stroke:#1F8A7A!important}
+html body #gx .mx .pu b{display:block!important;font-size:17px!important;line-height:1.3!important;font-weight:800!important;color:#0D2A3F!important;word-break:keep-all!important;margin-bottom:2px!important}
+html body #gx .mx .pu span{display:block!important;font-size:14px!important;line-height:1.45!important;color:#43566A!important;word-break:keep-all!important}
+html body #gx .sv{padding:12px 24px 0!important}
+html body #gx .sv .h{display:flex!important;align-items:center!important;gap:14px!important;margin:0 0 10px!important;flex-wrap:nowrap!important}
+html body #gx .sv .h b{font-size:21px!important;white-space:nowrap!important}
+html body #gx .sv .h>span{flex:1 1 auto!important;min-width:0!important;font-size:15px!important}
+html body #gx .sv .act{display:flex!important;gap:8px!important;align-items:center!important;padding:0!important;flex:none!important}
+html body #gx .sv .act a{min-height:44px!important;padding:0 18px!important;font-size:15px!important;border-radius:22px!important;display:inline-flex!important;align-items:center!important;font-weight:700!important;text-decoration:none!important;white-space:nowrap!important}
+html body #gx .sv .act .p{background:#12355B!important;color:#fff!important}
+html body #gx .sv .act .o{border:1.5px solid #12355B!important;color:#12355B!important;background:#fff!important}
+html body #gx .sv .act .l{color:#43566A!important;text-decoration:underline!important;padding:0 6px!important;font-weight:500!important}
+html body #gx.rl{min-height:460px!important}
+html body #gx .cards li{padding:12px 16px!important;gap:12px!important;grid-template-columns:40px minmax(0,1fr)!important;min-height:84px!important}
+html body #gx .cards svg{width:40px!important;height:40px!important}
+html body #main .audb #hk .ch button.cur{border-color:#12355B!important;box-shadow:inset 0 -3px 0 #5FC4B4!important}
+@media(max-width:1240px){html body #gx{margin:2px 24px 0!important}}
+@media(max-width:600px){
+html body #gx.rl{min-height:690px!important}
+html body #gx{margin:2px 16px 0!important}
+html body #gx .band{height:96px!important}html body #gx .band .s{font-size:14px!important;line-height:1.4!important}html body #gx .band .t{padding:0 18px!important}html body #gx .band h2{font-size:23px!important}
+html body #gx .mid.mx{grid-template-columns:1fr!important;gap:12px!important;padding:12px 0 12px!important}
+html body #gx .mx .in h3{font-size:21px!important}
+html body #gx .mx .pu{grid-template-columns:1fr 1fr!important;gap:10px 8px!important}
+html body #gx .mx .pu li{flex-direction:row!important;align-items:flex-start!important;text-align:left!important;border-left:0!important;padding:0!important;min-height:0!important;gap:8px!important}
+html body #gx .mx .pu i{width:40px!important;height:40px!important}html body #gx .mx .pu svg{width:22px!important;height:22px!important}
+html body #gx .mx .pu b{font-size:15px!important}html body #gx .mx .pu span{font-size:13px!important}
+html body #gx .sv{padding:12px 0 0!important}
+html body #gx .sv .h{flex-wrap:wrap!important;gap:4px 10px!important}html body #gx .sv .h b{font-size:19px!important}
+html body #gx .sv .act{order:3!important;width:100%!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;margin-top:4px!important}
+html body #gx .sv .act .p,html body #gx .sv .act .o{flex:1 1 0!important;min-width:0!important;height:44px!important;justify-content:center!important;padding:0 8px!important;font-size:14px!important}
+html body #gx .sv .act .l{flex:none!important;min-height:44px!important;font-size:13px!important;padding:0 2px!important}
+html body #gx .sv .act .p{flex:0 0 auto!important;padding:0 12px!important}
+html body #gx .sv .act .o{white-space:normal!important;text-align:center!important;line-height:1.2!important}
+html body #gx .cards{display:flex!important;overflow-x:auto!important;scroll-snap-type:x proximity!important;gap:8px!important;margin:0 -16px!important;padding:0 16px 4px!important;scroll-padding-left:16px!important}
+html body #gx .cards::-webkit-scrollbar{display:none!important}
+html body #gx .cards li{flex:0 0 78%!important;scroll-snap-align:start!important;min-height:0!important}
+}
 </style>
 <script id="orgpage-v329-js">
 (function(){
-var P={
+var P={peer:'<circle cx="11" cy="11" r="3.5"/><circle cx="21" cy="11" r="3.5"/><path d="M4 25c1-5 4-7 7-7s6 2 7 7M14 25c1-5 4-7 7-7s6 2 7 7"/><path class="m" d="M14 9.5h4"/>',
+fam:'<path d="M5 15l11-9 11 9M8 13v13h16V13"/><path class="m" d="M16 23s-4-2.6-4-5.2a2 2 0 0 1 4-.6 2 2 0 0 1 4 .6c0 2.6-4 5.2-4 5.2z"/>',
+soc:'<path d="M16 27V15"/><path class="m" d="M16 17c-5 0-8-3-8-8 5 0 8 3 8 8zM16 15c0-4 2.5-7 7-7 0 4-2.5 7-7 7z"/><path d="M8 27h16"/>',
+heart:'<path d="M16 26s-10-6-10-13a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z"/><path class="m" d="M12 15l3 3 5-6"/>',
+eye:'<path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle class="m" cx="16" cy="16" r="4"/>',
+key:'<circle cx="11" cy="16" r="5"/><path d="M16 16h12M24 16v4M28 16v3"/><path class="m" d="M9 16h4"/>',
+
 clip:'<rect x="7" y="6" width="18" height="22" rx="2"/><path d="M12 4h8v4h-8z"/><path class="m" d="M11 15h10M11 20h7"/>',
 route:'<circle cx="8" cy="24" r="3"/><circle cx="24" cy="8" r="3"/><path d="M11 24h9a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h9"/><path class="m" d="M18 13l3 3-3 3"/>',
 check:'<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path class="m" d="M10.5 14l2.5 2.5 4.5-5"/>',
@@ -16524,22 +16585,14 @@ choose:'<rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width=
 meal:'<path d="M4 16h24a12 10 0 0 1-24 0z"/><path d="M10 28h12"/><path class="m" d="M12 11c0-2 2-2 2-4M18 11c0-2 2-2 2-4"/>',
 map:'<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/><path class="m" d="M7 15h2M15 17h2M23 13h2"/>',
 cup:'<path d="M6 10h16v9a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M22 13h2a3 3 0 0 1 0 6h-2"/><path class="m" d="M10 4v3M14 4v3M18 4v3"/>'
-},M={'여행자 조건표':'clip','끊기지 않는 이동':'route','접근성 사전 확인':'check','근거 있는 견적':'receipt',
+},M={'사전 예습 자료':'cal','감각 친화 동선':'route','체험 학습 연계':'map','코디 동행 권장':'flag','함께하는 일정':'people','이동과 쉼':'rest','모임 시간':'talk','사업 설계':'clip','유형별 준비':'people','접근성 확인':'check','결과보고':'receipt','회의장 답사':'check','소통 서비스':'talk','행정 서류':'receipt','여행자 조건표':'clip','끊기지 않는 이동':'route','접근성 사전 확인':'check','근거 있는 견적':'receipt',
 '보조기기 정보 전달':'wheel','소통 방식 먼저':'talk','같은 속도로':'pace','회원을 잇는 자리':'people',
 '미리 알고 떠나는 일정':'cal','편안하게 표현하는 자리':'face','실제 상황에서 익히는 적응':'flag','가족과 함께, 또는 가족에게 쉼을':'people',
 '함께 짜는 일정':'cal','스스로 해내는 동선':'route','동료와 함께':'people','현장에서 함께 확인':'check',
 '쉬어 가는 일정':'rest','스스로 고르는 순간':'choose','식사와 건강':'meal',
 '쉼이 생기는 일정':'rest','부모가 만나는 자리':'talk','가족 단위 설계':'people','다음 장면 미리 알리기':'cal',
 '코디 현장 인솔':'flag','접근성 확인 실습':'check','모두의 코스 만들기':'map',
-'쉼이 있는 일정':'rest','함께하는 활동':'people','스스로 고르는 경험':'choose','종사자의 쉼':'cup'},IC2={target:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><path class="m" d="M16 16l9-9M21 7h4v4"/>',fam:'<circle cx="11" cy="10" r="3.5"/><circle cx="22" cy="11" r="3"/><path d="M4 26v-3a7 7 0 0 1 14 0v3M17 26v-2a5 5 0 0 1 10 0v2"/><path class="m" d="M14 18l2 2 2-2"/>'},TX={
-"parents":{"py":"82%","sub":"부모가 잠시 쉬고, 가족이 함께 추억을 만드는 여행","t1":"돌봄을 내려놓고,","t2":"부모도 여행자가 되는 ","em":"가족 여행","t3":"","lead":"오랜 돌봄에서 잠시 벗어나 쉬고 회복하며, 같은 길을 걷는 부모들과 공감하고, 가족과 자녀의 사회 참여와 추억을 만듭니다.","pur":"부모의 쉼과 회복, 가족의 추억과 자녀의 사회 참여","who":"부모회 회원 가족(부모·자녀·형제자매)","svc":"부모는 여행자로, 자녀는 참여하는 사람으로 떠납니다.","cards":["자녀 체험과 부모의 시간을 일정에 따로 둡니다","모임·교육 시간에 맞춰 공간을 정합니다","가족별 객실·이동, 형제자매 체험까지","장소 사진과 순서를 미리 드립니다"]},
-"day-center":{"py":"30%","sub":"센터 밖 현장에서 배우고, 지역과 만나는 여행","t1":"센터 밖에서 배우고,","t2":"지역과 ","em":"이어지는 여행","t3":"","lead":"이용인의 정서와 사회 적응을 돕고, 가족의 돌봄 부담을 덜며, 지역사회와 연결합니다. 낯선 환경이 부담이 아니라 경험이 되도록 준비합니다.","pur":"정서 환기와 자기표현, 사회 적응, 가족의 쉼","who":"센터 이용인과 선생님, 함께 가는 가족","svc":"이용인은 지역의 한 사람으로, 선생님은 이용인 곁에 머뭅니다.","cards":["사진 일정표로 다음 장면을 먼저 보여 드립니다","붐비지 않는 시간에, 쉴 곳과 대안 일정까지 둡니다","주문·식사·줄 서기를 이용인 속도에 맞춥니다","가족 여행은 추억을, 돌봄 일정은 보호자의 쉼을"]},
-"welfare-center":{"py":"62%","sub":"막혀 있던 여행권을 이용인의 실제 경험으로","t1":"막혀 있던 여행권을,","t2":"이용인의 ","em":"실제 경험","t3":"으로 잇는 여행","lead":"이동·비용·정보의 장벽에 막힌 여행권을 실제 경험으로 바꾸고, 이용인의 자립과 삶의 질을 높입니다. 일정·동행·비용·식사·숙박이 하나로 이어져야 끊어지지 않는 여행이 됩니다.","pur":"여행권의 실제 경험, 이용인의 자립과 삶의 질","who":"복지관 이용인과 담당 사회복지사","svc":"여행할 수 있는 환경을, 한 분 한 분의 여행 경험으로 바꿉니다.","cards":["이동·식사·소통 방식을 한 장으로 정리합니다","휠체어 수를 먼저 받아 특장버스를 배차합니다","입구·화장실·객실을 이용인 조건과 맞춰 봅니다","비용 항목을 나눠 근거를 보여 드립니다"]},
-"il-center":{"py":"50%","sub":"가고 싶은 곳부터 예산까지, 당사자가 결정하는 여행","t1":"가고 싶은 곳부터 예산까지,","t2":"","em":"당사자가 결정","t3":"하는 여행","lead":"관광을 넘어, 지역사회에서 주체적으로 살아가는 자립생활 역량과 이동·여가의 권리를 직접 경험합니다.","pur":"자기결정, 자존감 회복, 동료 관계, 이동·여가 권리 확인","who":"자립생활센터 당사자와 동료, 활동지원사","svc":"여행을 대신 짜지 않습니다. 결정할 수 있도록 정보와 조건을 준비합니다.","cards":["곳·식사·숙소·예산의 선택지를 먼저 드립니다","혼자 할 수 있는 일은 혼자 하도록 맞춥니다","같은 속도로, 이야기 나눌 여백을 둡니다","차량·화장실·숙소 접근성을 함께 봅니다"]},
-"vocational":{"py":"72%","sub":"일터의 긴장을 내려놓고, 자립의 경험을 넓히는 여행","t1":"일터의 긴장을 내려놓고,","t2":"","em":"자립의 경험","t3":"을 넓히는 여행","lead":"휴식을 넘어 근로 장애인의 직업 유지, 정서적 회복, 사회적 자립 역량을 함께 키웁니다.","pur":"소진 예방과 직업 유지, 소속감, 자기결정, 문화 향유","who":"근로 장애인과 종사자","svc":"일과 삶의 균형을 지키고, 다음 한 해를 일할 힘을 얻는 시간입니다.","cards":["차 타는 시간을 줄이고 쉬는 시간을 둡니다","동료와 종사자가 함께하는 체험을 넣습니다","식사와 체험을 고르고 비용을 확인해 봅니다","코디 동행(선택)으로 종사자도 쉬게 합니다"]},
-"association":{"py":"66%","sub":"개인이 엄두 내기 어려운 일정을, 단체가 함께 푸는 여행","t1":"혼자 엄두 내기 어려운 일정을,","t2":"","em":"단체가 함께","t3":" 풀어 가는 여행","lead":"이동·경제·정보의 장벽으로 소외되기 쉬운 회원에게 안전하고 동등한 여가와 사회참여의 기회를 마련합니다.","pur":"장벽을 함께 해결, 동료의 지지, 여행권과 자립","who":"단체·협회 회원과 임원, 동행하는 활동지원사","svc":"회원의 장애유형이 다르면, 준비의 첫 단계도 달라집니다.","cards":["휠체어 규격·배터리를 차량·항공과 맞춥니다","수어·문자·음성 중 편한 방식을 먼저 여쭙니다","휴식 간격과 화장실 동선을 일정에 넣습니다","총회·간담회를 여행 동선 안에 넣습니다"]},
-"university":{"py":"40%","sub":"교과서에서 배운 복지 가치를 현장에서 확인하는 여행","t1":"교과서에서 배운 복지 가치를,","t2":"","em":"현장에서 확인","t3":"하는 여행","lead":"이론으로 배운 복지의 가치를 현장에서 확인하고, 예비 사회복지사의 전문성과 감수성을 키우는 살아 있는 교육 과정입니다.","pur":"이론과 현장의 연결, 장애 감수성, 서비스 기획 역량","who":"사회복지학과 학생과 지도 교수","svc":"장애 체험이 아니라, 모두가 함께 갈 수 있는 여행의 기준을 배웁니다.","cards":["장소마다 현장 기준을 설명합니다","조별로 이동권과 접근성을 확인합니다","누구나 갈 수 있는 하루 코스를 짜 봅니다"]}
-}
+'쉼이 있는 일정':'rest','함께하는 활동':'people','스스로 고르는 경험':'choose','종사자의 쉼':'cup'},IC2={target:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><path class="m" d="M16 16l9-9M21 7h4v4"/>',fam:'<circle cx="11" cy="10" r="3.5"/><circle cx="22" cy="11" r="3"/><path d="M4 26v-3a7 7 0 0 1 14 0v3M17 26v-2a5 5 0 0 1 10 0v2"/><path class="m" d="M14 18l2 2 2-2"/>'},TX={"parents": {"py": "82%", "sub": "부모가 잠시 쉬고, 가족이 함께 추억을 만드는 여행", "t1": "돌봄을 내려놓고,", "t2": "부모도 여행자가 되는 ", "em": "가족 여행", "t3": "", "lead": "오랜 돌봄에서 잠시 벗어나 쉬고 회복하며, 같은 길을 걷는 부모들과 공감하고, 가족과 자녀의 사회 참여와 추억을 만듭니다.", "pur": "부모의 쉼과 회복, 가족의 추억과 자녀의 사회 참여", "who": "부모회 회원 가족(부모·자녀·형제자매)", "svc": "부모는 여행자로, 자녀는 참여하는 사람으로 떠납니다.", "cards": ["자녀 체험과 부모의 시간을 일정에 따로 둡니다", "모임·교육 시간에 맞춰 공간을 정합니다", "가족별 객실·이동, 형제자매 체험까지", "장소 사진과 순서를 미리 드립니다"], "in": "오랜 돌봄에서 잠시 벗어나, 부모도 여행자가 됩니다.", "pu": [["rest", "돌봄 소진의 회복", "몸과 마음을 재충전하는 시간"], ["peer", "부모들의 연대", "같은 길을 걷는 부모와 공감"], ["fam", "가족의 기억", "미뤄 온 경험을 가족과 함께"], ["soc", "자녀의 사회 참여", "낯선 곳과 사람을 만나는 경험"]]}, "day-center": {"py": "30%", "sub": "센터 밖 현장에서 배우고, 지역과 만나는 여행", "t1": "센터 밖에서 배우고,", "t2": "지역과 ", "em": "이어지는 여행", "t3": "", "lead": "이용인의 정서와 사회 적응을 돕고, 가족의 돌봄 부담을 덜며, 지역사회와 연결합니다. 낯선 환경이 부담이 아니라 경험이 되도록 준비합니다.", "pur": "정서 환기와 자기표현, 사회 적응, 가족의 쉼", "who": "센터 이용인과 선생님, 함께 가는 가족", "svc": "이용인은 지역의 한 사람으로, 선생님은 이용인 곁에 머뭅니다.", "cards": ["사진 일정표로 다음 장면을 먼저 보여 드립니다", "붐비지 않는 시간에, 쉴 곳과 대안 일정까지 둡니다", "주문·식사·줄 서기를 이용인 속도에 맞춥니다", "가족 여행은 추억을, 돌봄 일정은 보호자의 쉼을"], "in": "낯선 환경이 부담이 아니라 경험이 되도록 준비합니다.", "pu": [["face", "정서 환기와 자기표현", "자연과 문화 속에서 긴장을 풀고 표현"], ["flag", "사회 적응과 자립", "주문·이동을 실제 상황에서 익히기"], ["rest", "가족의 쉼", "가족은 숨을 고르고, 함께라면 추억으로"], ["people", "지역사회와의 만남", "센터 밖 사람과 장소로 넓히는 관계"]]}, "welfare-center": {"py": "62%", "sub": "막혀 있던 여행권을 이용인의 실제 경험으로", "t1": "막혀 있던 여행권을,", "t2": "이용인의 ", "em": "실제 경험", "t3": "으로 잇는 여행", "lead": "이동·비용·정보의 장벽에 막힌 여행권을 실제 경험으로 바꾸고, 이용인의 자립과 삶의 질을 높입니다. 일정·동행·비용·식사·숙박이 하나로 이어져야 끊어지지 않는 여행이 됩니다.", "pur": "여행권의 실제 경험, 이용인의 자립과 삶의 질", "who": "복지관 이용인과 담당 사회복지사", "svc": "여행할 수 있는 환경을, 한 분 한 분의 여행 경험으로 바꿉니다.", "cards": ["이동·식사·소통 방식을 한 장으로 정리합니다", "휠체어 수를 먼저 받아 특장버스를 배차합니다", "입구·화장실·객실을 이용인 조건과 맞춰 봅니다", "비용 항목을 나눠 근거를 보여 드립니다"], "in": "일정·동행·비용·식사·숙박을 하나로 이어, 끊기지 않는 여행을 만듭니다.", "pu": [["route", "이동의 장벽", "보조기기와 이동이 무리 없이 이어지게"], ["receipt", "비용의 장벽", "비용이 드는 곳의 근거를 분명하게"], ["check", "정보의 장벽", "접근성을 미리 알고 스스로 고르게"], ["key", "자립과 삶의 질", "기관 밖에서 선택하고 누리는 여가"]]}, "il-center": {"py": "50%", "sub": "가고 싶은 곳부터 예산까지, 당사자가 결정하는 여행", "t1": "가고 싶은 곳부터 예산까지,", "t2": "", "em": "당사자가 결정", "t3": "하는 여행", "lead": "관광을 넘어, 지역사회에서 주체적으로 살아가는 자립생활 역량과 이동·여가의 권리를 직접 경험합니다.", "pur": "자기결정, 자존감 회복, 동료 관계, 이동·여가 권리 확인", "who": "자립생활센터 당사자와 동료, 활동지원사", "svc": "여행을 대신 짜지 않습니다. 결정할 수 있도록 정보와 조건을 준비합니다.", "cards": ["곳·식사·숙소·예산의 선택지를 먼저 드립니다", "혼자 할 수 있는 일은 혼자 하도록 맞춥니다", "같은 속도로, 이야기 나눌 여백을 둡니다", "차량·화장실·숙소 접근성을 함께 봅니다"], "in": "관광을 넘어, 자립생활의 역량과 이동·여가의 권리를 직접 경험합니다.", "pu": [["choose", "자기결정", "곳·식사·숙소·예산을 스스로 정합니다"], ["heart", "자존감의 회복", "'나도 할 수 있다'는 확신"], ["peer", "동료와의 관계", "같은 경험의 동료와 넓히는 관계망"], ["check", "권리의 확인", "여행이 배려가 아닌 권리임을 확인"]]}, "vocational": {"py": "72%", "sub": "일터의 긴장을 내려놓고, 자립의 경험을 넓히는 여행", "t1": "일터의 긴장을 내려놓고,", "t2": "", "em": "자립의 경험", "t3": "을 넓히는 여행", "lead": "휴식을 넘어 근로 장애인의 직업 유지, 정서적 회복, 사회적 자립 역량을 함께 키웁니다.", "pur": "소진 예방과 직업 유지, 소속감, 자기결정, 문화 향유", "who": "근로 장애인과 종사자", "svc": "일과 삶의 균형을 지키고, 다음 한 해를 일할 힘을 얻는 시간입니다.", "cards": ["차 타는 시간을 줄이고 쉬는 시간을 둡니다", "동료와 종사자가 함께하는 체험을 넣습니다", "식사와 체험을 고르고 비용을 확인해 봅니다", "코디 동행(선택)으로 종사자도 쉬게 합니다"], "in": "휴식을 넘어, 직업 유지와 정서 회복, 사회적 자립을 함께 키웁니다.", "pu": [["rest", "소진 예방과 직업 유지", "긴장에서 벗어나 오래 일할 힘을"], ["people", "관계와 소속감", "동료·종사자 사이의 친밀감"], ["choose", "일상과 자기결정", "이동·식사·예산을 직접 해 보기"], ["soc", "문화 향유의 권리", "새로운 경험이 주는 성취와 자존감"]]}, "association": {"py": "66%", "sub": "개인이 엄두 내기 어려운 일정을, 단체가 함께 푸는 여행", "t1": "혼자 엄두 내기 어려운 일정을,", "t2": "", "em": "단체가 함께", "t3": " 풀어 가는 여행", "lead": "이동·경제·정보의 장벽으로 소외되기 쉬운 회원에게 안전하고 동등한 여가와 사회참여의 기회를 마련합니다.", "pur": "장벽을 함께 해결, 동료의 지지, 여행권과 자립", "who": "단체·협회 회원과 임원, 동행하는 활동지원사", "svc": "회원의 장애유형이 다르면, 준비의 첫 단계도 달라집니다.", "cards": ["휠체어 규격·배터리를 차량·항공과 맞춥니다", "수어·문자·음성 중 편한 방식을 먼저 여쭙니다", "휴식 간격과 화장실 동선을 일정에 넣습니다", "총회·간담회를 여행 동선 안에 넣습니다"], "in": "소외되기 쉬운 회원에게 동등한 여가와 사회참여의 기회를 만듭니다.", "pu": [["route", "장벽을 함께 해결", "차량·비용·동행을 단체가 묶어 해결"], ["peer", "동료의 지지", "같은 경험의 동료와 함께 움직입니다"], ["key", "여행권과 자립", "시혜가 아닌 권리로 떠나는 여행"], ["check", "현장의 확인", "접근성의 차이를 직접 보고 말할 근거"]]}, "university": {"py": "40%", "sub": "교과서에서 배운 복지 가치를 현장에서 확인하는 여행", "t1": "교과서에서 배운 복지 가치를,", "t2": "", "em": "현장에서 확인", "t3": "하는 여행", "lead": "이론으로 배운 복지의 가치를 현장에서 확인하고, 예비 사회복지사의 전문성과 감수성을 키우는 살아 있는 교육 과정입니다.", "pur": "이론과 현장의 연결, 장애 감수성, 서비스 기획 역량", "who": "사회복지학과 학생과 지도 교수", "svc": "장애 체험이 아니라, 모두가 함께 갈 수 있는 여행의 기준을 배웁니다.", "cards": ["장소마다 현장 기준을 설명합니다", "조별로 이동권과 접근성을 확인합니다", "누구나 갈 수 있는 하루 코스를 짜 봅니다"], "in": "예비 사회복지사의 전문성과 감수성을 키우는 현장 수업입니다.", "pu": [["map", "이론과 현장의 연결", "이동권·접근성을 현장에서 확인"], ["eye", "장애 감수성", "지나쳤던 장벽을 발견합니다"], ["clip", "직무 역량", "맞춤 코스와 안전 대책 기획 연습"], ["soc", "복지로서의 여가", "관광약자의 여행권과 복지의 역할"]]}, "workshop": {"draft": 1, "py": "45%", "sub": "회의도, 휴식도 무장애로 준비하는 워크숍", "t1": "회의실 문턱부터 확인하는,", "t2": "", "em": "모두의 워크숍", "t3": "", "in": "장애인·비장애인 직원이 함께 회의하고 쉬는 일정을 준비합니다.", "who": "기관·단체 직원(장애인·비장애인 함께)", "svc": "회의장 접근성과 행정 서류까지 한 번에 맞춥니다.", "cards": ["회의실 단차·무대 경사로·마이크 동선을 봅니다", "수어·문자통역은 필요한 회의에 선택합니다", "일정표·견적서는 표준 양식으로 드립니다"], "pu": [["check", "함께하는 회의", "회의장 단차·경사로·마이크 동선까지"], ["rest", "직원의 쉼과 회복", "회의 사이에 쉼이 있는 일정"], ["receipt", "행정까지 한 번에", "표준 양식 서류와 결과보고"]]}, "special-school": {"draft": 1, "py": "45%", "sub": "학생 한 명 한 명의 속도에 맞춘 체험학습", "t1": "교실 밖에서 배우고,", "t2": "", "em": "스스로 해 보는", "t3": " 체험학습", "in": "학생마다 다른 감각과 속도에 맞춰, 낯선 곳이 배움이 되게 합니다.", "who": "특수학교 학생과 담임·보조 선생님", "svc": "예습한 장면을 현장에서 직접 만나고 해 봅니다.", "cards": ["장소 사진과 순서를 담은 일정표를 미리 드립니다", "혼잡한 시간을 피하고 쉼터를 확인합니다", "만지고 듣는 체험으로 교과와 잇습니다", "코디 동행은 선택, 버스마다 한 명을 권장합니다"], "pu": [["cal", "미리 알고 떠나기", "사진 일정표로 장소와 순서 예습"], ["map", "교과와 이어지는 체험", "만지고 듣는 체험으로 교과 연결"], ["check", "안전한 현장", "답사와 안전 수칙, 쉼터 확인"]]}, "church": {"draft": 1, "py": "50%", "sub": "장애인 부서 성도와 교사, 가족이 함께하는 여행", "t1": "예배와 쉼, 여행이", "t2": "", "em": "한 일정 안에서", "t3": " 함께", "in": "장애유형이 달라도 모두 함께할 수 있는 곳과 속도를 고릅니다.", "who": "장애인 부서 성도와 교사, 가족", "svc": "봉사자가 이동과 돌봄을 모두 떠안지 않도록 준비합니다.", "cards": ["장애유형을 먼저 여쭙고 함께 갈 곳을 고릅니다", "차량·걷는 거리·쉬는 자리를 미리 확인합니다", "예배·나눔 시간과 공간을 일정에 넣습니다"], "pu": [["people", "함께하는 공동체", "성도·교사·가족이 한 일정으로"], ["rest", "여유 있는 쉼", "장소 수를 줄이고 쉬는 시간 넉넉히"], ["talk", "모임과 나눔", "예배·나눔의 시간과 공간을 일정에"]]}, "local-gov": {"draft": 1, "py": "50%", "sub": "사업 목적과 결과보고까지 함께 설계하는 여행", "t1": "사업 목적에서 시작해,", "t2": "", "em": "결과보고까지", "t3": " 설계합니다", "in": "무장애 관광 사업의 목적과 대상에 맞춰 일정과 서비스를 구성합니다.", "who": "지자체·공공기관 사업 담당자와 참가자", "svc": "다양한 장애유형을 한 번에 맞이할 준비를 합니다.", "cards": ["사업 목적과 대상에 맞춰 일정을 짭니다", "특장버스, 수어·음성 해설(선택)을 함께 준비합니다", "방문지 접근성을 현장에서 함께 확인합니다", "표준 양식 서류, 결과보고는 기관 요청대로"], "pu": [["flag", "사업 목적 달성", "목적과 대상에 맞춘 일정 설계"], ["people", "모두를 맞이하는 운영", "장애유형별 준비를 한 번에"], ["receipt", "근거 있는 행정", "표준 양식 서류와 현장 사진 기록"]]}}
 ,ILL='<svg class="ill" viewBox="0 0 170 110" aria-hidden="true" focusable="false"><path d="M0 92 C26 58 46 50 70 70 C88 54 104 44 128 60 C146 52 158 56 170 62 V110 H0Z" fill="#E4F3EF" stroke="#8FD3C8" stroke-width="1.4"/><path d="M10 100 C50 88 110 92 170 86" fill="none" stroke="#8FD3C8" stroke-width="1.4"/><g stroke="#12355B" stroke-width="1.3" fill="none"><path d="M112 104V74M126 104V66M140 104V76M154 104V70"/></g><g fill="#5FC4B4"><circle cx="112" cy="70" r="5.5"/><circle cx="126" cy="62" r="5.5"/><circle cx="140" cy="72" r="5.5"/><circle cx="154" cy="66" r="5.5"/></g><g fill="#12355B"><circle cx="112" cy="70" r="1.8"/><circle cx="126" cy="62" r="1.8"/><circle cx="140" cy="72" r="1.8"/><circle cx="154" cy="66" r="1.8"/></g><path d="M30 30a7 7 0 0 1 13-3 5 5 0 0 1 8 4H26a4 4 0 0 1 4-1z" fill="#F2F8FB" stroke="#B9D3E3" stroke-width="1.2"/></svg>';
 var AUD={};try{JSON.parse(document.getElementById('doori-data').textContent).AUD.forEach(function(a){if(a.prep&&a.prep.length>=3)AUD[a.id]=a})}catch(e){}
 function e(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -16550,24 +16603,39 @@ function chips(){var hk=document.getElementById('hk');if(!hk||hk.getAttribute('d
  [].forEach.call(ch.querySelectorAll('button'),function(b,i){var n=b.textContent.trim();b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+(OI[n]||'')+'</svg><span>'+e(n)+'</span>';if(i>=7)b.classList.add('xh')});
  var mo=document.createElement('button');mo.type='button';mo.className='more';mo.setAttribute('aria-expanded','false');mo.textContent='더보기 ▾';
  mo.addEventListener('click',function(){var o=hk.classList.toggle('open');mo.setAttribute('aria-expanded',o?'true':'false');mo.textContent=o?'접기 ▴':'더보기 ▾'});ch.appendChild(mo);}
+var KEYS=[],SHOW=null,ROLL=/[?&]gxroll=1/.test(location.search)||window.GX_ROLL===true,RT=null,PAUSE=false,USER=false;
+function D(){return window.BF_AUD_D||[]}
+function keyOf(n){var x=D().filter(function(b){return b.n===n})[0];return x?(x.f||'').replace('#for-',''):''}
+function chipBy(k){var r=null;[].forEach.call(document.querySelectorAll('#hk .ch button:not(.more)'),function(b){if(keyOf(b.textContent.trim())===k)r=b});return r}
 function hideGx(){var g=document.getElementById('gx');if(g)g.remove();var a=audb();if(a)a.classList.remove('gx-on')}
-function build(k){var a=audb(),A=AUD[k],T=TX[k],B=(window.BF_AUD_D||[]).filter(function(x){return x.f==='#for-'+k})[0];
- if(!a||!A||!B||!T){hideGx();return}
- var g=document.getElementById('gx');if(g&&g.getAttribute('data-k')===k)return;if(g)g.remove();
+function pu(T){return (T.pu||[]).map(function(x){return '<li><i>'+s(P[x[0]])+'</i><div><b>'+e(x[1])+'</b><span>'+e(x[2])+'</span></div></li>'}).join('')}
+function build(k,cur){var a=audb(),A=AUD[k],T=TX[k],B=D().filter(function(x){return x.f==='#for-'+k})[0];
+ if(!a||!A||!B||!T){return false}
+ var g=document.getElementById('gx');if(g&&g.getAttribute('data-k')===k){mark(k,cur);return true}
  var name=B.n,sl=(B.slides||[])[0]||{};
- var cards=A.prep.map(function(x,i){return '<li>'+s(P[M[x[0]]])+'<div><b>'+e(x[0])+'</b><span>'+e(T.cards[i]||'')+'</span></div></li>'}).join('');
- g=document.createElement('section');g.id='gx';g.setAttribute('data-k',k);g.setAttribute('aria-label',name+' 여행 안내');
- g.innerHTML='<div class="band">'+(sl.img?'<img src="img/'+e(sl.img)+'" alt="" style="object-position:'+e(((sl.pos||'50% 50%').split(' ')[0])+' '+(T.py||'40%'))+'!important">':'')+'<div class="t"><p class="bc">기관별 여행상품 › '+e(name)+'</p><h2>'+e(name)+'</h2><p class="s">'+e(T.sub)+'</p></div></div>'+
- '<div class="mid"><div class="why"><div><h3>'+e(T.t1)+'<br>'+e(T.t2)+'<em>'+e(T.em)+'</em>'+e(T.t3)+'</h3><p>'+e(T.lead)+'</p></div>'+ILL+'</div><span class="ln"></span>'+
- '<div class="pt"><div><i>'+s(IC2.target)+'</i><b>목적</b><span>'+e(T.pur)+'</span></div><div><i>'+s(IC2.fam)+'</i><b>주요 대상</b><span>'+e(T.who)+'</span></div></div></div>'+
- '<div class="sv"><div class="h"><b>그래서 이렇게 준비합니다</b><span>'+e(T.svc)+'</span></div><ul class="cards" style="--n:'+A.prep.length+'">'+cards+'</ul></div>'+
- '<div class="act"><a class="p" href="#quote?'+e(k)+'|">맞춤여행상담하기 ›</a><a class="o" href="#nm-cnt">'+e(name)+' 여행상품 보기 ›</a><a class="o" href="#for-'+e(k)+'" style="border-color:#C9D3DE">전체 글 보기</a><button type="button" class="x">처음 화면으로</button></div>';
- g.querySelector('.o').addEventListener('click',function(ev){ev.preventDefault();var t=document.querySelector('#main .nm-pick');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
- g.querySelector('.x').addEventListener('click',function(){var x=a.querySelector('.af .x');if(x)x.click();hideGx();var hs=document.getElementById('hk');if(hs)hs.scrollIntoView({block:'nearest'})});
- a.after(g);a.classList.add('gx-on');}
-function sync(){chips();var pb=document.querySelector('#hk .ch button[aria-pressed=true]');if(pb&&innerWidth<=600&&pb.parentNode.getAttribute('data-sc')!==pb.textContent){pb.parentNode.setAttribute('data-sc',pb.textContent);var c=pb.parentNode,r=pb.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.left<cr.left+16||r.right>cr.right-16)c.scrollLeft+=r.left-cr.left-16;}var a=audb();if(!a)return;var f=a.querySelector('.af');if(f&&f.getAttribute('data-k'))build(f.getAttribute('data-k'));else hideGx()}
+ var cards=A.prep.map(function(x,i){return '<li>'+s(P[M[x[0]]])+'<div><b>'+e(x[0])+'</b><span>'+e((T.cards||[])[i]||x[1]||'')+'</span></div></li>'}).join('');
+ var n=document.createElement('section');n.id='gx';n.setAttribute('data-k',k);n.setAttribute('aria-label',name+' 여행 안내');if(cur&&ROLL)n.className='rl';
+ n.innerHTML='<div class="band">'+(sl.img?'<img src="img/'+e(sl.img)+'" alt="" style="object-position:'+e(((sl.pos||'50% 50%').split(' ')[0])+' '+(T.py||'40%'))+'!important">':'')+'<div class="t"><h2>'+e(name)+'</h2><p class="s">'+e(T.sub)+'</p></div></div>'+
+ '<div class="mid mx"><div class="in"><h3>'+e(T.t1)+'<br>'+e(T.t2)+'<em>'+e(T.em)+'</em>'+e(T.t3)+'</h3><p>'+e(T.in||'')+'</p><p class="w"><b>함께 떠나는 분</b>'+e(T.who)+'</p></div><ul class="pu" style="--p:'+(T.pu||[]).length+'">'+pu(T)+'</ul></div>'+
+ '<div class="sv"><div class="h"><b>그래서 이렇게 준비합니다</b><span>'+e(T.svc)+'</span><div class="act"><a class="p" href="#quote?'+e(k)+'|">맞춤여행상담하기 ›</a><a class="o" href="#nm-cnt">'+e(name)+' 여행상품 보기 ›</a><a class="l" href="#for-'+e(k)+'">전체 글 보기</a></div></div><ul class="cards" style="--n:'+A.prep.length+'">'+cards+'</ul></div>';
+ n.querySelector('.o').addEventListener('click',function(ev){ev.preventDefault();stop();var c=chipBy(k);if(c&&c.getAttribute('aria-pressed')!=='true')c.click();setTimeout(function(){var t=document.querySelector('#main .nm-pick');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+ n.addEventListener('mouseenter',function(){PAUSE=true});n.addEventListener('mouseleave',function(){PAUSE=false});
+ n.addEventListener('focusin',function(){PAUSE=true});n.addEventListener('focusout',function(){PAUSE=false});
+ if(g)g.replaceWith(n);else a.after(n);a.classList.add('gx-on');mark(k,cur);return true}
+function mark(k,cur){[].forEach.call(document.querySelectorAll('#hk .ch button'),function(b){b.classList.toggle('cur',!!cur&&keyOf(b.textContent.trim())===k)})}
+function stop(){USER=true;if(RT){clearInterval(RT);RT=null}}
+function roll(){if(RT||!ROLL||USER)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ RT=setInterval(function(){if(PAUSE||USER||document.hidden)return;var pb=document.querySelector('#hk .ch button[aria-pressed=true]');if(pb)return;
+  var ks=D().map(function(b){return (b.f||'').replace('#for-','')}).filter(function(k){return AUD[k]&&TX[k]});if(!ks.length)return;
+  var i=ks.indexOf(SHOW);SHOW=ks[(i+1)%ks.length];build(SHOW,true)},8000)}
+function sync(){chips();var pb=document.querySelector('#hk .ch button[aria-pressed=true]');if(pb&&innerWidth<=600&&pb.parentNode.getAttribute('data-sc')!==pb.textContent){pb.parentNode.setAttribute('data-sc',pb.textContent);var c=pb.parentNode,r=pb.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.left<cr.left+16||r.right>cr.right-16)c.scrollLeft+=r.left-cr.left-16;}
+ var a=audb();if(!a)return;var f=a.querySelector('.af'),k='';
+ if(f&&f.getAttribute('data-k'))k=f.getAttribute('data-k');else if(pb)k=keyOf(pb.textContent.trim());
+ if(k&&build(k,false)){SHOW=k;stop();return}
+ if(!SHOW||!(AUD[SHOW]&&TX[SHOW]))SHOW='parents';build(SHOW,true)}
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#hk .ch button:not(.more)'))stop()},true);
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(sync,30)}).observe(document.body,{childList:true,subtree:true});
-sync();
+sync();roll();
 })();
 </script>
 
