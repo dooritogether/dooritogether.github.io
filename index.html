@@ -16335,5 +16335,91 @@ function syncLine(){var l=document.getElementById('orgline-v323');if(!l)return;v
 var st;new MutationObserver(function(){clearTimeout(st);st=setTimeout(syncLine,90)}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="orgtop-v326-css">
+#hk{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;margin:0 0 6px}
+#hk *{box-sizing:border-box}
+#hk .h{font-size:17px;line-height:1.4;font-weight:600;color:#0D2A3F;margin:0 0 6px;max-width:none}
+#hk .ch{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0;padding:0;align-items:center}
+#hk .ch .lb{font-size:15px;font-weight:600;color:#12355B;margin-right:4px}
+#hk .ch button{flex:none;min-height:44px;padding:0 14px;border:1px solid #C9D3DE;border-radius:22px;background:#fff;color:#243746;font:inherit;font-size:15px!important;line-height:1!important;cursor:pointer;white-space:nowrap}
+#hk .ch button:hover{border-color:#12355B}
+#hk .ch button[aria-pressed=true]{border:2px solid #12355B;color:#12355B;font-weight:600;padding:0 13px}
+#hk .ch button:focus-visible,#hk select:focus-visible{outline:3px solid #8FD3C8;outline-offset:2px}
+#hk label{display:none}
+#hk select{display:none;width:100%;height:48px;border:1px solid #9AA9B8;border-radius:10px;padding:0 14px;font:inherit;font-size:16px;color:#0D2A3F;background:#fff}
+html body #main .audb.hk-on .tabs,html body #main .audb.hk-on .msg{display:none!important}
+html body #main .audb.hk-on .in{padding-top:10px!important}
+html body #main .nm-sec.nm-first.nm-pick{padding-top:12px!important}
+html body #main .nm-pick .org-tg,html body #main .nm-pick #org-box.hk-hide{display:none!important}
+#main .audb .af li.ic{display:grid!important;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:start}
+#main .audb .af li.ic>svg{grid-row:1 / span 3;width:30px;height:30px;margin-top:2px;fill:none;stroke:#12355B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#main .audb .af li.ic>svg .m{stroke:#5FC4B4}
+#main .audb .af li.ic>*:not(svg){grid-column:2}
+@media(min-width:601px){html body #main .audb.hk-on .g .ph{height:250px!important;min-height:0!important}}
+@media(max-width:600px){#hk .h{font-size:16px}#hk .ch{display:none}#hk label{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#hk select{display:block}
+ #main .audb .af li.ic{grid-template-columns:28px minmax(0,1fr);column-gap:8px}#main .audb .af li.ic>svg{width:26px;height:26px}}
+</style>
+<script id="orgtop-v326-js">
+(function(){
+var HEAD='기관마다 떠나는 이유가 다릅니다. 우리는 그 이유에 맞춰 여행을 설계합니다.';
+var P={
+clip:'<rect x="7" y="6" width="18" height="22" rx="2"/><path d="M12 4h8v4h-8z"/><path class="m" d="M11 15h10M11 20h7"/>',
+route:'<circle cx="8" cy="24" r="3"/><circle cx="24" cy="8" r="3"/><path d="M11 24h9a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h9"/><path class="m" d="M18 13l3 3-3 3"/>',
+check:'<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path class="m" d="M10.5 14l2.5 2.5 4.5-5"/>',
+receipt:'<path d="M8 4h16v24l-3-2-2.5 2-2.5-2-2.5 2-2.5-2-3 2z"/><path class="m" d="M12 11h8M12 16h8M12 21h5"/>',
+wheel:'<circle cx="13" cy="21" r="6"/><circle cx="12" cy="6" r="2"/><path d="M12 9v7h8l3 7h3"/><path class="m" d="M12 12h6"/>',
+talk:'<path d="M5 8h14v9H11l-4 3v-3H5z"/><path class="m" d="M19 12h8v9h-2v3l-4-3h-5v-4"/>',
+pace:'<path d="M4 12h18M4 20h18"/><path class="m" d="M22 8l5 4-5 4M22 16l5 4-5 4"/>',
+people:'<circle cx="11" cy="9" r="3"/><circle cx="22" cy="10" r="2.5"/><path d="M5 25v-4a6 6 0 0 1 12 0v4M17 25v-3a5 5 0 0 1 10 0v3"/><path class="m" d="M4 28h24"/>',
+cal:'<rect x="5" y="7" width="22" height="19" rx="2"/><path d="M5 12h22M11 4v5M21 4v5"/><path class="m" d="M10 18l3 3 6-6"/>',
+face:'<circle cx="16" cy="16" r="11"/><path d="M12 13v1M20 13v1"/><path class="m" d="M11 19a6 6 0 0 0 10 0"/>',
+flag:'<path d="M8 28V5"/><path d="M8 6h15l-3 5 3 5H8"/><path class="m" d="M5 28h8"/>',
+rest:'<path d="M4 20h24M7 20v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M10 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path class="m" d="M14 26h4"/>',
+choose:'<rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><path class="m" d="M19 22l3 3 5-6"/>',
+meal:'<path d="M4 16h24a12 10 0 0 1-24 0z"/><path d="M10 28h12"/><path class="m" d="M12 11c0-2 2-2 2-4M18 11c0-2 2-2 2-4"/>',
+map:'<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/><path class="m" d="M7 15h2M15 17h2M23 13h2"/>',
+cup:'<path d="M6 10h16v9a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M22 13h2a3 3 0 0 1 0 6h-2"/><path class="m" d="M10 4v3M14 4v3M18 4v3"/>'
+};
+var M={'여행자 조건표':'clip','끊기지 않는 이동':'route','접근성 사전 확인':'check','근거 있는 견적':'receipt',
+'보조기기 정보 전달':'wheel','소통 방식 먼저':'talk','같은 속도로':'pace','회원을 잇는 자리':'people',
+'미리 알고 떠나는 일정':'cal','편안하게 표현하는 자리':'face','실제 상황에서 익히는 적응':'flag','가족과 함께, 또는 가족에게 쉼을':'people',
+'함께 짜는 일정':'cal','스스로 해내는 동선':'route','동료와 함께':'people','현장에서 함께 확인':'check',
+'쉬어 가는 일정':'rest','스스로 고르는 순간':'choose','식사와 건강':'meal',
+'쉼이 생기는 일정':'rest','부모가 만나는 자리':'talk','가족 단위 설계':'people','다음 장면 미리 알리기':'cal',
+'코디 현장 인솔':'flag','접근성 확인 실습':'check','모두의 코스 만들기':'map',
+'쉼이 있는 일정':'rest','함께하는 활동':'people','스스로 고르는 경험':'choose','종사자의 쉼':'cup'};
+var picked=false,built=false;
+function audb(){return document.querySelector('#main .audb')}
+function tabs(){var a=audb();return a?[].slice.call(a.querySelectorAll('.tabs button')):[]}
+function sync(){var d=document.getElementById('hk');if(!d)return;var t=tabs(),si=-1;
+ if(picked)t.forEach(function(b,i){if(b.getAttribute('aria-selected')==='true')si=i});
+ [].forEach.call(d.querySelectorAll('.ch button'),function(b,i){b.setAttribute('aria-pressed',i===si?'true':'false')});
+ var s=d.querySelector('select');if(s)s.value=si<0?'':String(si);}
+function noFilter(i){setTimeout(function(){var D=window.BF_AUD_D||[],k=D[i]&&(D[i].f||'').replace('#for-','');if(!k)return;if(document.querySelector('.nm-pick #aud-bar .ad-i[data-aud="'+k+'"]'))return;var all=document.querySelector('.nm-pick #aud-bar .ad-i[data-aud=""]');if(all&&all.getAttribute('aria-pressed')!=='true')all.click()},20)}
+function icons(){var a=audb();if(!a)return;[].forEach.call(a.querySelectorAll('.af li:not(.ic)'),function(li){var b=li.querySelector('b'),k=b&&M[b.textContent.trim()];if(!k)return;li.classList.add('ic');li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+P[k]+'</svg>')})}
+function build(){if(built)return;var a=audb(),t=tabs();if(!a||!t.length)return;var inn=a.querySelector('.in')||a;built=true;
+ var d=document.createElement('div');d.id='hk';
+ var h=document.createElement('p');h.className='h';h.textContent=HEAD;d.appendChild(h);
+ var ch=document.createElement('div');ch.className='ch';ch.setAttribute('role','group');ch.setAttribute('aria-label','우리 기관 고르기');
+ var lb=document.createElement('span');lb.className='lb';lb.textContent='우리 기관 고르기';ch.appendChild(lb);
+ var lab=document.createElement('label');lab.htmlFor='hk-sel';lab.textContent='우리 기관 고르기';
+ var sel=document.createElement('select');sel.id='hk-sel';var o0=document.createElement('option');o0.value='';o0.textContent='우리 기관 고르기';sel.appendChild(o0);
+ t.forEach(function(tb,i){var nm=tb.textContent.trim();var b=document.createElement('button');b.type='button';b.textContent=nm;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){picked=true;var x=tabs()[i];if(x)x.click();noFilter(i);setTimeout(sync,30)});ch.appendChild(b);
+  var o=document.createElement('option');o.value=String(i);o.textContent=nm;sel.appendChild(o)});
+ sel.addEventListener('change',function(){if(sel.value===''){var x=a.querySelector('.af .x');picked=false;if(x)x.click();sync();return}picked=true;var tb=tabs()[+sel.value];if(tb)tb.click();noFilter(+sel.value);setTimeout(sync,30)});
+ d.appendChild(ch);d.appendChild(lab);d.appendChild(sel);
+ inn.insertBefore(d,inn.firstChild);a.classList.add('hk-on');
+ var ob=document.getElementById('org-box');if(ob)ob.classList.add('hk-hide');
+ new MutationObserver(sync).observe(a.querySelector('.tabs'),{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+ sync();}
+document.addEventListener('click',function(e){var c=e.target.closest?e.target:null;if(!c)return;
+ if(c.closest('#main .audb .tabs button'))picked=true;
+ if(c.closest('#main .audb .af .x')||c.closest('#main .audb .pz')){picked=false;setTimeout(sync,30)}},true);
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){build();icons()},40)}).observe(document.body,{childList:true,subtree:true});
+build();icons();
+})();
+</script>
+
 </body>
 </html>
