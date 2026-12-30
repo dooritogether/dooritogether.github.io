@@ -16206,7 +16206,7 @@ html:root body #main#main .pnx.v5.pnx .v5rv article p+p::before{content:"· ";}
 
  /* 짧은 줄 목록 두 단: 4줄 이상, 모든 줄이 한 줄이고 칸 폭의 42% 이하일 때만 (PC) */
  function cols(){if(innerWidth<1024)return;var m=document.getElementById('main');if(!m)return;
-  m.querySelectorAll('ul:not([data-tc]),ol:not([data-tc])').forEach(function(l){l.dataset.tc='1';
+  m.querySelectorAll('ul:not([data-tc]),ol:not([data-tc])').forEach(function(l){if(!l.offsetHeight||l.clientWidth<560)return;l.dataset.tc='1';
    var s=getComputedStyle(l);if(s.display!=='block'||l.closest('nav,[role=tablist],.v5tab,.dtp-ut,header,footer'))return;
    var li=[].filter.call(l.children,function(c){return c.tagName==='LI'&&c.offsetHeight>0;});if(li.length<4||li.length>12||li.length!==l.children.length)return;
    var W=l.clientWidth;if(W<560)return;
@@ -16219,7 +16219,8 @@ html:root body #main#main .pnx.v5.pnx .v5rv article p+p::before{content:"· ";}
  function later(){if(!q)q=setTimeout(run,120);}
  function reset(){var m=document.getElementById('main');if(!m)return;m.querySelectorAll('[data-tg]').forEach(function(e){(e.dataset.tgp||'').split(',').forEach(function(p){if(p)e.style.removeProperty(p);});delete e.dataset.tg;delete e.dataset.tgp;});m.querySelectorAll('[data-tc]').forEach(function(l){delete l.dataset.tc;l.classList.remove('v322-2c');});run();}
  var w=innerWidth,rt=null;addEventListener('resize',function(){if(Math.abs(innerWidth-w)<2)return;w=innerWidth;clearTimeout(rt);rt=setTimeout(reset,200);});
- function start(){var m=document.getElementById('main');if(!m){setTimeout(start,200);return;}new MutationObserver(later).observe(m,{childList:true,subtree:true});run();}
+ document.addEventListener('click',function(){setTimeout(cols,60);setTimeout(cols,400);},true);
+ function start(){var m=document.getElementById('main');if(!m){setTimeout(start,200);return;}new MutationObserver(later).observe(m,{childList:true,subtree:true});run();setTimeout(cols,1500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(cols,100);});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script></body>
