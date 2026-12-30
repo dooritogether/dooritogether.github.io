@@ -16421,71 +16421,73 @@ build();icons();
 })();
 </script>
 
-<style id="orgpage-v328-css">
-/* v328 기관별 화면 새 틀(대표님 12-30 GPT 구성 '이 틀로 진행'·'올려줘봐') */
-
-html body #main .audb #hk .ch{flex-wrap:nowrap!important;overflow:hidden}
-html body #main .audb #hk.open .ch{flex-wrap:wrap!important}
-html body #main .audb #hk.open .ch button.xh,html body #main .audb #hk .ch button.xh[aria-pressed=true]{display:inline-flex!important}
-html body #main .audb #hk .ch button{display:inline-flex;align-items:center}
-html body #main .audb #hk:not(.open) .ch:has(button.xh[aria-pressed=true]) button:nth-of-type(6){display:none!important}
+<style id="orgpage-v329-css">
+/* v329 기관별 화면 GPT 디자인 그대로(대표님 12-30 "이런디자인을 해줘") */
+html body #main .audb #hk .ch{flex-wrap:nowrap!important;overflow:hidden!important}
+html body #main .audb #hk .ch .lb{flex:none!important;white-space:nowrap!important}
+html body #main .audb #hk .ch button{flex:none!important;display:inline-flex!important;align-items:center!important}
 html body #main .audb #hk .ch button[aria-pressed=true]{background:#12355B!important;color:#fff!important;border-color:#12355B!important}
 html body #main .audb #hk .ch button.more{color:#12355B!important}
 html body #main .audb #hk .ch button.xh{display:none!important}
+html body #main .audb #hk.open .ch{flex-wrap:wrap!important}
+html body #main .audb #hk.open .ch button.xh,html body #main .audb #hk .ch button.xh[aria-pressed=true]{display:inline-flex!important}
+html body #main .audb #hk:not(.open) .ch:has(button.xh[aria-pressed=true]) button:nth-of-type(6){display:none!important}
 html body #main .audb.gx-on .af,html body #main .audb.gx-on .g{display:none!important}
-html body #main .audb #hk .ch .lb{flex:none!important;white-space:nowrap!important}
-html body #main .audb #hk .ch button{flex:none!important}
-html body #gx div,html body #gx p,html body #gx span,html body #gx h2,html body #gx h3,html body #gx ul,html body #gx li{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;min-height:0!important;width:auto!important}
-html body #gx{font-family:Pretendard,"Noto Sans KR",sans-serif!important;color:#243746!important;margin:0 auto 4px!important;max-width:1192px!important;padding:0!important}
-@media(max-width:1240px){html body #gx{margin:0 24px 4px!important}}@media(max-width:600px){html body #gx{margin:0 16px 4px!important}}
-html body #gx *{box-sizing:border-box!important}
-html body #gx .band{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;height:150px!important;border-radius:10px!important;overflow:hidden!important;background:#F2F7F7!important}
-html body #gx .band .t{padding:22px 28px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
-html body #gx .band .bc{font-size:13px!important;color:#5A6B7B!important;margin:0 0 6px!important}
-html body #gx .band h2{font-size:26px!important;line-height:1.3!important;font-weight:700!important;color:#0D2A3F!important;margin:0 0 6px!important;padding-left:12px!important;border-left:3px solid #5FC4B4!important;font-family:inherit!important}
-html body #gx .band p.s{font-size:16px!important;line-height:1.5!important;color:#243746!important;margin:0!important}
-html body #gx .band img{width:100%!important;height:150px!important;object-fit:cover!important;object-position:50% 85%!important;display:block!important}
-html body #gx .mid{display:grid!important;grid-template-columns:minmax(0,7fr) 1px minmax(0,5fr)!important;gap:32px!important;padding:22px 4px 18px!important;border-bottom:1px solid #E3E8EE!important}
-html body #gx .mid .ln{background:#E3E8EE!important}
-html body #gx .why{display:grid!important;grid-template-columns:minmax(0,1fr) 150px!important;gap:16px!important;align-items:end!important}
-html body #gx .why h3{font-size:28px!important;line-height:1.35!important;font-weight:700!important;color:#0D2A3F!important;margin:0 0 10px!important;word-break:keep-all!important}
-html body #gx .why p{font-size:16px!important;line-height:1.65!important;margin:0!important;word-break:keep-all!important}
-html body #gx .why svg{width:150px!important;height:96px!important;fill:none!important;stroke:#12355B!important;stroke-width:1.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body #gx .why svg .m{stroke:#5FC4B4!important}
-html body #gx .pt{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:16px!important}
-html body #gx .pt div{display:grid!important;grid-template-columns:52px 118px minmax(0,1fr)!important;gap:12px!important;align-items:center!important}
-html body #gx .pt i{width:52px!important;height:52px!important;border-radius:50%!important;background:#EAF5F3!important;display:flex!important;align-items:center!important;justify-content:center!important}
-html body #gx .pt i svg{width:28px!important;height:28px!important;fill:none!important;stroke:#12355B!important;stroke-width:1.5!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body #gx .pt i svg .m{stroke:#2F8F80!important}
-html body #gx .pt b{font-size:17px!important;color:#0D2A3F!important;font-weight:600!important}
-html body #gx .pt span{font-size:15px!important;line-height:1.55!important;color:#43566A!important;word-break:keep-all!important}
-html body #gx .sv{padding:18px 4px 0!important}
-html body #gx .sv .h{display:flex!important;align-items:baseline!important;gap:14px!important;margin:0 0 12px!important;flex-wrap:wrap!important}
-html body #gx .sv .h b{font-size:22px!important;color:#0D2A3F!important;font-weight:700!important}
+html body #gx div,html body #gx p,html body #gx span,html body #gx h2,html body #gx h3,html body #gx ul,html body #gx li,html body #gx b,html body #gx i{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;min-height:0!important;width:auto!important;font-style:normal!important}
+html body #gx{font-family:Pretendard,"Noto Sans KR",sans-serif!important;color:#243746!important;margin:4px auto 4px!important;max-width:1192px!important}
+html body #gx .band{position:relative!important;height:168px!important;border-radius:12px!important;overflow:hidden!important;background:#12355B!important}
+html body #gx .band img{position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:78%!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 30%)!important;height:100%!important;object-fit:cover!important;display:block!important}
+html body #gx .band::after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(9,30,48,.35) 0%,rgba(9,30,48,.25) 35%,rgba(9,30,48,0) 60%)!important}
+html body #gx .band .t{position:absolute!important;z-index:1!important;left:0!important;top:0!important;bottom:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:0 40px!important;max-width:560px!important}
+html body #gx .band .bc{font-size:13px!important;color:rgba(255,255,255,.82)!important;margin:0 0 8px!important}
+html body #gx .band h2{font-family:inherit!important;font-size:30px!important;line-height:1.25!important;font-weight:700!important;color:#fff!important;margin:0 0 8px!important;padding-left:14px!important;border-left:4px solid #5FC4B4!important}
+html body #gx .band .s{font-size:16px!important;line-height:1.5!important;color:#fff!important;margin:0!important}
+html body #gx .mid{display:grid!important;grid-template-columns:minmax(0,7fr) 1px minmax(0,5fr)!important;gap:36px!important;padding:22px 24px 18px!important;border-bottom:1px solid #E3E8EE!important}
+html body #gx .mid .ln{background:#DDE5EC!important}
+html body #gx .why{display:grid!important;grid-template-columns:minmax(0,1fr) 170px!important;gap:18px!important;align-items:end!important}
+html body #gx .why h3{font-family:inherit!important;font-size:29px!important;line-height:1.32!important;font-weight:800!important;color:#0D2A3F!important;margin:0 0 12px!important;word-break:keep-all!important;letter-spacing:-.01em!important}
+html body #gx .why h3 em{font-style:normal!important;color:#1F8A7A!important}
+html body #gx .why p{font-size:16px!important;line-height:1.6!important;color:#43566A!important;margin:0!important;word-break:keep-all!important}
+html body #gx .why .ill{width:170px!important;height:110px!important}
+html body #gx .pt{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:14px!important}
+html body #gx .pt>div{display:grid!important;grid-template-columns:62px 92px minmax(0,1fr)!important;gap:14px!important;align-items:center!important}
+html body #gx .pt i{width:62px!important;height:62px!important;border-radius:50%!important;background:#E4F3EF!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html body #gx .pt i svg{width:32px!important;height:32px!important;fill:none!important;stroke:#1F6F64!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #gx .pt i svg .m{stroke:#12355B!important}
+html body #gx .pt b{font-size:19px!important;font-weight:800!important;color:#0D2A3F!important;white-space:nowrap!important}
+html body #gx .pt span{font-size:15px!important;line-height:1.5!important;color:#43566A!important;word-break:keep-all!important}
+html body #gx .sv{padding:18px 24px 0!important}
+html body #gx .sv .h{display:flex!important;align-items:baseline!important;gap:16px!important;margin:0 0 12px!important;flex-wrap:wrap!important}
+html body #gx .sv .h b{font-size:24px!important;font-weight:800!important;color:#0D2A3F!important}
 html body #gx .sv .h span{font-size:15px!important;color:#43566A!important}
-html body #gx .cards{display:grid!important;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important;gap:12px!important;margin:0!important;padding:0!important;list-style:none!important}
-html body #gx .cards li{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;gap:12px!important;align-items:start!important;background:#F6F9FA!important;border-radius:10px!important;padding:16px!important}
-html body #gx .cards svg{width:40px!important;height:40px!important;fill:none!important;stroke:#12355B!important;stroke-width:1.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body #gx .cards svg .m{stroke:#5FC4B4!important}
-html body #gx .cards b{display:block!important;font-size:17px!important;font-weight:600!important;color:#0D2A3F!important;margin:0 0 4px!important}
-html body #gx .cards span{display:block!important;font-size:15px!important;line-height:1.5!important;color:#43566A!important;word-break:keep-all!important}
-html body #gx .act{display:flex!important;justify-content:center!important;gap:12px!important;padding:18px 0 6px!important}
-html body #gx .act a{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:46px!important;padding:0 26px!important;border-radius:24px!important;font-size:16px!important;font-weight:600!important;text-decoration:none!important}
+html body #gx .cards{display:grid!important;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important;gap:14px!important;list-style:none!important;margin:0!important;padding:0!important}
+html body #gx .cards li{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:14px!important;align-items:center!important;border-radius:12px!important;padding:16px 18px!important;background:#EAF1F8!important}
+html body #gx .cards li:nth-child(2){background:#E4F3EF!important}
+html body #gx .cards li:nth-child(3){background:#EEF2F6!important}
+html body #gx .cards li:nth-child(4){background:#E6EEF6!important}
+html body #gx .cards svg{width:44px!important;height:44px!important;fill:none!important;stroke:#12355B!important;stroke-width:1.5!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #gx .cards svg .m{stroke:#1F8A7A!important}
+html body #gx .cards b{display:block!important;font-size:17px!important;line-height:1.35!important;font-weight:800!important;color:#0D2A3F!important;margin:0 0 4px!important;word-break:keep-all!important}
+html body #gx .cards span{display:block!important;font-size:15px!important;line-height:1.45!important;color:#43566A!important;word-break:keep-all!important}
+html body #gx .act{display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;padding:18px 0 4px!important}
+html body #gx .act a{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:46px!important;padding:0 28px!important;border-radius:24px!important;font-size:16px!important;font-weight:700!important;text-decoration:none!important}
 html body #gx .act .p{background:#12355B!important;color:#fff!important}
-html body #gx .act .o{border:1px solid #12355B!important;color:#12355B!important;background:#fff!important}
+html body #gx .act .o{border:1.5px solid #12355B!important;color:#12355B!important;background:#fff!important}
+html body #gx .act .x{background:none!important;border:0!important;color:#5A6B7B!important;font-size:15px!important;text-decoration:underline!important;padding:0 8px!important;cursor:pointer!important;min-height:44px!important}
+@media(max-width:1240px){#gx{margin:4px 24px!important}}
 @media(max-width:600px){
- html body #gx .band{grid-template-columns:1fr!important;height:auto!important}html body #gx .band img{height:150px!important;order:-1!important}html body #gx .band .t{padding:14px 16px!important}html body #gx .band h2{font-size:22px!important}
- html body #gx .mid{grid-template-columns:1fr!important;gap:16px!important;padding:18px 0 16px!important}html body #gx .mid .ln{display:none!important}
- html body #gx .why{grid-template-columns:1fr!important}html body #gx .why svg{display:none!important}html body #gx .why h3{font-size:23px!important}
- html body #gx .pt div{grid-template-columns:44px minmax(0,1fr)!important;gap:4px 12px!important}html body #gx .pt i{width:44px!important;height:44px!important;grid-row:1 / span 2!important}html body #gx .pt b{font-size:16px!important}
- html body #gx .cards{grid-template-columns:1fr!important;gap:8px!important}html body #gx .cards li{padding:12px 14px!important}
- html body #gx .act{flex-direction:column!important}html body #gx .act a{justify-content:center!important}
+html body #gx{margin:4px 16px!important}
+html body #gx .band{height:150px!important}html body #gx .band .t{padding:0 18px!important}html body #gx .band h2{font-size:24px!important}html body #gx .band .s{font-size:15px!important}
+html body #gx .band::after{background:linear-gradient(90deg,rgba(9,30,48,.8) 0%,rgba(9,30,48,.55) 60%,rgba(9,30,48,.25) 100%)!important}
+html body #gx .mid{grid-template-columns:1fr!important;gap:16px!important;padding:18px 0 16px!important}html body #gx .mid .ln{display:none!important}
+html body #gx .why{grid-template-columns:1fr!important}html body #gx .why .ill{display:none!important}html body #gx .why h3{font-size:24px!important}
+html body #gx .pt>div{grid-template-columns:52px minmax(0,1fr)!important;gap:2px 12px!important}html body #gx .pt i{width:52px!important;height:52px!important;grid-row:1 / span 2!important}html body #gx .pt b{font-size:17px!important}
+html body #gx .sv{padding:16px 0 0!important}html body #gx .sv .h b{font-size:21px!important}
+html body #gx .cards{grid-template-columns:1fr!important;gap:8px!important}html body #gx .cards li{padding:12px 14px!important}
+html body #gx .act{flex-direction:column!important;align-items:stretch!important}html body #gx .act a{justify-content:center!important}
 }
-html body #gx .pt b{white-space:nowrap!important}
-html body #gx .act .x{background:none!important;border:0!important;color:#5A6B7B!important;font-size:15px!important;font-weight:400!important;text-decoration:underline!important;padding:0 8px!important;cursor:pointer!important;min-height:44px!important}
-
 </style>
-<script id="orgpage-v328-js">
+<script id="orgpage-v329-js">
 (function(){
 var P={
 clip:'<rect x="7" y="6" width="18" height="22" rx="2"/><path d="M12 4h8v4h-8z"/><path class="m" d="M11 15h10M11 20h7"/>',
@@ -16511,8 +16513,17 @@ cup:'<path d="M6 10h16v9a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M22 13h2a3 3
 '쉬어 가는 일정':'rest','스스로 고르는 순간':'choose','식사와 건강':'meal',
 '쉼이 생기는 일정':'rest','부모가 만나는 자리':'talk','가족 단위 설계':'people','다음 장면 미리 알리기':'cal',
 '코디 현장 인솔':'flag','접근성 확인 실습':'check','모두의 코스 만들기':'map',
-'쉼이 있는 일정':'rest','함께하는 활동':'people','스스로 고르는 경험':'choose','종사자의 쉼':'cup'},PUR={"parents": ["부모의 쉼과 회복, 부모 사이의 공감, 가족과 자녀의 사회 참여와 추억", "부모회 회원 가족(부모·자녀·형제자매)과 부모 모임"], "day-center": ["정서 환기와 자기표현, 사회 적응과 자립, 가족의 쉼, 지역사회와의 만남", "센터 이용인과 선생님, 함께 가는 가족"], "welfare-center": ["이동·비용·정보의 장벽에 막힌 여행권을 실제 경험으로, 이용인의 자립과 삶의 질", "복지관 이용인과 담당 사회복지사"], "il-center": ["자기결정, 자존감의 회복, 동료와의 관계, 이동·여가 권리의 확인", "자립생활센터 당사자와 동료, 활동지원사"], "vocational": ["소진 예방과 직업 유지, 관계와 소속감, 일상의 자기결정, 문화 향유의 권리", "근로 장애인과 종사자"], "association": ["혼자 어려운 조건을 함께 해결, 동료의 지지, 여행권과 자립, 현장 접근성 확인", "단체·협회 회원과 임원, 동행하는 활동지원사"], "university": ["이론과 현장의 연결, 장애 감수성, 맞춤형 서비스 기획 역량, 복지로서의 여가", "사회복지학과 학생과 지도 교수"]},IC2={target:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><path class="m" d="M16 16l9-9M21 7h4v4"/>',fam:'<circle cx="11" cy="10" r="3.5"/><circle cx="22" cy="11" r="3"/><path d="M4 26v-3a7 7 0 0 1 14 0v3M17 26v-2a5 5 0 0 1 10 0v2"/><path class="m" d="M14 18l2 2 2-2"/>'},ILL='<svg viewBox="0 0 150 96" aria-hidden="true"><path d="M2 80 C30 50 48 46 70 62 S110 40 148 58"/><path d="M2 90 C40 76 90 80 148 74"/><path class="m" d="M100 88v-22M112 88v-28M124 88v-20"/><circle class="m" cx="100" cy="62" r="5"/><circle class="m" cx="112" cy="55" r="5"/><circle class="m" cx="124" cy="64" r="5"/><path d="M40 70c0-8 6-14 6-14s6 6 6 14"/></svg>';
-var AUD={};try{JSON.parse(document.getElementById('doori-data').textContent).AUD.forEach(function(a){if(a.why&&a.why.lead&&a.close&&a.prep&&a.prep.length>=3)AUD[a.id]=a})}catch(e){}
+'쉼이 있는 일정':'rest','함께하는 활동':'people','스스로 고르는 경험':'choose','종사자의 쉼':'cup'},IC2={target:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><path class="m" d="M16 16l9-9M21 7h4v4"/>',fam:'<circle cx="11" cy="10" r="3.5"/><circle cx="22" cy="11" r="3"/><path d="M4 26v-3a7 7 0 0 1 14 0v3M17 26v-2a5 5 0 0 1 10 0v2"/><path class="m" d="M14 18l2 2 2-2"/>'},TX={
+"parents":{"py":"82%","sub":"부모가 잠시 쉬고, 가족이 함께 추억을 만드는 여행","t1":"돌봄을 내려놓고,","t2":"부모도 여행자가 되는 ","em":"가족 여행","t3":"","lead":"오랜 돌봄에서 잠시 벗어나 쉬고 회복하며, 같은 길을 걷는 부모들과 공감하고, 가족과 자녀의 사회 참여와 추억을 만듭니다.","pur":"부모의 쉼과 회복, 가족의 추억과 자녀의 사회 참여","who":"부모회 회원 가족(부모·자녀·형제자매)","svc":"부모는 여행자로, 자녀는 참여하는 사람으로 떠납니다.","cards":["자녀 체험과 부모의 시간을 일정에 따로 둡니다","모임·교육 시간에 맞춰 공간을 정합니다","가족별 객실·이동, 형제자매 체험까지","장소 사진과 순서를 미리 드립니다"]},
+"day-center":{"py":"30%","sub":"센터 밖 현장에서 배우고, 지역과 만나는 여행","t1":"센터 밖에서 배우고,","t2":"지역과 ","em":"이어지는 여행","t3":"","lead":"이용인의 정서와 사회 적응을 돕고, 가족의 돌봄 부담을 덜며, 지역사회와 연결합니다. 낯선 환경이 부담이 아니라 경험이 되도록 준비합니다.","pur":"정서 환기와 자기표현, 사회 적응, 가족의 쉼","who":"센터 이용인과 선생님, 함께 가는 가족","svc":"이용인은 지역의 한 사람으로, 선생님은 이용인 곁에 머뭅니다.","cards":["사진 일정표로 다음 장면을 먼저 보여 드립니다","붐비지 않는 시간에, 쉴 곳과 대안 일정까지 둡니다","주문·식사·줄 서기를 이용인 속도에 맞춥니다","가족 여행은 추억을, 돌봄 일정은 보호자의 쉼을"]},
+"welfare-center":{"py":"62%","sub":"막혀 있던 여행권을 이용인의 실제 경험으로","t1":"막혀 있던 여행권을,","t2":"이용인의 ","em":"실제 경험","t3":"으로 잇는 여행","lead":"이동·비용·정보의 장벽에 막힌 여행권을 실제 경험으로 바꾸고, 이용인의 자립과 삶의 질을 높입니다. 일정·동행·비용·식사·숙박이 하나로 이어져야 끊어지지 않는 여행이 됩니다.","pur":"여행권의 실제 경험, 이용인의 자립과 삶의 질","who":"복지관 이용인과 담당 사회복지사","svc":"여행할 수 있는 환경을, 한 분 한 분의 여행 경험으로 바꿉니다.","cards":["이동·식사·소통 방식을 한 장으로 정리합니다","휠체어 수를 먼저 받아 특장버스를 배차합니다","입구·화장실·객실을 이용인 조건과 맞춰 봅니다","비용 항목을 나눠 근거를 보여 드립니다"]},
+"il-center":{"py":"50%","sub":"가고 싶은 곳부터 예산까지, 당사자가 결정하는 여행","t1":"가고 싶은 곳부터 예산까지,","t2":"","em":"당사자가 결정","t3":"하는 여행","lead":"관광을 넘어, 지역사회에서 주체적으로 살아가는 자립생활 역량과 이동·여가의 권리를 직접 경험합니다.","pur":"자기결정, 자존감 회복, 동료 관계, 이동·여가 권리 확인","who":"자립생활센터 당사자와 동료, 활동지원사","svc":"여행을 대신 짜지 않습니다. 결정할 수 있도록 정보와 조건을 준비합니다.","cards":["곳·식사·숙소·예산의 선택지를 먼저 드립니다","혼자 할 수 있는 일은 혼자 하도록 맞춥니다","같은 속도로, 이야기 나눌 여백을 둡니다","차량·화장실·숙소 접근성을 함께 봅니다"]},
+"vocational":{"py":"72%","sub":"일터의 긴장을 내려놓고, 자립의 경험을 넓히는 여행","t1":"일터의 긴장을 내려놓고,","t2":"","em":"자립의 경험","t3":"을 넓히는 여행","lead":"휴식을 넘어 근로 장애인의 직업 유지, 정서적 회복, 사회적 자립 역량을 함께 키웁니다.","pur":"소진 예방과 직업 유지, 소속감, 자기결정, 문화 향유","who":"근로 장애인과 종사자","svc":"일과 삶의 균형을 지키고, 다음 한 해를 일할 힘을 얻는 시간입니다.","cards":["차 타는 시간을 줄이고 쉬는 시간을 둡니다","동료와 종사자가 함께하는 체험을 넣습니다","식사와 체험을 고르고 비용을 확인해 봅니다","코디 동행(선택)으로 종사자도 쉬게 합니다"]},
+"association":{"py":"66%","sub":"개인이 엄두 내기 어려운 일정을, 단체가 함께 푸는 여행","t1":"혼자 엄두 내기 어려운 일정을,","t2":"","em":"단체가 함께","t3":" 풀어 가는 여행","lead":"이동·경제·정보의 장벽으로 소외되기 쉬운 회원에게 안전하고 동등한 여가와 사회참여의 기회를 마련합니다.","pur":"장벽을 함께 해결, 동료의 지지, 여행권과 자립","who":"단체·협회 회원과 임원, 동행하는 활동지원사","svc":"회원의 장애유형이 다르면, 준비의 첫 단계도 달라집니다.","cards":["휠체어 규격·배터리를 차량·항공과 맞춥니다","수어·문자·음성 중 편한 방식을 먼저 여쭙니다","휴식 간격과 화장실 동선을 일정에 넣습니다","총회·간담회를 여행 동선 안에 넣습니다"]},
+"university":{"py":"40%","sub":"교과서에서 배운 복지 가치를 현장에서 확인하는 여행","t1":"교과서에서 배운 복지 가치를,","t2":"","em":"현장에서 확인","t3":"하는 여행","lead":"이론으로 배운 복지의 가치를 현장에서 확인하고, 예비 사회복지사의 전문성과 감수성을 키우는 살아 있는 교육 과정입니다.","pur":"이론과 현장의 연결, 장애 감수성, 서비스 기획 역량","who":"사회복지학과 학생과 지도 교수","svc":"장애 체험이 아니라, 모두가 함께 갈 수 있는 여행의 기준을 배웁니다.","cards":["장소마다 현장 기준을 설명합니다","조별로 이동권과 접근성을 확인합니다","누구나 갈 수 있는 하루 코스를 짜 봅니다"]}
+}
+,ILL='<svg class="ill" viewBox="0 0 170 110" aria-hidden="true" focusable="false"><path d="M0 92 C26 58 46 50 70 70 C88 54 104 44 128 60 C146 52 158 56 170 62 V110 H0Z" fill="#E4F3EF" stroke="#8FD3C8" stroke-width="1.4"/><path d="M10 100 C50 88 110 92 170 86" fill="none" stroke="#8FD3C8" stroke-width="1.4"/><g stroke="#12355B" stroke-width="1.3" fill="none"><path d="M112 104V74M126 104V66M140 104V76M154 104V70"/></g><g fill="#5FC4B4"><circle cx="112" cy="70" r="5.5"/><circle cx="126" cy="62" r="5.5"/><circle cx="140" cy="72" r="5.5"/><circle cx="154" cy="66" r="5.5"/></g><g fill="#12355B"><circle cx="112" cy="70" r="1.8"/><circle cx="126" cy="62" r="1.8"/><circle cx="140" cy="72" r="1.8"/><circle cx="154" cy="66" r="1.8"/></g><path d="M30 30a7 7 0 0 1 13-3 5 5 0 0 1 8 4H26a4 4 0 0 1 4-1z" fill="#F2F8FB" stroke="#B9D3E3" stroke-width="1.2"/></svg>';
+var AUD={};try{JSON.parse(document.getElementById('doori-data').textContent).AUD.forEach(function(a){if(a.prep&&a.prep.length>=3)AUD[a.id]=a})}catch(e){}
 function e(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function s(v){return '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+(v||'')+'</svg>'}
 function audb(){return document.querySelector('#main .audb')}
@@ -16521,17 +16532,17 @@ function chips(){var hk=document.getElementById('hk');if(!hk||hk.getAttribute('d
  var mo=document.createElement('button');mo.type='button';mo.className='more';mo.setAttribute('aria-expanded','false');mo.textContent='더보기 ▾';
  mo.addEventListener('click',function(){var o=hk.classList.toggle('open');mo.setAttribute('aria-expanded',o?'true':'false');mo.textContent=o?'접기 ▴':'더보기 ▾'});ch.appendChild(mo);}
 function hideGx(){var g=document.getElementById('gx');if(g)g.remove();var a=audb();if(a)a.classList.remove('gx-on')}
-function build(k){var a=audb(),A=AUD[k],B=(window.BF_AUD_D||[]).filter(function(x){return x.f==='#for-'+k})[0];
- if(!a||!A||!B||!PUR[k]){hideGx();return}
+function build(k){var a=audb(),A=AUD[k],T=TX[k],B=(window.BF_AUD_D||[]).filter(function(x){return x.f==='#for-'+k})[0];
+ if(!a||!A||!B||!T){hideGx();return}
  var g=document.getElementById('gx');if(g&&g.getAttribute('data-k')===k)return;if(g)g.remove();
- var name=B.n,sl=(B.slides||[])[0]||{},title=e(A.title||A.sub||name).replace(', ',',<br>');
- var cards=A.prep.map(function(x){return '<li>'+s(P[M[x[0]]])+'<div><b>'+e(x[0])+'</b><span>'+e(String(x[1]).replace(/\.$/,''))+'</span></div></li>'}).join('');
+ var name=B.n,sl=(B.slides||[])[0]||{};
+ var cards=A.prep.map(function(x,i){return '<li>'+s(P[M[x[0]]])+'<div><b>'+e(x[0])+'</b><span>'+e(T.cards[i]||'')+'</span></div></li>'}).join('');
  g=document.createElement('section');g.id='gx';g.setAttribute('data-k',k);g.setAttribute('aria-label',name+' 여행 안내');
- g.innerHTML='<div class="band"><div class="t"><p class="bc">기관별 여행상품 › '+e(name)+'</p><h2>'+e(name)+'</h2><p class="s">'+e(B.s||B.t)+'</p></div>'+(sl.img?'<img src="img/'+e(sl.img)+'" alt="" style="object-position:'+e(sl.pos||'50% 50%')+'!important">':'')+'</div>'+
- '<div class="mid"><div class="why"><div><h3>'+title+'</h3><p>'+e(A.why.lead)+'</p></div>'+ILL+'</div><span class="ln"></span>'+
- '<div class="pt"><div><i>'+s(IC2.target)+'</i><b>목적</b><span>'+e(PUR[k][0])+'</span></div><div><i>'+s(IC2.fam)+'</i><b>함께 떠나는 분</b><span>'+e(PUR[k][1])+'</span></div></div></div>'+
- '<div class="sv"><div class="h"><b>그래서 이렇게 준비합니다</b><span>'+e(A.close)+'</span></div><ul class="cards" style="--n:'+A.prep.length+'">'+cards+'</ul></div>'+
- '<div class="act"><a class="p" href="#quote?'+e(k)+'|">맞춤여행상담하기 ›</a><a class="o" href="#nm-cnt">'+e(name)+' 여행상품 보기 ›</a><button type="button" class="x">처음 화면으로</button></div>';
+ g.innerHTML='<div class="band">'+(sl.img?'<img src="img/'+e(sl.img)+'" alt="" style="object-position:'+e(((sl.pos||'50% 50%').split(' ')[0])+' '+(T.py||'40%'))+'!important">':'')+'<div class="t"><p class="bc">기관별 여행상품 › '+e(name)+'</p><h2>'+e(name)+'</h2><p class="s">'+e(T.sub)+'</p></div></div>'+
+ '<div class="mid"><div class="why"><div><h3>'+e(T.t1)+'<br>'+e(T.t2)+'<em>'+e(T.em)+'</em>'+e(T.t3)+'</h3><p>'+e(T.lead)+'</p></div>'+ILL+'</div><span class="ln"></span>'+
+ '<div class="pt"><div><i>'+s(IC2.target)+'</i><b>목적</b><span>'+e(T.pur)+'</span></div><div><i>'+s(IC2.fam)+'</i><b>주요 대상</b><span>'+e(T.who)+'</span></div></div></div>'+
+ '<div class="sv"><div class="h"><b>그래서 이렇게 준비합니다</b><span>'+e(T.svc)+'</span></div><ul class="cards" style="--n:'+A.prep.length+'">'+cards+'</ul></div>'+
+ '<div class="act"><a class="p" href="#quote?'+e(k)+'|">맞춤여행상담하기 ›</a><a class="o" href="#nm-cnt">'+e(name)+' 여행상품 보기 ›</a><a class="o" href="#for-'+e(k)+'" style="border-color:#C9D3DE">전체 글 보기</a><button type="button" class="x">처음 화면으로</button></div>';
  g.querySelector('.o').addEventListener('click',function(ev){ev.preventDefault();var t=document.querySelector('#main .nm-pick');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
  g.querySelector('.x').addEventListener('click',function(){var x=a.querySelector('.af .x');if(x)x.click();hideGx();var hs=document.getElementById('hk');if(hs)hs.scrollIntoView({block:'nearest'})});
  a.after(g);a.classList.add('gx-on');}
