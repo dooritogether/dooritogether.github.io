@@ -8001,7 +8001,7 @@ const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function galStep(g,dir){const tr=g.querySelector('.cg-track'),n=tr.querySelectorAll('figure').length;if(!n)return;let i=(+g.dataset.i||0)+dir;i=(i+n)%n;g.dataset.i=i;
   if(g.classList.contains('cg-fade'))tr.querySelectorAll('figure').forEach((f,k)=>f.classList.toggle('on',k===i));else tr.style.transform=`translateX(${-i*100}%)`;}
 setInterval(()=>{if(reduceMotion()||CMS.edit)return;document.querySelectorAll('.cg-slide,.cg-fade').forEach(g=>{if(g.dataset.paused!=='1'&&!g.matches(':hover,:focus-within'))galStep(g,1);});},4500);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.closest('.cg');
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const g=b.closest('.cg');if(!g)return;
   if(b.dataset.g==='pause'){const p=g.dataset.paused!=='1';g.dataset.paused=p?'1':'';b.setAttribute('aria-pressed',String(p));b.textContent=p?'▶ 재생':'❚❚ 정지';g.classList.toggle('paused',p);}
   else galStep(g,b.dataset.g==='next'?1:-1);});
 function galInit(){document.querySelectorAll('.cg-fade').forEach(g=>{if(!g.querySelector('figure.on')){const f=g.querySelector('figure');if(f)f.classList.add('on');}});}
@@ -16763,6 +16763,7 @@ html[data-size="lg"] #main#main .ob :is(.l,.svh p){font-size:19px!important;line
 html[data-contrast="high"] #main#main .ob .ch button{border:1px solid #12355B;background:#fff}
 html[data-contrast="high"] #main#main .ob .ch button[aria-pressed=true]{background:#12355B!important;color:#fff!important}
 #main#main .ob img.art:is([src$="sea.jpg"],[src$="group.jpg"],[src$="voc.svg"],[src$="church.svg"],[src$="org-workshop-ko.svg"]){border-radius:0!important;-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 62%,transparent 100%)}
+#main#main .ob .artcap{grid-column:2;margin:6px 0 0;font-size:15px!important;line-height:1.4!important;font-weight:700!important;color:#12355B!important;text-align:center;letter-spacing:-.02em}
 </style>
 <script id="orgpage-v337-js">
 (function(){
@@ -16882,5 +16883,11 @@ build();
 var mo=new MutationObserver(f);function go(){var r=document.querySelector('#g96-body');if(r&&r.parentElement){mo.observe(r.parentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});f()}else setTimeout(go,500)}go();addEventListener('hashchange',function(){setTimeout(go,300)})})();
 </script>
 <style id="guide-dev-v344-css">#main #g96-body .g96-k.g96-dev{color:#12355B!important;font-weight:700!important;font-size:1.125rem!important;line-height:1.45!important}</style>
+<script id="orgcap-v345-js">
+/* v345 부모회 그림 아래 한 줄 '우리 가족의 속도로 떠나는 여행'(대표님 12-30 '좋아'), 큰 제목은 그대로 */
+(function(){var T='우리 가족의 속도로 떠나는 여행';function f(){var a=document.querySelector('.ob .mid img.art[src$="nf2.png"]');if(!a||a.nextElementSibling&&a.nextElementSibling.classList.contains('artcap'))return;var w=document.createElement('span');w.className='artwrap';a.parentNode.insertBefore(w,a);w.appendChild(a);var c=document.createElement('p');c.className='artcap';c.textContent=T;w.appendChild(c)}
+new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});f()})();
+</script>
+<style id="orgcap-v345-css">@media(max-width:767.98px){#main#main .ob .artcap{display:none}#main#main .ob .artwrap{display:contents!important}}#main#main .ob .artwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}@media(min-width:768px){#main#main .ob .artwrap .art{max-width:100%}}</style>
 </body>
 </html>
