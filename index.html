@@ -15924,7 +15924,7 @@ function run(){
  var mf=document.createElement('div');mf.className='v5mf';mf.innerHTML=fh;var pf=top.querySelector('.pn-f');if(pf)pf.parentNode.insertBefore(mf,pf);
  /* 다른 점 */
  var D=(p.pitch&&p.pitch.d)||[],after=top;
- if(D.length){var s1=sec('v5-df','일반 여행과 다른 점','<ul class="v5df">'+D.map(function(r){return '<li>'+ic(pick(r[0],DMAP,'check'))+'<b class="k">'+esc(r[0])+'</b><b class="o">'+esc(r[2])+'</b><span class="g">일반 여행은 '+esc(r[1])+'</span></li>'}).join('')+'</ul>');top.parentNode.insertBefore(s1,top.nextSibling);after=s1}
+ if(D.length){var s1=sec('v5-df','이 여행에서 우리가 준비하는 것','<ul class="v5df">'+D.map(function(r){return '<li>'+ic(pick(r[0],DMAP,'check'))+'<b class="k">'+esc(r[0])+'</b><b class="o">'+esc(r[2])+'</b></li>'}).join('')+'</ul>');top.parentNode.insertBefore(s1,top.nextSibling);after=s1}
  /* 먼저 확인하는 것 */
  var C=(p.pitch&&p.pitch.c)||[],tb=x.querySelectorAll('#pn-x .tb-pn > *');
  var bc='';if(C.length)bc+='<ul class="v5c">'+C.map(function(r){return '<li>'+ic(pick(r[0],CMAP,'check'))+'<b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></li>'}).join('')+'</ul>';
@@ -16129,5 +16129,98 @@ html body .wh-in{display:grid;gap:6px;margin-top:4px}html body .wh-in>label{font
 html body .wh-m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}html body .wh-m .ea-chip{min-height:44px;justify-content:center;position:relative}html body .wh-m .ea-chip.rec::after{content:'';position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:#7FC4BF}
 html body .wh-note{margin:0;font-size:15px;color:#243746;background:#F4F7FA;border-radius:8px;padding:10px 12px}html body .wh-warn{margin:0;font-size:15px;color:#7A4B00;background:#FFF6E5;border-radius:8px;padding:10px 12px}html body .wh-warn a,html body .wh-alt a{font-weight:700;color:#12355B}
 html body .wh-alt{margin:0;font-size:14.5px;color:#4A5B6C}
-@media (max-width:640px){html body .wh-m{grid-template-columns:repeat(4,minmax(0,1fr))}html body .wh-box>.ea-chips{display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;gap:6px}html body .wh-box>.ea-chips .ea-chip{width:100%}}</style></body>
+@media (max-width:640px){html body .wh-m{grid-template-columns:repeat(4,minmax(0,1fr))}html body .wh-box>.ea-chips{display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;gap:6px}html body .wh-box>.ea-chips .ea-chip{width:100%}}</style><style id="v322-css">/* v322 상세 위쪽 여백·줄높이 줄이기 (대표님 12-30 "여백 줄이고 최대한 한 화면에") — 모든 .pnx.v5 상세 공통 */
+html:root body #main#main .pnx.v5.pnx .pn-top{padding-top:12px!important;padding-bottom:12px!important;gap:14px!important}
+html:root body #main#main .pnx.v5.pnx .pn-g{margin-bottom:0!important;height:240px!important;max-height:240px!important}
+html:root body #main#main .pnx.v5.pnx .pn-g img{height:100%!important;object-fit:cover!important}
+html:root body #main#main .pnx.v5.pnx .pn-tx h1{margin:4px 0 4px!important;line-height:1.25!important}
+html:root body #main#main .pnx.v5.pnx .pn-h{line-height:1.35!important}
+html:root body #main#main .pnx.v5.pnx .pn-l{margin-top:4px!important;line-height:1.45!important}
+html:root body #main#main .pnx.v5.pnx .dtp-ut{margin-top:6px!important;min-height:0!important}
+html:root body #main#main .pnx.v5.pnx .dtp-ut button{min-height:32px!important;padding-top:2px!important;padding-bottom:2px!important}
+/* 구역 위아래 여백 24 → 12, 제목 아래 10 → 6 */
+html:root body #main#main .pnx.v5.pnx > .v5m > section.pn-c{padding-top:12px!important;padding-bottom:12px!important}
+html:root body #main#main .pnx.v5.pnx .pn-c h2{margin-bottom:6px!important;line-height:1.25!important}
+/* 일반 여행과 다른 점: 줄 간격 */
+html:root body #main#main .pnx.v5.pnx .v5df li{padding-top:8px!important;padding-bottom:8px!important;row-gap:0!important;line-height:1.4!important}
+html:root body #main#main .pnx.v5.pnx .v5df li *{line-height:1.4!important}
+/* 일차 탭 높이 60 → 46 */
+html:root body #main#main .pnx.v5.pnx .v5tab{margin-top:2px!important;margin-bottom:8px!important}
+html:root body #main#main .pnx.v5.pnx .v5tab button:not(.v5all){padding-top:3px!important;padding-bottom:3px!important;min-height:44px!important;line-height:1.3!important}
+html:root body #main#main .pnx.v5.pnx .v5tab button small{line-height:1.25!important}
+html:root body #main#main .pnx.v5.pnx .v5tab .v5all{min-height:32px!important}
+html:root body #main#main .pnx.v5.pnx .pn-d{padding-top:8px!important}
+html:root body #main#main .pnx.v5.pnx .pn-d header{margin-bottom:6px!important}
+/* 휴대폰 */
+@media (max-width:767px){
+ html:root body #main#main .pnx.v5.pnx .pn-g{height:220px!important;max-height:220px!important}
+ html:root body #main#main .pnx.v5.pnx .pn-top{gap:10px!important;padding-top:0!important}
+ html:root body #main#main .pnx.v5.pnx .v5mf{margin-top:8px!important;margin-bottom:10px!important}
+ html:root body #main#main .pnx.v5.pnx .v5mf div,html:root body #main#main .pnx.v5.pnx .v5mf>*>*{padding-top:6px!important;padding-bottom:6px!important}
+ html:root body #main#main .pnx.v5.pnx .pn-l{margin-top:4px!important}
+}
+/* 일차 끝 식사·숙소 한 줄 (넘치면 자연스럽게 줄바꿈) */
+html:root body #main#main .pnx.v5.pnx .v5ms{display:flex!important;flex-wrap:wrap!important;column-gap:28px!important;row-gap:2px!important}
+html:root body #main#main .pnx.v5.pnx .v5ms li{grid-template-columns:22px auto minmax(0,auto)!important;column-gap:6px!important;border:0!important;padding-top:2px!important;padding-bottom:2px!important;max-width:100%}
+/* 짧은 줄 목록 두 단 (PC, 위→아래 왼쪽 먼저) */
+@media (min-width:1024px){
+ #main .v322-2c{column-count:2!important;column-gap:40px!important;counter-reset:v322}
+ #main .v322-2c>li{break-inside:avoid!important;page-break-inside:avoid}
+ #main ol.v322-2c>li{counter-increment:v322}
+}
+/* 숙소와 차량: 큰 아이콘 상자 → 낮은 한 줄 (사진 있으면 작은 사진 64×48) */
+html:root body #main#main .pnx.v5.pnx .v5rv{display:flex!important;flex-wrap:wrap!important;column-gap:32px!important;row-gap:6px!important;padding:8px 0!important;grid-template-columns:none!important}
+html:root body #main#main .pnx.v5.pnx .v5rv>.p1-sv{display:block!important;margin:0!important;padding:0!important;min-width:0;width:auto!important;flex:0 1 auto}
+html:root body #main#main .pnx.v5.pnx .v5rv article{display:flex!important;align-items:center!important;gap:8px!important;min-height:0!important;height:auto!important;padding:4px 0!important;border:0!important;background:none!important;box-shadow:none!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article>i{flex:0 0 22px!important;width:22px!important;height:22px!important;min-height:0!important;padding:0!important;background:none!important;border-radius:0!important;display:flex!important;align-items:center;justify-content:center}
+html:root body #main#main .pnx.v5.pnx .v5rv article>i svg{width:22px!important;height:22px!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article img{width:64px!important;height:48px!important;flex:0 0 64px!important;object-fit:cover!important;border-radius:6px!important;aspect-ratio:auto!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article>i:has(img),html:root body #main#main .pnx.v5.pnx .v5rv article>figure,html:root body #main#main .pnx.v5.pnx .v5rv article>div:has(>img){flex:0 0 64px!important;width:64px!important;height:48px!important;margin:0!important;padding:0!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article>div:not(:has(>img)){display:flex!important;align-items:baseline!important;gap:8px!important;flex-wrap:wrap}
+html:root body #main#main .pnx.v5.pnx .v5rv article h3{margin:0!important;font-size:15px!important;font-weight:400!important;color:#5B6B79!important;line-height:1.4!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article p{margin:0!important;line-height:1.4!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article p b{line-height:1.4!important}
+html:root body #main#main#main#main .pnx.v5.pnx .v5rv article>img{width:64px!important;height:48px!important;max-height:48px!important;min-height:0!important;flex:0 0 64px!important;object-fit:cover!important;border-radius:6px!important;aspect-ratio:auto!important;margin:0!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article p+p{font-size:15px!important;color:#5B6B79!important}
+html:root body #main#main .pnx.v5.pnx .v5rv article p+p::before{content:"· ";}
+</style><script id="v322-js">/* v322 전체 여백·줄높이 줄이기 (대표님 12-30 "여백 줄이고 최대한 한 화면에, 전체 홈페이지") — 지우면 되돌림 */
+(function(){
+ if(window.__v322)return;window.__v322=1;
+ var SKIP_PAD=/^(BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL)$/;
+ var PROPS=['padding-top','padding-bottom','margin-top','margin-bottom','row-gap','line-height'];
+ function sc(v){return Math.max(12,Math.round(v*0.6));}
+ function fix(e){
+  if(e.dataset.tg)return;e.dataset.tg='1';
+  var s=getComputedStyle(e);if(s.display==='none'||s.position==='absolute'||s.position==='fixed')return;
+  if(e.closest('[data-tg-off]'))return;
+  var inter=SKIP_PAD.test(e.tagName)||(e.tagName==='A'&&s.display!=='inline'&&s.display!=='block')||e.getAttribute('role')==='button'||e.getAttribute('role')==='tab';
+  var done=[];
+  [['padding-top','paddingTop'],['padding-bottom','paddingBottom']].forEach(function(k){if(inter)return;var v=parseFloat(s[k[1]]);if(v>=20){e.style.setProperty(k[0],sc(v)+'px','important');done.push(k[0]);}});
+  [['margin-top','marginTop'],['margin-bottom','marginBottom']].forEach(function(k){var v=parseFloat(s[k[1]]);if(v>=20){e.style.setProperty(k[0],sc(v)+'px','important');done.push(k[0]);}});
+  if(/flex|grid/.test(s.display)){var g=parseFloat(s.rowGap);var col=s.flexDirection==='column'||/grid/.test(s.display);if(g>=20&&col){e.style.setProperty('row-gap',sc(g)+'px','important');done.push('row-gap');}}
+  var fs=parseFloat(s.fontSize),lh=parseFloat(s.lineHeight);
+  if(lh&&fs&&e.firstChild&&[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();})){
+   var r=lh/fs,t=fs>=20?1.25:1.45;if(r>t+0.02){e.style.setProperty('line-height',String(t),'important');done.push('line-height');}}
+  if(done.length)e.dataset.tgp=done.join(',');
+ }
+
+ /* 짧은 줄 목록 두 단: 4줄 이상, 모든 줄이 한 줄이고 칸 폭의 42% 이하일 때만 (PC) */
+ function cols(){if(innerWidth<1024)return;var m=document.getElementById('main');if(!m)return;
+  m.querySelectorAll('ul:not([data-tc]),ol:not([data-tc])').forEach(function(l){l.dataset.tc='1';
+   var s=getComputedStyle(l);if(s.display!=='block'||l.closest('nav,[role=tablist],.v5tab,.dtp-ut,header,footer'))return;
+   var li=[].filter.call(l.children,function(c){return c.tagName==='LI'&&c.offsetHeight>0;});if(li.length<4||li.length>12||li.length!==l.children.length)return;
+   var W=l.clientWidth;if(W<560)return;
+   var ok=li.every(function(c){var cs=getComputedStyle(c);if(cs.display!=='list-item'&&cs.display!=='block')return false;if(c.querySelector('img,details,table,ul,ol,input,select,textarea'))return false;
+    var lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.5;if(c.offsetHeight>lh*1.25+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+2)return false;
+    var r=document.createRange();r.selectNodeContents(c);var w=r.getBoundingClientRect().width;return w<=W*0.42;});
+   if(ok)l.classList.add('v322-2c');});}
+ var q=null;
+ function run(){q=null;var m=document.getElementById('main');if(!m)return;var all=m.querySelectorAll('*:not([data-tg])');for(var i=0;i<all.length;i++)fix(all[i]);cols();}
+ function later(){if(!q)q=setTimeout(run,120);}
+ function reset(){var m=document.getElementById('main');if(!m)return;m.querySelectorAll('[data-tg]').forEach(function(e){(e.dataset.tgp||'').split(',').forEach(function(p){if(p)e.style.removeProperty(p);});delete e.dataset.tg;delete e.dataset.tgp;});m.querySelectorAll('[data-tc]').forEach(function(l){delete l.dataset.tc;l.classList.remove('v322-2c');});run();}
+ var w=innerWidth,rt=null;addEventListener('resize',function(){if(Math.abs(innerWidth-w)<2)return;w=innerWidth;clearTimeout(rt);rt=setTimeout(reset,200);});
+ function start(){var m=document.getElementById('main');if(!m){setTimeout(start,200);return;}new MutationObserver(later).observe(m,{childList:true,subtree:true});run();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script></body>
 </html>
