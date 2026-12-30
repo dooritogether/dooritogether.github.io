@@ -16750,6 +16750,19 @@ html[data-size="lg"] #main#main .ob :is(.l,.svh p){font-size:19px!important;line
 #main#main .ob .go a.t{width:auto}
 }
 </style>
+<style id="orgpage-v338-css">
+/* v338 기관 줄 정리(대표님 12-30 '너무 지저분해 보여'·'다시해줘'): 테두리 없앰, 고른 기관만 남색, 마이크 뺌, 넓은 화면은 짧은 이름 한 줄 */
+#main#main .ob .ch .mic,#main#main .ob .sl .mic{display:none!important}
+#main#main .ob .ch{padding:10px var(--px) 12px}
+#main#main .ob .ch .lb{padding:0 10px 0 0}
+#main#main .ob .ch button{min-height:64px;border:0;background:#F3F6F9;border-radius:12px;gap:4px;padding:6px 2px}
+#main#main .ob .ch button:hover{background:#E4EBF2}
+#main#main .ob .ch button[aria-pressed=true]{background:#12355B!important;border:0}
+#main#main .ob .ch .ns{display:none}
+@media(min-width:1280px){#main#main .ob .ch .ns{display:inline}#main#main .ob .ch .nl{display:none}}
+html[data-contrast="high"] #main#main .ob .ch button{border:1px solid #12355B;background:#fff}
+html[data-contrast="high"] #main#main .ob .ch button[aria-pressed=true]{background:#12355B!important;color:#fff!important}
+</style>
 <script id="orgpage-v337-js">
 (function(){
 /* 기관 단추 아이콘(대표님 12-30 캡처) */
@@ -16800,10 +16813,11 @@ AIM='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="11"/
 WHO='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="4"/><circle cx="22" cy="10" r="3"/><path d="M4 25v-3a7 7 0 0 1 12-5"/><path d="M22 27c-3.500-2.300-5.500-4.200-5.500-6.500a2.800 2.800 0 0 1 5.500-1 2.800 2.800 0 0 1 5.500 1c0 2.300-2 4.200-5.500 6.500z"/></svg>';
 /* 안내 마이크(무선 안내 마이크, 대표님 12-30 '여행이나 안내하는 마이크') */
 var MIC='<svg class="mic" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="3" width="10" height="16" rx="5"/><path d="M6.500 14.500a9.500 9.500 0 0 0 19 0M16 24v5M11 29h10M14.500 8h3M14.500 12h3"/></svg>',
+NS={parents:'부모회','day-center':'주간·돌봄','welfare-center':'복지관',residential:'거주시설','il-center':'자립생활',vocational:'직업재활',association:'단체·협회',workshop:'직원 워크숍','special-school':'특수학교',university:'대학·학과',church:'교회','local-gov':'공공기관'},
 NL={parents:'장애인<br>부모회','day-center':'주간활동<br>돌봄센터','welfare-center':'장애인<br>복지관',residential:'장애인<br>거주시설','il-center':'장애인자립<br>생활센터',vocational:'직업재활<br>보호작업장',association:'장애인<br>단체·협회',workshop:'기관 직원<br>워크숍','special-school':'특수<br>학교',university:'대학<br>학과',church:'교회<br>장애인 부서','local-gov':'공공기관<br>공기업'};
 var CAL={parents:['org-cal-mf.png','손글씨 꽃구경 가자꾸나. 붉은 꽃나무 아래 여러 사람이 나란히 앉아 있고 곁에 휠체어가 놓인 그림'],'day-center':['org-cal-me.png','손글씨 두리함께 꽃을 피우다. 꽃 핀 가지 아래 두 사람이 나란히 앉은 그림'],'welfare-center':['org-cal-mc.png','손글씨 다시 가자꾸나, 우린 아직 젊으니까. 글자 위에 한 사람이 걸터앉은 그림'],residential:['org-cal-mj.png','손글씨 행복 담은 하루를 당신께 보냅니다. 노란 화분과 나비, 꽃 그림'],'il-center':['org-cal-mm.png','손글씨 길이 있어 내가 가는 것이 아니라 내가 감으로써 길이 생기는 것이다. 바람결과 흩날리는 꽃잎 그림'],vocational:['org-cal-mn.png','손글씨 못할 것 같은 일도 시작해 놓으면 이루어진다. 등불과 별, 낙엽 그림'],association:['org-cal-mh.png','손글씨 우리함께 서로함께 두리함께. 푸른 꽃 그림'],workshop:['org-workshop-ko.svg','줄에 매단 워크숍 글자 카드 아래, 휠체어 이용인과 비장애인 직원이 성산일출봉 앞에서 함께 여행하는 그림'],'special-school':['org-cal-md.png','손글씨 나의 여행에도 봄이 왔으면 좋겠습니다, 당신의 여행에도 봄이 오겠죠. 여행 가방을 든 어린이와 노란 꽃 그림'],university:['org-cal-mi.png','손글씨 어떤이에게 여행은 세상을 넘기는 책장이며 치유이며 선물이다. 펼친 책과 수첩, 꽃 그림'],church:['org-cal-mg.png','손글씨 우리 서로 길이 되어 함께 가요. 두 사람이 손을 잡고 걷는 그림'],'local-gov':['org-cal-ml.png','손글씨 편견 없는 여행. 여러 사람이 글자 위에 모여 웃는 그림']},
 WF={parents:['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],'day-center':['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],'welfare-center':['org-cal-who.jpg','휠체어 이용인 세 명과 동행인 두 명'],residential:['org-who-power.svg','전동휠체어 이용인과 동행인'],'il-center':['org-who-power.svg','전동휠체어 이용인과 동행인'],vocational:['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],association:['org-who-assoc.svg','안내견과 걷는 시각장애인, 수어로 이야기하는 농인'],'special-school':['org-who-dd.svg','동행인과 손을 잡은 발달장애인'],'local-gov':['org-who-visual.svg','안내견과 걷는 시각장애인']},
-NT={parents:['nf.png','붉은 꽃나무 아래 여러 사람이 나란히 앉아 있고 곁에 휠체어가 놓인 그림'],'day-center':['ne.png','꽃 핀 가지 아래 두 사람이 나란히 앉은 그림'],'welfare-center':['nk.png','유채꽃 핀 울타리 길을 걸으며 여행하는 사람 그림'],residential:['nj.png','나무가 자라는 노란 화분과 꽃 그림'],'il-center':['sea.jpg','산방산이 보이는 바닷가에서 휠체어 이용인 세 명과 동행인 두 명이 함께 여행하는 수채화'],vocational:['nn.png','등불과 별, 낙엽 그림'],association:['nh.png','푸른 꽃이 모여 핀 그림'],'special-school':['nd.png','여행 가방을 든 어린이와 노란 꽃 그림'],university:['ni.png','펼친 책과 수첩, 꽃 그림'],church:['ng.png','두 사람이 손을 잡고 걷는 그림'],'local-gov':['group.jpg','휠체어 이용인 세 명과 동행인 두 명이 사진기를 들고 함께 웃는 수채화']},
+NT={parents:['nf2.png','풀밭에 여러 사람이 나란히 앉아 있고 곁에 휠체어가 놓인 그림'],'day-center':['ne2.png','언덕 위에 두 사람이 어깨동무하고 나란히 앉은 그림'],'welfare-center':['wcj.svg','알록달록한 JEJU 글자 아래 유채꽃 길을 휠체어 이용인과 동행인이 함께 여행하는 그림'],residential:['nj.png','나무가 자라는 노란 화분과 꽃 그림'],'il-center':['sea.jpg','산방산이 보이는 바닷가에서 휠체어 이용인 세 명과 동행인 두 명이 함께 여행하는 수채화'],vocational:['nn.png','등불과 별, 낙엽 그림'],association:['nh.png','푸른 꽃이 모여 핀 그림'],'special-school':['nd.png','여행 가방을 든 어린이와 노란 꽃 그림'],university:['ni.png','펼친 책과 수첩, 꽃 그림'],church:['ng.png','두 사람이 손을 잡고 걷는 그림'],'local-gov':['group.jpg','휠체어 이용인 세 명과 동행인 두 명이 사진기를 들고 함께 웃는 수채화']},
 CPH={'day-center':['e','50% 45%','보랏빛 꽃밭'],'welfare-center':['c','50% 48%','갯바위에 물결이 이는 제주 바다'],residential:['j','50% 22%','노을빛에 물든 억새'],'il-center':['m','50% 70%','안개 낀 숲길'],vocational:['n','50% 30%','해 질 녘 바다 너머로 보이는 성산일출봉'],association:['h','50% 74%','푸른 바다와 주상절리'],workshop:['b','50% 55%','땅에 내려앉은 붉은 동백꽃'],'special-school':['d','50% 48%','산방산과 해바라기 꽃밭'],university:['i','50% 60%','올려다본 야자수와 하늘'],church:['g','50% 38%','백사장과 에메랄드빛 바다, 비양도'],'local-gov':['l','50% 45%','은빛 억새 들판']};
 function ART(k){var n=NT[k];if(CAL[k])return (n?'<img class="art pic wh nt" src="/img/org-cal-'+n[0]+'" alt="'+n[1]+'">':'<img class="art pic wh" src="/img/'+CAL[k][0]+'" alt="'+CAL[k][1]+'">');return ['parents','day-center','welfare-center','residential','il-center','vocational','association','workshop','special-school','university','church','local-gov'].indexOf(k)<0?'':'<img class="art" src="/img/org-'+k+'.svg" alt="">'}
 /* 대표님 캡처의 문구. 부모를 위한 지원·여행 전후 케어는 실제 제공 확인됨(대표님 12-30 카드) */
@@ -16846,7 +16860,7 @@ function body(d){var x=info(d),sl=(d.slides||[])[0]||{},im='/img/'+E(sl.img),pos
 function build(){
  var b=q('#main .audb'),O=window.BF_AUD_D||[];if(!b||!O.length||q('.ob',b))return;
  var r=document.createElement('div');r.className='ob';r.setAttribute('data-tg-off','');
- r.innerHTML='<div class="ch" role="group" aria-label="기관별 여행상품"><span class="lb">'+MIC+'<span>기관별<br>여행상품</span></span>'+O.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-label="'+E(d.n)+'">'+oi(d.n)+'<span>'+(NL[key(d)]||E(d.n))+'</span>'+'</button>'}).join('')+'</div><div class="sl"><label for="ob-sel">'+MIC+'기관별 여행상품</label><select id="ob-sel">'+O.map(function(d,i){return '<option value="'+i+'">'+E(d.n)+'</option>'}).join('')+'</select></div><div class="bd" aria-live="polite"></div>';
+ r.innerHTML='<div class="ch" role="group" aria-label="기관별 여행상품"><span class="lb">'+MIC+'<span>기관별<br>여행상품</span></span>'+O.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-label="'+E(d.n)+'">'+oi(d.n)+'<span class="nl">'+(NL[key(d)]||E(d.n))+'</span><span class="ns">'+(NS[key(d)]||E(d.n))+'</span>'+'</button>'}).join('')+'</div><div class="sl"><label for="ob-sel">'+MIC+'기관별 여행상품</label><select id="ob-sel">'+O.map(function(d,i){return '<option value="'+i+'">'+E(d.n)+'</option>'}).join('')+'</select></div><div class="bd" aria-live="polite"></div>';
  var ch=q('.ch',r),se=q('select',r);
  function paint(){q('.bd',r).innerHTML=body(O[cur]);[].forEach.call(ch.querySelectorAll('[data-i]'),function(x){x.setAttribute('aria-pressed',String(+x.dataset.i===cur))});se.value=String(cur)}
  ch.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=+x.dataset.i;paint()});

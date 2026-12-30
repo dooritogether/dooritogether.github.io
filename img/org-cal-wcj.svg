@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-label="제주 여행 그림">
+<g fill="#BFE3F7"><path d="M60 92a18 18 0 0 1 30-14a22 22 0 0 1 40 6a14 14 0 0 1 2 28H66a14 14 0 0 1-6-20z"/><path d="M370 60a16 16 0 0 1 27-12a20 20 0 0 1 36 6a12 12 0 0 1 1 24h-58a12 12 0 0 1-6-18z"/><path d="M300 330a12 12 0 0 1 20-9a15 15 0 0 1 27 5a10 10 0 0 1 0 19h-42a9 9 0 0 1-5-15z"/></g>
+<g stroke="#F6B526" stroke-width="5" stroke-linecap="round"><path d="M92 36v-14M70 46l-9-10M114 46l9-10M60 66H46M124 66h14"/></g><circle cx="92" cy="72" r="22" fill="#FFC93C"/>
+<g transform="translate(452 78)"><circle r="40" fill="#F7941D"/><circle cx="-12" cy="-12" r="9" fill="#FFB65C"/><path d="M0-40c-2-12 4-22 14-26" stroke="#3E7D3A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6-52c10-14 26-12 30-6c-8 10-22 12-30 6z" fill="#5FA84A"/></g>
+<g fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+<path d="M118 134v84a34 34 0 0 1-68 0" stroke="#6CB14E"/>
+<path d="M226 130h-60v100h60M166 180h48" stroke="#F7B21B"/>
+<path d="M318 134v84a34 34 0 0 1-68 0" stroke="#E5483D"/>
+<path d="M360 130v66a40 40 0 0 0 80 0v-66" stroke="#2F6FD1"/>
+</g>
+<path d="M304 108c-8-14 8-24 14-12c6-12 22-2 14 12l-14 14z" fill="#E5483D"/>
+<path d="M118 112c-4-12-16-16-24-12c4 10 14 14 24 12zM118 112c4-14 16-18 24-14c-4 10-14 16-24 14z" fill="#6CB14E"/>
+<path d="M6 400Q14 304 120 298C220 288 330 296 420 290Q506 288 514 400Z" fill="#DDF0D2"/>
+<path d="M40 312c70-14 150-16 230-6" stroke="#B6DDA3" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g id="f"><path d="M0 0v-40" stroke="#5FA84A" stroke-width="4" stroke-linecap="round"/><g fill="#FFD43B"><circle cx="0" cy="-44" r="7"/><circle cx="-9" cy="-34" r="6"/><circle cx="9" cy="-34" r="6"/><circle cx="-6" cy="-52" r="5"/><circle cx="7" cy="-52" r="5"/></g><path d="M0-16l-12-8M0-22l11-7" stroke="#5FA84A" stroke-width="3.500" stroke-linecap="round"/></g>
+<use href="#f" transform="translate(44 352)"/><use href="#f" transform="translate(70 362) scale(.8)"/><use href="#f" transform="translate(470 350)"/><use href="#f" transform="translate(494 362) scale(.8)"/><use href="#f" transform="translate(446 366) scale(.7)"/>
+<g transform="translate(196 336)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="0" cy="12" r="20" fill="none" stroke="#12355B" stroke-width="5"/><circle cx="26" cy="26" r="6" fill="#12355B"/>
+<path d="M-8-26v30h30l6 22" fill="none" stroke="#12355B" stroke-width="5"/>
+<path d="M-4-30h18l6 26" fill="none" stroke="#E5483D" stroke-width="13"/>
+<circle cx="4" cy="-46" r="10" fill="#F2C9A5"/><path d="M-6-50a11 11 0 0 1 20-2" stroke="#3B2A20" stroke-width="5" fill="none"/>
+<path d="M10-24l16-14" stroke="#F2C9A5" stroke-width="6"/>
+</g>
+<g transform="translate(262 330)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="0" cy="-58" r="10" fill="#F2C9A5"/><path d="M-10-62a11 11 0 0 1 20-4l2 8" stroke="#3B2A20" stroke-width="5" fill="none"/>
+<path d="M0-44v36" stroke="#2F6FD1" stroke-width="16"/><path d="M-4-8l-8 34M4-8l10 34" stroke="#12355B" stroke-width="7"/>
+<path d="M-6-38l-22 10" stroke="#F2C9A5" stroke-width="6"/><path d="M8-36l12 18" stroke="#F2C9A5" stroke-width="6"/>
+</g>
+</svg>
