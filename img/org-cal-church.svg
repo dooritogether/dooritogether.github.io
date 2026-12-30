@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-label="제주 교회 그림">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD8F2"/><stop offset="1" stop-color="#EAF7FD"/></linearGradient><clipPath id="c"><rect width="520" height="400" rx="22"/></clipPath></defs>
+<g clip-path="url(#c)" stroke-linejoin="round" stroke-linecap="round">
+<rect width="520" height="400" fill="url(#s)"/>
+<g fill="#fff"><path d="M52 66a18 18 0 0 1 30-12a22 22 0 0 1 40 7a13 13 0 0 1 1 26H58a13 13 0 0 1-6-21z"/><path d="M226 40a14 14 0 0 1 24-9a17 17 0 0 1 31 5a10 10 0 0 1 1 20h-50a10 10 0 0 1-6-16z"/></g>
+<path d="M300 210c20-60 46-100 90-104c40 4 76 50 96 104z" fill="#8DAE6A" stroke="#55703F" stroke-width="3"/>
+<path d="M352 128c20-14 54-14 72 0" stroke="#6E8F52" stroke-width="5" fill="none"/>
+<path d="M0 220c120-26 260-26 520-10v190H0z" fill="#BFE3A6"/>
+<!-- 교회 -->
+<path d="M150 300V190h200v110z" fill="#FFFDF7" stroke="#2B3440" stroke-width="4"/>
+<path d="M136 196l38-62h192l-6 62z" fill="#E0473C" stroke="#2B3440" stroke-width="4"/>
+<path d="M150 150h200" stroke="#C2382F" stroke-width="3"/>
+<path d="M88 300V150h68v150z" fill="#FFFDF7" stroke="#2B3440" stroke-width="4"/>
+<path d="M80 154l42-42 42 42z" fill="#E0473C" stroke="#2B3440" stroke-width="4"/>
+<path d="M122 112V72M108 86h28" stroke="#2B3440" stroke-width="6"/>
+<path d="M108 196a14 14 0 0 1 28 0v22h-28z" fill="#7FB3D8" stroke="#2B3440" stroke-width="3"/>
+<path d="M104 300v-46a18 18 0 0 1 36 0v46z" fill="#A8693E" stroke="#2B3440" stroke-width="3"/>
+<g fill="#7FB3D8" stroke="#2B3440" stroke-width="3"><path d="M176 260v-34a10 10 0 0 1 20 0v34z"/><path d="M226 260v-34a10 10 0 0 1 20 0v34z"/><path d="M276 260v-34a10 10 0 0 1 20 0v34z"/><path d="M318 260v-34a10 10 0 0 1 20 0v34z"/></g>
+<!-- 돌담 -->
+<path d="M0 312h520v26H0z" fill="#4A4F57"/>
+<g fill="#6B717B"><ellipse cx="24" cy="320" rx="16" ry="7"/><ellipse cx="66" cy="328" rx="18" ry="7"/><ellipse cx="200" cy="322" rx="16" ry="6"/><ellipse cx="250" cy="330" rx="20" ry="6"/><ellipse cx="300" cy="320" rx="14" ry="6"/><ellipse cx="460" cy="322" rx="18" ry="7"/><ellipse cx="500" cy="330" rx="14" ry="6"/></g>
+<path d="M0 338h520v62H0z" fill="#D9C9A3"/>
+<g id="f"><path d="M0 0v-30" stroke="#5FA84A" stroke-width="4"/><g fill="#FFD43B" stroke="none"><circle cx="0" cy="-34" r="7"/><circle cx="-8" cy="-26" r="6"/><circle cx="8" cy="-26" r="6"/></g></g>
+<use href="#f" transform="translate(30 312)"/><use href="#f" transform="translate(52 316) scale(.8)"/><use href="#f" transform="translate(470 312)"/><use href="#f" transform="translate(494 316) scale(.8)"/><use href="#f" transform="translate(440 316) scale(.7)"/>
+<!-- 사람 둘 -->
+<g transform="translate(330 360)">
+<circle cx="0" cy="8" r="17" fill="none" stroke="#12355B" stroke-width="5"/><circle cx="24" cy="20" r="5" fill="#12355B"/>
+<path d="M-8-24v26h28l5 18" fill="none" stroke="#12355B" stroke-width="5"/>
+<path d="M-4-28h16l5 22" fill="none" stroke="#2F6FD1" stroke-width="12"/>
+<circle cx="4" cy="-42" r="9" fill="#F2C9A5" stroke="none"/><path d="M-5-46a10 10 0 0 1 18-2" stroke="#3B2A20" stroke-width="5" fill="none"/>
+</g>
+<g transform="translate(380 352)">
+<circle cx="0" cy="-48" r="9" fill="#F2C9A5"/><path d="M-9-52a10 10 0 0 1 18-2" stroke="#3B2A20" stroke-width="5" fill="none"/>
+<path d="M0-36v30" stroke="#F7B21B" stroke-width="15"/><path d="M-4-6l-6 30M4-6l8 30" stroke="#12355B" stroke-width="6"/>
+<path d="M-6-30l-22 14" stroke="#F2C9A5" stroke-width="6"/>
+</g>
+</g>
+</svg>
