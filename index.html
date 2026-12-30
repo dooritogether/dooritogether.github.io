@@ -14551,7 +14551,7 @@ html:root body main:has(>.nm-hero)>.nm-ad{margin-top:96px!important}html:root bo
 @media (max-width:767.98px){html:root body main:has(>.nm-hero)>.nm-pick{margin-top:44px!important}html:root body main:has(>.nm-hero) .nm-pick .nm-hd{margin-bottom:20px!important}html:root body main:has(>.nm-hero) .nm-pick .nm-where.nm-k4{gap:8px!important}html:root body main:has(>.nm-hero) .nm-pick .nm-chips.tm-seac.tm-seac{display:flex!important;margin:0 0 10px!important;padding-left:0!important;scroll-padding-left:0!important}html:root body main:has(>.nm-hero) .nm-pick .org-tg{height:44px;margin-bottom:20px}html:root body main:has(>.nm-hero) .nm-pick .nm-grid.nm-all{column-gap:12px!important;row-gap:28px!important}html:root body main:has(>.nm-hero)>.nm-ad,html:root body main:has(>.nm-hero)>.cn-ad,html:root body main:has(>.nm-hero)>.nm-ask{margin-top:56px!important}}
 </style>
 <script id="airy-v239-js">(function(){function f(){var p=document.querySelector('main>.nm-hero~.nm-pick');if(!p||p.querySelector('.org-tg'))return;var c=p.querySelector('.nm-chips'),a=p.querySelector('.nm-audl');if(!c||!a)return;
-var b=document.createElement('button');b.type='button';b.className='org-tg';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','org-box');b.innerHTML='우리 기관 고르기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var b=document.createElement('button');b.type='button';b.className='org-tg';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','org-box');b.innerHTML='기관별 여행상품<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 a.id='org-box';a.hidden=true;c.after(b);b.after(a);b.addEventListener('click',function(){var o=a.hidden;a.hidden=!o;b.setAttribute('aria-expanded',String(o))});
 if(window.nmPick)window.nmPick()}
 var full=false,LIM=8;addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#nm-morebtn'))full=true;else if(t.closest('.nm-wh,[data-tms]'))full=false},true);
@@ -16400,10 +16400,10 @@ function icons(){var a=audb();if(!a)return;[].forEach.call(a.querySelectorAll('.
 function build(){if(built)return;var a=audb(),t=tabs();if(!a||!t.length)return;var inn=a.querySelector('.in')||a;built=true;
  var d=document.createElement('div');d.id='hk';
  var h=document.createElement('p');h.className='h';h.textContent=HEAD;d.appendChild(h);
- var ch=document.createElement('div');ch.className='ch';ch.setAttribute('role','group');ch.setAttribute('aria-label','우리 기관 고르기');
- var lb=document.createElement('span');lb.className='lb';lb.textContent='우리 기관 고르기';ch.appendChild(lb);
- var lab=document.createElement('label');lab.htmlFor='hk-sel';lab.textContent='우리 기관 고르기';
- var sel=document.createElement('select');sel.id='hk-sel';var o0=document.createElement('option');o0.value='';o0.textContent='우리 기관 고르기';sel.appendChild(o0);
+ var ch=document.createElement('div');ch.className='ch';ch.setAttribute('role','group');ch.setAttribute('aria-label','기관별 여행상품');
+ var lb=document.createElement('span');lb.className='lb';lb.textContent='기관별 여행상품';ch.appendChild(lb);
+ var lab=document.createElement('label');lab.htmlFor='hk-sel';lab.textContent='기관별 여행상품';
+ var sel=document.createElement('select');sel.id='hk-sel';var o0=document.createElement('option');o0.value='';o0.textContent='기관별 여행상품';sel.appendChild(o0);
  t.forEach(function(tb,i){var nm=tb.textContent.trim();var b=document.createElement('button');b.type='button';b.textContent=nm;b.setAttribute('aria-pressed','false');
   b.addEventListener('click',function(){picked=true;var x=tabs()[i];if(x)x.click();noFilter(i);setTimeout(sync,30)});ch.appendChild(b);
   var o=document.createElement('option');o.value=String(i);o.textContent=nm;sel.appendChild(o)});
