@@ -16876,5 +16876,11 @@ var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(build,30)}
 build();
 })();
 </script>
+<script id="guide-dev-v344-js">
+/* v344 발달장애인 대표 문구(대표님 12-30 "발달장애인들 매인 문구", "발달장애쪽에"): 유형 화면 맨 위 작은 줄 자리에 '우리의 속도로 떠나는 여행' */
+(function(){var T='우리의 속도로 떠나는 여행';function f(){var b=document.querySelector('.g96-tb[data-g="dev"][aria-pressed="true"]');if(!b)return;var k=document.querySelector('#g96-body .g96-k');if(k&&k.textContent!==T){k.textContent=T;k.classList.add('g96-dev')}}
+var mo=new MutationObserver(f);function go(){var r=document.querySelector('#g96-body');if(r&&r.parentElement){mo.observe(r.parentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});f()}else setTimeout(go,500)}go();addEventListener('hashchange',function(){setTimeout(go,300)})})();
+</script>
+<style id="guide-dev-v344-css">#main #g96-body .g96-k.g96-dev{color:#12355B!important;font-weight:700!important;font-size:1.125rem!important;line-height:1.45!important}</style>
 </body>
 </html>
