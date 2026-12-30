@@ -16899,6 +16899,15 @@ var mo=new MutationObserver(f);function go(){var r=document.querySelector('#g96-
 #main#main .ob .bd>.ban :is(.bt0,.sh){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 @media(max-width:767.98px){#main#main .ob .bd>.ban{height:120px!important;margin:10px 16px 0}}
 </style>
+<style id="orgtab-v347-css">
+/* v347 대표님 12-30 '메뉴가 2개가 중복되어 보여' → 기관 줄 = 옅은 면 위 고르는 칸, 고른 기관만 남색 둥근 알약, 이름표 한 줄. 되돌리기 = 이 블록 삭제 */
+#main#main .ob .ch{background:#EEF4F2!important;border-bottom:0!important;padding:3px var(--px)!important;align-items:center!important;gap:2px!important}
+#main#main .ob .ch .lb span{font-size:0!important;line-height:0!important}
+#main#main .ob .ch .lb span::after{content:"기관별 여행상품";font-size:14px;line-height:20px;font-weight:700;color:#12355B;white-space:nowrap}
+#main#main .ob .ch button,html[data-contrast] #main#main .ob .ch button{min-height:44px!important;border-radius:22px!important;font-size:15px!important;font-weight:400!important;color:#3B4E62!important;box-shadow:none!important}
+#main#main .ob .ch button:hover{background:#DDEAE6!important;color:#12355B!important}
+#main#main .ob .ch button[aria-pressed=true],html[data-contrast] #main#main .ob .ch button[aria-pressed=true]{background:#12355B!important;color:#fff!important;font-weight:700!important;box-shadow:none!important}
+</style>
 <script id="orgcap-v345-js">
 /* v345 부모회 그림 아래 한 줄 '우리 가족의 속도로 떠나는 여행'(대표님 12-30 '좋아'), 큰 제목은 그대로 */
 (function(){var T='우리 가족의 속도로 떠나는 여행';function f(){var a=document.querySelector('.ob .mid img.art[src$="ln-parents.svg"]');if(!a||a.nextElementSibling&&a.nextElementSibling.classList.contains('artcap'))return;var w=document.createElement('span');w.className='artwrap';a.parentNode.insertBefore(w,a);w.appendChild(a);var c=document.createElement('p');c.className='artcap';c.textContent=T;w.appendChild(c)}
