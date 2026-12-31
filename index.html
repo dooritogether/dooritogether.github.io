@@ -17060,5 +17060,30 @@ addEventListener('hashchange',function(){last=null;setTimeout(sync,300)});sync()
 }
 html[data-contrast="high"] #main#main .ob .mid dl>div+div{border-left-color:#000}
 </style>
+<style id="orgrec-v354-css">
+.nm-all .nm-card .rec-b{display:inline-flex;align-items:center;gap:4px;margin:0 0 4px;padding:2px 10px;border-radius:999px;background:#E6F5F2;color:#12355B;font:700 13px/1.5 Pretendard,"Noto Sans KR",sans-serif}
+html[data-contrast="high"] .nm-all .nm-card .rec-b{background:#fff;border:1px solid #000;color:#000}
+</style>
+<script id="orgrec-v354-js">
+/* v354 대표님 12-31 "추천상품을 제일 먼저, 관리자에서 체크", "4가지로만": 관리자 상품의 orgRec(기관별 추천, 기관당 4개)을 그 기관을 고르면 맨 앞에 '추천' 표시로. 지역 칸 숫자도 고른 기관·계절 기준으로. 되돌리기 = orgrec-v354 style·script 삭제 */
+(function(){var REC={};try{(JSON.parse(document.getElementById('bf-published').textContent).products||[]).forEach(function(p){if(p.status==='비공개'||p.deleted)return;(p.orgRec||[]).forEach(function(k){(REC[k]=REC[k]||[]).push(p.id)})})}catch(e){}
+Object.keys(REC).forEach(function(k){REC[k]=REC[k].slice(0,4)});
+function idOf(c){var f=c.querySelector('[data-fav]');return f?f.dataset.fav:''}
+function order(av){var G=document.querySelector('.nm-all');if(!G)return;var C=[].slice.call(G.querySelectorAll(':scope>.nm-card'));if(!C.length)return;
+ C.forEach(function(c,i){if(c.dataset.o===undefined)c.dataset.o=i;var b=c.querySelector('.rec-b');if(b)b.remove()});
+ C.sort(function(a,b){return a.dataset.o-b.dataset.o});var R=(av&&REC[av])||[];
+ var top=[];R.forEach(function(id){var c=C.filter(function(x){return idOf(x)===id})[0];if(c)top.push(c)});
+ var rest=C.filter(function(c){return top.indexOf(c)<0});
+ top.concat(rest).forEach(function(c){G.appendChild(c)});
+ top.forEach(function(c){var h=c.querySelector('h3');if(!h)return;var b=document.createElement('span');b.className='rec-b';b.textContent='추천';h.parentNode.insertBefore(b,h)})}
+var _p=window.nmPick;if(typeof _p!=='function')return;
+window.nmPick=function(all){var a=document.querySelector('.nm-audf .ad-i[aria-pressed=true]'),av=a?a.dataset.aud:'';order(av);_p(all);
+ var sb=document.querySelector('[data-tms][aria-pressed=true]'),s=sb?sb.dataset.tms:'';
+ var C=[].slice.call(document.querySelectorAll('.nm-all .nm-card'));
+ document.querySelectorAll('[data-whn]').forEach(function(e){var k=e.dataset.whn==='dom'?'jj':e.dataset.whn;
+  var n=C.filter(function(c){return c.dataset.nmg===k&&(!av||(c.dataset.aud||'').split(' ').indexOf(av)>=0)&&(!s||(c.dataset.sea||'').split(' ').indexOf(s)>=0)}).length;
+  e.textContent=n;var p=e.parentElement;if(p)p.classList.toggle('z0',n===0)})};
+if(document.querySelector('.nm-all'))window.nmPick()})();
+</script>
 </body>
 </html>
