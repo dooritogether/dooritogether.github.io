@@ -17033,5 +17033,16 @@ function run(){var o=document.querySelector('#main .ob');if(!o)return;var m=o.qu
  var wi=m.querySelector('.wf img');if(wi&&!(wi.previousElementSibling&&wi.previousElementSibling.classList.contains('who'))){var i=document.createElement('i');i.className='who';i.innerHTML=WHO;wi.parentNode.insertBefore(i,wi)}}
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,30)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});run()})();
 </script>
+<script id="orgfilter-v352-js">
+/* v352 대표님 12-31 "기관별 여행에서 봄을 체크하니 모두 동일": v337 이후 기관 고르기(.ob .ch)가 상품 거르기(.nm-audf)와 이어지지 않던 것 연결. 되돌리기 = 이 script 삭제 */
+(function(){var K=['parents','day-center','welfare-center','residential','il-center','vocational','association','workshop','special-school','university','church','workshop'],last=null;
+function sync(){var b=document.querySelector('.ob .ch button[aria-pressed="true"]');if(!b)return;var k=K[+b.dataset.i];if(k===undefined||k===last)return;
+ var list=document.querySelectorAll('.nm-audf .ad-i');if(!list.length)return;var hit=false;
+ list.forEach(function(x){var on=x.dataset.aud===k;if(on)hit=true;x.setAttribute('aria-pressed',String(on))});
+ if(!hit)list.forEach(function(x){x.setAttribute('aria-pressed',String(!x.dataset.aud))});
+ last=k;if(typeof window.nmPick==='function')window.nmPick()}
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(sync,40)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+addEventListener('hashchange',function(){last=null;setTimeout(sync,300)});sync()})();
+</script>
 </body>
 </html>
