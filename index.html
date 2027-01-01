@@ -17221,5 +17221,305 @@ new MutationObserver(function(){run()}).observe(document.documentElement,{childL
 addEventListener('hashchange',function(){setTimeout(run,0)});run();
 })();
 </script>
-</body>
+<style id="bhome-v358-css">/* v358 B안 틀 한 벌(시험본): 메뉴 = 지역·여행 종류, 첫 화면 찾기+사진, 카드 한 벌, 고딕 하나, 오른쪽 고정 막대 없앰 */
+nav.rail{display:none!important}
+header.top .orgm{display:none!important}
+@media (min-width:1260px){
+ header.top nav.gnb{display:block!important;flex:1}
+ header.top nav.gnb #gnb{display:flex!important;gap:24px;align-items:center;margin:0;padding:0;list-style:none}
+ header.top nav.gnb #gnb>li{display:block!important}
+ header.top nav.gnb #gnb a{font-size:18px!important;font-weight:600!important;color:#0D2A3F!important;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+ header.top nav.gnb #gnb a[aria-current="true"],header.top nav.gnb #gnb a.on{box-shadow:inset 0 -3px #9ED9CF}
+ header.top .wrap.hd{display:flex!important;align-items:center;gap:28px}
+ header.top .hd-cta{display:flex!important;margin-left:auto;align-items:center;gap:8px}
+}
+.bh{max-width:1160px;margin:0 auto;padding:18px 20px 6px;display:grid;grid-template-columns:420px 1fr;gap:28px;box-sizing:border-box}
+.bh h1{font-size:32px;line-height:1.3;color:#0D2A3F;font-weight:700;letter-spacing:-.02em;margin:0}
+.bh .lead{margin:8px 0 12px;color:#4A5B68;font-size:16px;line-height:1.55}
+.bh .find{border:1px solid #D5DCE2;border-radius:10px;padding:6px 12px 12px}
+.bh .find label{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-bottom:1px solid #EEF1F3;font-size:16px;color:#5B6B78;gap:10px}
+.bh .find select{border:0;background:transparent;font:inherit;font-weight:600;color:#0D2A3F;text-align:right;min-height:44px;cursor:pointer;max-width:62%}
+.bh .go{display:flex;width:100%;margin-top:10px;height:48px;border-radius:8px;background:#12355B;color:#fff;font-size:16px;font-weight:600;align-items:center;justify-content:center;border:0;cursor:pointer}
+.bh .trust{font-size:14px;color:#5B6B78;margin:8px 0 0}
+.bh .ph{position:relative;border-radius:10px;overflow:hidden;height:300px;background:#EEF1F3}
+.bh .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.bh .ph img.on{opacity:1}
+.bh .pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.92);color:#12355B;font-size:15px;cursor:pointer}
+.bh .cap{font-size:14px;color:#5B6B78;margin:6px 0 0}
+.nm-pick .nm-hd h2,.nm-pick h2{font-size:24px!important}
+.bnav-m{display:none}
+@media (max-width:1259px){
+ header.top .burger,#burger{margin-left:auto!important}
+ .bnav-m{display:flex;gap:20px;overflow-x:auto;padding:0 16px;border-bottom:1px solid #E5E8EB;background:#fff;-webkit-overflow-scrolling:touch}
+ .bnav-m a{white-space:nowrap;font-size:17px;font-weight:600;color:#0D2A3F;min-height:44px;display:flex;align-items:center;text-decoration:none}
+}
+@media (max-width:760px){
+ .bh{grid-template-columns:1fr;gap:10px;padding:12px 16px 0}
+ .bh .phw{display:none}
+ .bh h1{font-size:24px}.bh .lead{font-size:15px;margin:4px 0 10px}
+ .bh .find{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border:0;padding:0}
+ .bh .find label{flex-direction:column;align-items:flex-start;justify-content:center;border:1px solid #D5DCE2;border-radius:8px;padding:4px 8px;font-size:13px;min-height:56px;gap:0}
+ .bh .find select{text-align:left;max-width:100%;width:100%;font-size:15px;min-height:30px;padding:0}
+ .bh .go{grid-column:1/4;margin-top:0}
+ .bh .trust{display:none}
+}
+
+/* 순서: 찾기(.bh, #main 밖) → 상품 줄(.nm-pick) → 기관별 여행상품(.audb-wrap) → 크루즈·상담·질문. DOM은 그대로 두고 보이는 순서만 바꿈 */
+html.b-home #main{display:flex;flex-direction:column}
+html.b-home #main>.nm-pick{order:-1}
+header.top nav.gnb #gnb>li.allm-li{display:none!important}
+
+/* 메인 상품 줄 */
+html.b-home #main>.nm-pick{display:none!important}
+.b-rows{max-width:1160px;margin:0 auto;padding:8px 20px 0}
+.b-row{margin:0 0 28px}
+.b-rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.b-rh h2{font:700 22px/1.3 "Pretendard Variable",Pretendard,sans-serif;color:#0D2A3F;margin:0}
+.b-rh a{font-size:16px;color:#12355B;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.b-rh a:hover{text-decoration:underline}
+.b-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.b-card{display:flex;flex-direction:column;text-decoration:none;color:#243746;min-width:0}
+.b-card .im{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#EEF2F5;margin:0 0 10px}
+.b-card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.b-card .nm{font:600 17px/1.35 "Pretendard Variable",Pretendard,sans-serif;color:#0D2A3F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.b-card .rg{font-size:15px;color:#5B6B78;margin:3px 0 0}
+.b-card .ds{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;margin:4px 0 0}
+.b-card .pr{font-size:15px;color:#12355B;margin:6px 0 0}
+.b-card:hover .nm{text-decoration:underline}
+.b-card:focus-visible{outline:3px solid #12355B;outline-offset:4px;border-radius:12px}
+@media(max-width:760px){.b-rows{padding:4px 16px 0}.b-cards{grid-template-columns:repeat(2,1fr);gap:16px 12px}.b-rh h2{font-size:20px}.b-rh a{font-size:15px}.b-card .nm{font-size:16px}.b-card .ds{display:none}.b-row{margin-bottom:20px}}
+/* 찾기 칸 44px, 목록 고르는 칸 한 모양(색 면 없앰) */
+.bh .find select{min-height:44px}
+/* v13 찾기 칸 왼쪽 맞춤 (PC) */
+.bh .find label{justify-content:flex-start!important;gap:0!important;cursor:pointer}
+.bh .find label>select{flex:1;max-width:none!important;text-align:left!important;text-align-last:left;padding:0 34px 0 12px!important;-webkit-appearance:none;appearance:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312355B' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center!important;border-radius:6px}
+.bh .find label>select:focus-visible{outline:2px solid #12355B;outline-offset:1px}
+@media(min-width:768px){.bh .find label{display:grid!important;grid-template-columns:84px 1fr;align-items:center}}
+/* 사진: 밀어서 바꾸기(겹침 없음) */
+.bh .ph img{opacity:1!important;transform:translateX(100%);transition:transform .9s ease!important}
+.bh .ph img.on{transform:none}
+.bh .ph img.out{transform:translateX(-100%)}
+@media(prefers-reduced-motion:reduce){.bh .ph img{transition:none!important}}
+@media(max-width:767px){.bh .find label>select{padding:0 22px 0 0!important;background-position:right 4px center!important}}
+/* v14 찾기 칸 = 우리가 그린 목록 */
+.bh .find .fr{position:relative;display:grid;grid-template-columns:84px 1fr;align-items:center;min-height:46px;border-bottom:1px solid #EEF1F3;font-size:16px;color:#5B6B78}
+.bh .find .fr .lb{color:#5B6B78}
+.bh .find .dd{display:flex;align-items:center;width:100%;min-height:44px;border:0;border-radius:6px;padding:0 34px 0 12px;font:inherit;font-weight:600;color:#0D2A3F;text-align:left;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312355B' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center}
+.bh .find .dd:hover{background-color:#F3F8F8}.bh .find .dd:focus-visible{outline:2px solid #12355B;outline-offset:1px}
+.bh .find .fr.op .dd{background-color:#EAF6F5}
+.bh .find .ddl{position:absolute;top:calc(100% + 2px);left:84px;right:0;z-index:30;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid #D5DCE2;border-radius:8px;box-shadow:0 8px 24px rgba(18,53,91,.14);max-height:340px;overflow:auto}
+.bh .find .ddl:focus{outline:none}
+.bh .find .ddl li{display:flex;align-items:center;min-height:44px;padding:0 8px;border-radius:6px;font-size:16px;color:#243746;cursor:pointer}
+.bh .find .ddl li.hi{background:#EAF6F5}
+.bh .find .ddl li[aria-selected=true]{font-weight:600;color:#12355B}
+.bh .find .ddl li[aria-selected=true]::after{content:"✓";margin-left:auto;color:#12355B}
+@media(max-width:767px){
+ .bh .find .fr{display:flex;flex-direction:column;align-items:stretch;justify-content:center;border:1px solid #D5DCE2;border-radius:8px;padding:4px 0 0;min-height:56px;font-size:13px}
+ .bh .find .fr .lb{padding:0 8px}
+ .bh .find .dd{min-height:30px;padding:0 22px 2px 8px;font-size:15px;background-position:right 6px center}
+ .bh .find .ddl{left:0;right:auto;min-width:200px}
+ .bh .find .fr:nth-child(3) .ddl{left:auto;right:0}
+}
+.bh .find .ddl{max-height:min(470px,62vh)}
+@media(max-width:767px){.bh .find .ddl li{padding:0 4px}}
+@media(max-width:767px){.bh .find .ddl{max-height:300px}}
+</style><script id="bhome-v358-js">/* v358 B안 틀 한 벌(시험본) */
+(function(){
+var FILL={"assoc-jeju-july-ferry-hear-2n3d":"/media/spph/138.jpg","parents-jeju-june-healing-dev-2n3d":"/media/da/cov/jd-189486b0.jpg","voc-jeju-june-visit-forest-2n3d":"/media/da/cov/jd-3a3fd514.jpg","day-jeju-june-family-dev-1n2d":"/media/da/cov/jd-0e2598bb.jpg","welfare-jeju-may-daisy-wheel-2n3d":"/media/spph/168.jpg","church-jeju-may-praise-hear-2n3d":"/media/da/cov/jd-ce543ec5.jpg","ws-jeju-east-team-autumn-2n3d":"/media/spph/86.jpg","jeju-autumn-camellia-int-2n3d":"/media/da/cov/jd-ca91cf4f.jpg","ws-jeju-social-economy-2n3d":"/media/spph/34.jpg","d21-jeju-autumn-culture-3n4d":"/media/spph/39.jpg","d21-jeju-autumn-glamping-1n2d":"/media/da/cov/jd-3d0bbb1f.jpg","d21-jeju-autumn-poolvilla-4d":"/media/da/cov/jd-264305df.jpg","d21-jeju-autumn-sausage-farm-2n3d":"/media/spph/48.jpg","d21-jeju-autumn-windmill-wheel-2n3d":"/media/da/cov/jd-c6b9a943.jpg","d21-jeju-june-family-healing-2n3d":"/media/da/cov/jd-796175c1.jpg","d21-jeju-spring-mission-wheel-2n3d":"/media/da/cov/jd-acc26604.jpg","d21-jeju-spring-wheel-club-3n4d":"/media/spph/48.jpg","d21-jeju-winter-wheel-sea-forest-2n3d":"/media/spph/40.jpg","d21-jeju-winter-wheel-tea-moomin-2n3d":"/media/spph/48.jpg","d21-ws-jeju-social-economy-village-2n3d":"/media/da/cov/jd-0e2598bb.jpg","d22-church-jeju-autumn-retreat-2n3d":"/media/da/cov/jd-09a4e6b1.jpg","d22-church-jeju-sep-village-walk-2n3d":"/media/spph/157.jpg","d22-jeju-autumn-anniv-wheel-3n4d":"/media/spph/168.jpg","d22-jeju-autumn-buffet-circus-2n3d":"/media/da/cov/jd-51dfb297.jpg","d22-jeju-autumn-cactus-olle-2n3d":"/media/da/cov/jd-51dfb297.jpg","d22-jeju-autumn-forest-rail-voc-2n3d":"/media/da/cov/jd-3a3fd514.jpg","d22-jeju-autumn-horse-aqua-2n3d":"/media/spph/39.jpg","d22-jeju-autumn-market-cactus-2n3d":"/media/spph/39.jpg","d22-jeju-autumn-pension-bbq-2n3d":"/media/spph/159.jpg","d22-jeju-autumn-villa-picnic-2n3d":"/media/da/cov/jd-304e3042.jpg","d22-jeju-day-forest-healing":"/media/da/cov/jd-304e3042.jpg","d22-jeju-day-gotjawal-wheel":"/media/da/cov/jd-9e317bc2.jpg","d22-jeju-day-myth-circus":"/media/spph/138.jpg","d22-jeju-day-snoopy-herb":"/media/spph/165.jpg","d22-jeju-june-soundwalk-vis-2n3d":"/media/spph/166.jpg","d22-jeju-spring-rail-canola-2n3d":"/media/da/cov/jd-2995e138.jpg","d22-jeju-spring-train-boat-horse-2n3d":"/media/da/cov/jd-c6b9a943.jpg","d22-jeju-summer-independent-2n3d":"/media/da/3edb0a04.jpg","d22-ws-jeju-arts-conference-2n3d":"/media/spph/48.jpg","d22-ws-jeju-autumn-staff-1n2d":"/media/spph/48.jpg","d22-ws-jeju-autumn-welfare-visit-2n3d":"/media/da/cov/jd-264305df.jpg","d22-ws-jeju-village-cooking-2n3d":"/media/da/cov/jd-ca91cf4f.jpg","d22-ws-jeonnam-healing-2n3d":"/media/da/cov/jd-3a3fd514.jpg","d23-church-jeju-hydrangea-2n3d":"/media/spph/157.jpg","d23-jeju-dec-udo-stay-2n3d":"/media/da/cov/jd-ce543ec5.jpg","d23-jeju-early-autumn-candle-2n3d":"/media/spph/35.jpg","d23-jeju-june-color-trip-2n3d":"/media/spph/166.jpg","d23-jeju-june-yacht-forest-2n3d":"/media/da/cov/jd-264305df.jpg","d23-jeju-may-deer-waterfall-2n3d":"/media/da/cov/jd-51dfb297.jpg","d23-jeju-may-haenyeo-rail-2n3d":"/media/da/cov/jd-3a3fd514.jpg","d23-jeju-may-picnic-forest-2n3d":"/media/da/cov/jd-264305df.jpg","d23-jeju-nov-cactus-train-2n3d":"/media/da/cov/jd-51dfb297.jpg","d23-jeju-nov-camel-tangerine-2n3d":"/media/da/cov/jd-304e3042.jpg","d23-jeju-nov-ranch-watershow-2n3d":"/media/spph/168.jpg","d23-jeju-nov-slow-gimnyeong-2n3d":"/media/da/cov/jd-0e2598bb.jpg","d23-jeju-oct-flower-taekwondo-2n3d":"/media/da/cov/jd-ca91cf4f.jpg","d23-jeju-oct-forest-train-tangerine-2n3d":"/media/da/cov/jd-304e3042.jpg","d23-jeju-oct-romance-silvergrass-2n3d":"/media/da/cov/jd-c6b9a943.jpg","d23-jeju-oct-school-trip-2n3d":"/media/spph/138.jpg","d23-jeju-oct-silvergrass-yacht-2n3d":"/media/da/cov/jd-6df67430.jpg","d23-jeju-oct-todak-healing-2n3d":"/media/da/cov/jd-264305df.jpg","d23-jeju-sep-healing-olle-2n3d":"/media/da/cov/jd-0e2598bb.jpg","d23-jeju-sep-plogging-camp-2n3d":"/media/spph/34.jpg","d23-jeju-spring-canola-romance-2n3d":"/media/da/cov/jd-ca91cf4f.jpg","d23-jeju-spring-flower-slow-3n4d":"/media/da/cov/jd-9e317bc2.jpg","d23-jeju-spring-small-van-2n3d":"/media/spph/168.jpg","d23-jeju-summer-forest-circus-3n4d":"/media/spph/161.jpg","d23-korea-gangneung-heal-1n2d":"/media/spph/48.jpg","d23-korea-gangneung-snow-coffee-2n3d":"/media/spph/48.jpg","d23-ws-jeju-feb-art-forum-2n3d":"/media/spph/48.jpg","d23-ws-jeju-nov-reward-udo-3n4d":"/media/da/cov/jd-3a3fd514.jpg","d21-jeju-summer-yacht-scuba-2n3d":"/media/da/cov/jd-0e2598bb.jpg","d22-jeju-autumn-family-silvergrass-2n3d":"/media/spph/157.jpg","d21-jeju-june-fishing-chocolate-2n3d":"/media/spph/115.jpg","d21-ws-jeju-autumn-policy-visit-2n3d":"/media/da/cov/jd-acc26604.jpg","d21-jeju-late-autumn-horse-yacht-2n3d":"/media/spph/86.jpg","d22-jeju-spring-forest-healing-ecoland-2n3d":"/media/da/cov/jd-665cc5ce.jpg","d22-ws-jeju-spring-horse-show-2n3d":"/media/da/cov/jd-ce543ec5.jpg","d22-jeju-may-buckwheat-glass-2n3d":"/media/da/cov/jd-796175c1.jpg","d22-jeju-may-coast-olle-aqua-3n4d":"/media/da/cov/jd-9e317bc2.jpg","d22-jeju-early-summer-hydrangea-gotjawal-2n3d":"/media/spph/39.jpg","d22-jeju-june-gwakji-forest-chocolate-2n3d":"/media/da/cov/jd-9e317bc2.jpg","d22-jeju-june-moomin-gotjawal-coast-2n3d":"/media/da/cov/jd-9e317bc2.jpg","d22-jeju-june-bijarim-jongdal-udo-2n3d":"/media/spph/79.jpg","d22-jeju-june-honinji-rail-circus-2n3d":"/media/spph/166.jpg","d22-jeju-july-jetboat-barbecue-2n3d":"/media/spph/48.jpg","d22-jeju-july-brewery-pool-snoopy-2n3d":"/media/da/cov/jd-ce543ec5.jpg","d22-jeju-autumn-cockscomb-cactus-ranch-2n3d":"/media/spph/39.jpg","d22-jeju-autumn-udo-healing-forest-2n3d":"/media/da/cov/jd-3a3fd514.jpg","d22-jeju-autumn-yongmeori-cruise-waterfall-3n4d":"/media/da/cov/jd-c6b9a943.jpg","d22-jeju-autumn-cactus-sunset-silver-grass-2n3d":"/media/spph/168.jpg","d22-jeju-oct-scent-tewoo-glider-3n4d":"/media/spph/165.jpg","d22-jeju-nov-healing-tangerine-horse-2n3d":"/media/da/cov/jd-0e2598bb.jpg","d22-jeju-nov-silver-grass-tangerine-forest-2n3d":"/media/da/cov/jd-c6b9a943.jpg","d22-jeju-nov-tangerine-ssangyong-windmill-2n3d":"/media/da/cov/jd-796175c1.jpg","d22-jeju-nov-mokgwana-hamdeok-ride-2n3d":"/media/spph/39.jpg","d23-jeju-jan-open-forest-waterfall-2n3d":"/media/da/cov/jd-6df67430.jpg","d23-jeju-feb-circus-waterfall-rice-cake-2n3d":"/media/da/cov/jd-304e3042.jpg","d23-jeju-mar-tulip-udo-hado-ride-2n3d":"/media/spph/161.jpg","d23-jeju-mar-folk-village-canola-hamdeok-2n3d":"/media/spph/161.jpg","d23-jeju-apr-canola-hado-ride-forest-2n3d":"/media/spph/168.jpg","d23-jeju-may-hydrangea-water-show-market-2n3d":"/media/da/cov/jd-796175c1.jpg","d23-jeju-may-junk-art-olle-jongdal-2n3d":"/media/spph/39.jpg","d23-jeju-may-bougainvillea-train-herb-2n3d":"/media/spph/165.jpg","d23-jeju-may-horse-cactus-hydrangea-forest-2n3d":"/media/spph/39.jpg","d23-jeju-may-car-museum-chocolate-2n3d":"/media/da/cov/jd-51dfb297.jpg","d23-jeju-june-udo-aqua-circus-2n3d":"/media/spph/166.jpg","d23-jeju-june-glider-cart-herb-2n3d":"/media/spph/165.jpg","d23-jeju-june-forest-lunchbox-bougainvillea-2n3d":"/media/da/cov/jd-acc26604.jpg","d23-church-jeju-june-pilgrim-hydrangea-2n3d":"/media/da/cov/jd-796175c1.jpg","d23-jeju-oct-cafe-moomin-cliff-2n3d":"/media/da/cov/jd-c6b9a943.jpg","d23-jeju-oct-camellia-udo-gwangchigi-2n3d":"/media/da/cov/jd-c2d6f8d0.jpg","d23-jeju-oct-maze-bird-park-songaksan-2n3d":"/media/da/cov/jd-264305df.jpg","d23-jeju-nov-trick-art-cart-dalmeoru-2n3d":"/media/da/cov/jd-264305df.jpg","d23-jeju-nov-yeomiji-songaksan-folk-2n3d":"/media/da/cov/jd-51dfb297.jpg"};var ALIAS={"/media/da/cov/jd-f58cb3a7.jpg": "/media/da/2bc4b9e8.jpg", "/media/da/cov/jd-ef68f0f5.jpg": "/media/da/14e96f89.jpg", "/media/da/cov/jd-a6ce6a76.jpg": "/media/da/588c2991.jpg", "/media/da/cov/jd-1abc4954.jpg": "/media/da/9bacc347.jpg", "/media/da/cov/jd-909b0463.jpg": "/media/da/85cc13a2.jpg", "/media/da/cov/jd-2c4230a7.jpg": "/media/da/f8a58982.jpg", "/media/da/cov/jd-0e2598bb.jpg": "/media/da/6df61d47.jpg", "/media/da/cov/jd-264305df.jpg": "/media/da/361e99b6.jpg", "/media/da/cov/jd-14d58893.jpg": "/media/da/ab55cc80.jpg", "/media/da/cov/jd-e9f35c05.jpg": "/media/da/8396eac3.jpg", "/media/da/cov/jd-2995e138.jpg": "/media/da/e8f6f87a.jpg", "/media/da/cov/jd-3a3fd514.jpg": "/media/da/abc0b226.jpg", "/media/da/cov/jd-796175c1.jpg": "/media/da/a131b248.jpg", "/media/da/cov/jd-0d4a01d1.jpg": "/media/da/f51fb670.jpg", "/media/da/cov/jd-9e317bc2.jpg": "/media/da/d46c1a91.jpg", "/media/da/cov/jd-2c83c48d.jpg": "/media/da/6f0e14f7.jpg", "/media/da/cov/jd-304e3042.jpg": "/media/da/29cba9fc.jpg", "/media/da/cov/jd-acc26604.jpg": "/media/da/fd856124.jpg", "/media/da/cov/jd-ce543ec5.jpg": "/media/da/7e47fc64.jpg", "/media/da/cov/jd-c24965e4.jpg": "/media/da/92ca743e.jpg", "/media/da/cov/jd-6df67430.jpg": "/media/da/d32aa9e2.jpg", "/media/spph/109.jpg": "/media/da/8d9f6fe9.jpg", "/media/spph/106.jpg": "/media/da/63af8171.jpg", "/media/spph/80.jpg": "/media/da/fbbecd46.jpg", "/media/spph/137.jpg": "/media/da/39cc5e92.jpg", "/media/spph/48.jpg": "/media/da/dcfd9b80.jpg", "/media/spph/83.jpg": "/media/da/a0694cf6.jpg", "/media/spph/157.jpg": "/media/da/ad2f886b.jpg", "/img/b-dbbdf4c09710d25b.jpg": "/media/spph/138.jpg", "/img/dx-thinking-garden.jpg": "/media/spph/41.jpg", "/img/dx-soesokkak.jpg": "/media/da/29cba9fc.jpg", "/img/dx-jeju-museum.jpg": "/media/da/cov/jd-189486b0.jpg", "/img/b-f0e87a4173657db2.jpg": "/media/da/ad2f886b.jpg", "/img/dx-sangumburi.jpg": "/media/da/cov/jd-09a4e6b1.jpg", "/img/dx-ecoland.jpg": "/media/da/361e99b6.jpg", "/img/dx-forest-heal.jpg": "/media/da/9bacc347.jpg", "/img/b-df30f16385c9489e.jpg": "/media/da/cov/jd-3d0bbb1f.jpg", "/img/b-a62370d3bf5a4654.jpg": "/media/da/cov/jd-471383bf.jpg", "/img/b-1ec42b4f0c1f9dab.jpg": "/media/da/12d399a1.jpg", "/img/dx-herb-garden.jpg": "/media/spph/165.jpg", "/img/dx-stonepark.jpg": "/media/da/6df61d47.jpg", "/img/b-2104cc9d93bdcce7.jpg": "/media/spph/165.jpg", "/img/dx-sanghyowon.jpg": "/media/da/fd856124.jpg", "/img/b-1079b8d8d9800924.jpg": "/media/spph/35.jpg", "/img/dx-wollyeong.jpg": "/media/da/85cc13a2.jpg", "/img/dx-biyangdo.jpg": "/media/spph/34.jpg", "/img/b-255a0fb320fcfa03.jpg": "/media/da/5a7b123a.jpg", "/img/b-30e906def42cf328.jpg": "/media/spph/40.jpg", "/img/b-95089b551bc3ab69.jpg": "/media/da/caf5ec39.jpg", "/img/dx-songaksan.jpg": "/media/spph/135.jpg", "/img/dx-marado.jpg": "/media/da/39cc5e92.jpg", "/img/b-0ca5f9d01753cb41.jpg": "/media/da/63af8171.jpg", "/img/b-1cb280ed3036413d.jpg": "/media/da/8396eac3.jpg", "/img/dx-seopjikoji.jpg": "/media/da/8396eac3.jpg", "/img/dx-osulloc.jpg": "/media/da/588c2991.jpg", "/img/dx-artcircus.jpg": "/media/da/cov/jd-51dfb297.jpg", "/img/dx-noksan.jpg": "/media/da/6f0e14f7.jpg", "/img/dx-sinchang.jpg": "/media/da/ab55cc80.jpg", "/img/b-971f01ee637b799e.jpg": "/media/da/8d9f6fe9.jpg", "/img/dx-car-piano.jpg": "/media/spph/143.jpg", "/img/dx-saryeoni.jpg": "/media/da/cov/jd-79d2599e.jpg", "/img/dx-iho.jpg": "/media/da/f51fb670.jpg", "/img/b-0ae2fb6aadde8763.jpg": "/media/da/cov/jd-92cd113d.jpg", "/img/dx-museum-alive.jpg": "/media/da/63af8171.jpg", "/img/dx-seongeup.jpg": "/media/da/cov/jd-3d0bbb1f.jpg", "/img/dx-hamdeok.jpg": "/media/da/f8a58982.jpg", "/img/b-53773094654474e8.jpg": "/media/spph/34.jpg", "/img/dx-hwansang.jpg": "/media/da/cov/jd-471383bf.jpg", "/img/dx-hallim-park.jpg": "/media/da/a131b248.jpg", "/img/b-d0a4eb45813b8bf4.jpg": "/media/da/39cc5e92.jpg", "/img/dx-dongmun.jpg": "/media/da/cov/jd-92cd113d.jpg", "/img/dx-jusangjeolli.jpg": "/media/da/8d9f6fe9.jpg", "/img/b-81f02984dd85e329.jpg": "/media/da/f51eb53c.jpg", "/img/dx-skywater.jpg": "/media/da/e8f6f87a.jpg", "/img/dx-railbike.jpg": "/media/da/abc0b226.jpg"};function key(p){return ALIAS[p]||p}
+var PH=[['/img/hallim-canola-path.jpg','한림 유채꽃길 · 전동휠체어 단체 여행'],['/img/lookout-deck-wheelchair.jpg','바다 전망 데크 · 휠체어 이용인과 동행'],['/img/seaside-rail-together.jpg','해안 산책로 · 함께 걷는 여행'],['/img/stone-bridge-group.jpg','돌다리 위 단체 사진'],['/img/sinchang-windmill-group.jpg','신창 풍차 해안 · 휠체어 단체 여행'],['/img/field-powerchair.jpg','초원 산책 · 전동휠체어 이용인']];
+var ORG=[['','전체'],['parents','장애인부모회'],['day-center','주간활동·돌봄센터'],['welfare-center','장애인복지관'],['residential','장애인거주시설'],['il-center','자립생활센터'],['vocational','직업재활·보호작업장'],['association','장애인단체·협회'],['workshop','직원 워크숍'],['church','교회 장애인 부서']];
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function T(){return window.__TRIP||{}}
+function isHome(){var h=location.hash;return !h||h=='#'||h=='#home'}
+/* 1. 머리줄 */
+function header(){
+ var ul=$('#gnb');if(ul&&!$('#gnb .b-org')){var li=document.createElement('li');li.className='b-org';li.innerHTML='<a href="#home" data-b="org">기관별 여행</a>';var acc=$('#gnb a[href="#access"]');acc?ul.insertBefore(li,acc.parentElement):ul.appendChild(li);}
+ var hd=$('header.top');if(hd&&!$('.bnav-m')){var n=document.createElement('nav');n.className='bnav-m';n.setAttribute('aria-label','여행 메뉴');n.innerHTML='<a href="#trips-jeju">제주여행</a><a href="#trips-korea">국내여행</a><a href="#trips-abroad">해외여행</a><a href="#trips-workshop">워크숍·연수</a><a href="#home" data-b="org">기관별 여행</a><a href="#access">관광 정보</a><a href="#board">여행 이야기</a>';hd.appendChild(n);}
+ $$('a[data-b="org"]').forEach(function(a){if(a._b)return;a._b=1;a.addEventListener('click',function(e){e.preventDefault();if(!isHome()){location.hash='#home';setTimeout(goOrg,700)}else goOrg();});});
+}
+function goOrg(){var w=$('.audb-wrap');if(w)window.scrollTo({top:w.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}
+/* 2. 메인 첫 화면 */
+var timer=null,pi=0;
+function hero(){
+ var main=$('#main');var old=$('.bh');if(old)old.style.display=isHome()?'':'none';document.documentElement.classList.toggle('b-home',isHome());if(!main||!isHome())return;
+ var pick=$('.nm-pick',main);if(!pick)return;
+ var bh=$('.bh');
+ if(!bh){bh=document.createElement('section');bh.className='bh';bh.setAttribute('aria-label','여행 찾기');
+  bh.innerHTML='<div><h1>갈 수 있는 여행을<br>만드는 곳</h1><p class="lead">예약은 당연한 것, 걱정은 우리가 합니다. 특장버스·편의객실·탑승교 좌석까지 먼저 잡고 떠나는 기관·단체 무장애여행</p>'+
+  '<div class="find"><label>어디로<select data-f="wh"><option value="dom">제주</option><option value="kr">국내</option><option value="ab">해외</option><option value="ws">워크숍·연수</option></select></label>'+
+  '<label>어느 기관<select data-f="org">'+ORG.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></label>'+
+  '<label>언제<select data-f="sea"><option value="">전체</option><option>봄</option><option>여름</option><option>가을</option><option>겨울</option></select></label>'+
+  '<button type="button" class="go">여행상품 찾기</button></div><p class="trust">2012년부터 35,000여 명과 다닌 팀이 설계합니다</p></div>'+
+  '<div class="phw"><div class="ph">'+PH.map(function(p,i){return '<img src="'+p[0]+'" alt="'+p[1]+'"'+(i?' loading="lazy"':' class="on"')+'>'}).join('')+'<button type="button" class="pp" aria-label="사진 넘김 멈추기">❚❚</button></div><p class="cap">'+PH[0][1]+'</p></div>';
+  main.parentNode.insertBefore(bh,main);
+  ddInit(bh);
+  $('.go',bh).addEventListener('click',function(){var wh=$('[data-f=wh]',bh).value,org=$('[data-f=org]',bh).value;location.hash=org&&org!=='workshop'?'#trips-aud?'+org:({dom:'#trips-jeju',kr:'#trips-korea',ab:'#trips-abroad',ws:'#trips-workshop'})[org==='workshop'?'ws':wh];});
+  var pp=$('.pp',bh);pp.addEventListener('click',function(){if(timer){clearInterval(timer);timer=null;pp.textContent='▶';pp.setAttribute('aria-label','사진 넘김 다시 시작')}else{start();pp.textContent='❚❚';pp.setAttribute('aria-label','사진 넘김 멈추기')}});
+  start();
+  // 기관 기본값 = 전체
+  var all=$('.nm-audf .ad-i[data-aud=""]');if(all&&all.tagName==='BUTTON'&&all.getAttribute('aria-pressed')!=='true')all.click();
+ }
+}
+function start(){if(timer)clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){var im=$$('.bh .ph img');if(!im.length)return;var o=im[pi];o.classList.remove('on');o.classList.add('out');pi=(pi+1)%im.length;var n=im[pi];n.style.transition='none';n.classList.remove('out');void n.offsetWidth;n.style.transition='';n.classList.add('on');var c=$('.bh .cap');if(c)c.textContent=PH[pi][1]},5000)}
+/* v14 찾기 칸 고르기 = 우리가 그린 목록(브라우저 기본 목록은 오른쪽에 좁게 붙어 열림). 숨긴 select 값은 그대로 써서 찾기 동작은 같음.
+   키보드: 단추에서 Enter·Space·↓ 열기, ↑↓ 이동, Enter 고르기, Esc 닫기. 화면낭독기: listbox/option, aria-expanded·aria-selected */
+function ddInit(bh){if(bh._dd)return;bh._dd=1;
+ $$('.find label',bh).forEach(function(lb,n){var sel=$('select',lb);if(!sel)return;var name=lb.firstChild&&lb.firstChild.nodeType===3?lb.firstChild.textContent.trim():'';
+  var w=document.createElement('div');w.className='fr';var id='bdd'+n;
+  w.innerHTML='<span class="lb" id="'+id+'l">'+esc(name)+'</span><button type="button" class="dd" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="'+id+'l '+id+'v"><span class="v" id="'+id+'v"></span></button><ul class="ddl" role="listbox" aria-labelledby="'+id+'l" tabindex="-1" hidden></ul>';
+  lb.parentNode.insertBefore(w,lb);w.appendChild(sel);lb.parentNode.removeChild(lb);sel.hidden=true;sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+  var btn=$('.dd',w),ul=$('.ddl',w),v=$('.v',w);
+  function opts(){return [].slice.call(sel.options);}
+  function paint(){v.textContent=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'';ul.innerHTML=opts().map(function(o,i){return '<li role="option" id="'+id+'o'+i+'" data-i="'+i+'" aria-selected="'+(i===sel.selectedIndex)+'">'+esc(o.text)+'</li>'}).join('');}
+  var cur=0;function hi(i){var L=$$('li',ul);if(!L.length)return;cur=(i+L.length)%L.length;L.forEach(function(x,k){x.classList.toggle('hi',k===cur)});ul.setAttribute('aria-activedescendant',id+'o'+cur);var e=L[cur];if(e.scrollIntoView)e.scrollIntoView({block:'nearest'});}
+  function open(){$$('.bh .fr .ddl').forEach(function(u){if(u!==ul)ddClose(u.parentNode,true)});paint();ul.hidden=false;btn.setAttribute('aria-expanded','true');w.classList.add('op');hi(sel.selectedIndex);ul.focus();}
+  function pick(i){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));paint();ddClose(w);}
+  btn.addEventListener('click',function(){ul.hidden?open():ddClose(w)});
+  btn.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open();}});
+  ul.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();hi(cur+1)}else if(e.key==='ArrowUp'){e.preventDefault();hi(cur-1)}else if(e.key==='Home'){e.preventDefault();hi(0)}else if(e.key==='End'){e.preventDefault();hi(-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(cur)}else if(e.key==='Escape'){e.preventDefault();ddClose(w)}else if(e.key==='Tab'){ddClose(w,true)}});
+  ul.addEventListener('click',function(e){var li=e.target.closest('li');if(li)pick(+li.dataset.i)});
+  ul.addEventListener('mousemove',function(e){var li=e.target.closest('li');if(li&&+li.dataset.i!==cur)hi(+li.dataset.i)});
+  paint();});
+ document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.bh .fr'))$$('.bh .fr.op').forEach(function(w){ddClose(w,true)})});}
+function ddClose(w,quiet){var ul=$('.ddl',w),btn=$('.dd',w);if(!ul||ul.hidden)return;ul.hidden=true;btn.setAttribute('aria-expanded','false');w.classList.remove('op');if(!quiet)btn.focus();}
+function apply(bh){
+ var wh=$('[data-f=wh]',bh).value,org=$('[data-f=org]',bh).value,sea=$('[data-f=sea]',bh).value;
+ var b=$('.nm-audf .ad-i[data-aud="'+org+'"]');if(b&&b.tagName==='BUTTON'&&b.getAttribute('aria-pressed')!=='true')b.click();
+ var w=$('.nm-wh[data-wh="'+wh+'"]');if(w&&w.getAttribute('aria-pressed')!=='true')w.click();
+ var chips=$$('.nm-pick .nm-chips button, .nm-pick .nm-chips a');var c=chips.filter(function(x){return sea?x.textContent.indexOf(sea)>=0:/전체/.test(x.textContent)})[0];if(c&&c.getAttribute('aria-pressed')!=='true')c.click();
+}
+/* 3. 카드 한 벌: 빈 사진 채움 + 요금 줄 */
+function idOf(card){var a=card.querySelector('a[href^="#trip-"]');return card.getAttribute('data-id')||(a?decodeURIComponent(a.getAttribute('href').slice(6)):'')}
+function cards(){
+ $$('.nm-card,.trow').forEach(function(c){if(c._b)return;var id=idOf(c);if(!id)return;c._b=1;
+  var box=c.querySelector('.ph,.tr-ph');if(box){var im=box.querySelector('img');var empty=!im||/^data:/.test(im.getAttribute('src')||'');
+   if(empty){var f=FILL[id];if(f){if(im&&!im.classList.contains('b-fill')){im.src=f;im.classList.add('b-fill');im.alt=''}else if(!im){var n=document.createElement('img');n.className='b-fill';n.src=f;n.alt='';n.loading='lazy';box.insertBefore(n,box.firstChild)}}
+    else if(T()[id]&&T()[id].region!=='jeju'&&dest(T()[id].title,{})){var dsrc=dest(T()[id].title,{});if(im){im.src=dsrc;im.classList.add('b-fill');im.alt=''}else{var n2=document.createElement('img');n2.className='b-fill';n2.src=dsrc;n2.alt='';n2.loading='lazy';box.insertBefore(n2,box.firstChild)}}
+    else{box.classList.add('b-noph');if(!box.querySelector('.b-rg')){var t=T()[id]||{};var rg=(c.querySelector('.rg')||{}).textContent||'';var s=document.createElement('span');s.className='b-rg';s.textContent=({jeju:'제주',korea:'국내',abroad:'해외'})[t.region]||'';box.appendChild(s);if(im)im.style.visibility='hidden'}}}}
+  if(!/원/.test(c.textContent)&&!c.querySelector('.b-pr')){var h=c.querySelector('h3');if(h){var p=document.createElement('span');p.className='b-pr';p.textContent='요금 상담 후 안내';var after=c.querySelector('.tr-pi')||h;after.parentNode.insertBefore(p,after.nextSibling)}}
+ });
+}
+
+/* 5. 메인 상품 줄: 여행사식 카드(사진·이름·지역·기간·한 줄 설명·요금), 줄마다 4장 + 전체 보기 */
+var RG={jeju:'제주',korea:'국내',abroad:'해외'};
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function photo(c,id){var im=c.querySelector('.ph img');var s=im&&im.getAttribute('src');if(s&&!/^data:/.test(s)&&!/\/(ph-|theme-)[^\/]*$/.test(s))return '/'+s.replace(/^\/+/,'').replace(/^img\/\.\.\//,'');return FILL[id]||''}
+
+var DEST=[[/후쿠오카/,['fukuoka-wisteria-deck','fukuoka-night-group','fukuoka-wisteria-tunnel']],[/오키나와/,['okinawa-bf-cruise']],[/일본|간사이|오사카|교토|나라|도쿄|홋카이도/,['japan-deer-wheelchair-path','japan-castle-group','japan-park-path','japan-temple-plaza','japan-wisteria-tunnel-walk','japan-forest-temple-view']],[/방콕|태국|치앙마이|파타야/,['bangkok-palace-wheelchair','thailand-lantern-ramp','thailand-chedi-carriage','thailand-pond-restaurant-dusk']],[/다낭|베트남|호이안|나트랑/,['danang-lavender-hill','danang-beach-letters']],[/대만|타이베이|타이완/,['taipei-memorial-hall']],[/상해|상하이|중국/,['shanghai-lift-bus']],[/크루즈/,['cruise-adora-sea','cruise-event-dusk']],[/강릉|강원/,['gangneung-anmok-deck','gangneung-ojukheon-ramp']],[/남이섬|춘천|가평/,['nami-metasequoia-push']],[/울릉/,['ulleung-songgot-peak']]];
+function dest(title,used){for(var i=0;i<DEST.length;i++){if(DEST[i][0].test(title||'')){var L=DEST[i][1].map(function(n){return '/img/'+n+'.jpg'});for(var j=0;j<L.length;j++)if(!used[L[j]])return L[j];return ''}}return ''}
+function nowSea(){var m=new Date().getMonth()+1;return m<=2||m==12?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
+function bRows(){
+ if(!isHome()||$('.b-rows'))return;var main=$('#main');var all=$$('.nm-card');if(!main||all.length<20||!window.__TRIP)return;
+ var Tm=T(),seen={},L=[];all.forEach(function(c){var a=c.querySelector('a.ph');if(!a)return;var id=decodeURIComponent((a.getAttribute('href')||'').slice(6));if(!id||seen[id]||!Tm[id])return;seen[id]=1;var t=Tm[id];
+  L.push({id:id,t:t,img:photo(c,id),own:!c.querySelector('.ph img.b-fill')&&!!photo(c,id)&&!FILL[id],ws:(t.aud||[]).indexOf('workshop')>=0,sea:[].concat(t.sea||c.getAttribute('data-sea')||[])})});
+ var ns=nowSea(),nx={winter:'spring',spring:'summer',summer:'autumn',autumn:'winter'}[ns];
+ function score(x){return (x.sea.indexOf(ns)>=0?0:x.sea.indexOf(nx)>=0?1:2)*10+(x.own?0:1)}
+ var G=[['제주여행','#trips-jeju',function(x){return x.t.region=='jeju'&&!x.ws}],['국내여행','#trips-korea',function(x){return x.t.region=='korea'&&!x.ws}],['해외여행','#trips-abroad',function(x){return x.t.region=='abroad'&&!x.ws}],['워크숍·연수','#trips-workshop',function(x){return x.ws}]];
+ var used={};var sec=document.createElement('section');sec.className='b-rows';sec.setAttribute('aria-label','여행상품');
+ sec.innerHTML=G.map(function(g){var A=L.filter(g[2]);var P=[];A.slice().sort(function(a,b){return score(a)-score(b)}).forEach(function(x){if(P.length>=4)return;var im=x.img&&!used[key(x.img)]?x.img:(!x.img?dest(x.t.title,used):'');if(!im)return;used[key(im)]=1;P.push({id:x.id,t:x.t,img:im})});if(!P.length)return '';
+  return '<div class="b-row"><div class="b-rh"><h2>'+g[0]+'</h2><a href="'+g[1]+'">'+g[0]+' 전체 '+A.length+'개 보기 →</a></div><div class="b-cards">'+P.map(function(x){var t=x.t;var pr=+t.price>0?'1인 '+Math.round(t.price/10000).toLocaleString()+'만원부터':'요금 상담 후 안내';
+   return '<a class="b-card" href="#trip-'+esc(x.id)+'"><span class="im"><img src="'+esc(x.img)+'" alt="" loading="lazy"></span><b class="nm">'+esc(t.title)+'</b><span class="rg">'+esc(RG[t.region]||'')+' · '+esc(t.days||'')+'</span><span class="ds">'+esc(t.theme||'')+'</span><span class="pr">'+pr+'</span></a>'}).join('')+'</div></div>'}).join('');
+ var bh=$('.bh');main.insertBefore(sec,main.firstChild);
+}
+
+/* 6. 상세: 큰 사진 1 + 작은 4, '이 여행의 핵심'을 일정 위로, 일차마다 대표 사진 */
+function detail(){
+ var px=$('.pnx');if(!px||!/^#trip-/.test(location.hash))return;
+ var g=$('.pn-g',px);if(g&&!g._b){var cds=$$('.px-cd img',px);if(cds.length||$$('img',g).length>1){g._b=1;var seen={},L=[];var dayFirst={};$$('.px-cd',px).forEach(function(c){var d=c.getAttribute('data-d');if(!(d in dayFirst))dayFirst[d]=c.querySelector('img')});var rest=cds.filter(function(i){for(var d in dayFirst)if(dayFirst[d]===i)return false;return true});$$('img',g).concat(rest,cds).forEach(function(i){var s=i.getAttribute('src');if(!s||/^data:/.test(s))return;var k=key('/'+s.replace(/^\/+/,'').replace(/^img\/\.\.\//,''));if(seen[k]||L.length>=5)return;seen[k]=1;L.push([s,i.getAttribute('alt')||''])});
+  if(L.length>=3){g.classList.add('b-gal','n'+L.length);g.innerHTML=L.map(function(x,j){return '<img src="'+esc(x[0])+'" alt="'+esc(x[1])+'"'+(j?' loading="lazy"':'')+'>'}).join('')}
+  else if(L.length){g.classList.add('b-few','f'+L.length);g.innerHTML=L.map(function(x){return '<img src="'+esc(x[0])+'" alt="'+esc(x[1])+'">'}).join('')}}}
+ var fw=$('.pn-g.b-few',px);if(fw&&fw.parentNode&&fw.parentNode.classList.contains('b-dh'))fw.parentNode.classList.add('b-dh-few');
+ if(g&&!g._b&&!$$('.px-cd img',px).length){var gi=$$('img',g);if(gi.length&&gi.length<3){g._b=1;g.classList.add('b-few','f'+gi.length);gi.forEach(function(i){i.removeAttribute('style')})}}
+ var df=$('#v5-df',px);if(df&&!df._b){df._b=1;df.classList.add('b-key');var h=$('h2',df);if(h)h.textContent='이 여행의 핵심'}
+ $$('.px-day',px).forEach(function(d){if(d._b)return;var k=d.getAttribute('data-d');var im=$('.px-cd[data-d="'+k+'"] img',px);if(!im)return;d._b=1;var n=document.createElement('img');n.className='b-dph';n.src=im.getAttribute('src');n.alt=im.getAttribute('alt')||'';n.loading='lazy';var bd=$('.px-bd',d);if(bd)d.insertBefore(n,bd);else d.appendChild(n)});
+}
+
+/* 7. 상세를 휠더월드 단체여행 구성으로: 제목 → 사진(폭 전체) → 따라오는 목차 → 개요·접근성·숙소·포함·일정·알아둘 점·걱정 */
+var TABS=[['v5-df','개요'],['pn-s','일정'],['v5-ck','접근성 정보'],['v5-rv','숙소와 차량'],['pn-i','포함 내용'],['pn-b','알아둘 점'],['pn-q','자주 하시는 걱정']];
+function wtw(){
+ var px=$('.pnx');if(!px||!/^#trip-/.test(location.hash)||px._w)return;var m=$('.v5m',px),top=$('.pn-top',px),g=$('.pn-g',px),tx=$('.pn-tx',px);if(!g&&top){var sn={},L2=[];$$('.px-cd img,.px-day img,.v5m img',px).forEach(function(i){var sr=i.getAttribute('src');if(!sr||/^data:|\.svg$/.test(sr)||i.closest('.b-tg,.v5side'))return;var kk=key('/'+sr.replace(/^\/+/,'').replace(/^img\/\.\.\//,''));if(sn[kk]||L2.length>=5)return;sn[kk]=1;L2.push('<img src="'+esc(sr)+'" alt="'+esc(i.getAttribute('alt')||'')+'" loading="lazy">')});g=document.createElement('div');g._b=1;g.className=L2.length>=3?'pn-g b-gal n'+L2.length:(L2.length?'pn-g b-few f'+L2.length:'pn-g b-none');g.innerHTML=L2.join('');top.appendChild(g)}if(!m||!top||!g||!tx||!$('.px-wrap,#pn-s',px))return;px._w=1;
+ var dh=document.createElement('div');dh.className='b-dh';px.insertBefore(dh,px.firstChild);dh.appendChild(tx);dh.appendChild(g);
+ var nav=document.createElement('nav');nav.className='b-tabs';nav.setAttribute('aria-label','상품 안내 목차');
+ nav.innerHTML=TABS.filter(function(t){return document.getElementById(t[0])}).map(function(t){return '<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ px.insertBefore(nav,dh.nextSibling);
+ nav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=document.getElementById(b.getAttribute('data-t'));if(!el)return;var hh=($('header.top')||{}).offsetHeight||0;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-nav.offsetHeight-8,behavior:'smooth'})});
+ var hd=$('#v5-df h2',px);if(hd)hd.textContent='개요 · 이 여행의 핵심';
+ var ck=$('#v5-ck h2',px);if(ck)ck.textContent='접근성 정보';
+ function mark(){var hh=($('header.top')||{}).offsetHeight||0;var y=hh+nav.offsetHeight+20,cur=null;$$('button',nav).forEach(function(b){var el=document.getElementById(b.getAttribute('data-t'));if(el&&el.getBoundingClientRect().top<=y)cur=b});$$('button',nav).forEach(function(b){b.setAttribute('aria-current',b===cur?'true':'false')})}
+ addEventListener('scroll',mark,{passive:true});mark();
+}
+
+/* 8. 관광지 카드: 참가자 유형 한 줄 + 계절 한 줄 (시험 그림, 2곳만, 대표님 확인 전 예시) */
+var TX={'il-jeju-spring-wheel-2n3d':[[/휴애리/,'휠체어로','포장 산책로를 따라 꽃 정원을 한 바퀴 돌고, 동물 먹이 주기 체험장 앞까지 휠체어로 들어갑니다.','봄','유채와 매화, 봄꽃 정원'],[/사려니/,'휠체어로','무장애나눔길 데크를 따라 삼나무 숲 2km를 휠체어로 걷고, 쉼터에서 숲 소리를 듣습니다.','봄','새순이 돋는 삼나무 숲길']]};
+function spotTx(){var id=(location.hash.match(/^#trip-(.+)$/)||[])[1];var R=TX[id];if(!R)return;
+ $$('.px-cd').forEach(function(c){if(c._tx)return;var h=$('h4',c);if(!h)return;R.forEach(function(r){if(!r[0].test(h.textContent))return;c._tx=1;var d=document.createElement('div');d.className='b-tx';
+  d.innerHTML='<p><b>'+r[1]+'</b>'+r[2]+'</p><p><b>'+r[3]+'</b>'+r[4]+'</p><span class="b-ex">예시 문장 · 대표님 확인 전</span>';var ct=$('.px-ct',c)||c;var ac=$('.px-ac',ct);ac?ct.insertBefore(d,ac):ct.appendChild(d)})});}
+
+/* 9. 관광지 카드 꼬리표(jejudoori 두리함께 자료 + 우리 실측) + 참가자 유형 한 줄(jejudoori에 있는 곳만) */
+var JD={};var SPF={};var SPTY={};
+function nm(x){return String(x||'').replace(/[\s()·,]/g,'')}
+function jdOf(n){n=nm(n);if(JD[n])return JD[n];for(var k in JD){if(k.slice(0,4)&&(n.indexOf(k.slice(0,4))>=0||k.indexOf(n.slice(0,4))>=0))return JD[k]}return null}
+var TYN={wheel:'지체',dev:'발달',vis:'시각',hear:'청각',sense:'시각'};var TYL={'지체':'지체·휠체어 이용인','발달':'발달장애인','시각':'시각장애인','청각':'농인·청각장애인'};
+/* 관광지 카드: 꼬리표 + 참가자 유형별 콘텐츠(첫 문장 + 눌러서 펼침) + 계절 한 줄.
+   자료: 관리자 '자주 쓰는 관광지' 대표님 확인 완료(SPF) → 없으면 예전 두리함께(JD). 유형: 상품의 '관광지 유형 글'(SPTY) → 없으면 참가자 유형에서 자동, 비면 유형 글 없음. */
+var STY={wheel:['지체'],multi:['지체'],dev:['발달'],vis:['시각'],hear:['청각'],sense:['시각','청각']};
+function tyOf(id,t){if(Array.isArray(SPTY[id]))return SPTY[id];var o=[];(t.std||[]).forEach(function(k){(STY[k]||[]).forEach(function(x){if(o.indexOf(x)<0)o.push(x)})});return ['지체','발달','시각','청각'].filter(function(x){return o.indexOf(x)>=0})}
+function spfOf(n){n=nm(n);if(SPF[n])return SPF[n];for(var k in SPF){if(n.indexOf(k.slice(0,4))>=0||k.indexOf(n.slice(0,4))>=0)return SPF[k]}return null}
+function fs1(t){t=String(t||'').trim();var m=t.match(/^[\s\S]*?[.!?](?=\s|$)/);var a=m?m[0]:t;if(a.length>48){var c=a.slice(0,48),k=Math.max(c.lastIndexOf(","),c.lastIndexOf(" "));a=c.slice(0,k>20?k:48).replace(/[,\s]+$/,'')+'…';}return [a,a===t?'':t]}
+function tyEl(lb,t){var f=fs1(t);if(!f[0]||/^-\.?$/.test(f[0]))return '';return f[1]?'<details class="b-ty"><summary><b>'+esc(lb)+'과 즐기기</b> <span class="hd">'+esc(f[0])+'</span> <span class="mo">더 보기</span></summary><p>'+esc(f[1])+'</p></details>':'<p class="b-ty"><b>'+esc(lb)+'과 즐기기</b> '+esc(f[0])+'</p>'}
+function spotTags(){var id=(location.hash.match(/^#trip-(.+)$/)||[])[1];if(!id)return;var t=T()[id]||{};var tys=tyOf(id,t);var sea=t.sea||[];
+ $$('.px-cd').forEach(function(c){if(c._tg)return;var h=$('h4',c);if(!h)return;c._tg=1;var s=spfOf(h.textContent),j=s?null:jdOf(h.textContent);var tags=[];
+  $$('.px-ac div',c).forEach(function(d){var dt=($('dt',d)||{}).textContent||'',dd=($('dd',d)||{}).textContent||'';if(/화장실/.test(dt)&&/있음/.test(dd))tags.push('장애인화장실');if(/둘러보기/.test(dt)){if(/실내/.test(dd))tags.push('실내');if(/실외/.test(dd))tags.push('실외')}});
+  ((s&&s.tg)||(j&&j.t)||[]).forEach(function(x){x=x==='장애인 화장실'?'장애인화장실':x;if(tags.indexOf(x)<0)tags.push(x)});
+  var box=$('.px-ct',c)||c;
+  if(tags.length){var u=document.createElement('p');u.className='b-tg';u.innerHTML=tags.map(function(x){return '<span'+(x==='장애인화장실'?' class="wc"':/실내|실외/.test(x)?' class="io"':'')+'>'+esc(x==='장애인화장실'?'장애인 화장실':x)+'</span>'}).join('');h.parentNode.insertBefore(u,h.nextSibling)}
+  var Y=(s&&s.ty)||(j&&j.y)||{};var html=tys.map(function(k){return Y[k]?tyEl(TYL[k],Y[k]):''}).join('');
+  if(s&&s.seaTx&&(s.sea||[]).some(function(x){return sea.indexOf(x)>=0}))html+='<p class="b-ty"><b>'+esc((s.sea||[]).filter(function(x){return sea.indexOf(x)>=0}).join('·'))+'</b> '+esc(s.seaTx)+'</p>';
+  if(html){var q=document.createElement('div');q.className='b-tyw';q.innerHTML=html+'<span class="src">자료: 두리함께</span>';var ac=$('.px-ac',box);ac?box.insertBefore(q,ac):box.appendChild(q)}
+ });}
+/* 4. 글꼴 한 가지(명조 제목 → 고딕) + 이름표 */
+function fonts(){
+ $$('h1,h2,h3,h4,.nm-hd *,.pt,.ttl,[class*=title]').forEach(function(e){if(/Serif|Myeongjo|명조/.test(getComputedStyle(e).fontFamily))e.style.setProperty('font-family','"Pretendard Variable",Pretendard,sans-serif','important')});
+ $$('.tr-flt .lb, .flt-lb, dt, span, b').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='장애유형'&&!e._b){e._b=1;e.textContent='참가자 유형'}});
+}
+var VAR='live';
+/* 10. 상세 첫 흐름 = 사진 → 핵심 4줄 → 일정(일차마다 사진 1장 + 짧은 줄) → 상담 단추. 나머지 구역은 한 줄로 접어 두고 목차·줄을 누르면 펼침 */
+function fold(){
+ if(VAR==='a')return;
+ var px=$('.pnx');if(!px||!px._w||px._f||!/^#trip-/.test(location.hash))return;var nav=$('.b-tabs',px);var S=$('#pn-s',px);if(!nav||!S)return;px._f=1;px.classList.add('b-fx');if(VAR==='c')px.classList.add('b-vc');
+ var ck=$('#v5-ck',px),svb=$('.px-svb',S);if(ck&&svb){var w=$('.pn-w',ck)||ck,h=$('h2',w);svb.classList.add('b-svb');h&&h.nextSibling?w.insertBefore(svb,h.nextSibling):w.appendChild(svb)}
+ var pc=$('.px-cards',S);if(pc){var sp=document.createElement('section');sp.id='b-spots';sp.className='pn-c b-spots';sp.innerHTML='<div class="pn-w"><h2>관광지 안내</h2></div>';$('.pn-w',sp).appendChild(pc);S.parentNode.insertBefore(sp,S.nextSibling);
+  var tb=document.createElement('button');tb.type='button';tb.setAttribute('data-t','b-spots');tb.textContent='관광지 안내';var a=$('button[data-t="pn-s"]',nav);a&&a.nextSibling?nav.insertBefore(tb,a.nextSibling):nav.appendChild(tb)}
+ function cnt(sel,el){return $$(sel,el).length}
+ var SUM={
+  'b-spots':function(e){var n=cnt('.px-cd',e);return n?'관광지 '+n+'곳 · 사진과 둘러보기 정보':''},
+  'v5-ck':function(e){return $$('.v5c>li>b',e).map(function(b){return b.textContent.trim()}).slice(0,3).join(' · ')+(svb?' · 우리가 하는 일':'')},
+  'v5-rv':function(e){var o=[];$$('.v5side li,.v5side .row,.v5side div').forEach(function(r){var t=r.textContent.replace(/\s+/g,' ').trim();var m=t.match(/^(차량|객실)\s*(.+)$/);if(m&&r.children.length<=4&&o.length<2&&o.join().indexOf(m[2])<0)o.push(m[2].slice(0,26))});return o.join(' · ')},
+  'pn-i':function(e){var d=$$('h3',e);var a=d[0]?cnt('dt,li',d[0].parentNode):0,b=d[1]?cnt('dt,li',d[1].parentNode):0;return (a?'포함 '+a+'가지':'')+(b?' · 포함되지 않음 '+b+'가지':'')},
+  'pn-b':function(e){var n=cnt('.d2-know li,.d2-know dt',e);return n?n+'가지':''},
+  'pn-q':function(e){var n=cnt('details',e);return n?'질문 '+n+'개':''}};
+ var TT={'b-spots':'관광지 안내','v5-ck':'접근성 정보','v5-rv':'숙소와 차량','pn-i':'포함 내용','pn-b':'알아둘 점','pn-q':'자주 하시는 걱정'};
+ Object.keys(TT).forEach(function(id){var e=document.getElementById(id);if(!e||!e.getClientRects().length)return;e.classList.add('b-fold');
+  var b=document.createElement('button');b.type='button';b.className='b-fh';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
+  var sm='';try{sm=SUM[id](e)}catch(x){}
+  b.innerHTML='<span class="t">'+TT[id]+'</span>'+(sm?'<span class="s">'+esc(sm)+'</span>':'')+'<span class="ic" aria-hidden="true"></span>';
+  b.addEventListener('click',function(){op(e,e.classList.contains('open')?0:1)});e.insertBefore(b,e.firstChild);['padding-top','padding-bottom','margin-top','margin-bottom'].forEach(function(k){e.style.setProperty(k,'0','important')});e.style.setProperty('width','100%','important');e.style.setProperty('max-width','none','important')});
+ function op(e,on){if(!e||!e.classList.contains('b-fold'))return;e.classList.toggle('open',!!on);['padding-top','padding-bottom'].forEach(function(k){e.style.setProperty(k,on&&k==='padding-bottom'?'20px':'0','important')});var b=$('.b-fh',e);b&&b.setAttribute('aria-expanded',on?'true':'false')}
+ nav.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;op(document.getElementById(b.getAttribute('data-t')),1)},true);
+ S.addEventListener('click',function(ev){if(ev.target.closest('.px-go'))op(document.getElementById('b-spots'),1)},true);
+}
+/* 11. 따라오는 목차가 휴대폰 머리줄(122px) 밑으로 숨던 것: 머리줄 실제 높이에 맞춤 */
+function hh(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--b-hh',h.offsetHeight+'px')}
+addEventListener('resize',hh);addEventListener('scroll',function(){if(!hh._t)hh._t=setTimeout(function(){hh._t=0;hh()},150)},{passive:true});
+function fontsHome(){if(!isHome())return;$$('.bh h1,.bh h2,#main h1,#main h2,#main h3').forEach(function(e){if(/Serif|Myeongjo|명조/.test(getComputedStyle(e).fontFamily))e.style.setProperty('font-family','"Pretendard Variable",Pretendard,sans-serif','important')})}
+function run(){try{header();hero();bRows();fontsHome();}catch(e){console.error('v358h',e)}}
+var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run()},120)}
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+addEventListener('hashchange',function(){setTimeout(run,60)});
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+
+})();
+</script></body>
 </html>
