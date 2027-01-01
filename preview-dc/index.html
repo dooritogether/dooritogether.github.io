@@ -6678,6 +6678,68 @@ async function nbPdf(btn){const m=document.getElementById('nbmsg'),say=(h,bad)=>
   finally{box.remove();fix.remove();btn.disabled=false;btn.textContent=old;}}
 function nbPrint(){const box=document.createElement('div');box.className='nb-a4 nb-prt';box.innerHTML=nbPages();document.body.appendChild(box);document.body.classList.add('nb-printing');const done=()=>{box.remove();document.body.classList.remove('nb-printing');window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),300);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nbpdf]');if(b){e.preventDefault();nbPdf(b);return;}if(e.target.closest&&e.target.closest('[data-nbprint]')){e.preventDefault();nbPrint();}});
+/* sch0101 상품 일정표 PDF 내려받기 (남부발전 일정 제안서 양식, 금액·기관명·인원 없음) */
+(function(){
+if(typeof TRIP==='undefined'||typeof nbTimes!=='function')return;
+const SCH_P1=4,SCH_PN=6;const SEA={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
+const txt=x=>Array.isArray(x)?x.filter(Boolean).join(' · '):String(x||'');
+function schW(t){return (t.std||[]).includes('wheel')||(t.aud||[]).some(a=>/wheel|휠체어/.test(String(a)))||/휠체어|특장/.test(JSON.stringify(t.itin||''));}
+function schFix(d,last){const it=(d[2]||[]).map(String).map(x=>/^조식\s*·\s*체크아웃/.test(x)?'체크아웃':x);const k=it.length-1;if(!last&&k>=0&&!/^(중식|석식|조식)/.test(it[k])&&/(호텔|리조트|콘도|펜션|숙소)(\s*\(.*\))?$/.test(it[k])&&!/체크인|숙소 (도착|자유)|숙소에서/.test(it[k]))it[k]='숙소 도착 · '+it[k];return [d[0],d[1],it];}
+function schTimes(d,i,last,W){d=schFix(d,last);const o=estAuto;try{estAuto=function(){const r=o.apply(this,arguments);return Object.assign({},r,{wc:W?1:0});};return nbTimes(d,i,last);}finally{estAuto=o;}}
+function schHead(){const d=new Date();return `상품 일정표 · ${d.getFullYear()}. ${d.getMonth()+1}.`;}
+function schFoot(t,n,N){return `<div class="nb-pf"><span>무장애여행 유한회사 · ${esc(t.title)} · 상품 일정표 (시간은 예시, 인원·장애유형에 맞춰 상담 후 확정)</span><span>${n} / ${N}</span></div>`;}
+function schInc(t,k){const r=(t.inc||[]).find(x=>Array.isArray(x)&&x[0]===k);return r?txt(r.slice(1)):'';}
+function schPrep(t){const o=[];(t.dayx||[]).forEach((x,i)=>{const p=((x&&x.prepTxt)||[]).filter(Boolean).slice(0,2);if(p.length)o.push([esc((t.itin[i]||[])[0]||`${i+1}일차`),p.map(esc).join('<br>')]);});return o.slice(0,5);}
+function schP1(t,N){const W=schW(t),it=t.itin||[];
+  const ph=(t.img||[]).map(x=>IMG(x)).filter(x=>x&&!/^data:/.test(x)).slice(0,4);
+  const chips=it.slice(0,3).map(d=>`<span><b>${esc(d[0])}</b> · ${esc(d[1]||'')}</span>`).join('');
+  const sea=(t.sea||[]).map(k=>SEA[k]).filter(Boolean).join('·');
+  const kv=[['기간',`${esc(t.days||'')}${sea?` · ${sea} 추천`:''} (출발일 협의)`],['숙박',esc(schInc(t,'숙박')||'상담 때 정합니다')],['식사',esc(schInc(t,'식사')||'일정표 식사 줄 기준')],['차량',esc(schInc(t,'차량')||'전용 차량')],['관광·체험',esc(schInc(t,'관광·체험')||'일정표 기준')]];
+  const pr=schPrep(t),g=((t.pitch||{}).g||[]).map(x=>[esc(x[1]),esc(x[2])]);const rq=(pr.length?pr:g).slice(0,6);
+  const dcard=(d,i)=>`<div class="nb-day"><div class="nb-dh"><b>${esc(d[0])}</b><span>${esc(d[1]||'')}</span></div><table>${schTimes(d,i+1,i===it.length-1,W).map(r=>`<tr class="${r[1]==='이동'?'mv':''}${r[3]?' hi':''}"><td>${r[0]}</td><td><i>${r[1]}</i></td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`;const days=it.slice(0,SCH_P1).map(dcard).join('');
+  const memo=it.length<4?`<div class="nb-day nb-memo${it.length%2===0?' wide':''}"><div class="nb-dh"><b>운영 원칙</b><span>모든 일차 공통</span></div><ul>${[W?'이동 시간에는 휠체어 승하차 10분을 넣어 계산합니다.':'이동 시간은 버스 승하차를 넣어 계산합니다.','관광지마다 장애인 화장실 위치를 출발 전에 안내합니다.','식당은 출입구 계단·층수를 확인한 곳으로 예약합니다.','비가 오면 야외 일정을 실내 체험·관람으로 바꿉니다 (사전 협의).','시간은 예시이며, 확정 일정표는 진행을 정한 뒤 드립니다.'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  return `<div class="nb-pp nb-p1 n${it.length}"><div class="nb-ph"><div><span class="nb-eb">${schHead()}</span><h3>${esc(t.title)}<br>상품 일정표</h3></div><div class="nb-br"><b>무장애여행</b><span>제주 종합여행업 · 064-742-0078</span></div></div>
+   <div class="nb-band"><span class="nb-bl">여행 테마</span><b>${esc(t.theme||t.title)}</b><div class="nb-chips">${chips}</div></div>
+   ${ph.length>=2?`<div class="nb-ph4">${ph.map(x=>`<div><img src="${esc(x)}" alt="" crossorigin="anonymous"></div>`).join('')}</div>`:''}
+   <div class="nb-g2"><div><h4><i>01</i>여행 개요</h4><table class="nb-kv">${kv.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+   <div><h4><i>02</i>이 일정의 무장애 준비</h4><table class="nb-kv nb-rq"><tr><th>${pr.length?'일차':'누구에게'}</th><th>우리가 준비하는 것</th></tr>${rq.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')||'<tr><td colspan="2">참가자 유형에 맞춰 상담 때 정합니다</td></tr>'}</table></div></div>
+   <h4><i>03</i>세부 일정 <small>시간은 예시입니다</small></h4><div class="nb-days">${days}${memo}</div>${schFoot(t,1,N)}</div>`;}
+function schP2(t,N){const c=((t.pitch||{}).c||[]).map(x=>[x[0],x[1]]),inc=(t.inc||[]).map(x=>Array.isArray(x)?x[0]:String(x)).filter(Boolean),exc=(t.exc||[]).map(txt).filter(Boolean);
+  return `<div class="nb-pp nb-p2"><span class="nb-eb">${schHead()}</span><h4><i>04</i>무장애 준비</h4>
+   <div class="nb-ck"><b>이 여행에서 먼저 확인하는 것</b><span>참가자 구성에 맞춰 무장애여행 팀이 출발 전에 확인하고 준비하는 일입니다.</span><ol>${(c.length?c:[['참가자','장애유형에 맞춘 참여 방법(설명 방식·쉼 공간·소통 방법)을 체험처와 미리 맞춥니다.']]).map(k=>`<li><i>${esc(k[0])}</i>${esc(k[1])}</li>`).join('')}</ol><p>이 확인과 설계는 무장애여행 전문 기획·운영비에 포함되어 있습니다. 숙소·식당의 상세 정보는 진행을 확정하신 뒤 일정표로 드립니다.</p></div>
+   <div class="nb-xq"><b>비교 견적을 받으실 때 함께 물어봐 주세요</b><ul>${NB_XQ.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <h4><i>05</i>포함 · 불포함</h4><table class="nb-kv w"><tr><th>상품 포함</th><td>${esc(inc.join(' · ')||'견적서 세부 항목 기준')}</td></tr><tr><th>불포함 · 별도</th><td>${esc((exc.length?exc:['음료','개인 경비']).join(' · '))}</td></tr><tr><th>요금</th><td>인원·참가자 유형·출발일에 따라 달라집니다. 홈페이지 상품 화면의 '이 상품으로 기초예산 만들기'에서 바로 확인하시거나 상담으로 받아 보세요.</td></tr></table>
+   <h4><i>06</i>다음 단계</h4><table class="nb-kv w"><tr><th>기초예산</th><td>bftour.kr 상품 화면 → '이 상품으로 기초예산 만들기' (일정 제안서·견적서 같은 양식)</td></tr><tr><th>맞춤여행상담</th><td>일정을 바꾸거나 새로 기획이 필요할 때 · tour@bftour.kr · 064-742-0078</td></tr></table>
+   <div class="nb-bar"><b>무장애여행 유한회사</b><span>대표 김채원 · 제주특별자치도 제주시 연삼로 117 · 종합여행업</span><strong>064-742-0078</strong></div>${schFoot(t,N,N)}</div>`;}
+function schPx(t,k,n,N){const W=schW(t),it=t.itin||[],from=SCH_P1+k*SCH_PN,part=it.slice(from,from+SCH_PN);
+  return `<div class="nb-pp nb-p1 n4"><span class="nb-eb">${schHead()}</span><h4><i>03</i>세부 일정 <small>이어서 · 시간은 예시입니다</small></h4><div class="nb-days">${part.map((d,j)=>`<div class="nb-day"><div class="nb-dh"><b>${esc(d[0])}</b><span>${esc(d[1]||'')}</span></div><table>${schTimes(d,from+j+1,from+j===it.length-1,W).map(r=>`<tr class="${r[1]==='이동'?'mv':''}${r[3]?' hi':''}"><td>${r[0]}</td><td><i>${r[1]}</i></td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`).join('')}</div>${schFoot(t,n,N)}</div>`;}
+function schPages(t){const L=(t.itin||[]).length,X=Math.max(0,Math.ceil((L-SCH_P1)/SCH_PN)),N=2+X;let h=schP1(t,N);for(let k=0;k<X;k++)h+=schPx(t,k,2+k,N);return h+schP2(t,N);}
+async function schPdf(btn,id){const t=TRIP[id];if(!t||!(t.itin||[]).length)return;
+  const m=btn.parentNode.querySelector('.sch-msg'),say=(h,bad)=>{if(m){m.hidden=false;m.className='sch-msg'+(bad?' bad':'');m.innerHTML=h;}};
+  const name=`${(t.title||'').replace(/[\\/:*?"<>|,\s]/g,'').slice(0,30)}_일정표.pdf`,old=btn.innerHTML;btn.disabled=true;btn.textContent='PDF 만드는 중…';say('일정표를 PDF로 만들고 있습니다. 5초쯤 걸립니다.');
+  const box=document.createElement('div');box.className='nb-a4';box.innerHTML=schPages(t);document.body.appendChild(box);
+  const fix=document.createElement('style');fix.textContent='img[src^="data:image/gif"]{display:inline!important;max-width:none!important}';document.head.appendChild(fix);
+  try{await nbJs('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');await nbJs('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+    const pages=[...box.querySelectorAll('.nb-pp')],doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'p'});
+    doc.setProperties({title:`${t.title} 상품 일정표`,subject:'무장애여행 상품 일정표',author:'무장애여행 유한회사'});
+    for(let i=0;i<pages.length;i++){const cv=await window.html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,windowWidth:1200});if(i)doc.addPage();doc.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);}
+    const blob=doc.output('blob'),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);window.__schPdf=blob;
+    say(`내려받았습니다. 파일이 안 보이면 <button type="button" data-schprint="${esc(id)}">인쇄 창에서 PDF로 저장</button>`);}
+  catch(e){say(`이 화면에서는 PDF 파일을 바로 만들지 못했습니다. <button type="button" data-schprint="${esc(id)}">인쇄 창에서 PDF로 저장</button>`,true);}
+  finally{box.remove();fix.remove();btn.disabled=false;btn.innerHTML=old;}}
+function schPrint(id){const t=TRIP[id];if(!t)return;const box=document.createElement('div');box.className='nb-a4 nb-prt';box.innerHTML=schPages(t);document.body.appendChild(box);document.body.classList.add('nb-printing');const done=()=>{box.remove();document.body.classList.remove('nb-printing');window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),300);}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-schpdf]');if(b){e.preventDefault();schPdf(b,b.dataset.schpdf);return;}const p=e.target.closest&&e.target.closest('[data-schprint]');if(p){e.preventDefault();schPrint(p.dataset.schprint);}});
+const st=document.createElement('style');st.textContent=`.sch-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 14px}.sch-b .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;font-size:14px}.sch-b small{font-size:13px;color:var(--muted)}.sch-msg{flex:1 1 100%;margin:0;font-size:13px;color:var(--ink,#243746)}.sch-msg.bad{color:#9b2c2c}.sch-msg button{margin-left:4px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:13px;cursor:pointer}
+.td2-docs button.sch-card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--brand);border-radius:14px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}.td2-docs button.sch-card:hover{background:#F4F7FA}.td2-docs button.sch-card svg{width:28px;height:28px;color:var(--brand)}.td2-docs button.sch-card span{font-size:.82rem;color:var(--brand);font-weight:600}`;document.head.appendChild(st);
+function schDom(){const m=/^#trip-([^?&]+)/.exec(location.hash||'');if(!m)return;const id=decodeURIComponent(m[1]),t=TRIP[id];if(!t||!(t.itin||[]).length)return;
+  const sec=document.getElementById('pn-s')||document.getElementById('d-itin');
+  if(sec&&!sec.querySelector('.sch-b')){const h=sec.querySelector('h2');const d=document.createElement('div');d.className='sch-b';d.innerHTML=`<button type="button" class="btn btn-o" data-schpdf="${esc(id)}">일정표 PDF 내려받기</button><small>A4 ${2+Math.max(0,Math.ceil(((t.itin||[]).length-SCH_P1)/SCH_PN))}쪽 · 금액은 기초예산에서</small><p class="sch-msg" hidden></p>`;if(h)h.insertAdjacentElement('afterend',d);else sec.prepend(d);}
+  document.querySelectorAll('.td2-docs a[href="#docs"]').forEach(a=>{const b=a.querySelector('b');if(!b||b.textContent.trim()!=='일정표')return;const x=document.createElement('button');x.type='button';x.className='sch-card';x.dataset.schpdf=id;const sv=a.querySelector('svg');x.innerHTML=`${sv?sv.outerHTML:''}<b>일정표</b><span>PDF 바로 내려받기</span>`;a.replaceWith(x);});}
+let schQ=0;new MutationObserver(()=>{if(schQ)return;schQ=setTimeout(()=>{schQ=0;try{schDom();}catch(e){console.warn('sch',e);}},150);}).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(schDom,200));setTimeout(schDom,300);
+window.schPages=schPages;
+})();
+
 /* when1229 상품 기초예산 = 상품 일정·기간 그대로, 출발 일정만 체크 (맞춤여행상담의 '날짜가 정해졌어요 / 시기만 정했어요 / 아직 미정' 과 같은 말) */
 const EA_SEA={spring:['봄',[3,4,5]],summer:['여름',[6,7,8]],autumn:['가을',[9,10,11]],winter:['겨울',[12,1,2]]};
 function eaSeaMonths(t){return [...new Set((t.sea||[]).flatMap(k=>(EA_SEA[k]||[,[]])[1]))];}
