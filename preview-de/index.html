@@ -17951,6 +17951,62 @@ html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-tab{color:#4F6071!important;font-
 html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-tab[aria-selected=true]{color:#12355B!important;font-weight:700!important;border-bottom-color:#12355B!important}
 
 html:root body:not(#x1#x1):not(#y1#y1) .bx-kv>div.bx-one{grid-template-columns:1fr}
+
+/* v2 0101: 일정 시작 당기기 — 글자·단추 크기 그대로, 사진 높이·여백만 */
+@media(min-width:1024px){
+html:root body:not(#x1#x1):not(#y1#y1) #bx{padding-top:4px}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-top{align-items:stretch;padding:0 0 14px;gap:40px}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ph{aspect-ratio:auto;height:100%;min-height:340px;max-height:430px}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ey{margin:0 0 6px!important}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-in{margin-top:10px!important}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-kf{margin-top:12px!important}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-kv>div{padding:4px 0}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-cta{margin-top:14px}
+}
+@media(max-width:1023px){
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ph{aspect-ratio:2/1}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-top{gap:12px;padding-bottom:12px}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ey{margin:0 0 4px!important}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-in{margin-top:8px!important;line-height:1.5}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-kf{margin-top:8px!important}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-kv>div{grid-template-columns:64px 1fr;gap:10px;padding:3px 0}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-cta{margin-top:12px}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ctan{margin-top:6px!important}
+}
+@media(max-width:760px){
+html:root body:not(#x1#x1):not(#y1#y1).bx-body #crumb{display:none!important}
+}
+@media(min-width:1024px){
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ph{position:relative;height:auto;max-height:none}
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ph img{position:absolute;inset:0}
+}
+@media(max-width:1023px){
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-top{padding-top:4px}
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-h1{line-height:1.25!important;margin:4px 0 0!important}
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-h1s{line-height:inherit!important}
+}
+@media(min-width:1024px){
+html:root body:not(#x1#x1):not(#y1#y1) #bx{padding-top:10px}
+}
+@media(max-width:1023px){
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-h1{font-size:24px!important}
+}
+@media(max-width:760px){
+html:root body:not(#x1#x1):not(#y1#y1) .bx-ph{aspect-ratio:9/4}
+}
+/* 긴 소개는 접어 둠: PC 4줄 · 휴대폰 3줄 + '소개 더 보기' */
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-in.bx-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-more{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#12355B;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:760px){html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-in.bx-clip{-webkit-line-clamp:3}}
+/* 확대(200%~400%)로 화면 높이가 낮을 때: 탭은 따라오지 않게 (가리는 면 줄이기) */
+@media(max-height:520px){html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-tabs{position:static}}
+/* 윈도 고대비(강제 색) */
+@media(forced-colors:active){
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-cta,html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-jb{border:2px solid ButtonText!important}
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-tab{border-bottom-color:Canvas!important}
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-tab[aria-selected=true]{border-bottom:4px solid Highlight!important;color:Highlight!important}
+html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-ah .ch:before,html:root body:not(#x1#x1):not(#y1#y1) #bx .bx-ah .ch:after{background:CanvasText!important;forced-color-adjust:none}
+}
 </style>
 <script id="bde-js">
 /* de0101 상품 상세 E안 — 대표님이 보내신 구현 지시서(03~08) 배치를 우리 기준으로: 
@@ -18076,10 +18132,16 @@ function build(pnx,id){var dh=$('.b-dh',pnx)||pnx;var h1=$('h1',dh);if(!h1)retur
   var cw=el('div');cw.appendChild(el('p','bx-sub','상담 전에 우리 기관에 해당하는 칸을 체크해 보세요. 체크는 이 화면에만 남습니다.'));cw.appendChild(cu);pin.appendChild(sec('출발 전 확인 목록',cw));
   var lv=el('p');lv.id='bx-live';lv.className='bx-sr';lv.setAttribute('aria-live','polite');root.appendChild(lv);
   return root}
+function clipIn(r){var pi=$('.bx-in',r);if(!pi)return;pi.id='bx-intro';pi.classList.add('bx-clip');
+  if(pi.scrollHeight<=pi.clientHeight+2){pi.classList.remove('bx-clip');return}
+  var b=document.createElement('button');b.type='button';b.className='bx-more';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','bx-intro');b.textContent='소개 더 보기';
+  b.addEventListener('click',function(){var o=pi.classList.toggle('bx-clip');b.setAttribute('aria-expanded',o?'false':'true');b.textContent=o?'소개 더 보기':'소개 접기'});
+  pi.parentNode.insertBefore(b,pi.nextSibling)}
 function run(){var pnx=$('.pnx');var m=location.hash.match(/^#trip-(.+)$/);if(!pnx||!m)return;var id=decodeURIComponent(m[1]);var ex=$('#bx',pnx);if(ex&&ex.getAttribute('data-id')===id)return;if(ex)ex.remove();
   if(!$('.px-day',pnx)||!$('.b-dh',pnx))return; /* 크루즈·일차 칸 없는 옛 모양 해외 6개는 그대로 */
   if(!$('.b-fold',pnx)&&!$('.b-dh',pnx))return;
   var r=build(pnx,id);if(!r)return;pnx.insertBefore(r,pnx.firstChild);pnx.classList.add('bx-on');document.body.classList.add('bx-body');
+  clipIn(r);
   var tg=$('.b-test');if(tg)tg.textContent='시험본 (E안 · 구현 지시서 배치) · 실사이트 아님'}
 function tick(){try{run()}catch(e){console.warn('de',e)}}
 var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,200)});
