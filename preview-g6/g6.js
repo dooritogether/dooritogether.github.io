@@ -39,14 +39,7 @@ details=function(){let h=_det6()
  return h}
 const _places6=g3places
 g3places=function(){const c=C6[trip];if(c&&c.wpl&&c.wpl.length)return c.wpl.map(([n,a])=>[n,g6accTxt(a)]);return trip<8?_places6():guides[trip][10]}
-function g6accTxt(a){const r=[]
- if(a.pkt||a.pk)r.push(`<b>주차</b> ${a.pkt||'장애인 주차구역 있음'}`)
- if(a.w===1)r.push(`<b>장애인 화장실</b> 있음${a.wl&&a.wl.length?' · '+a.wl.join(', '):''}`);else if(a.w===0)r.push('<b>장애인 화장실</b> 없음')
- if(a.io)r.push(`<b>실내·실외</b> ${a.io}`)
- if(a.co)r.push(`<b>추천 둘러보는 길</b> ${a.co}`)
- const c=(a.c||[]).filter(x=>x[0]||x[1]).map(([p,t])=>`${p}${t?' '+t:''}`).join(' · ');if(c)r.push(`<b>살펴볼 곳</b> ${c}`)
- if(a.why)r.push(`<b>알아둘 점</b> ${a.why}`);if(a.etc&&a.etc.length)r.push(`<b>이용 도움</b> ${a.etc.join(' · ')}`);if(a.nt)r.push(`<b>안내</b> ${a.nt}`);if(a.ax)r.push(`<b>접근성 안내</b> ${a.ax}`)
- return r.join('<br>')||'접근성 확인 중 · 상담 때 장소별로 안내합니다'}
+function g6accTxt(a){return g6rows(a).map(([k,v])=>`<b>${k}</b> ${v}`).join('<br>')||'접근성 확인 중 · 상담 때 장소별로 안내합니다'}
 const _acc6=g3acc
 g3acc=function(){const c=C6[trip];let h=_acc6();if(c&&c.wpl&&c.wpl.length)h=h.replace(/<p class="g3lead">[\s\S]*?<\/p>/,`<p class="g3lead">이 여행의 관광지 ${c.wpl.length}곳에 대해 두리함께 관광지 정보에 등록된 휠체어 이용 안내입니다. 장애인 화장실은 있음·없음과 위치만 적고, 치수와 조사 시기는 상담 때 안내합니다.</p>`).replace(/<p class="light source"><a href="https:\/\/easyjeju[\s\S]*?<\/p>/,'');return h}
 const IC={air:'<path d="M2 16l8-3 2-9 2 1-1 8 7 3v2l-7-1-1 5 2 1v1l-3-1-3 1v-1l2-1-1-5-7 1z"/>',move:'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 11h16M7 19v-3M17 19v-3"/><circle cx="8" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/>',
@@ -64,20 +57,20 @@ function g6tys(kt){const one=([a,b,on])=>`<div class="g6ty${on?' on':''}"><span 
  if(G6TY==='a')h=kt.map(one).join('')
  else h=on.map(one).join('')+(off.length?`<details class="g6more"><summary>다른 유형 안내 보기 (${off.map(x=>x[0]).join(' · ')})</summary>${off.map(one).join('')}</details>`:'')
  return h+'<p class="g6src">자료: 두리함께 관광지 정보</p>'}
-function g6acc(a){
- if(a.none)return `<div class="g6ac none"><span class="g6acl">${WIC}휠체어 이용 안내</span><span class="g6acc q">접근성 확인 중 · 상담 때 장소별로 안내합니다</span></div>`
- const r=[]
+function g6rows(a){const r=[]
  if(a.pkt||a.pk)r.push(['주차',a.pkt||'장애인 주차구역 있음'])
- if(a.w===1)r.push(['장애인 화장실',`있음${a.wl&&a.wl.length?' · '+a.wl.join(', '):''}`]);else if(a.w===0)r.push(['장애인 화장실','없음'])
- if(a.io)r.push(['실내·실외',a.io])
- if(a.co)r.push(['추천 둘러보는 길',a.co])
- const c=(a.c||[]).filter(x=>x[0]||x[1]).map(([p,t])=>`${p}${t?' '+t:''}`).join(' · ');if(c)r.push(['살펴볼 곳',c])
- if(a.why)r.push(['알아둘 점',a.why])
- if(a.etc&&a.etc.length)r.push(['이용 도움',a.etc.join(' · ')])
- if(a.nt)r.push(['안내',a.nt])
- if(a.ax)r.push(['접근성 안내',a.ax])
- if(!r.length)return `<div class="g6ac none"><span class="g6acl">${WIC}휠체어 이용 안내</span><span class="g6acc q">접근성 확인 중 · 상담 때 장소별로 안내합니다</span></div>`
- return `<div class="g6ac"><span class="g6acl">${WIC}휠체어 이용 안내</span><dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`}
+ const c=(a.c||[]).filter(x=>x[0]||x[1]).map(([p,t])=>`${p&&p!=='전체'?p+': ':''}${t}`);if(c.length)r.push(['들어가는 길·살펴볼 곳',c.join('<br>')])
+ if(a.len)r.push(['추천 코스',a.len]);if(a.co)r.push(['추천 둘러보는 길',a.co])
+ if(a.w===1)r.push(['장애인 화장실',`있음${a.wl&&a.wl.length?' · '+a.wl.join(' · '):''}`]);else if(a.w===0)r.push(['장애인 화장실','없음'])
+ if(a.rent&&a.rent.length)r.push(['대여',a.rent.join(' · ')]);if(a.guide)r.push(['해설',a.guide]);if(a.fac)r.push(['편의시설',a.fac])
+ if(a.io)r.push(['실내·실외',a.io]);if(a.why)r.push(['알아둘 점',a.why]);if(a.etc&&a.etc.length)r.push(['이용 도움',a.etc.join(' · ')])
+ if(a.nt)r.push(['안내',a.nt]);if(a.ax)r.push(['접근성 안내',a.ax]);return r}
+function g6acc(a){const Q=`<div class="g6ac none"><span class="g6acl">${WIC}휠체어 이용 안내</span><span class="g6acc q">접근성 확인 중 · 상담 때 장소별로 안내합니다</span></div>`
+ if(a.none)return Q;const r=g6rows(a);if(!r.length)return Q
+ const ph=(a.pp||[]).length?`<div class="g6pp">${a.pp.map(([t,cap,h])=>`<figure><img src="kp/${h}.jpg" alt="${html(cap)}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''
+ const KEY=['주차','추천 코스','장애인 화장실','대여','실내·실외'],top=r.filter(x=>KEY.includes(x[0])).map(x=>x[0]==='장애인 화장실'&&a.wl&&a.wl.length>1?[x[0],'있음 · '+a.wl[0]+' 외']:x),rest=r.filter(x=>!KEY.includes(x[0])||(x[0]==='장애인 화장실'&&a.wl&&a.wl.length>1))
+ const dl=x=>`<dl>${x.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`
+ return `<div class="g6ac"><span class="g6acl">${WIC}휠체어 이용 안내</span>${dl(top.length?top:r.slice(0,3))}${ph}${(top.length?rest:r.slice(3)).length?`<details class="g6more g6acm"><summary>휠체어 이용 안내 자세히 (${[...new Set((top.length?rest:r.slice(3)).map(x=>x[0]))].slice(0,3).join(' · ')})</summary>${dl(top.length?rest:r.slice(3))}</details>`:''}</div>`}
 function g3sched(){const c=C6[trip];if(!c)return ''
  const pl=g3places().map(p=>p[0])
  const cards=c.d.map((d,k)=>{const sp=d[2].filter(l=>/spot|hand|show/.test(l[0])).slice(0,3).map(l=>l[5]||l[1].replace(/\(.*?\)/g,'').trim())
