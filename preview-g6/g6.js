@@ -53,17 +53,17 @@ function g3sched(){const c=C6[trip];if(!c)return ''
   const ml=d[2].filter(l=>l[0]==='meal'&&!/^\s*조식/.test(l[1])).map(l=>mealLbl(l[1]).replace(/^(점심|저녁) · /,'$1 '))
   return `<div class="g6dc">${btn('day:'+k,`<span class="g3n">${k+1}일차</span><b>${d[1]||''}</b>`,'g6dcb',`aria-controls="g3d${k}"`)}<ul>${sp.map(s=>`<li>${s}</li>`).join('')}</ul>${ml.length?`<p>${icn('meal')}${ml.join(' · ')}</p>`:''}</div>`}).join('')
  return `<div class="flex g3ph2"><h2>일정</h2><div class="g3lnk">${btn('easy','쉬운 글 일정표','link')}</div></div>
- <div class="g6cards n${Math.min(c.d.length,4)}">${cards}</div>
  <div class="g3days">${c.d.map((d,k)=>{const open=k===day
   const sum=d[2].filter(l=>/spot|hand|show|cafe/.test(l[0])).slice(0,4).map(l=>l[5]||l[1].replace(/\(.*?\)/g,'').trim()).join(' · ')
-  return `<div class="g3day${open?' open':''}">${btn('day:'+k,`<span class="g3n">${k+1}일차</span><span class="g3t"><b>${d[1]||d[0]}</b><small>${sum}</small></span><span class="g3pm" aria-hidden="true">${open?'−':'+'}</span>`,'g3dbtn',`aria-expanded="${open}" aria-controls="g3d${k}"`)}
+  const ml=d[2].filter(l=>l[0]==='meal'&&!/^\s*조식/.test(l[1])).map(l=>mealLbl(l[1]).replace(/^(점심|저녁) · /,'$1 ')).join(' · ')
+  return `<div class="g3day${open?' open':''}">${btn('day:'+k,`<span class="g3n">${k+1}일차</span><span class="g3t"><b>${d[1]||d[0]}</b><small>${icn('spot')}${sum}</small>${ml?`<small class="g6ml">${icn('meal')}${ml}</small>`:''}</span><span class="g3pm" aria-hidden="true">${open?'−':'+'}</span>`,'g3dbtn',`aria-expanded="${open}" aria-controls="g3d${k}"`)}
   <ol class="g6ln" id="g3d${k}" ${open?'':'hidden'}>${d[2].map(([kd,n,ds,ph,acc,sn])=>{const isSp=/spot|hand|show/.test(kd),j=pl.findIndex(x=>x&&((sn&&(x===sn||x.includes(sn)))||n.includes(x.replace(/^\d일차 · /,''))))
    const nm=kd==='meal'?mealLbl(n):n
    return `<li class="k-${kd}">${icn(kd)}<div class="g6tx"><b>${nm}</b><span class="g6kn">${KN[kd]}</span>${ds?`<p>${ds}</p>`:''}${isSp&&j>=0?btn('g3jump:'+j,'이동 안내'+icon('right',16),'infolink'):''}</div>${isSp?(ph?`<img class="g6ph" src="../${ph}" alt="${html(sn||n)}" loading="lazy">`:'<span class="g6slot">사진 넣을 자리</span>'):''}</li>`}).join('')}</ol></div>`}).join('')}</div>
- <p class="light source">항공편과 현장 상황에 따라 첫날과 마지막 날의 일정이 달라질 수 있습니다.</p>${c.how&&c.how.length?`<h2 class="g3h2b">우리의 여행은 이렇게 준비합니다</h2><div class="g6how">${c.how.map(([a,b])=>`<div>${icn('hand')}<b>${a}</b><p>${b}</p></div>`).join('')}</div>`:''}`+(trip===0?`<div class="g4fam"><div class="g3ey">가족과 함께 준비하는 일</div><h3>내일은 어디에 가고, 언제 쉴까요?</h3><p>가족에게 하루 순서를 사진으로 미리 안내하고, 일정이 달라지면 다음 장소로 이동하기 전에 알려 드립니다. 식사 때는 조용한 자리와 익숙한 대체 메뉴를 미리 확인합니다.</p><div class="g3lnk2">${btn('easy','쉬운 일정표 보기','link')}${btn('tab:1','장소별 이동 안내','link')}</div></div>`:'')}
+ <p class="light source">항공편과 현장 상황에 따라 첫날과 마지막 날의 일정이 달라질 수 있습니다.</p>`+(trip===0?`<div class="g4fam"><div class="g3ey">가족과 함께 준비하는 일</div><h3>내일은 어디에 가고, 언제 쉴까요?</h3><p>가족에게 하루 순서를 사진으로 미리 안내하고, 일정이 달라지면 다음 장소로 이동하기 전에 알려 드립니다. 식사 때는 조용한 자리와 익숙한 대체 메뉴를 미리 확인합니다.</p><div class="g3lnk2">${btn('easy','쉬운 일정표 보기','link')}${btn('tab:1','장소별 이동 안내','link')}</div></div>`:'')}
 // 상품별 질문이 비어 있으면 숨김
 const _inc6=g3inc
-g3inc=function(){const h=_inc6();return guides[trip][6]?h:h.replace(/<h2 class="g3h2b">이 여행에서 자주 묻는 질문[\s\S]*$/,'')}
+g3inc=function(){const c=C6[trip];let h=_inc6();h=guides[trip][6]?h:h.replace(/<h2 class="g3h2b">이 여행에서 자주 묻는 질문[\s\S]*$/,'');const hw=c&&c.how&&c.how.length?`<h2 class="g3h2b">우리의 여행은 이렇게 준비합니다</h2><div class="g6how">${c.how.map(([a,b])=>`<div>${icn('hand')}<b>${a}</b><p>${b}</p></div>`).join('')}</div>`:'';return hw+h}
 // ---------- 일정표 PDF: preview-dc의 같은 양식(남부발전 일정 제안서)을 숨은 창에서 만들어 내려받음(금액 없음)
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.g5pdf');if(!a)return
  e.preventDefault();e.stopImmediatePropagation();if(a.dataset.busy)return
