@@ -47,3 +47,5 @@
 .orgbar{display:none!important}
 .g5t1{object-position:80% center}.g5t6{object-position:center 80%}
 @media(max-width:767px){.g5img{object-position:85% center!important}}
+.g5pdf{display:inline-flex;gap:6px;align-items:center;min-height:44px;color:#133954;font-weight:700}
+@media print{.g5pdf{display:none}}

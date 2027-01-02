@@ -24,7 +24,8 @@ g3inc=function(){const d=guides[trip]
  const qs=[[d[6],d[7]],['비가 오면 일정이 바뀌나요?',d.rain||'이동 경로와 대체 일정을 상담합니다.']]
  return _inc5()+`<h2 class="g3h2b">이 여행에서 자주 묻는 질문</h2><div class="g5faq">${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`}
 const _det5=details
-details=function(){return _det5().replace(/<button[^>]*data-act="tab:4"[^>]*>자주 묻는 질문과 출발 준비<\/button>/,'<a class="link" href="#guidebook">출발 전 준비(모든 여행 공통)</a>')}
+details=function(){const t=trips[trip],nm=t[0].replace(/[\\/:*?"<>|,\s]/g,'').slice(0,30)+'_일정표.pdf'
+ return _det5().replace(/(<div class="wrap g3bar">[\s\S]*?<span>)/,`$1<a class="g5pdf" href="pdf/${t[4]}.pdf" download="${nm}">${icon('print',17)} 일정표 PDF 내려받기</a>`).replace(/<button[^>]*data-act="tab:4"[^>]*>자주 묻는 질문과 출발 준비<\/button>/,'<a class="link" href="#guidebook">출발 전 준비(모든 여행 공통)</a>')}
 const _guide5=g4guide
 g4guide=function(){return _guide5().replace(/<\/section>$/,'')+`<h2 class="g5gh" id="prep">출발 전 준비 · 모든 여행 공통</h2><dl class="g3mv"><div><dt>상담할 때</dt><dd>휠체어의 크기와 고정 방법, 욕실에 필요한 공간, 식사 때 필요한 것을 알려 주세요.</dd></div><div><dt>짐을 쌀 때</dt><dd>평소 쓰는 보조기기와 충전기를 챙겨 주세요. 평소 드시는 약이 있다면 여행 기간에 맞춰 준비하세요. 전동휠체어 이용 시 배터리 종류와 규격을 미리 알려 주세요.</dd></div><div><dt>만나기 전</dt><dd>집합 장소와 시간을 일행에게 공유하고, 먼저 쉴 분과 다시 만날 곳을 정하세요.</dd></div><div><dt>일정이 바뀌면</dt><dd>날씨나 공사로 장소가 바뀌면 새 경로의 이동 조건도 다시 확인합니다.</dd></div></dl><div class="g3lnk2">${btn('g3check','출발 전 확인 목록','outline')}${btn('consult','맞춤여행 상담','link')}</div></section>`}
 const _route5=route
@@ -66,4 +67,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  const op=b.dataset.act.split(':')[0]
  if(op==='g4reset'){g5grp=0}
  if((op==='prev'||op==='next')&&page==='home'&&g5grp){e.stopImmediatePropagation();e.preventDefault();const n=g5list().length;slide=(slide+(op==='next'?1:n-1))%n;render();$('[data-act="'+op+'"]')?.focus({preventScroll:true})}},true)
+
+// ---------- 뒤로 가기: 보던 화면·조건·스크롤 위치 그대로 (대표님 1-2 "조금 전에 봤던 페이지가 없어서 다시 처음으로")
+// 원인: 상품 링크를 누를 때 보던 위치·단체 유형을 기록에 남기지 않았고, 상세 '여행 목록'은 늘 여행상품 첫 화면으로 갔음. 새로고침하면 단체 유형이 풀렸음.
+try{const s=JSON.parse(sessionStorage.getItem('g5st')||'{}');if(typeof s.g5grp==='number')g5grp=s.g5grp;if(typeof s.season==='number')season=s.season}catch(e){}
+const _rem6=remember
+remember=function(focus=''){_rem6(focus);history.replaceState(Object.assign({},history.state,{g5grp,season}),'')}
+const g5save=()=>{try{sessionStorage.setItem('g5st',JSON.stringify({g5grp,season}))}catch(e){}}
+let g5from=''
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return
+ if(a.classList.contains('g5back')){if(g5from&&history.state&&history.state.g5in){e.preventDefault();history.back()}return}
+ if(page!=='detail')g5from=location.hash||'#home'
+ remember();g5save()},true)
+document.addEventListener('change',()=>setTimeout(g5save,0))
+const _route6=route
+route=function(){const h=history.state;_route6()
+ if(h&&typeof h.g5grp==='number'&&(h.g5grp!==g5grp)){g5grp=h.g5grp;render();scrollTo(0,h.y||0)}
+ if(page==='detail'&&!history.state)history.replaceState({g5in:1},'')
+ const bk=$('.g3bar a');if(bk&&page==='detail'){bk.classList.add('g5back');if(g5from)bk.setAttribute('href',g5from)}}
+window.addEventListener('popstate',()=>{const bk=$('.g3bar a');if(bk&&page==='detail'){bk.classList.add('g5back');if(g5from)bk.setAttribute('href',g5from)}})
 route()
