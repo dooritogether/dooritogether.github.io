@@ -26,3 +26,7 @@
 .g3t small{display:flex;gap:6px;align-items:flex-start}.g3t small .g6ic{width:17px;height:17px;flex:none;margin-top:3px}
 .g3t small.g6ml{color:#52616B}
 .g6how{margin-bottom:8px}
+.g6ac{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.g6acl{display:inline-flex;gap:4px;align-items:center;font-size:.9rem;font-weight:600;color:#133954;margin-right:2px}.g6acl .g6ic{margin:0}
+.g6acc{font-size:.9rem;color:#133954;background:#EAF5F2;border-radius:10px;padding:1px 8px}
+.g6ac p{flex-basis:100%;margin:2px 0 0;color:#52616B;line-height:1.5}.g6ac p b{color:#243746;font-weight:600;margin-right:4px}
