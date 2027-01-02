@@ -51,6 +51,25 @@ const icn=k=>`<svg class="g6ic" viewBox="0 0 24 24" width="24" height="24" fill=
 const KN={air:'이동',move:'이동',meal:'식사',cafe:'카페',stay:'숙소',show:'공연',hand:'체험',spot:'관광'}
 const mealLbl=s=>s.replace(/^\s*조식\s*/,'아침 · ').replace(/^\s*중식\s*/,'점심 · ').replace(/^\s*석식\s*/,'저녁 · ').replace(/ · $/,'')
 const WIC='<svg class="g6ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="1.6"/><path d="M11 7v6h5l2.5 5"/><path d="M11 10h4"/><path d="M8 11.5a5 5 0 1 0 7 5.5"/></svg>'
+let EXP=null
+const nm6=l=>(l[5]||l[1]).replace(/\(.*?\)/g,'').trim()
+function g6rh(ls){const li=ls.findIndex(l=>l[0]==='meal'&&/중식|점심/.test(l[1])),di=ls.findIndex(l=>l[0]==='meal'&&/석식|저녁/.test(l[1]))
+ const pick=a=>a.filter(l=>!/meal|stay/.test(l[0])||l[0]==='stay').map(nm6).filter(Boolean).slice(0,3).join(' · ')
+ const L=li<0?ls.length:li,D=di<0?ls.length:di
+ const m=pick(ls.slice(0,L)),n=pick(ls.slice(L+1,D)),e=[...(di>=0?[mealLbl(ls[di][1])]:[]),pick(ls.slice(D+1))].filter(Boolean).join(' · ')
+ return `<li class="g6rh"><span>${icn('spot')}</span><div><b>하루의 리듬</b><p>${[['아침',m],['낮',n],['저녁',e]].filter(x=>x[1]).map(([a,b])=>`<span class="g6rt">${a}</span> ${b}`).join('<br>')}</p></div></li>`}
+function g6dw(n){for(const [k,v] of Object.entries(EXP.dw||{}))if(n.replace(/\s/g,'').includes(k.replace(/\s/g,'')))return `<span class="g6dw">머무는 시간 ${v}</span>`;return ''}
+function g6ex(c){const e=EXP,lines=c.d.flatMap(d=>d[2])
+ const ph=k=>{const l=lines.find(l=>l[3]&&l[1].replace(/\s/g,'').includes(k.replace(/\s/g,'')));return l?`<img src="../${l[3]}" alt="" loading="lazy">`:'<span class="g6slot">사진 넣을 자리</span>'}
+ const PIC={'이동':'move','식사':'meal','쉼':'stay','즐김':'hand'}
+ const rain=[...(e.rain||[]).map(([a,b])=>`<li><b>${a}</b> → ${b}</li>`),...(c.rain?[`<li>${c.rain}</li>`]:[])]
+ return `<h2 class="g3h2b">우리의 여행은 이렇습니다</h2><div class="g6pr">${e.pr.map(([a,b],i)=>`<div><span class="g6no">0${i+1}</span><b>${a}</b><p>${b}</p></div>`).join('')}</div>
+ <h2 class="g3h2b">우리 일행은 이렇게 움직이고, 먹고, 쉬고, 즐깁니다</h2><div class="g6four">${e.fr.map(([a,b])=>`<div>${icn(PIC[a])}<b>${a}</b><p>${b}</p></div>`).join('')}</div>
+ ${rain.length?`<div class="g6rain"><b>비 오는 날에는</b><ul>${rain.join('')}</ul><p>날씨와 참가자 컨디션을 보고 전날 저녁에 정해 알려 드립니다.</p></div>`:''}
+ <h2 class="g3h2b">이 여행의 세 가지 즐거움</h2><div class="g6joy">${e.joy.map(([k,a,b])=>`<figure>${ph(k)}<figcaption><b>${a}</b><p>${b}</p></figcaption></figure>`).join('')}</div>
+ <div class="g6gb"><div><div class="g3ey">출발이 확정되면</div><h3>우리 팀만을 위한 여정안내서를 드립니다</h3><p>출발이 정해지면 참가자 명단과 항공편에 맞춰 한 권으로 만들어 드립니다. 아래는 그동안 기관에 드린 안내서의 차례입니다.</p>
+ <ol>${['여행 한눈에 보기','공항 탑승 수속 순서','보조기기·수하물 맡기는 법','도착 후 차량 탑승','일차별 시간표','방문지별 접근성','숙소 이용 안내','비상 연락처'].map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <div class="g6gbs"><span>견본</span><b>${html(c.t)}</b><small>일차별 시간표 · 방문지 안내 · 숙소 안내</small><a class="g5pdf link" href="#">${icon('print',17)} 이 여행 일정표 견본 PDF</a></div></div>`}
 const G6TY=/[?&]ty=a/.test(location.search)?'a':'b'
 function g6tys(kt){const one=([a,b,on])=>`<div class="g6ty${on?' on':''}"><span class="g6tyl">${a}과 함께 즐기는 방법</span><p>${b}</p></div>`
  const on=kt.filter(x=>x[2]),off=kt.filter(x=>!x[2]);let h
@@ -71,7 +90,7 @@ function g6acc(a){const Q=`<div class="g6ac none"><span class="g6acl">${WIC}휠�
  const KEY=['주차','추천 코스','장애인 화장실','대여','실내·실외'],top=r.filter(x=>KEY.includes(x[0])).map(x=>x[0]==='장애인 화장실'&&a.wl&&a.wl.length>1?[x[0],'있음 · '+a.wl[0]+' 외']:x),rest=r.filter(x=>!KEY.includes(x[0])||(x[0]==='장애인 화장실'&&a.wl&&a.wl.length>1))
  const dl=x=>`<dl>${x.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`
  return `<div class="g6ac"><span class="g6acl">${WIC}휠체어 이용 안내</span>${dl(top.length?top:r.slice(0,3))}${ph}${(top.length?rest:r.slice(3)).length?`<details class="g6more g6acm"><summary>휠체어 이용 안내 자세히 (${[...new Set((top.length?rest:r.slice(3)).map(x=>x[0]))].slice(0,3).join(' · ')})</summary>${dl(top.length?rest:r.slice(3))}</details>`:''}</div>`}
-function g3sched(){const c=C6[trip];if(!c)return ''
+function g3sched(){const c=C6[trip];if(!c)return '';EXP=/[?&]ex=0/.test(location.search)?null:((window.__EX6||{})[trips[trip][4]]||null)
  const pl=g3places().map(p=>p[0])
  const cards=c.d.map((d,k)=>{const sp=d[2].filter(l=>/spot|hand|show/.test(l[0])).slice(0,3).map(l=>l[5]||l[1].replace(/\(.*?\)/g,'').trim())
   const ml=d[2].filter(l=>l[0]==='meal'&&!/^\s*조식/.test(l[1])).map(l=>mealLbl(l[1]).replace(/^(점심|저녁) · /,'$1 '))
@@ -82,10 +101,10 @@ function g3sched(){const c=C6[trip];if(!c)return ''
   const sum=d[2].filter(l=>/spot|hand|show|cafe/.test(l[0])).slice(0,4).map(l=>l[5]||l[1].replace(/\(.*?\)/g,'').trim()).join(' · ')
   const ml=d[2].filter(l=>l[0]==='meal'&&!/^\s*조식/.test(l[1])).map(l=>mealLbl(l[1]).replace(/^(점심|저녁) · /,'$1 ')).join(' · ')
   return `<div class="g3day${open?' open':''}">${btn('day:'+k,`<span class="g3n">${k+1}일차</span><span class="g3t"><b>${d[1]||d[0]}</b><small>${icn('spot')}${sum}</small>${ml?`<small class="g6ml">${icn('meal')}${ml}</small>`:''}${wa?`<small class="g6wa">${WIC}휠체어 이용 안내 ${wa}곳${ww?` · 장애인 화장실 있음 ${ww}곳`:''}</small>`:''}</span><span class="g3pm" aria-hidden="true">${open?'−':'+'}</span>`,'g3dbtn',`aria-expanded="${open}" aria-controls="g3d${k}"`)}
-  <ol class="g6ln" id="g3d${k}" ${open?'':'hidden'}>${d[2].map(([kd,n,ds,ph,acc,sn,ka,kt,wj])=>{const isSp=/spot|hand|show/.test(kd),j=pl.findIndex(x=>x&&((sn&&(x===sn||x.includes(sn)))||n.includes(x.replace(/^\d일차 · /,''))))
+  <ol class="g6ln" id="g3d${k}" ${open?'':'hidden'}>${EXP?g6rh(d[2]):''}${d[2].map(([kd,n,ds,ph,acc,sn,ka,kt,wj])=>{const isSp=/spot|hand|show/.test(kd),j=pl.findIndex(x=>x&&((sn&&(x===sn||x.includes(sn)))||n.includes(x.replace(/^\d일차 · /,''))))
    const nm=kd==='meal'?mealLbl(n):n
-   return `<li class="k-${kd}">${icn(kd)}<div class="g6tx"><b>${nm}</b><span class="g6kn">${KN[kd]}</span>${ds?`<p>${ds}</p>`:''}${kt&&kt.length?g6tys(kt):''}${ka?g6acc(ka):''}${isSp&&(wj>=0||(!(c.wpl&&c.wpl.length)&&j>=0))?btn('g3jump:'+(wj>=0?wj:j),'장소별 접근성 보기'+icon('right',16),'infolink'):''}</div>${isSp?(ph?`<img class="g6ph" src="../${ph}" alt="${html(sn||n)}" loading="lazy">`:'<span class="g6slot">사진 넣을 자리</span>'):''}</li>`}).join('')}</ol></div>`}).join('')}</div>
- <p class="light source">항공편과 현장 상황에 따라 첫날과 마지막 날의 일정이 달라질 수 있습니다.</p>`+(trip===0?`<div class="g4fam"><div class="g3ey">가족과 함께 준비하는 일</div><h3>내일은 어디에 가고, 언제 쉴까요?</h3><p>가족에게 하루 순서를 사진으로 미리 안내하고, 일정이 달라지면 다음 장소로 이동하기 전에 알려 드립니다. 식사 때는 조용한 자리와 익숙한 대체 메뉴를 미리 확인합니다.</p><div class="g3lnk2">${btn('easy','쉬운 일정표 보기','link')}${btn('tab:1','장소별 이동 안내','link')}</div></div>`:'')}
+   return `<li class="k-${kd}">${icn(kd)}<div class="g6tx"><b>${nm}</b><span class="g6kn">${KN[kd]}</span>${EXP&&isSp?g6dw(n):''}${ds?`<p>${ds}</p>`:''}${kt&&kt.length?g6tys(kt):''}${ka?g6acc(ka):''}${isSp&&(wj>=0||(!(c.wpl&&c.wpl.length)&&j>=0))?btn('g3jump:'+(wj>=0?wj:j),'장소별 접근성 보기'+icon('right',16),'infolink'):''}</div>${isSp?(ph?`<img class="g6ph" src="../${ph}" alt="${html(sn||n)}" loading="lazy">`:'<span class="g6slot">사진 넣을 자리</span>'):''}</li>`}).join('')}</ol></div>`}).join('')}</div>
+ <p class="light source">항공편과 현장 상황에 따라 첫날과 마지막 날의 일정이 달라질 수 있습니다.</p>${EXP?g6ex(c):''}`+(trip===0?`<div class="g4fam"><div class="g3ey">가족과 함께 준비하는 일</div><h3>내일은 어디에 가고, 언제 쉴까요?</h3><p>가족에게 하루 순서를 사진으로 미리 안내하고, 일정이 달라지면 다음 장소로 이동하기 전에 알려 드립니다. 식사 때는 조용한 자리와 익숙한 대체 메뉴를 미리 확인합니다.</p><div class="g3lnk2">${btn('easy','쉬운 일정표 보기','link')}${btn('tab:1','장소별 이동 안내','link')}</div></div>`:'')}
 // 상품별 질문이 비어 있으면 숨김
 const _inc6=g3inc
 g3inc=function(){const c=C6[trip];let h=_inc6();h=guides[trip][6]?h:h.replace(/<h2 class="g3h2b">이 여행에서 자주 묻는 질문[\s\S]*$/,'');const hw=c&&c.how&&c.how.length?`<h2 class="g3h2b">우리의 여행은 이렇게 준비합니다</h2><div class="g6how">${c.how.map(([a,b])=>`<div>${icn('hand')}<b>${a}</b><p>${b}</p></div>`).join('')}</div>`:'';return hw+h}

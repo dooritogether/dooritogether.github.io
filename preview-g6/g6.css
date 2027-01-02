@@ -46,3 +46,13 @@
 @media(max-width:767px){.g6ln li:has(.g6ac:not(.none)){grid-template-columns:24px 1fr}
  .g6ln li:has(.g6ac:not(.none))>.g6ph,.g6ln li:has(.g6ac:not(.none))>.g6slot{grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:3/1.4}
  .g6ln li:has(.g6ac:not(.none))>.g6tx{grid-column:2;grid-row:2}.g6ln li:has(.g6ac:not(.none))>.g6ic{grid-row:1/3}}
+.g6rh{background:#F5F8F9;border-top:0!important;padding:10px 12px!important;margin-bottom:4px}.g6rh b{color:#102E45}.g6rh p{margin:2px 0 0;color:#243746;line-height:1.6}.g6rt{display:inline-block;min-width:36px;font-weight:600;color:#08695D}
+.g6dw{font-size:.85rem;color:#133954;background:#EEF2F4;border-radius:10px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.g6pr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g6pr>div{border-top:2px solid #133954;padding-top:8px}.g6no{display:block;color:#08695D;font-weight:700}.g6pr b{color:#102E45;font-size:1.0625rem}.g6pr p{margin:4px 0 0;color:#52616B;line-height:1.55}
+.g6four{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.g6four>div{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;padding:10px 0;border-top:1px solid #edf1f3}.g6four b{color:#102E45}.g6four p{grid-column:2;margin:0;color:#52616B;line-height:1.55}
+.g6rain{margin:14px 0 0;padding:10px 14px;background:#F5F8F9}.g6rain ul{margin:4px 0;padding-left:18px}.g6rain p{margin:0;color:#52616B}
+.g6joy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g6joy figure{margin:0}.g6joy img,.g6joy .g6slot{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.g6joy b{display:block;margin-top:6px;color:#102E45}.g6joy p{margin:2px 0 0;color:#52616B;line-height:1.5}
+.g6gb{display:grid;grid-template-columns:1fr 260px;gap:24px;margin:22px 0 8px;padding:16px 18px;border:1px solid #d6e0e4}.g6gb h3{margin:2px 0 4px}.g6gb p{margin:0;color:#52616B}.g6gb ol{columns:2;margin:8px 0 0;padding-left:20px;color:#243746;line-height:1.7}
+.g6gbs{display:flex;flex-direction:column;gap:4px;padding:14px;background:#F5F8F9;border-top:3px solid #133954}.g6gbs span{font-size:.85rem;color:#08695D;font-weight:700}.g6gbs b{color:#102E45;line-height:1.35}.g6gbs small{color:#52616B}.g6gbs .link{min-height:44px;display:flex;align-items:center;gap:6px}
+.x{}@media(max-width:767px){.g6pr,.g6four,.g6joy,.g6gb{grid-template-columns:1fr}.g6gb ol{columns:1}}
+.g6four>div{align-items:start}.g6four .g6ic{width:22px;height:22px;margin-top:1px}
