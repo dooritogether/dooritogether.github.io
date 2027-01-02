@@ -30,7 +30,7 @@ const _guide5=g4guide
 g4guide=function(){return _guide5().replace(/<\/section>$/,'')+`<h2 class="g5gh" id="prep">출발 전 준비 · 모든 여행 공통</h2><dl class="g3mv"><div><dt>상담할 때</dt><dd>휠체어의 크기와 고정 방법, 욕실에 필요한 공간, 식사 때 필요한 것을 알려 주세요.</dd></div><div><dt>짐을 쌀 때</dt><dd>평소 쓰는 보조기기와 충전기를 챙겨 주세요. 평소 드시는 약이 있다면 여행 기간에 맞춰 준비하세요. 전동휠체어 이용 시 배터리 종류와 규격을 미리 알려 주세요.</dd></div><div><dt>만나기 전</dt><dd>집합 장소와 시간을 일행에게 공유하고, 먼저 쉴 분과 다시 만날 곳을 정하세요.</dd></div><div><dt>일정이 바뀌면</dt><dd>날씨나 공사로 장소가 바뀌면 새 경로의 이동 조건도 다시 확인합니다.</dd></div></dl><div class="g3lnk2">${btn('g3check','출발 전 확인 목록','outline')}${btn('consult','맞춤여행 상담','link')}</div></section>`}
 const _route5=route
 route=function(){const h=location.hash.slice(1),m=h.match(/^([a-z]+)-meal$/)
- if(m&&!history.state){const g=guides.findIndex(d=>d[0]===m[1]);if(g>=0){history.replaceState(null,'','#'+m[1]);_route5();panel(4);scrollTo(0,0);return}}
+ if(m){const g=guides.findIndex(d=>d[0]===m[1]);if(g>=0){const st=history.state;history.replaceState(null,'','#'+m[1]);_route5();panel(4);if(!st)scrollTo(0,0);return}}
  _route5()}
 window.addEventListener('popstate',()=>{if(/-meal$/.test(location.hash))route()})
 
