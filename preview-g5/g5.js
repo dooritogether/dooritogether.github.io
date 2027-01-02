@@ -18,8 +18,7 @@ function g3prep(){const m=g5meal[trip];if(!m)return '<h2>식사</h2><p>식사 �
  <table class="g5mt"><thead><tr><th scope="col">일차</th><th scope="col">아침</th><th scope="col">점심</th><th scope="col">저녁</th></tr></thead><tbody>${m.days.map((d,k)=>`<tr><th scope="row">${k+1}일차</th><td>${cell(d['조식'])}</td><td>${cell(d['중식'])}</td><td>${cell(d['석식'])}</td></tr>`).join('')}</tbody></table>
  <p class="light">'포함'은 식사는 들어 있고 메뉴가 아직 정해지지 않았다는 뜻입니다. 항공편 시간에 따라 첫날·마지막 날 식사가 달라질 수 있습니다.</p>
  <h2 class="g3h2b">식사 관련 서비스</h2>${m.svc.length?`<ul class="g5svc">${m.svc.map(s=>`<li>${s}</li>`).join('')}</ul>`:'<p>이 상품에 따로 적힌 식사 서비스는 아직 없습니다.</p>'}
- <dl class="g3mv"><div><dt>식당 정보</dt><dd>식당 이름, 입식 좌석, 휠체어 진입, 장애인 화장실은 아직 등록 전입니다. 확정되면 이곳에 표시합니다.</dd></div><div><dt>식사 조정</dt><dd>잘게 썰기, 대체 메뉴, 알레르기처럼 필요한 것은 상담할 때 알려 주세요.</dd></div></dl>
- <div class="g3lnk2"><a class="link" href="#guidebook">출발 전 준비(모든 여행 공통) 보기</a></div>`}
+ <dl class="g3mv"><div><dt>식당 정보</dt><dd>식당 이름, 입식 좌석, 휠체어 진입, 장애인 화장실은 아직 등록 전입니다. 확정되면 이곳에 표시합니다.</dd></div><div><dt>식사 조정</dt><dd>잘게 썰기, 대체 메뉴, 알레르기처럼 필요한 것은 상담할 때 알려 주세요.</dd></div></dl>`}
 const _inc5=g3inc
 g3inc=function(){const d=guides[trip]
  const qs=[[d[6],d[7]],['비가 오면 일정이 바뀌나요?',d.rain||'이동 경로와 대체 일정을 상담합니다.']]
