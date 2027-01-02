@@ -35,3 +35,5 @@
 .g6ty:not(.on){border-left-color:#d6e0e4}.g6ty:not(.on) .g6tyl{font-weight:500;color:#5F6B73}.g6ty:not(.on) p{color:#5F6B73!important}
 .g6ty.on .g6tyl{font-weight:700}.g6ty.on p{color:#102E45!important;font-weight:500}
 .g6more{margin-top:4px}.g6more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#133954;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.g3t small.g6wa{color:#133954;font-weight:600}
+.g6wsum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px;padding:8px 12px;background:#EAF5F2;color:#102E45}.g6wsum .g6ic{width:20px;height:20px;flex:none}.g6wsum span{flex:1 1 300px}.g6wsum .link{min-height:44px}
