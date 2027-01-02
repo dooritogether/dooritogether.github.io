@@ -34,3 +34,16 @@
  .g5find+.g3rec{margin-top:40px}
 }
 .contrast .g5grad{background:rgba(0,0,0,.8)}
+
+.g5cnt{font-size:1.125rem;font-weight:600;color:#102e45;margin:6px 0 12px}
+.g5mt{width:100%;border-collapse:collapse;border-top:1px solid #d6e0e4;font-size:1.0625rem}
+.g5mt th,.g5mt td{text-align:left;padding:12px 10px;border-bottom:1px solid #d6e0e4;vertical-align:top}
+.g5mt thead th{color:#52616b;font-weight:600;font-size:1rem}.g5mt tbody th{color:#08695D;white-space:nowrap}
+.g5svc{margin:8px 0 14px;padding-left:20px;line-height:1.7}
+.g5faq details{border-bottom:1px solid #d6e0e4}.g5faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;font-size:1.125rem}
+.g5faq details p{padding:0 0 14px}.g5faq{border-top:1px solid #d6e0e4;margin-top:8px}
+.g5gh{font-size:1.625rem;margin:10px 0 12px}
+@media(max-width:767px){.g5mt{font-size:1rem}.g5mt th,.g5mt td{padding:10px 6px}}
+.orgbar{display:none!important}
+.g5t1{object-position:80% center}.g5t6{object-position:center 80%}
+@media(max-width:767px){.g5img{object-position:85% center!important}}
